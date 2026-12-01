@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan del equipo · Semana 1 · Canal GTA 6</title>
+<style>
+@page{size:Letter;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Inter,"DejaVu Sans",sans-serif;color:#151515;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;padding:.7in .75in .6in;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;font:600 9.5pt Inter;text-transform:uppercase;letter-spacing:.12em;color:#6b7078;border-bottom:1px solid #d9dce1;padding-bottom:10px}
+.foot{position:absolute;left:.75in;right:.75in;bottom:.45in;display:flex;justify-content:space-between;font:500 8.5pt Inter;color:#8a8f96;letter-spacing:.04em}
+.day{display:inline-block;margin-top:30px;font:700 10pt Inter;text-transform:uppercase;letter-spacing:.14em;border:1.5px solid #257de0;color:#257de0;border-radius:8px;padding:7px 12px}
+.time{display:inline-block;margin-left:8px;font:600 9pt Inter;text-transform:uppercase;letter-spacing:.12em;color:#6b7078;border:1.5px solid #d9dce1;border-radius:8px;padding:7px 10px}
+h1{font:800 30pt/1.05 Inter;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px}
+h2{font:800 22pt/1.1 Inter;text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px}
+.intro{font:400 12pt/1.5 Inter;color:#4a4f57;margin:0 0 16px;max-width:6.2in}
+.step{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:10px 0;border-top:1px solid #e3e5e9;break-inside:avoid}
+.step:last-of-type{border-bottom:1px solid #e3e5e9}
+.box{width:18px;height:18px;border:1.6px solid #151515;border-radius:4px;margin-top:2px}
+.lbl{font:700 8.5pt Inter;text-transform:uppercase;letter-spacing:.14em;color:#257de0;margin-bottom:3px}
+.t{font:700 12.5pt/1.3 Inter;margin:0 0 3px}
+.d{font:400 10.5pt/1.5 Inter;color:#3d424a;margin:0}
+.d b{color:#151515}
+/* cover */
+.cover h1{font-size:44pt;margin-top:60px}
+.cover .sub{font:600 13pt Inter;text-transform:uppercase;letter-spacing:.14em;color:#6b7078;margin:0}
+.goal{margin-top:40px;border:1.5px solid #151515;border-radius:14px;padding:22px 24px}
+.goal .lbl{margin-bottom:8px}
+.goal p{font:500 13pt/1.5 Inter;margin:0 0 10px}
+.goal p:last-child{margin:0;color:#4a4f57;font-weight:400;font-size:11.5pt}
+.week{margin-top:30px}
+.week .row{display:grid;grid-template-columns:2.7in 1fr auto;padding:12px 0;border-top:1px solid #e3e5e9;font:400 12pt Inter}
+.week .row:last-child{border-bottom:1px solid #e3e5e9}
+.week .row b{font:700 10pt Inter;text-transform:uppercase;letter-spacing:.12em;color:#257de0;align-self:center}
+.week .row em{font:600 9pt Inter;font-style:normal;text-transform:uppercase;letter-spacing:.1em;color:#8a8f96;align-self:center}
+.how{margin-top:22px;font:400 11pt/1.5 Inter;color:#4a4f57}
+/* antes de empezar */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.card{border:1.5px solid #c9cdd3;border-radius:12px;padding:16px 18px}
+.card .lbl{margin-bottom:10px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{font:400 10.5pt/1.45 Inter;color:#3d424a;padding:7px 0;border-top:1px solid #eceef1}
+.card li:first-child{border-top:0;padding-top:0}
+.card li b{display:block;color:#151515;font-weight:700;font-size:11pt}
+.need .step{padding:9px 0}
+/* trackers */
+.track{margin-top:16px}
+.track .lbl{margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.days div{border:1.5px solid #c9cdd3;border-radius:10px;padding:11px 12px 13px;font:700 10pt Inter;text-transform:uppercase;letter-spacing:.1em}
+.days div span{display:flex;align-items:center;gap:8px;margin-top:9px;font:400 10pt Inter;text-transform:none;letter-spacing:0;color:#3d424a}
+.days div span i{width:14px;height:14px;border:1.4px solid #151515;border-radius:3px;display:inline-block}
+.grid{display:grid;grid-template-columns:1.3in repeat(4,1fr);margin-top:6px;border:1.5px solid #c9cdd3;border-radius:10px;overflow:hidden}
+.grid div{padding:10px;border-right:1px solid #e3e5e9;border-bottom:1px solid #e3e5e9;font:400 10pt Inter;height:32px}
+.grid div:nth-child(5n){border-right:0}
+.grid .h{font:700 9pt Inter;text-transform:uppercase;letter-spacing:.1em;color:#6b7078;height:auto}
+.grid .r{font:600 10pt Inter}
+.x{width:18px;height:18px;position:relative;margin-top:3px}
+.x:before,.x:after{content:"";position:absolute;left:8px;top:-1px;width:2px;height:20px;background:#c8382c;border-radius:1px}
+.x:before{transform:rotate(45deg)}.x:after{transform:rotate(-45deg)}
+.note{margin-top:14px;border:1.5px solid #257de0;border-radius:12px;padding:14px 18px}
+.note .t{font-size:11.5pt}
+.next{margin-top:26px;border:1.5px solid #257de0;border-radius:14px;padding:18px 22px}
+.tight .step{padding:7px 0}.tight .intro{margin-bottom:10px}.tight .note{margin-top:10px;padding:11px 16px}.tight h2{margin-top:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}.three .card{padding:14px 14px}.three .card li{font-size:10pt}.three .card li b{font-size:10.5pt}
+
+.who{display:inline-block;font:700 8pt Inter;text-transform:uppercase;letter-spacing:.12em;border:1.4px solid #151515;color:#151515;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:1px}
+.who.a{border-color:#8a8f96;color:#6b7078}
+.who.c{border-color:#257de0;color:#257de0}
+.fill{margin-top:14px;border:1.5px solid #151515;border-radius:12px;padding:12px 18px}
+.fill .ln{display:grid;grid-template-columns:1.9in 1fr;align-items:end;padding:7px 0;font:600 10.5pt Inter}
+.fill .ln span:last-child{border-bottom:1.2px solid #9aa1aa;height:18px}
+.team{display:grid;gap:12px;margin-top:4px}
+.team .card{padding:14px 18px}
+.team .card .lbl{margin-bottom:6px;font-size:9.5pt}
+.team .card p{margin:0;font:400 10.5pt/1.5 Inter;color:#3d424a}
+.team .card p+p{margin-top:5px}
+.team .card b{color:#151515}
+.legend{display:flex;gap:16px;align-items:center;font:500 10pt Inter;color:#4a4f57;margin:0 0 12px}
+.legend .who{margin-left:0;margin-right:6px}
+.cut{margin-top:6px;font:600 9pt Inter;text-transform:uppercase;letter-spacing:.12em;color:#8a8f96}
+.exists{margin-top:12px;border:1.5px solid #c9cdd3;border-radius:12px;padding:12px 18px}
+.exists p{margin:0;font:400 10.5pt/1.5 Inter;color:#3d424a}
+.rules .step{padding:7px 0}
+.tight .fill{margin-top:10px;padding:8px 18px}.tight .fill .ln{padding:5px 0}.tight .step{padding:8px 0}
+.team .card{padding:11px 16px}
+.flow{display:flex;align-items:stretch;gap:6px;margin-top:8px}
+.flow div{flex:1;border:1.5px solid #c9cdd3;border-radius:10px;padding:10px 10px;display:flex;flex-direction:column;gap:4px}
+.flow div b{font:700 8.5pt Inter;text-transform:uppercase;letter-spacing:.1em;color:#257de0}
+.flow div span{font:500 9.5pt/1.35 Inter;color:#151515}
+.flow i{align-self:center;width:10px;height:10px;border-top:1.6px solid #8a8f96;border-right:1.6px solid #8a8f96;transform:rotate(45deg);flex:none}
+.flow div em{font-style:normal;font:800 11pt Inter;color:#151515;letter-spacing:.01em}
+.team.g2{grid-template-columns:1fr 1fr;gap:10px}
+.team.g2 .card p{font-size:10pt;line-height:1.45}
+.fnote{margin:8px 0 0;font:400 9.5pt/1.4 Inter;color:#6b7078}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.wk div{border:1.5px solid #c9cdd3;border-radius:10px;padding:9px 8px;display:flex;flex-direction:column;gap:4px}
+.wk div b{font:700 8pt Inter;text-transform:uppercase;letter-spacing:.08em;color:#257de0}
+.wk div span{font:500 9pt/1.3 Inter;color:#151515}
+.wk div.off b,.wk div.off span{color:#8a8f96}
+.sec{margin-top:16px}
+.cover .week .row{grid-template-columns:1.6in 1fr auto}
+.grid{grid-template-columns:1.5in repeat(4,1fr)}
+</style>
+</head>
+<body>
+<!-- PORTADA -->
+<section class="page cover">
+<div class="top"><span>Canal GTA 6</span><span>1 al 7 de diciembre de 2026</span></div>
+<h1>Plan del equipo<br>semana 1</h1>
+<p class="sub">Fernando · Emiliano · Hugo</p>
+<div class="goal">
+<div class="lbl">Meta de la semana</div>
+<p>Para el domingo 6: las cuentas abiertas, 4 clips publicados y el primer video largo en YouTube. Todo en español: YouTube e Instagram lo doblan solos a otros idiomas.</p>
+<p>Este plan reemplaza a los anteriores. Las tareas se escogen en la página del equipo, en "Tareas"; lee solo las páginas de lo que tomaste y las de los tres.</p>
+</div>
+<div class="week">
+<div class="lbl" style="margin-bottom:8px">Qué páginas lees tú</div>
+<div class="row"><b>Fernando</b><span>Cuentas, voz y publicación</span><em>Págs. 3 y 4</em></div>
+<div class="row"><b>Quien grabe</b><span>Cómo grabar</span><em>Pág. 5</em></div>
+<div class="row"><b>Quien edite</b><span>El clip vertical</span><em>Pág. 6</em></div>
+<div class="row"><b>Quien arme</b><span>El video largo</span><em>Pág. 7</em></div>
+<div class="row"><b>Los tres</b><span>El equipo, la junta y las reglas</span><em>Págs. 2, 8 y 9</em></div>
+</div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>1</span></div>
+</section>
+
+<!-- EQUIPO -->
+<section class="page">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Para los tres</span></div>
+<span class="day">El equipo</span>
+<h2>Quién hace qué</h2>
+<p class="intro">Los archivos van a Drive, a la carpeta "Canal GTA 6". Los avisos van al grupo de WhatsApp "Canal GTA 6". Nada más.</p>
+<div class="team g2">
+<div class="card"><div class="lbl">Fernando · fijo</div><p>Las cuentas y contraseñas, su voz, repartir las tomas y publicar.</p></div>
+<div class="card"><div class="lbl">Emiliano y Hugo · a escoger</div><p>Grabar, el clip vertical y el video largo. Cada quien toma lo suyo en "Tareas", en la página del equipo.</p></div>
+<div class="card"><div class="lbl">Claude · fijo</div><p>La lista y la hoja del día, el guion del video largo y el plan de cada martes.</p></div>
+<div class="card"><div class="lbl">Los otros idiomas · automático</div><p>Instagram traduce cada Reel con la voz de Fernando y YouTube dobla el video largo solo. No se graba nada extra.</p></div>
+</div>
+<div class="lbl sec">Un día con clip, de miércoles a sábado</div>
+<div class="flow">
+<div><em>7 a.m.</em><b>Claude</b><span>Lista y hoja del día</span></div><i></i>
+<div><em>10 a.m.</em><b>Fernando</b><span>Reparte las tomas y sube su voz</span></div><i></i>
+<div><em>4 p.m.</em><b>Quienes graban</b><span>Suben la toma a Drive</span></div><i></i>
+<div><em>7 p.m.</em><b>Quien edita</b><span>Deja el clip vertical</span></div><i></i>
+<div><em>8 p.m.</em><b>Fernando</b><span>Publica</span></div>
+</div>
+<p class="fnote">Cada hora es el límite: antes está bien. Si una hora no le acomoda a alguien, se cambia en la junta.</p>
+<div class="lbl sec">La semana</div>
+<div class="wk">
+<div><b>Martes</b><span>Llega el plan</span></div>
+<div><b>Miércoles</b><span>Clip</span></div>
+<div><b>Jueves</b><span>Clip y junta</span></div>
+<div><b>Viernes</b><span>Clip y guion del video largo</span></div>
+<div><b>Sábado</b><span>Clip y video largo</span></div>
+<div><b>Domingo</b><span>Video largo en YouTube</span></div>
+<div class="off"><b>Lunes</b><span>Descanso</span></div>
+</div>
+<div class="exists"><div class="lbl">Ya existe y no se crea</div>
+<p>La cuenta de Claude, la carpeta "Canal GTA 6" en Drive y la página del equipo, donde se escogen las tareas.</p></div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>2</span></div>
+</section>
+
+<!-- FERNANDO 1 -->
+<section class="page tight">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Solo una vez</span></div>
+<span class="day">Fernando · martes 1</span><span class="time">Aprox. 2 horas</span>
+<h2>Abrir las cuentas</h2>
+<p class="intro">Mismo nombre, mismo usuario (@), misma foto y mismo correo en todas. Las contraseñas solo las tiene Fernando.</p>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 1</div><p class="t">Elige el nombre y crea un Gmail solo para el canal</p><p class="d">Recomiendo "Hex Unlocked". Revisa que el @ esté libre en las cuatro redes. Al Gmail ponle tu teléfono y verificación en dos pasos.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 2</div><p class="t">YouTube</p><p class="d">"Crear un canal" con ese correo y verifica tu teléfono. En YouTube Studio, Configuración, Valores predeterminados de subida, Configuración avanzada: deja activado el doblaje automático.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 3</div><p class="t">TikTok e Instagram</p><p class="d">Las dos con el correo del canal y el mismo @. TikTok como cuenta personal; Instagram pública y profesional tipo "Creador", para usar la traducción de voz.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 4</div><p class="t">Página de Facebook</p><p class="d">Desde tu perfil, con el nombre del canal. En su configuración, conecta el Instagram.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 5</div><p class="t">Arma el grupo y comparte Drive</p><p class="d">Crea el grupo de WhatsApp "Canal GTA 6" con Emiliano y Hugo, y pásale a Claude sus correos para compartirles la carpeta.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 6</div><p class="t">Fija la página del equipo en el grupo</p><p class="d">Que cada quien escoja sus tareas en "Tareas" antes del miércoles.</p></div></div>
+<div class="fill">
+<div class="ln"><span>Nombre del canal</span><span></span></div>
+<div class="ln"><span>Usuario (@)</span><span></span></div>
+<div class="ln"><span>Correo del canal</span><span></span></div>
+</div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>3</span></div>
+</section>
+
+<!-- FERNANDO 2 -->
+<section class="page tight">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Desde el miércoles</span></div>
+<span class="day">Fernando · cada día</span><span class="time">Aprox. 40 minutos al día</span>
+<h2>Voz y publicación</h2>
+<p class="intro">Abres y cierras el día: repartes las tomas en la mañana y publicas en la noche.</p>
+<div class="step"><div class="box"></div><div><div class="lbl">Antes de las 10 a.m.</div><p class="t">Reparte las tomas en el grupo</p><p class="d">Escoge 2 de la lista de Claude, una para cada quien tomó "Grabar". Manda la hoja sin spoilers y di qué toma le toca a cada uno.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Antes de las 10 a.m.</div><p class="t">Graba tu voz y súbela a Drive</p><p class="d">El guion del clip del día, recortado a 30 o 40 segundos. Va a "4 Voces e idiomas", con la fecha en el nombre.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">8 p.m.</div><p class="t">Publica el clip en las cuatro redes</p><p class="d">Bájalo de "2 Clips verticales listos". En Instagram, antes de publicar, enciende la opción de traducir tu voz con Meta AI.</p></div></div>
+<div class="lbl" style="margin-top:16px">Cada semana</div>
+<div class="step"><div class="box"></div><div><div class="lbl">Viernes</div><p class="t">Pídele a Claude el guion del video largo</p><p class="d">Claude revisa las tomas que hay en Drive y te da el guion, el título y la descripción.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Sábado antes de mediodía</div><p class="t">Graba la narración en español y súbela</p><p class="d">A "4 Voces e idiomas". Quien arma el video la necesita ese día.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Domingo</div><p class="t">Sube el video largo a YouTube</p><p class="d">Revisa que el doblaje automático esté encendido: YouTube agrega solo los idiomas que puede.</p></div></div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>4</span></div>
+</section>
+
+<!-- GRABAR -->
+<section class="page">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Para quien grabe</span></div>
+<span class="day">Quien tome "Grabar" · cada día</span><span class="time">Aprox. 30 minutos al día</span>
+<h2>Cómo grabar</h2>
+<p class="intro">Cada mañana Fernando dice en el grupo qué toma te toca y manda la hoja sin spoilers.</p>
+<div class="step"><div class="box"></div><div><div class="lbl">Una sola vez</div><p class="t">Baja a cero la música y la radio</p><p class="d">En los ajustes de audio del juego. Con música, las redes bajan o silencian los videos.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Al grabar</div><p class="t">Pantalla horizontal y en la máxima calidad</p><p class="d">En PS5, con el botón Create. En Xbox, con el botón Compartir.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Al grabar</div><p class="t">Empieza 3 segundos antes y termina 3 segundos después</p><p class="d">La hoja dice dónde empezar y dónde parar, sin contar nada de la historia.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Antes de las 4 p.m.</div><p class="t">Sube el video a Drive</p><p class="d">A "1 Clips grabados", en la carpeta de la semana. Nómbralo con la fecha, la toma y tu nombre, por ejemplo: 2 dic toma 3 Hugo.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Si algo falla</div><p class="t">Avisa en el grupo</p><p class="d">Si no llegas al lugar o no aparece lo que dice la hoja, sáltalo y Fernando te da otra toma.</p></div></div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>5</span></div>
+</section>
+
+<!-- EMILIANO -->
+<section class="page">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Desde el miércoles</span></div>
+<span class="day">Quien tome el clip · cada día</span><span class="time">Aprox. 45 minutos al día</span>
+<h2>El clip vertical</h2>
+<p class="intro">Dejas listo el clip que Fernando publica a las 8 de la noche.</p>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 1</div><p class="t">Baja la toma del día y la voz de Fernando</p><p class="d">La toma está en "1 Clips grabados" y la voz en "4 Voces e idiomas" desde las 10 de la mañana.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 2</div><p class="t">Edita en vertical</p><p class="d">El gancho en los primeros 2 segundos, subtítulos grandes y menos de 40 segundos en total.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Paso 3</div><p class="t">Exporta un archivo limpio</p><p class="d">Sin marca de agua de ninguna app. Ese mismo archivo va a las cuatro redes.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Antes de las 7 p.m.</div><p class="t">Déjalo en Drive</p><p class="d">En "2 Clips verticales listos", con la fecha en el nombre.</p></div></div>
+<div class="track">
+<div class="lbl">Marca cada día</div>
+<div class="days">
+<div>Miércoles 2<span><i></i>Listo</span></div>
+<div>Jueves 3<span><i></i>Listo</span></div>
+<div>Viernes 4<span><i></i>Listo</span></div>
+<div>Sábado 5<span><i></i>Listo</span></div>
+</div>
+</div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>6</span></div>
+</section>
+
+<!-- HUGO -->
+<section class="page">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Para el domingo</span></div>
+<span class="day">Quien tome el video largo</span><span class="time">Aprox. 3 horas el sábado</span>
+<h2>El video largo</h2>
+<p class="intro">El video de YouTube de la semana. Se puede repartir: uno escoge tomas, otro arma y otro hace la portada.</p>
+<div class="step"><div class="box"></div><div><div class="lbl">De miércoles a viernes</div><p class="t">Escoge las mejores tomas</p><p class="d">Revisa "1 Clips grabados" y aparta las que van en el video del domingo.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Sábado</div><p class="t">Arma el video horizontal de 3 a 5 minutos</p><p class="d">Con la narración que Fernando sube a "4 Voces e idiomas" el sábado antes de mediodía.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Sábado</div><p class="t">Haz la portada del video</p><p class="d">Letras grandes y pocas palabras, por ejemplo "Secretos de GTA 6 que casi nadie conoce".</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Sábado en la noche</div><p class="t">Deja el video y la portada en Drive</p><p class="d">En "3 Video largo y portada". Fernando lo sube el domingo.</p></div></div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>7</span></div>
+</section>
+
+<!-- JUNTA -->
+<section class="page">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Los tres juntos</span></div>
+<span class="day">Jueves 3 de diciembre</span><span class="time">Aprox. 20 minutos</span>
+<h2>La junta semanal</h2>
+<p class="intro">Cada jueves. Esta primera es de arranque: ver que todo camina y ajustar las horas. Desde el jueves 10 se revisan los números.</p>
+<div class="step"><div class="box"></div><div><div class="lbl">Fernando</div><p class="t">Si ya están las cuentas, el Drive y la página compartidos</p><p class="d">Y cómo le fue al primer clip.</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Quien edita el clip</div><p class="t">Cuánto tardó el primer clip y qué costó más</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Quien arma el video largo</div><p class="t">Qué tomas lleva para el domingo</p></div></div>
+<div class="step"><div class="box"></div><div><div class="lbl">Los tres</div><p class="t">Revisar "Tareas" y las horas</p><p class="d">Que nadie quede cargado y que las horas funcionen. Fernando le pasa los cambios a Claude para el plan del martes.</p></div></div>
+<div class="track">
+<div class="lbl">Para la junta del jueves 10 · vistas por clip</div>
+<div class="grid">
+<div class="h"></div><div class="h">TikTok</div><div class="h">Reels</div><div class="h">Shorts</div><div class="h">Facebook</div>
+<div class="r">Miércoles 2</div><div></div><div></div><div></div><div></div>
+<div class="r">Jueves 3</div><div></div><div></div><div></div><div></div>
+<div class="r">Viernes 4</div><div></div><div></div><div></div><div></div>
+<div class="r">Sábado 5</div><div></div><div></div><div></div><div></div>
+</div>
+</div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>8</span></div>
+</section>
+
+<!-- REGLAS -->
+<section class="page rules">
+<div class="top"><span>Canal GTA 6 · Semana 1</span><span>Para todo el equipo</span></div>
+<span class="day" style="border-color:#c8382c;color:#c8382c">Siempre</span>
+<h2>Las reglas</h2>
+<p class="intro">Para que no nos bajen videos ni perdamos confianza.</p>
+<div class="step"><div class="x"></div><div><p class="t">Nada de material filtrado</p></div></div>
+<div class="step"><div class="x"></div><div><p class="t">Nada de generadores de dinero, monedas o APKs</p><p class="d">Son estafas.</p></div></div>
+<div class="step"><div class="x"></div><div><p class="t">Nada de spoilers sin avisar al inicio</p></div></div>
+<div class="step"><div class="x"></div><div><p class="t">Nada sin comprobar</p><p class="d">Si no hay video o prueba en el juego, no se publica.</p></div></div>
+<div class="step"><div class="x"></div><div><p class="t">Nadie comparte contraseñas</p><p class="d">Solo las tiene Fernando; el trabajo se pasa por Drive.</p></div></div>
+<div class="next">
+<div class="lbl">Lo que sigue</div>
+<p class="t">El plan de la semana 2 llega el martes 8; la junta es el jueves 10.</p>
+<p class="d">Con los números del jueves 10 vemos qué idiomas traen vistas en YouTube e Instagram. Si alguno pega fuerte, se piensa una cuenta en ese idioma.</p>
+</div>
+<div class="foot"><span>Plan del equipo · Semana 1</span><span>9</span></div>
+</section>
+
+</body>
+</html>

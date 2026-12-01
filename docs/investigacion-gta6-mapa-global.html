@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6: mapa global</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: newspaper graphics desk; every section answers one question with one picture, then one line on what to do.
+IDEA: a world launch board; dark board for the headline, white panels on a gray table for each finding.
+PICTURE: multiplier pairs, two stacked 100% language bars, a country x network bubble grid, a $ per 100k views ladder, a three-column traffic light.
+COLOUR and TYPE: gray table, white panels, near-black hero; blue = now, gray = before; validated categorical order for languages. Inter Tight uppercase spaced labels (user preference), Inter body.
+LAYOUT: one panel per question, two columns on desktop, one on phone.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#eceef1,#0d0d0d);--panel:light-dark(#ffffff,#1b1b1b);--ink:light-dark(#141414,#efefef);--mute:light-dark(#5b6068,#a6a6a6);
+--line:light-dark(#dfe2e6,#2f2f2f);--track:light-dark(#eef0f3,#2a2a2a);--hero:#111317;
+--now:light-dark(#257de0,#338ced);--before:light-dark(#9aa1aa,#70767e);--warn:light-dark(#c8382c,#ff7a6b);--good:light-dark(#0a7d3b,#3ccf7a);--mid:light-dark(#c25a12,#f2924f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.lab,nav a,button,.tag{font-family:"Inter Tight",Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 14px;font-weight:800;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(19px,2.4vw,26px);line-height:1.15;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h3{font-size:14px;margin:0 0 10px;font-weight:700}
+p{margin:0 0 10px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:6px max(4vw,14px)}
+nav a{flex:none;font-size:12px;font-weight:700;color:#d9dce1;text-decoration:none;padding:10px 11px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:#2a2e35;color:#fff;outline:none}
+@media(max-width:900px){nav{position:static}}
+.hero{background:var(--hero);color:#f4f5f7;padding:clamp(28px,4vw,56px) 0 clamp(30px,4vw,52px)}
+.hero .lab{color:#a9afb8}
+.hero p{color:#c9cdd3;font-size:17px}
+.lab{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:#1d2026;border:1px solid #2c3038;border-radius:14px;padding:16px}
+.kpi b{display:block;font:800 clamp(26px,3.6vw,36px)/1.05 "Inter Tight",sans-serif;color:#fff;white-space:nowrap}
+.kpi span{font-size:13.5px;color:#b8bdc5;display:block;margin-top:6px;line-height:1.4}
+.kpi.hl{border-color:#338ced}.kpi.hl b{color:#6fb0ff}
+section{padding:clamp(26px,3.5vw,48px) 0 0}
+section>.wrap>p.sub{color:var(--mute);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,24px)}
+.take{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--track);font-size:15px}
+.take b{font-weight:700}
+.note{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+/* multiplier pairs */
+.mult{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.x{font:800 clamp(34px,5vw,48px)/1 "Inter Tight",sans-serif;color:var(--now)}
+.x small{display:block;font:600 11px/1.2 Inter,sans-serif;color:var(--mute);text-transform:none;letter-spacing:0;text-align:right}
+.row{margin:8px 0}
+.row .nm{font-size:13.5px;margin-bottom:3px;display:flex;justify-content:space-between;gap:10px}
+.row .nm b{white-space:nowrap}
+.bar{height:22px;background:var(--track);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px}
+/* stacked */
+.stack{display:flex;height:46px;border-radius:8px;overflow:hidden;gap:2px;background:var(--panel)}
+.stack span{display:flex;align-items:center;justify-content:center;font:700 13px/1 "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden}
+.stk-lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* bubble grid */
+.bg{display:grid;grid-template-columns:minmax(76px,1.3fr) repeat(5,minmax(0,1fr));align-items:center;text-align:center}
+.bg .h{font:700 11.5px/1.2 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:6px 2px 10px}
+.bg .c{border-top:1px solid var(--line);padding:6px 0;height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bg .rn{text-align:left;font-weight:600;font-size:14px;justify-content:center;align-items:flex-start}
+.bg svg{display:block}.bg .short{display:none}@media(max-width:560px){.bg .full{display:none}.bg .short{display:inline}}
+.bg .v{font-size:12px;font-weight:600}
+.bg .na{font-size:11px;color:var(--mute)}
+.bg .ban{font-size:11px;font-weight:700;color:var(--warn)}
+@media(max-width:520px){.bg .c{height:74px}.bg .v{font-size:11px}.bg .h{font-size:10px}}
+/* money ladder */
+.money .row .nm b{font-size:15px}
+.us{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+/* traffic light */
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.lights{grid-template-columns:minmax(0,1fr)}}
+.col{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.col>.tag{display:block;padding:10px 12px;border-radius:10px;color:#fff;font-size:13px;font-weight:800;margin-bottom:12px}
+.go>.tag{background:var(--good)}.mid>.tag{background:var(--mid)}.no>.tag{background:var(--warn)}
+:root[data-theme=dark] .col>.tag{color:#111}
+.reg{border-top:1px solid var(--line);padding:12px 2px}
+.reg:first-of-type{border-top:0}
+.reg h3{margin:0 0 4px;font-size:14px}
+.reg .l{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.reg p{font-size:14.5px;margin:0}
+/* scores */
+.sc{display:grid;grid-template-columns:minmax(0,10em) repeat(3,minmax(0,5.5em)) minmax(0,1fr);gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sc.head{border-top:0;padding-top:0;font:700 11.5px/1.2 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.sc b{font:800 15px/1.2 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.dots{display:flex;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--track);border:1px solid var(--line)}.dots i.on{background:var(--now);border-color:var(--now)}
+.sc .w{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}.sc b,.sc .w{grid-column:1/-1}.sc.head{display:none}.sc .k{font-size:11px;color:var(--mute);display:block;margin-bottom:3px}}
+@media(min-width:701px){.sc .k{display:none}}
+/* verdict */
+.verd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.vd{border-radius:12px;padding:14px;border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.vd svg{width:30px;height:30px}
+.vd h3{margin:3px 0 4px}.vd p{font-size:14.5px;margin:0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.step .when{display:inline-block;font:700 12px/1 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--panel);padding:7px 10px;border-radius:7px;margin-bottom:12px}
+.step p{font-size:14.5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pills span{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--track)}
+.sources{font-size:13.5px;columns:2 300px;column-gap:36px;padding-left:18px;margin:0}
+.sources a{color:var(--ink)}.sources li{margin-bottom:6px;break-inside:avoid}
+footer{height:48px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones"><div class="scroll">
+<a href="#antes-ahora">Antes y ahora</a><a href="#idiomas">Idiomas</a><a href="#redes">Redes por país</a><a href="#pago">Cuánto paga</a><a href="#regiones">Regiones</a><a href="#prioridad">Prioridad</a><a href="#audio">Spotify</a><a href="#plan">Plan</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hgrid">
+<div>
+<div class="lab">Investigación · 29 de noviembre de 2026</div>
+<h1>GTA 6 es cuatro veces GTA V, y el hueco está fuera del inglés</h1>
+<p>El público en vivo de GTA 6 es sobre todo ruso, inglés y portugués, pero casi todos los clips se hacen en inglés. Con voz doblada con IA, un mismo video puede llegar a ruso, portugués, hindi, indonesio y árabe sin abrir canales nuevos.</p>
+</div>
+<div class="kpis">
+<div class="kpi hl"><b>×4.7</b><span>ventas del día 1: $3,790 M contra $815 M de GTA V</span></div>
+<div class="kpi"><b>7.91 M</b><span>personas viendo en vivo a la vez; el récord anterior era 1.74 M</span></div>
+<div class="kpi hl"><b>34% → 17%</b><span>ruso: parte del público en vivo, y parte de los clips</span></div>
+<div class="kpi"><b>90+</b><span>idiomas de doblaje en ElevenLabs; YouTube acepta varios audios por video</span></div>
+</div>
+</div></header>
+
+<section id="antes-ahora"><div class="wrap">
+<h2>Antes y ahora: cuántas veces más grande</h2>
+<p class="sub">Gris es GTA V o el récord previo; azul es GTA 6. El número grande dice cuántas veces creció.</p>
+<div class="grid" id="compare"></div>
+<p class="take" style="margin-top:16px"><b>Qué significa:</b> con GTA V la ola de contenido duró más de diez años, y la saga ya suma más de 900 mil millones de vistas en YouTube. Esta ola empieza cuatro veces más grande.</p>
+</div></section>
+
+<section id="idiomas"><div class="wrap">
+<h2>Quién mira contra quién hace clips</h2>
+<p class="sub">Cada barra es el 100%. Compara el tamaño de un mismo color arriba y abajo: si abajo es más chico, hay público sin contenido.</p>
+<div class="grid">
+<div class="panel">
+<div class="stk-lab"><span>Público en vivo, en el pico</span><span class="lab" style="margin:0">Twitch</span></div>
+<div class="stack" id="live"></div>
+<div class="stk-lab"><span>Vistas de clips, primeros 3.5 días</span><span class="lab" style="margin:0">Twitch</span></div>
+<div class="stack" id="clips"></div>
+<div class="legend" id="leg"></div>
+<p class="take"><b>Ruso:</b> el 34% de la gente que mira, pero solo el 17% de los clips. <b>Inglés:</b> el 23% que mira, y el 59% de los clips. El inglés está saturado; el ruso, no.</p>
+<p class="note">Del público en vivo solo hay dato de ruso e inglés; el resto va en gris. Fuente: Klypra, con datos de Twitch.</p>
+</div>
+<div class="panel">
+<h3>Pico de espectadores por idioma</h3>
+<div id="peaklang"></div>
+<p class="take"><b>Portugués:</b> 1.31 millones de personas mirando a la vez y solo el 3% de los clips. Es el hueco más claro.</p>
+<h3 style="margin-top:20px">Los directos más grandes fuera de EE. UU.</h3>
+<div id="streamers"></div>
+<p class="note">Pico por idioma: GlobeTV con GatorStreams. Directos: Streams Charts.</p>
+</div>
+</div>
+</div></section>
+
+<section id="redes"><div class="wrap">
+<h2>Qué red manda en cada país</h2>
+<p class="sub">Cada círculo es del tamaño de su público, en millones de usuarios. Lee una fila para ver dónde conviene publicar en ese país.</p>
+<div class="panel">
+<div class="bg" id="bubbles"></div>
+<p class="take"><b>Para recordar:</b> en India no hay TikTok, así que ahí se publica en YouTube e Instagram. En Indonesia manda TikTok. En Rusia, YouTube solo abre con VPN, y se publica en VK Video.</p>
+<p class="note">En celular: YT es YouTube, IG Instagram, FB Facebook y VK es VK Video. Cifras de distintas fuentes y fechas (2025 y 2026): Statista, SQ Magazine, MediaMister, The Star, AllAfrica, Mediascope. "Sin dato" no quiere decir que la red no se use, solo que no hay una cifra comparable.</p>
+</div>
+</div></section>
+
+<section id="pago"><div class="wrap">
+<h2>Cuánto pagan 100,000 vistas</h2>
+<p class="sub">Lo mismo que el RPM, pero llevado a algo que se entiende: cuánto te deja un video con 100 mil vistas de ese país.</p>
+<div class="grid">
+<div class="panel money">
+<div id="money"></div>
+<div class="us"><div id="money2"></div></div>
+<p class="note">Promedios de todos los nichos (Lenostube, 2026). Las filas de gaming en EE. UU. e India son rangos de YT Money Calculator; la barra marca el punto medio.</p>
+</div>
+<div class="panel">
+<h3>Lo que hay que saber</h3>
+<div class="verd" style="grid-template-columns:minmax(0,1fr)">
+<div class="vd"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--good)"/><path d="M9 15.5l4 4 8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Golfo árabe</h3><p>Arabia Saudita y Emiratos tienen CPM de entre 8 y 18 dólares, de los más altos del mundo.</p></div></div>
+<div class="vd"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--mid)"/><path d="M15 8v9M15 21.5v.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><div><h3>India e Indonesia</h3><p>Pagan poco por vista, pero dan volumen y suscriptores. Sirven para crecer, no para cobrar.</p></div></div>
+<div class="vd"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--warn)"/><path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><h3>Rusia y Nigeria</h3><p>En Rusia se declararon ilegales los anuncios en YouTube, con la prohibición pospuesta a fines de 2026. En Nigeria, TikTok no paga a los creadores.</p></div></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="regiones"><div class="wrap">
+<h2>Región por región, como semáforo</h2>
+<p class="sub">Verde: entrar ya. Naranja: segunda fase. Rojo: no por ahora.</p>
+<div class="lights" id="lights"></div>
+</div></section>
+
+<section id="prioridad"><div class="wrap">
+<h2>Qué idioma hacer primero, y por qué</h2>
+<p class="sub">Tres razones por idioma, de una a tres bolitas. El orden y las bolitas son criterio nuestro, sacados de los datos de arriba.</p>
+<div class="panel" id="scores"></div>
+</div></section>
+
+<section id="audio"><div class="wrap">
+<h2>Spotify y YouTube Music</h2>
+<p class="sub">Sirven, pero para otra cosa: un secreto de GTA se entiende viendo, no escuchando.</p>
+<div class="verd" id="verd"></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<h2>El plan, en tres pasos</h2>
+<p class="sub">Del más barato al más trabajoso.</p>
+<div class="steps">
+<div class="step"><span class="when">Ya</span><h3>Un video, muchas voces, en YouTube</h3><p>YouTube permite subir varias pistas de audio a un mismo video o Short, y cada quien lo escucha en su idioma. Los creadores que lo usan sacan en promedio más del 25% de su tiempo de visualización de otros idiomas. Clona tu voz en ElevenLabs para que en todos suene como tú.</p><div class="pills"><span>Portugués</span><span>Inglés</span><span>Indonesio</span><span>Hindi</span><span>Árabe</span><span>Ruso</span></div></div>
+<div class="step"><span class="when">Segundo</span><h3>Una cuenta por idioma en TikTok, Instagram y Facebook</h3><p>Estas redes no aceptan varias pistas de audio, así que cada idioma necesita su cuenta. Publica el mismo clip el mismo día en todas.</p><div class="pills"><span>Portugués: TikTok</span><span>Indonesio: TikTok</span><span>Hindi: Reels y Shorts</span></div></div>
+<div class="step"><span class="when">Tercero</span><h3>Ruso en VK Video, árabe en todas</h3><p>El ruso tiene el público en vivo más grande y pocos clips, pero va en VK Video. El árabe va en todas las redes: el juego no viene en árabe y la gente busca guías en su idioma.</p><div class="pills"><span>Ruso: VK Video</span><span>Árabe: todas</span></div></div>
+</div>
+<p class="take" style="margin-top:14px"><b>Antes de publicar:</b> revisa cada traducción, porque un nombre de lugar mal traducido arruina la instrucción, y marca los audios como doblados con IA.</p>
+</div></section>
+
+<section id="fuentes"><div class="wrap">
+<div class="panel">
+<h2>Fuentes</h2>
+<ul class="sources">
+<li><a href="https://deadline.com/2026/11/gta6-first-day-sales-4-billion-1237230465/">Deadline: ventas del día 1 de GTA 6</a></li>
+<li><a href="https://gurugamer.com/pc-console/gta-5-sold-another-20-mil-copies-delays-gta-6-another-year-25856">GuruGamer: GTA V día 1</a></li>
+<li><a href="https://insider-gaming.com/gta-5-sales-reach-235-million-copies-since-launch/">Insider Gaming: ventas de GTA V</a></li>
+<li><a href="https://kotaku.com/gta-6-sold-32-5-million-copies-in-pre-release-as-take-two-crowns-it-the-biggest-entertainment-launch-in-history-2000758965">Kotaku: 32.5 M copias antes del lanzamiento</a></li>
+<li><a href="https://streamscharts.com/news/gta-vi-breaks-streaming-launch-records-within-minutes-its-release">Streams Charts: récord de 7.91 M</a></li>
+<li><a href="https://streamscharts.com/news/gta-6-day1-recap">Streams Charts: primeras 24 horas</a></li>
+<li><a href="https://www.invenglobal.com/articles/28854/gta-vi-sets-livestreaming-records-with-791m-peak-viewers-on-launch-day">Inven Global: streamers del día 1</a></li>
+<li><a href="https://klypra.app/blog/gta-6-streamers-to-clip">Klypra: público y clips por idioma</a></li>
+<li><a href="https://globetv.app/news/gta-6-viewership-record-6-5-million-launch">GlobeTV: pico por idioma</a></li>
+<li><a href="https://guinnessworldrecords.com/news/2023/12/grand-theft-auto-vi-first-look-becomes-most-viewed-videogame-trailer-in-24-hours-762030">Guinness: tráiler 1</a></li>
+<li><a href="https://www.techradar.com/gaming/the-latest-grand-theft-auto-6-trailer-has-set-a-major-record-by-racking-up-475-million-views-in-just-24-hours">TechRadar: tráiler 2</a></li>
+<li><a href="https://gameworldobserver.com/?p=22173">Game World Observer: tráiler de GTA V</a></li>
+<li><a href="https://services.google.com/fh/files/misc/tr26-gta-trends-report.pdf">YouTube: reporte de tendencias de GTA</a></li>
+<li><a href="https://www.statista.com/statistics/280685/number-of-monthly-unique-youtube-users/">Statista: YouTube por país</a></li>
+<li><a href="https://sqmagazine.co.uk/how-many-people-use-youtube/">SQ Magazine: YouTube por país</a></li>
+<li><a href="https://www.mediamister.com/blog/top-countries-with-most-tiktok-users/">MediaMister: TikTok por país</a></li>
+<li><a href="https://www.statista.com/statistics/578364/countries-with-most-instagram-users/">Statista: Instagram por país</a></li>
+<li><a href="https://www.the-star.co.ke/news/infographics/2026-02-25-top-15-countries-by-facebook-audience-size">The Star: Facebook por país</a></li>
+<li><a href="https://allafrica.com/stories/202610070141.html">AllAfrica: redes en Nigeria</a></li>
+<li><a href="https://ru.themoscowtimes.com/2026/02/10/roskomnadzor-pereshel-kpolnoi-blokirovke-youtube-posle-polutora-let-zamedleniya-a186865">The Moscow Times: YouTube y VK Video</a></li>
+<li><a href="https://3dnews.ru/1144750/nesmotrya-na-blokirovki-youtube-priros-auditoriey-v-rossii/amp">3DNews: anuncios en YouTube en Rusia</a></li>
+<li><a href="https://www.oneindia.com/in-the-news/six-years-after-tiktok-ban-india-social-media-landscape-changed-012-8233609.html">OneIndia: India sin TikTok</a></li>
+<li><a href="https://intelpoint.co/insights/african-facebook-users-291-10m-outnumber-tiktok-users-189-30m-by-over-100-million/">Intelpoint: redes en África</a></li>
+<li><a href="https://www.lenostube.com/en/youtube-cpm/">Lenostube: RPM por país</a></li>
+<li><a href="https://ytmoneycalculator.com/blog/youtube-shorts-vs-long-form/">YT Money Calculator: RPM de gaming</a></li>
+<li><a href="https://mediacube.io/en/blog/youtube-cpm">Mediacube: CPM del Golfo</a></li>
+<li><a href="https://www.videogamer.com/news/gta-6-appears-on-psn-store-banned-countries">VideoGamer: GTA 6 en tiendas árabes</a></li>
+<li><a href="https://digg.com/gaming/b8sjrrk6">Digg: fans piden árabe y turco</a></li>
+<li><a href="https://streamscharts.com/news/top-gta-streamers-2025">Streams Charts: streamers árabes de GTA</a></li>
+<li><a href="https://www.statista.com/statistics/578364/countries-with-most-instagram-users/?so=1">Statista: Turquía e Instagram</a></li>
+<li><a href="https://techcrunch.com/2025/09/10/youtubes-multi-language-audio-feature-for-dubbing-videos-rolls-out-to-all-creators/">TechCrunch: audio multi-idioma en YouTube</a></li>
+<li><a href="https://support.google.com/youtube/answer/13338784?hl=en">Ayuda de YouTube: audio multi-idioma</a></li>
+<li><a href="https://elevenlabs.io/docs/capabilities/dubbing">ElevenLabs: doblaje en 90+ idiomas</a></li>
+<li><a href="https://routenote.com/radar/spotify-partner-program-expands-to-more-than-35-new-countries-how-creators-can-make-money/">RouteNote: Spotify Partner Program</a></li>
+<li><a href="https://backlinko.com/podcast-stats">Backlinko: podcasts por país</a></li>
+<li><a href="https://shazoo.ru/2026/09/07/190191/rockstar-zamylila-tancy-sigarety-i-trupy-v-kitaiskoi-versii-geimpleinogo-rolika-gta-6">Shazoo: Bilibili y DMCA</a></li>
+</ul>
+</div>
+</div></section>
+<footer></footer>
+
+<script>
+{
+const N=v=>v.toLocaleString('es-MX');
+const bar=(name,val,label,pct,color)=>`<div class="row"><div class="nm"><span>${name}</span><b>${label}</b></div><div class="bar" title="${name}: ${label}"><i style="width:${Math.max(1.5,pct)}%;background:${color}"></i></div></div>`;
+
+/* antes y ahora */
+const cmp=[
+ {t:'Ventas del primer día',a:['GTA V, 2013',815,'$815 M'],b:['GTA 6, 2026',3790,'$3,790 M']},
+ {t:'Copias vendidas al arrancar',a:['GTA V, día 1',11.21,'11.2 M'],b:['GTA 6, antes de salir',32.5,'32.5 M']},
+ {t:'Pico de gente viendo en vivo',a:['Récord previo (Valorant)',1.74,'1.74 M'],b:['GTA 6',7.91,'7.91 M']},
+ {t:'Vistas del tráiler',a:['Tráiler 1 de GTA V, en 12 años',101,'101 M'],b:['Tráiler 2 de GTA 6, en 24 horas',475,'475 M']}
+];
+document.getElementById('compare').innerHTML=cmp.map(g=>{const m=g.b[1];const x=(g.b[1]/g.a[1]);
+ return `<div class="panel"><div class="mult"><div><h3>${g.t}</h3>${bar(g.a[0],g.a[1],g.a[2],g.a[1]/m*100,'var(--before)')}${bar(g.b[0],g.b[1],g.b[2],100,'var(--now)')}</div><div class="x">×${x.toFixed(1)}<small>veces más</small></div></div></div>`}).join('');
+
+/* idiomas: 100% stacked */
+const C={'Inglés':'#257de0','Ruso':'#f47230','Español':'#00b894','Alemán':'#f2a600','Portugués':'#ee7fac','Francés':'#008a17','Japonés':'#6a4ce2','Otros o sin dato':'#c4c8cd'};
+const dark={'Español':1,'Alemán':1,'Portugués':1,'Otros o sin dato':1};
+const seg=a=>a.map(([k,v])=>`<span style="flex:${v} 0 0;background:${C[k]};color:${dark[k]?'#141414':'#fff'}" title="${k}: ${v}%">${v>=15?k+' '+v+'%':v>=6?v+'%':''}</span>`).join('');
+document.getElementById('live').innerHTML=seg([['Ruso',34],['Inglés',23],['Otros o sin dato',43]]);
+document.getElementById('clips').innerHTML=seg([['Inglés',59],['Ruso',17],['Español',10],['Alemán',4],['Portugués',3],['Francés',3],['Japonés',1],['Otros o sin dato',3]]);
+document.getElementById('leg').innerHTML=Object.keys(C).map(k=>`<span><i style="background:${C[k]}"></i>${k}</span>`).join('');
+document.getElementById('peaklang').innerHTML=[['Inglés',3.85],['Ruso',1.83],['Portugués',1.31]].map(([n,v])=>bar(n,v,v+' M',v/3.85*100,C[n])).join('');
+document.getElementById('streamers').innerHTML=[['IlloJuan · España · español',562000],['Windah Basudara · Indonesia',392500],['Paulinho o Loko · Brasil · portugués',279300],['Mythpat · India · hindi',125300]].map(([n,v])=>bar(n,v,N(v),v/562000*100,'var(--now)')).join('');
+
+/* burbujas */
+const cols=['YouTube','TikTok','Instagram','Facebook','VK Video'];const sh=['YT','TikTok','IG','FB','VK'];
+const B=[
+ ['India',[518,'ban',480.55,403.4,null]],
+ ['EE. UU.',[259,153.1,181.75,197.6,null]],
+ ['Indonesia',[143,180.1,null,null,null]],
+ ['Brasil',[144,130.8,147,null,null]],
+ ['México',[null,77.5,null,null,null]],
+ ['Rusia',['vpn',null,null,null,82.8]],
+ ['Egipto',[null,null,null,51.55,null]],
+ ['Nigeria',[null,47.8,null,37.95,null]]
+];
+const MAX=518,R=30;
+let h=`<div class="h"></div>`+cols.map((c,i)=>`<div class="h"><span class="full">${c}</span><span class="short">${sh[i]}</span></div>`).join('');
+for(const [n,vals] of B){
+ const best=Math.max(...vals.filter(v=>typeof v==='number'));
+ h+=`<div class="c rn">${n}</div>`+vals.map((v,i)=>{
+  if(v==='ban')return `<div class="c"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--warn)" stroke-width="2.5"/><path d="M9.5 30.5l21-21" stroke="var(--warn)" stroke-width="2.5"/></svg><span class="ban">Prohibido</span></div>`;
+  if(v==='vpn')return `<div class="c"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${Math.sqrt(65.9/MAX)*R}" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="3 3"/></svg><span class="ban">65.9 · VPN</span></div>`;
+  if(v==null)return `<div class="c"><span class="na">sin dato</span></div>`;
+  const r=Math.max(4,Math.sqrt(v/MAX)*R);const top=v===best;
+  return `<div class="c" title="${n} · ${cols[i]}: ${N(v)} M"><svg width="${2*R+4}" height="${Math.min(2*R+4,64)}" viewBox="0 0 ${2*R+4} ${2*R+4}" style="max-width:100%"><circle cx="${R+2}" cy="${R+2}" r="${r}" fill="${top?'var(--now)':'var(--before)'}" opacity="${top?1:.75}"/></svg><span class="v">${N(Math.round(v))}</span></div>`}).join('');
+}
+document.getElementById('bubbles').innerHTML=h;
+
+/* dinero */
+const M=[['Nigeria',92],['Rusia',65],['México',62],['Brasil',58],['India',46],['Indonesia',41],['Pakistán',20],['Egipto',11]];
+document.getElementById('money').innerHTML=M.map(([n,v])=>bar(n,v,'$'+v+' USD',v/275*100,'var(--now)')).join('');
+document.getElementById('money2').innerHTML=bar('Gaming, público de EE. UU.',275,'$150 a $400 USD',100,'var(--good)')+bar('Gaming, público de India',45,'$20 a $70 USD',45/275*100,'var(--mid)');
+
+/* semáforo */
+const L={go:{t:'Entrar ya',r:[
+ ['Brasil','Portugués · YouTube, Instagram, TikTok','1.31 millones mirando a la vez y solo el 3% de los clips.'],
+ ['Indonesia','Indonesio · TikTok y YouTube','El TikTok más grande del mundo. Windah Basudara tuvo 392,500 espectadores.'],
+ ['India','Hindi · YouTube e Instagram Reels','El YouTube más grande del mundo, con 518 millones. Sin TikTok.'],
+ ['Mundo árabe','Árabe · YouTube, TikTok; Facebook en Egipto','Primer GTA vendido oficialmente en el Golfo desde el inicio, y el juego no viene en árabe.']]},
+ mid:{t:'Segunda fase',r:[
+ ['Rusia y vecinos','Ruso · VK Video, Rutube, Telegram','El 34% del público en vivo, pero YouTube está bloqueado.'],
+ ['Turquía','Turco · Instagram y YouTube','Los fans piden el turco; el 92% de la población usa Instagram.'],
+ ['Europa occidental','Alemán y francés · YouTube, TikTok','Paga más por vista; el alemán tiene el 4% de los clips y el francés el 3%.'],
+ ['África subsahariana','Inglés y francés · Facebook, TikTok','Mucho uso, pero TikTok no paga en Nigeria.']]},
+ no:{t:'No por ahora',r:[
+ ['Japón y Corea','Japonés y coreano · YouTube, X, SOOP','Público nicho; el japonés tiene el 1% de los clips.'],
+ ['China','Chino · Bilibili, Douyin','Versiones censuradas y reclamos DMCA de Rockstar.']]}};
+document.getElementById('lights').innerHTML=Object.entries(L).map(([k,c])=>`<div class="col ${k}"><span class="tag">${c.t}</span>${c.r.map(([r,l,p])=>`<div class="reg"><h3>${r}</h3><div class="l">${l}</div><p>${p}</p></div>`).join('')}</div>`).join('');
+
+/* prioridad */
+const S=[
+ ['Español',3,2,2,'Tu base: México y América Latina, con tu voz original.'],
+ ['Portugués',3,3,2,'Mucho público en vivo y casi nada de clips.'],
+ ['Inglés',3,1,3,'El que más paga, pero el más saturado. Va como pista de audio.'],
+ ['Indonesio',3,2,1,'El TikTok más grande del mundo.'],
+ ['Hindi',3,2,1,'El YouTube más grande del mundo; sin TikTok.'],
+ ['Árabe',2,3,3,'El juego no viene en árabe y el Golfo paga bien.'],
+ ['Ruso',3,3,1,'El mayor público en vivo; va en VK Video.'],
+ ['Turco, alemán, francés',1,2,2,'Pistas extra en YouTube, baratas de sumar.']
+];
+const dots=n=>`<span class="dots">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+document.getElementById('scores').innerHTML=`<div class="sc head"><span>Idioma</span><span>Público</span><span>Poca competencia</span><span>Paga</span><span>Por qué</span></div>`+S.map(([n,a,b,c,w])=>`<div class="sc"><b>${n}</b><div><span class="k">Público</span>${dots(a)}</div><div><span class="k">Poca competencia</span>${dots(b)}</div><div><span class="k">Paga</span>${dots(c)}</div><span class="w">${w}</span></div>`).join('');
+
+/* veredicto audio */
+const ok=`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--good)"/><path d="M9 15.5l4 4 8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ko=`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--warn)"/><path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const V=[[ko,'Clips de secretos en Spotify','Un secreto o una ubicación hay que verlos; en audio no se entienden.'],
+ [ok,'Podcast semanal','Noticias, misterios e historia del juego: "lo que descubrió el mundo esta semana". Spotify ya acepta video, y su programa de pagos llega a México, España y Brasil a fines de 2026.'],
+ [ok,'YouTube Music','No es un canal aparte: ahí aparecen los podcasts que ya subes a YouTube.'],
+ [ko,'Música de la radio del juego','No la uses en ninguna plataforma: se detectan los derechos de autor.']];
+document.getElementById('verd').innerHTML=V.map(([i,t,p])=>`<div class="vd">${i}<div><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>

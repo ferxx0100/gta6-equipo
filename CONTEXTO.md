@@ -1,0 +1,82 @@
+# Canal GTA 6: contexto completo
+
+Este archivo es la memoria del proyecto. Si alguien (o Claude) retoma el trabajo, empieza aquí. No se publica en la página (está en `.vercelignore`).
+
+Última actualización: 1 de diciembre de 2026.
+
+## Qué es
+
+Un canal en redes sobre GTA 6 (salió el 19 de noviembre de 2026 en PS5 y Xbox Series X|S): secretos, ubicaciones escondidas, easter eggs y trucos. Lo hace Fernando Ramírez López con Emiliano y Hugo, con Claude como apoyo. El equipo no necesita jugar la historia: Claude investiga y prepara una hoja sin spoilers para grabar.
+
+## Equipo y papeles
+
+- **Fernando (fijo).** Dueño de todas las cuentas y el único con contraseñas. Reparte las tomas cada mañana, graba su voz en español, publica y lleva los números a la junta.
+- **Emiliano y Hugo (a escoger).** Cada semana escogen sus tareas en la pestaña "Tareas" de la página: grabar, editar el clip vertical, escoger tomas, armar el video largo, hacer la portada o traer ideas.
+- **Claude (fijo).** Lista y hoja del día (7 a.m.), guion del video largo (viernes) y plan de la semana (martes).
+- Una junta a la semana, los **jueves**. Archivos en Google Drive; avisos en el grupo de WhatsApp "Canal GTA 6".
+
+## Ritmo
+
+Un día con clip (miércoles a sábado), con horas límite que se ajustan en la junta:
+
+1. 7 a.m.: Claude manda la lista y la hoja sin spoilers.
+2. Antes de las 10 a.m.: Fernando reparte las tomas en el grupo y sube su voz (guion de 30 a 40 segundos).
+3. Antes de las 4 p.m.: quienes graban suben su toma a Drive.
+4. Antes de las 7 p.m.: quien edita deja el clip vertical en Drive.
+5. 8 p.m.: Fernando publica en TikTok, Reels, Shorts y Facebook.
+
+La semana: martes llega el plan; miércoles a sábado un clip diario; jueves junta; viernes guion del video largo; sábado video largo; domingo se publica en YouTube; lunes descanso.
+
+## Idiomas (decisión del 1 de diciembre de 2026)
+
+No se usa ElevenLabs por ahora. Todo se graba en español y las plataformas traducen solas:
+
+- **YouTube:** el doblaje automático está disponible para todos los canales, en 27 idiomas. Se deja activado en YouTube Studio, Configuración, Valores predeterminados de subida, Configuración avanzada.
+- **Instagram:** antes de publicar cada Reel se enciende "Traducir tu voz con Meta AI". Traduce con la voz de Fernando a inglés, portugués e hindi, entre otros. En Facebook pide 1,000 seguidores.
+- Las dos plataformas marcan el contenido como traducido con IA.
+
+ElevenLabs solo vuelve si los números muestran que un idioma vale una cuenta aparte que ninguna plataforma cubre. Fernando ya tiene ahí su voz profesional ("Fernando Ramírez Rey de la IA"); no se clona de nuevo.
+
+Antes de esta decisión el plan generaba voces en portugués e inglés con ElevenLabs y exportaba pistas de audio para YouTube; se quitó porque sumaba tres tareas y gastaba créditos.
+
+## Estrategia (investigación del 29 de noviembre de 2026)
+
+- Base en español para México. Un clip vertical diario en las cuatro redes (el mismo archivo limpio, sin marca de agua de otra app) y un video largo semanal en YouTube.
+- Datos que guiaron la estrategia: GTA 6 hizo 3,790 millones de dólares el primer día, 32.5 millones de copias antes de salir y 7.91 millones de espectadores simultáneos en streams. El inglés domina los clips; el ruso y el portugués pesan mucho en vivo.
+- Mercados: India no tiene TikTok (ahí van Reels y Shorts; YouTube tiene 518 millones de usuarios). El mercado más grande de TikTok es Indonesia (180.1 millones). En Rusia YouTube está bloqueado (ahí está VK Video). El pago por mil vistas en India (alrededor de 0.46 dólares) es mucho menor que en Estados Unidos en gaming (1.50 a 4 dólares).
+- Spotify y YouTube Music solo servirían para un podcast semanal de voz, más adelante.
+- Detalle completo: `docs/investigacion-gta6-mapa-global.html` y su PDF.
+
+## Reglas
+
+- Nada de música del juego (radio ni de fondo): bajarla a cero en los ajustes de audio.
+- Nada de videos con la marca de agua de otra app.
+- Nada de material filtrado, generadores de dinero, monedas o APKs (son estafas), spoilers sin aviso ni secretos sin comprobar.
+- Nadie comparte contraseñas: solo las tiene Fernando; el trabajo se pasa por Drive.
+
+## Herramientas
+
+- **Google Drive:** carpeta "Canal GTA 6" (id `1b0vP4vRiE9jQCNFXH4OJDQeh9sZwTE3D`), con una subcarpeta por semana y dentro: "1 Clips grabados", "2 Clips verticales listos", "3 Video largo y portada", "4 Voces e idiomas".
+- **Tareas programadas de Claude:** "Lista de grabación diaria GTA 6" (todos los días, 6:34 a.m. hora de Ciudad de México), "Plan semanal canal GTA 6" (martes, 6:35 a.m.) y "GTA 6 · Informe diario de trucos y secretos" (6:43 a.m., casi duplicado de la lista; pendiente de apagar si Fernando lo confirma).
+- **Esta página:** https://gta6-equipo.vercel.app (plan de la semana y tablero de tareas).
+
+## Cómo funciona esta página
+
+- `index.html`: toda la página. El bloque `CONTENIDO DE LA SEMANA` (objetos `PLAN` y `STEPS`) es lo único que cambia cada martes.
+- `api/tareas.js`: lista de tareas de la semana (`TASKS`), semana (`WEEK`) y carpeta del almacén (`PREFIX`). Al cambiar `PREFIX` (por ejemplo `semana-2/`) el tablero empieza sin nombres.
+- Almacén: Vercel Blob. Cada nombre en una tarea es un archivo `semana-N/<tarea>/<Nombre>.txt`; tomar una tarea lo crea y soltarla lo borra. Necesita la variable `BLOB_READ_WRITE_TOKEN`, que Vercel pone sola al conectar el almacén al proyecto.
+- Cada push a `main` publica en Vercel.
+
+## Historial de decisiones
+
+- 29 nov 2026: investigación de qué da vistas en contenido de GTA (por plataforma y región).
+- 1 dic 2026: plan semanal en PDF por persona; junta los jueves; horas límite; grupo de WhatsApp.
+- 1 dic 2026: las tareas se escogen (no se asignan); el plan se organiza por tarea.
+- 1 dic 2026: fuera ElevenLabs; idiomas con doblaje automático de YouTube y traducción de Meta.
+- 1 dic 2026: página del equipo en Vercel con el repo como fuente de todo el contexto.
+
+## Pendientes
+
+- Compartir la carpeta de Drive con Emiliano y Hugo (faltan sus correos).
+- Ajustar la lista diaria (guion de 30 a 40 segundos, dos personas que graban, hoja en Drive): Fernando tiene que aprobar el cambio.
+- Decidir si se apaga el informe diario duplicado.
