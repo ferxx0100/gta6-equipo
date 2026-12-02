@@ -90,3 +90,14 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - Cada tarea tiene estado: pendiente, en proceso o terminada. "No aplica" la saca de la lista y la deja en el historial. Desde el historial se puede regresar.
 - El sitio quedó protegido con la clave del equipo (variable `EQUIPO_CLAVE` en Vercel). La pone Fernando; Claude no la conoce.
 - Pendiente: hoja de grabación sin spoilers en la página, publicada cada mañana por la tarea programada de Claude, y revisión de Drive para marcar solas las tareas con archivo y poner los links de los clips.
+
+## Canales nuevos (idea del 2 de diciembre de 2026)
+
+Fernando quiere sumar dos canales más, separados de GTA 6 y automatizados con la misma lógica (papeles, tareas que se suman cada día, historial y clave):
+
+1. **Noticias de IA.** Primer tema que mencionó: una entrevista a Jensen Huang (NVIDIA), en privado el 3 de diciembre y en público el jueves 4, según Fernando. Idea: publicar rápido y cortar clips.
+2. **Finanzas personales.**
+
+Propuesta de Claude: un sitio por canal (repo, proyecto de Vercel, almacén Blob y clave propios), copiando el motor de este repo y cambiando solo `api/_plan.js` y el contenido. Pendiente que Fernando defina quién trabaja en cada canal y los nombres.
+
+Sobre los clips de entrevistas: no hace falta capturadora (sirve para consolas o cámaras por HDMI). No se deben bajar ni volver a subir entrevistas ajenas completas: Content ID las reclama y YouTube no monetiza contenido reutilizado. El formato seguro es comentario: fragmentos cortos con la voz del canal, contexto y traducción al español, citando la fuente. En Shorts, la función "Remix" de YouTube permite usar hasta 5 segundos de un video que lo tenga habilitado.
