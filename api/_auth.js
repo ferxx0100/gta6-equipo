@@ -3,7 +3,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 export const COOKIE = 'gta6';
-export const huella = (clave) => createHash('sha256').update('gta6-equipo:' + clave).digest('hex');
+export const huella = (clave) => createHash('sha256').update('gta6-equipo:' + String(clave).trim()).digest('hex');
 
 export function sesionValida(req) {
   const clave = process.env.EQUIPO_CLAVE;

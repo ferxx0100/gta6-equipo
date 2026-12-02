@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') { res.statusCode = 303; res.setHeader('Location', '/'); return res.end(); }
   const clave = process.env.EQUIPO_CLAVE;
   const dada = leerClave(req);
-  const ok = !!clave && dada.length > 0 && (() => {
+  const ok = !!clave && dada.trim().length > 0 && (() => {
     const a = Buffer.from(huella(dada)), b = Buffer.from(huella(clave));
     return timingSafeEqual(a, b);
   })();

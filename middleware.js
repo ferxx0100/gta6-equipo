@@ -4,7 +4,7 @@
 export const config = { matcher: ['/((?!api/entrar).*)'] };
 
 async function huella(clave) {
-  const datos = new TextEncoder().encode('gta6-equipo:' + clave);
+  const datos = new TextEncoder().encode('gta6-equipo:' + String(clave).trim());
   const h = await crypto.subtle.digest('SHA-256', datos);
   return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -27,7 +27,7 @@ input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12
 input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
 button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:800 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;cursor:pointer}
 .msg{color:var(--red);font-weight:600;margin:12px 0 0}</style></head>
-<body><form method="post" action="/api/entrar"><div class="lbl">Canal GTA 6</div><h1>Entrar</h1><p>Escribe la clave del equipo.</p>
+<body><form method="post" action="/api/entrar"><div class="lbl">Hex Entertainment</div><h1>Entrar</h1><p>Escribe la clave del equipo.</p>
 <input type="password" name="clave" autocomplete="current-password" aria-label="Clave del equipo" required autofocus>
 <button type="submit">Entrar</button>${aviso}</form></body></html>`;
 }
