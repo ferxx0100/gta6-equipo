@@ -1,4 +1,4 @@
-// Canales de Hex Entertainment. Cada uno tiene su plan, sus registros y su bitácora, separados.
+// Canales de Hex Records. Cada uno tiene su plan, sus registros y su bitácora, separados.
 // Para sumar un canal: crea su _plan-<id>.js y agrégalo aquí con un prefijo nuevo. Nunca cambies un prefijo ya usado.
 
 import * as gta6 from './_plan.js';
