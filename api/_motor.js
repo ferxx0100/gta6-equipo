@@ -1,0 +1,129 @@
+// Motor del tablero.
+//
+// Todo lo que pasa se guarda como un registro nuevo en Vercel Blob y nunca se borra ni se sobrescribe:
+// tomar o soltar un papel, tomar o soltar una tarea, y cambiar su estado.
+// Con esos registros y el plan (_plan.js) se calcula, en cada consulta, qué tareas hay y de quién son.
+// Por eso nada se pierde al cambiar de semana o al editar el plan.
+
+import { put, list } from '@vercel/blob';
+import { INICIO, NOMBRES, PAPELES, UNICAS } from './_plan.js';
+
+const PREFIJO = 'registro/';
+const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
+const ZONA = 'America/Mexico_City';
+export const ESTADOS = ['pendiente', 'en_proceso', 'terminada', 'no_aplica'];
+const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado'];
+const DIA_MS = 86400000;
+
+export function fechaMX(ms) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: ZONA, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+}
+const finDelDia = (f) => Date.parse(f + 'T23:59:59.999-06:00');
+const diaSemana = (f) => new Date(f + 'T12:00:00-06:00').getUTCDay();
+const sumaDia = (f) => fechaMX(Date.parse(f + 'T12:00:00-06:00') + DIA_MS);
+
+// ---------- registros ----------
+
+export async function leerRegistros() {
+  const out = [];
+  let cursor;
+  do {
+    const r = await list({ prefix: PREFIJO, cursor, limit: 1000 });
+    for (const b of r.blobs) {
+      const nombre = b.pathname.slice(PREFIJO.length).replace(/\.txt$/, '');
+      const [marca, tipo, obj, quien, valor] = nombre.split('~');
+      const ts = Number((marca || '').split('-')[0]);
+      if (!ts || !TIPOS.includes(tipo) || !NOMBRES.includes(quien)) continue;
+      out.push({ marca, ts, tipo, obj, quien, valor: valor || '' });
+    }
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  out.sort((a, b) => (a.marca < b.marca ? -1 : a.marca > b.marca ? 1 : 0));
+  return out;
+}
+
+export async function escribirRegistro(tipo, obj, quien, valor = '-') {
+  const ts = String(Date.now()).padStart(13, '0');
+  const azar = Math.random().toString(36).slice(2, 8);
+  const ruta = `${PREFIJO}${ts}-${azar}~${tipo}~${obj}~${quien}~${valor}.txt`;
+  await put(ruta, `${tipo} ${obj} ${quien} ${valor}`, {
+    access: ACCESO, addRandomSuffix: false, allowOverwrite: false, contentType: 'text/plain',
+  });
+}
+
+// ---------- cálculo ----------
+
+// Dueños de cada papel en el momento "hasta" (en orden de llegada, sin pasar de los lugares).
+function duenosEn(registros, hasta) {
+  const d = {};
+  for (const p of PAPELES) d[p.id] = [];
+  for (const r of registros) {
+    if (r.ts > hasta) break;
+    const p = PAPELES.find((x) => x.id === r.obj);
+    if (!p) continue;
+    const lista = d[p.id];
+    if (r.tipo === 'ptomar' && !lista.includes(r.quien) && lista.length < p.lugares) lista.push(r.quien);
+    if (r.tipo === 'psoltar') d[p.id] = lista.filter((n) => n !== r.quien);
+  }
+  return d;
+}
+
+// Todas las tareas que el plan generó desde INICIO hasta hoy.
+function generar(registros, ahora) {
+  const hoy = fechaMX(ahora);
+  const papeles = registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar');
+  const tareas = [];
+  for (const u of UNICAS) {
+    if (u.fecha <= hoy) tareas.push({ id: u.id, titulo: u.titulo, desc: u.desc, tipo: u.tipo, seccion: u.seccion, fecha: u.fecha, hora: u.hora, orden: u.orden, papel: '', dueno: null });
+  }
+  for (let f = INICIO; f <= hoy; f = sumaDia(f)) {
+    const corte = f === hoy ? ahora : finDelDia(f);
+    const duenos = duenosEn(papeles, corte);
+    const dia = diaSemana(f);
+    for (const p of PAPELES) {
+      for (const t of p.tareas) {
+        if (!t.dias.includes(dia)) continue;
+        if (t.desde && f < t.desde) continue;
+        if (t.hasta && f > t.hasta) continue;
+        const ds = duenos[p.id];
+        // Papeles de varios lugares: "Grabar" siempre genera sus 2 tomas; "Traer ideas" solo una por dueño.
+        const cuantas = p.soloConDueno ? Math.max(ds.length, 1) : p.lugares;
+        for (let i = 0; i < cuantas; i++) {
+          tareas.push({
+            id: `${f}.${t.id}.${i + 1}`, titulo: t.titulo, desc: t.desc, tipo: p.tipo, seccion: p.seccion,
+            fecha: f, hora: t.hora, orden: t.orden, papel: p.id, dueno: ds[i] || null,
+          });
+        }
+      }
+    }
+  }
+  return tareas;
+}
+
+export function calcular(registros, ahora = Date.now()) {
+  const hoy = fechaMX(ahora);
+  const tareas = generar(registros, ahora);
+  const porId = new Map(tareas.map((t) => [t.id, t]));
+  for (const t of tareas) { t.estado = 'pendiente'; t.marco = null; t.cuando = null; }
+  for (const r of registros) {
+    const t = porId.get(r.obj);
+    if (!t) continue;
+    if (r.tipo === 'tomar') t.dueno = r.quien;
+    if (r.tipo === 'soltar' && t.dueno === r.quien) t.dueno = null;
+    if (r.tipo === 'estado' && ESTADOS.includes(r.valor)) { t.estado = r.valor; t.marco = r.quien; t.cuando = r.ts; }
+  }
+  for (const t of tareas) t.atrasada = t.fecha < hoy && (t.estado === 'pendiente' || t.estado === 'en_proceso');
+  const duenos = duenosEn(registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar'), ahora);
+  const papeles = PAPELES.map((p) => ({
+    id: p.id, nombre: p.nombre, tipo: p.tipo, seccion: p.seccion, lugares: p.lugares, resumen: p.resumen,
+    duenos: duenos[p.id],
+    dias: [...new Set(p.tareas.flatMap((t) => t.dias))],
+  }));
+  return { hoy, tareas, papeles };
+}
+
+export function existeTarea(registros, id, ahora = Date.now()) {
+  return calcular(registros, ahora).tareas.find((t) => t.id === id) || null;
+}
+
+export { NOMBRES, PAPELES };

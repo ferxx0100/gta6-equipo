@@ -188,12 +188,51 @@ nav a .dot{margin-right:8px}
 .flow div[class*=k-] b{color:var(--c)}
 .cards .card[class*=p-]{background:color-mix(in srgb,var(--pc) 7%,var(--bg));border-color:color-mix(in srgb,var(--pc) 35%,var(--bg))}
 .names{display:inline-flex;gap:6px;flex-wrap:wrap}
+
+/* tablero acumulativo */
+.when .out{color:var(--mut);text-decoration:underline}
+.blk{margin-top:34px}
+.blk .head{border-bottom:1.5px solid var(--ink);margin-bottom:14px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.stat{display:inline-block;border:1.5px solid var(--line2);border-radius:8px;padding:3px 9px;font:700 10.5px/1.4 Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--mut);vertical-align:2px}
+.stat.late{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.late-tag{display:inline-block;margin-left:8px;background:var(--red);color:var(--on);border-radius:6px;padding:2px 7px;font:800 10px/1.3 Inter,sans-serif;letter-spacing:.11em;vertical-align:1px}
+.task.late{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--red) 55%,var(--bg))}
+.task.own{grid-template-columns:minmax(0,1fr)}
+.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--bg));border-radius:10px;background:var(--bg);color:var(--mut);font:800 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.seg button:disabled,.mini button:disabled{opacity:.5;cursor:default}
+.mini{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap}
+.mini button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--mut);font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mini button:hover{color:var(--ink)}
+.roles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.roles .task{grid-template-columns:minmax(0,1fr) auto}
+.more{width:100%;min-height:46px;border:1.5px dashed var(--line2);border-radius:12px;background:transparent;color:var(--ink);font:800 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;margin-top:2px}
+.people{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+details.person{margin:0}
+details.person summary{cursor:pointer;list-style:none}
+details.person summary::-webkit-details-marker{display:none}
+details.person summary.ph{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 0}
+details.person summary b::after{content:"  ▾";font-size:11px;color:var(--mut)}
+details.person[open] summary b::after{content:"  ▴"}
+.red{color:var(--red);font-style:normal}
+.hrow{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:620px!important}
+.hrow .pick:not([class*=p-]){color:var(--ink);border:2px solid var(--line2)}
+.hrow .pick:not([class*=p-])[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hlist{list-style:none;margin:0;padding:0}
+.hlist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.hlist li>div{display:flex;gap:10px;align-items:baseline}
+.hlist li p{margin:0;font-weight:600;font-size:15px}
+.hlist li small{display:block;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin-top:4px}
+.hlist .btn{min-height:38px;min-width:0;padding:0 12px;font-size:11px}
+@media(max-width:520px){.hrow{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hlist li{flex-wrap:wrap}.hlist .btn{margin-left:19px}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="bar"><div class="in">
-<div class="top"><span class="brand">Canal GTA 6</span><span class="when"><span id="wk">Semana 1</span> · <span id="dates">1 al 7 de diciembre de 2026</span></span></div>
+<div class="top"><span class="brand">Canal GTA 6</span><span class="when"><span id="wk">Semana 1</span> · <span id="dates">1 al 7 de diciembre de 2026</span> · <a class="out" href="/api/salir">Salir</a></span></div>
 <nav id="nav" aria-label="Secciones"></nav>
 </div></div>
 <main class="wrap" id="main"></main>
@@ -215,7 +254,8 @@ const SECTIONS=[
  {id:'video',nav:'Video largo'},
  {id:'junta',nav:'Junta'},
  {id:'reglas',nav:'Reglas'},
- {id:'tareas',nav:'Tareas'}
+ {id:'tareas',nav:'Tareas'},
+ {id:'historial',nav:'Historial'}
 ];
 const STEPS={
  fernando1:[
@@ -281,21 +321,25 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let me=store.get('gta6-quien');if(!NAMES.includes(me))me=null;
 let done={};try{done=JSON.parse(store.get('gta6-hecho-'+PLAN.semana)||'{}')||{}}catch(e){done={}}
-let tasks=[],ready=false,offline=false,busy=new Set(),lastLoad=0;
+let D=null,ready=false,offline=false,busy=new Set(),lastLoad=0,hist=null,histWho='',more={};
 let tt=null;
 function flash(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200)}
-
 function steps(key,list){return list.map((s,i)=>{const id=key+'-'+i;const on=!!done[id];
  return`<div class="step${on?' done':''}"><input class="box" type="checkbox" data-done="${id}" aria-label="Hecho"${on?' checked':''}><div><div class="lbl">${esc(s[0])}</div><p class="t">${esc(s[1])}</p>${s[2]?`<p class="d">${esc(s[2])}</p>`:''}</div></div>`}).join('')}
 function rules(list){return list.map(r=>`<div class="step"><div class="x" aria-hidden="true"></div><div><p class="t">${esc(r[0])}</p>${r[1]?`<p class="d">${esc(r[1])}</p>`:''}</div></div>`).join('')}
 function nextLink(id){const i=SECTIONS.findIndex(s=>s.id===id);const n=SECTIONS[i+1];return n?`<a class="next" href="#${n.id}">Siguiente: ${esc(n.nav)}</a>`:''}
 function head(tag,title,intro,time,red){return`<span class="tag${red?' red':''}">${esc(tag)}</span>${time?`<span class="time">${esc(time)}</span>`:''}<h1>${esc(title)}</h1>${intro?`<p class="intro">${esc(intro)}</p>`:''}`}
-function whoDoes(page){if(!ready)return'';const ts=tasks.filter(t=>t.page===page&&!t.fixed);if(!ts.length)return'';
- return`<div class="card" style="margin:0 0 18px"><div class="lbl">Quién lo hace esta semana</div>${ts.map(t=>`<p><b style="color:var(--ink)">${esc(t.title)}:</b> ${t.takers.length?esc(t.takers.join(' y ')):'nadie todavía, <a href="#tareas">tómala</a>'}</p>`).join('')}</div>`}
-function counts(){const open=tasks.filter(t=>!t.fixed);const slots=open.reduce((a,t)=>a+t.slots,0);const taken=open.reduce((a,t)=>a+Math.min(t.takers.length,t.slots),0);
- const full=open.filter(t=>t.takers.length>0).length;return{n:open.length,full,slots,taken,pct:slots?Math.round(taken/slots*100):0}}
-function summary(){if(!ready)return'';const c=counts();const mine=me?tasks.filter(t=>!t.fixed&&t.takers.includes(me)).length:0;
- return`<div class="sum"><div style="flex:1 1 260px"><div class="lbl">Reparto de la semana</div><p class="t">${c.full} de ${c.n} tareas ya tienen nombre${me?` · tú llevas ${mine}`:''}</p><div class="meter" aria-hidden="true"><i style="width:${c.pct}%"></i></div></div><a class="cta" href="#tareas">Escoger mis tareas</a></div>`}
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIASL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function dia(f){if(!D||!f)return f||'';if(f===D.hoy)return'Hoy';const d=new Date(f+'T12:00:00'),h=new Date(D.hoy+'T12:00:00');if(Math.round((h-d)/864e5)===1)return'Ayer';return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()]}
+function cuando(ms){if(!ms)return'';const d=new Date(ms);return d.toLocaleString('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+const byOrder=(a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.orden-b.orden;
+function mineOf(n){return D?D.tareas.filter(t=>t.dueno===n).sort(byOrder):[]}
+function stats(n){const l=mineOf(n);return{at:l.filter(t=>t.atrasada).length,hoy:l.filter(t=>t.fecha===D.hoy).length,proc:l.filter(t=>t.estado==='en_proceso').length,total:l.length,hechas:(D.hechas||{})[n]||0}}
+function whoDoes(sec){if(!ready)return'';const ps=D.papeles.filter(p=>p.seccion===sec);if(!ps.length)return'';
+ return`<div class="card" style="margin:0 0 18px"><div class="lbl">Quién lo tiene</div>${ps.map(p=>`<p><b style="color:var(--ink)">${esc(p.nombre)}:</b> ${p.duenos.length?esc(p.duenos.join(' y ')):'nadie todavía, <a href="#tareas">tómalo</a>'}</p>`).join('')}</div>`}
+function summary(){if(!ready)return'';const libres=D.papeles.filter(p=>!p.duenos.length).length;const at=D.tareas.filter(t=>t.atrasada).length;const s=me?stats(me):null;
+ return`<div class="sum"><div style="flex:1 1 260px"><div class="lbl">${me?'Tus tareas, '+esc(me):'El equipo hoy'}</div><p class="t">${me?`${s.total} abiertas · ${s.at} atrasadas · ${s.hechas} hechas`:`${D.tareas.length} tareas abiertas · ${at} atrasadas`}</p><p style="margin:4px 0 0;color:var(--mut);font-size:14.5px">${libres?(libres===1?'1 papel sin dueño todavía.':libres+' papeles sin dueño todavía.'):'Todos los papeles tienen dueño.'}</p></div><a class="cta" href="#tareas">${me?'Ver mis tareas':'Escoger mis papeles'}</a></div>`}
 
 const VIEWS={
  inicio:()=>`${head('Plan del equipo',PLAN.semana,'')}<div class="names">${NAMES.map(n=>`<span class="slot p-${n}">${n}</span>`).join('')}</div><div style="height:18px"></div>
@@ -303,8 +347,8 @@ const VIEWS={
   ${summary()}
   <h2>Cómo funciona</h2>
   <div class="cards">
-   <div class="card k-cuentas"><div class="lbl">Primero</div><p class="t">Escoge tus tareas</p><p>En "Tareas" toca tu nombre y luego "La tomo". Todas se escogen; nadie tiene tareas fijas.</p></div>
-   <div class="card k-video"><div class="lbl">Luego</div><p class="t">Lee solo lo que tomaste</p><p>Cuentas y voz, Grabar, Clip vertical o Video largo. Cada sección dice qué hacer y a qué hora.</p></div>
+   <div class="card k-cuentas"><div class="lbl">Primero</div><p class="t">Escoge tus tareas</p><p>En "Tareas" toca tu nombre y toma un papel. Cada día te llegan sus tareas, en orden.</p></div>
+   <div class="card k-video"><div class="lbl">Luego</div><p class="t">Avanza y márcalo</p><p>Pendiente, en proceso o terminada. Lo terminado sale de tu lista y queda en el historial. Nada se borra solo.</p></div>
    <div class="card k-junta"><div class="lbl">Jueves</div><p class="t">Junta corta</p><p>Una a la semana. Todo lo demás, por el grupo de WhatsApp.</p></div>
   </div>
   ${!ready?'<a class="next" href="#tareas">Escoger mis tareas</a>':''}`,
@@ -351,63 +395,99 @@ const VIEWS={
   ${rules(STEPS.reglas)}
   <div class="goal" style="border-color:var(--blue);margin-top:28px"><div class="lbl">Lo que sigue</div><p>El plan de la semana 2 llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>
   ${nextLink('reglas')}`,
- tareas:()=>`${head('Los tres','Escoge tus tareas','Toca tu nombre y luego "La tomo" en lo que mejor te sale o más te gusta. Todos ven el reparto al momento.')}
+ tareas:()=>`${head('Los tres','Tareas','Toma un papel y cada día te llegan sus tareas. Nada se borra: una tarea solo sale de tu lista cuando la marcas terminada y pasa al historial.')}
   <div class="who"><div class="lbl">¿Quién eres?</div><div class="row">${NAMES.map(n=>`<button class="pick p-${n}" type="button" data-name="${n}" aria-pressed="${n===me}">${n}</button>`).join('')}</div></div>
-  <div class="progress" id="progress"></div>
   <p class="status${offline?' warn':''}" id="status" role="status">${!ready?'Cargando las tareas…':offline?'Las tareas todavía no se pueden guardar: falta conectar el almacén en Vercel.':''}</p>
-  <div class="cols"><section><div class="head"><h3>Por tomar</h3><span id="openCount"></span></div><div class="list" id="open"></div></section>
-  <section><div class="head"><h3>Quién hace qué</h3><span>Por nombre</span></div><div id="people"></div></section></div>
-  <p class="note" style="margin-top:24px">Todas las tareas se escogen. Las de Claude salen solas cada día. Si cambias de opinión, toca "Soltar".</p>`
+  <div id="board"></div>`,
+ historial:()=>`${head('Lo que ya se hizo','Historial','Cada tarea terminada queda aquí, con quién la marcó y cuándo. Si se marcó por error, se puede regresar.')}
+  <div id="hist"><p class="status">Cargando el historial…</p></div>`
 };
 
-function slots(t){const out=[];for(const n of t.takers)out.push(`<span class="slot p-${esc(n)}${n===me?' me':''}">${esc(n)}</span>`);
- for(let i=t.takers.length;i<t.slots;i++)out.push('<span class="slot free">Libre</span>');return out.join('')}
-function actionBtn(t){if(t.fixed)return'';const dis=(offline||!ready||busy.has(t.id))?' disabled':'';
- if(me&&t.takers.includes(me))return`<button class="btn out" type="button" data-act="drop" data-id="${esc(t.id)}"${dis}>Soltar</button>`;
- if(t.takers.length>=t.slots)return'';return`<button class="btn" type="button" data-act="take" data-id="${esc(t.id)}"${dis}>La tomo</button>`}
-function taskHTML(t){const how=HOWTO[t.page]?` <a href="#${HOWTO[t.page]}">Cómo se hace</a>`:'';
- const k=kc(t.page);return`<div class="task k-${k}${me&&t.takers.includes(me)?' mine':''}"><div><div class="lbl"><span class="kind">${esc(KNAME[k])}</span>${esc(t.when)}</div><p class="t">${esc(t.title)}</p>${t.desc||how?`<p class="d">${esc(t.desc)}${how}</p>`:''}</div>${actionBtn(t)}<div class="slots">${slots(t)}</div></div>`}
-function personRow(t,n){const btn=(n===me&&!t.fixed)?actionBtn(t):'';const others=t.takers.filter(x=>x!==n);
- return`<li class="k-${kc(t.page)}"><div><span class="dot" aria-hidden="true"></span><div><p>${esc(t.title)}</p><small>${esc(t.when)}${others.length?' · con '+esc(others.join(' y ')):''}</small></div></div>${btn}</li>`}
-function renderBoard(){if(!$('open'))return;
- for(const b of document.querySelectorAll('.pick'))b.setAttribute('aria-pressed',String(b.dataset.name===me));
- const open=tasks.filter(t=>!t.fixed&&t.takers.length<t.slots);
- const c=counts();
- $('progress').innerHTML=ready?`<div class="meter" aria-hidden="true"><i style="width:${c.pct}%"></i></div><span>${c.taken} de ${c.slots} lugares con nombre</span>`:'';
- $('openCount').textContent=ready?(open.length===1?'1 tarea':open.length+' tareas'):'';
- $('open').innerHTML=!ready?'':open.length?open.map(taskHTML).join(''):'<p class="empty">Todas las tareas ya tienen nombre.</p>';
- $('people').innerHTML=!ready?'':ORDER.map(n=>{const mine=tasks.filter(t=>t.takers.includes(n));
-  return`<div class="person p-${n}${n===me?' mine':''}"><div class="ph"><b>${esc(n)}${n===me?' · tú':''}</b><span>${mine.length===1?'1 tarea':mine.length+' tareas'}</span></div>${mine.length?`<ul>${mine.map(t=>personRow(t,n)).join('')}</ul>`:'<p class="empty">Todavía sin tareas.</p>'}</div>`}).join('')}
+const ESTN={pendiente:'Pendiente',en_proceso:'En proceso',terminada:'Terminada'};
+function dis(id){return(offline||!ready||busy.has(id))?' disabled':''}
+function howLink(t){return HOWTO[t.seccion]?` <a href="#${HOWTO[t.seccion]}">Cómo se hace</a>`:''}
+function taskCard(t,modo){
+ const top=`<div><div class="lbl"><span class="kind">${esc(KNAME[t.tipo]||'')}</span>${esc(dia(t.fecha))} · ${esc(t.hora)}${t.atrasada?' <span class="late-tag">Atrasada</span>':''}</div><p class="t">${esc(t.titulo)}</p>${t.desc?`<p class="d">${esc(t.desc)}${howLink(t)}</p>`:''}</div>`;
+ if(modo==='mia'){return`<div class="task own k-${t.tipo}${t.atrasada?' late':''}">${top}
+  <div class="seg" role="group" aria-label="Estado">${['pendiente','en_proceso','terminada'].map(v=>`<button type="button" data-act="estado" data-id="${esc(t.id)}" data-val="${v}" aria-pressed="${t.estado===v}"${dis(t.id)}>${ESTN[v]}</button>`).join('')}</div>
+  <div class="mini"><button type="button" data-act="soltar" data-id="${esc(t.id)}"${dis(t.id)}>Soltar</button><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div></div>`}
+ return`<div class="task k-${t.tipo}${t.atrasada?' late':''}">${top}<button class="btn" type="button" data-act="tomar" data-id="${esc(t.id)}"${dis(t.id)}>La tomo</button>
+  <div class="mini"><button type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}"${dis(t.id)}>Ya está hecha</button><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div></div>`}
+function limited(key,list,n,fn){const all=more[key];const shown=all?list:list.slice(0,n);let h=shown.map(fn).join('');
+ if(list.length>n)h+=`<button class="more" type="button" data-more="${key}">${all?'Ver menos':'Ver '+(list.length-n)+' más'}</button>`;return h}
+function roleCard(p){const mine=me&&p.duenos.includes(me);const lleno=p.duenos.length>=p.lugares;
+ const slots=p.duenos.map(n=>`<span class="slot p-${esc(n)}${n===me?' me':''}">${esc(n)}</span>`).join('')+Array.from({length:p.lugares-p.duenos.length},()=>'<span class="slot free">Libre</span>').join('');
+ const dias=p.dias.sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>DIASL[d]).join(', ');
+ const btn=mine?`<button class="btn out" type="button" data-act="psoltar" data-id="${p.id}"${dis(p.id)}>Lo suelto</button>`:lleno?'':`<button class="btn" type="button" data-act="ptomar" data-id="${p.id}"${dis(p.id)}>Lo tomo</button>`;
+ return`<div class="task k-${p.tipo}${mine?' mine':''}"><div><div class="lbl"><span class="kind">${esc(KNAME[p.tipo])}</span>${esc(dias)}</div><p class="t">${esc(p.nombre)}</p><p class="d">${esc(p.resumen)}</p></div>${btn}<div class="slots">${slots}</div></div>`}
+function renderBoard(){const b=$('board');if(!b)return;
+ for(const x of document.querySelectorAll('.pick'))x.setAttribute('aria-pressed',String(x.dataset.name===me));
+ if(!ready){b.innerHTML='';return}
+ let h='';
+ if(me){const l=mineOf(me),s=stats(me);
+  h+=`<section class="blk"><div class="head"><h3>Mis tareas</h3><span>${s.total===1?'1 abierta':s.total+' abiertas'}</span></div>
+  <div class="stats">${s.at?`<span class="stat late">${s.at} atrasada${s.at>1?'s':''}</span>`:''}<span class="stat">${s.hoy} de hoy</span>${s.proc?`<span class="stat">${s.proc} en proceso</span>`:''}<span class="stat">${s.hechas} hecha${s.hechas===1?'':'s'}</span></div>
+  <div class="list">${l.length?limited('mias',l,6,t=>taskCard(t,'mia')):'<p class="empty">No tienes tareas abiertas. Toma un papel abajo y cada día te llegan sus tareas.</p>'}</div></section>`;
+ }else h+=`<p class="status warn" style="margin-top:14px">Toca tu nombre arriba para ver tus tareas.</p>`;
+ const ps=[...D.papeles].sort((a,b)=>{const am=me&&a.duenos.includes(me)?0:1,bm=me&&b.duenos.includes(me)?0:1;return am-bm});
+ h+=`<section class="blk"><div class="head"><h3>Papeles</h3><span>${D.papeles.filter(p=>!p.duenos.length).length} sin dueño</span></div>
+  <p class="note" style="margin:0 0 12px">Un papel es un trabajo que se repite. Quien lo toma recibe sus tareas cada día hasta que lo suelta.</p>
+  <div class="roles">${limited('papeles',ps,me?Math.max(4,D.papeles.filter(p=>p.duenos.includes(me)).length):4,roleCard)}</div></section>`;
+ const libres=D.tareas.filter(t=>!t.dueno).sort((a,b)=>(a.fecha===D.hoy?0:1)-(b.fecha===D.hoy?0:1)||byOrder(a,b));
+ h+=`<section class="blk"><div class="head"><h3>Por tomar</h3><span>${libres.length===1?'1 tarea':libres.length+' tareas'}</span></div>
+  <div class="list">${libres.length?limited('libres',libres,4,t=>taskCard(t,'libre')):'<p class="empty">Ninguna tarea sin dueño.</p>'}</div></section>`;
+ h+=`<section class="blk"><div class="head"><h3>El equipo</h3><span>Tareas abiertas</span></div><div class="people">${NAMES.map(n=>{const s=stats(n),l=mineOf(n);
+  return`<details class="person p-${n}${n===me?' mine':''}"><summary class="ph"><b>${esc(n)}${n===me?' · tú':''}</b><span>${s.total} abiertas${s.at?` · <em class="red">${s.at} atrasadas</em>`:''} · ${s.hechas} hechas</span></summary>${l.length?`<ul>${l.map(t=>`<li class="k-${t.tipo}"><div><span class="dot" aria-hidden="true"></span><div><p>${esc(t.titulo)}</p><small>${esc(dia(t.fecha))} · ${esc(ESTN[t.estado]||'')}${t.atrasada?' · atrasada':''}</small></div></div></li>`).join('')}</ul>`:'<p class="empty">Sin tareas abiertas.</p>'}</details>`}).join('')}</div></section>`;
+ b.innerHTML=h}
+
+function renderHist(){const box=$('hist');if(!box)return;if(!hist){box.innerHTML='<p class="status">Cargando el historial…</p>';return}
+ const tot={};for(const n of NAMES)tot[n]=hist.filter(t=>t.estado==='terminada'&&t.marco===n).length;
+ const list=hist.filter(t=>!histWho||t.marco===histWho);
+ let h=`<div class="who"><div class="lbl">Ver</div><div class="row hrow"><button class="pick" type="button" data-hist="" aria-pressed="${!histWho}">Todos</button>${NAMES.map(n=>`<button class="pick p-${n}" type="button" data-hist="${n}" aria-pressed="${histWho===n}">${n} · ${tot[n]}</button>`).join('')}</div></div>`;
+ if(!list.length){box.innerHTML=h+'<p class="empty">Todavía no hay tareas terminadas.</p>';return}
+ const grupos={};for(const t of list){const k=t.cuando?new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date(t.cuando)):t.fecha;(grupos[k]||=[]).push(t)}
+ const keys=Object.keys(grupos).sort().reverse();
+ h+=limited('hist',keys,7,k=>`<h2>${esc(dia(k))==='Hoy'?'Hoy':esc(dia(k))}</h2><ul class="hlist">${grupos[k].map(t=>`<li class="k-${t.tipo}"><div><span class="dot" aria-hidden="true"></span><div><p>${esc(t.titulo)}${t.estado==='no_aplica'?' <span class="stat">No aplica</span>':''}</p><small>Del ${esc(dia(t.fecha))} · marcó <b class="p-${esc(t.marco)}" style="color:var(--pc)">${esc(t.marco||'')}</b> · ${esc(cuando(t.cuando))}</small></div></div><button class="btn out" type="button" data-act="estado" data-val="pendiente" data-id="${esc(t.id)}" data-regresar="1"${dis(t.id)}>Regresar</button></li>`).join('')}</ul>`);
+ box.innerHTML=h}
 
 function current(){const h=location.hash.slice(1);if(h==='fernando')return'cuentas';return SECTIONS.some(s=>s.id===h)?h:'inicio'}
 function render(){const id=current();
  $('nav').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}"${s.id===id?' aria-current="page"':''}${s.id==='tareas'?' class="go"':''}>${KIND[s.id]&&s.id!=='equipo'?`<span class="dot k-${KIND[s.id]}" aria-hidden="true"></span>`:''}${esc(s.nav)}</a>`).join('');
- $('main').className='wrap'+(KIND[id]&&id!=='equipo'?' k-'+KIND[id]:'');$('main').innerHTML=VIEWS[id]();renderBoard();
+ $('main').className='wrap'+(KIND[id]&&id!=='equipo'?' k-'+KIND[id]:'');$('main').innerHTML=VIEWS[id]();renderBoard();renderHist();
+ if(id==='historial')loadHist();
  const a=$('nav').querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 
-function norm(s){if(!s||!Array.isArray(s.tasks))return[];return s.tasks.map(t=>({id:String(t.id),title:String(t.title||''),when:String(t.when||''),desc:String(t.desc||''),page:String(t.page||''),fixed:String(t.fixed||''),slots:Math.max(1,Number(t.slots)||1),takers:Array.isArray(t.takers)?t.takers.filter(n=>ORDER.includes(n)):[]}))}
+async function api(url,opt){const r=await fetch(url,{cache:'no-store',...opt});if(r.status===401){location.reload();throw new Error('sesion')}const j=await r.json().catch(()=>null);return{r,j}}
 async function load(){lastLoad=Date.now();
- try{const r=await fetch('/api/tareas',{cache:'no-store'});const j=await r.json().catch(()=>null);
-  if(j&&j.tasks){tasks=norm(j);ready=true}
-  offline=r.status===503;
- }catch(e){if(!ready)offline=true}
- render()}
-async function act(id,action){if(!me){flash('Primero toca tu nombre arriba.');return}
- busy.add(id);renderBoard();
- try{const r=await fetch('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({taskId:id,name:me,action})});
-  const j=await r.json().catch(()=>null);if(j&&j.tasks)tasks=norm(j);
-  if(r.status===409)flash('Ya no hay lugar en esta tarea.');else if(!r.ok)flash('No se guardó. Inténtalo otra vez.');
-  else flash(action==='take'?'Listo, la tarea es tuya.':'Listo, la soltaste.');
+ try{const{r,j}=await api('/api/tareas');if(j&&Array.isArray(j.tareas)){D=j;ready=true}offline=r.status===503}catch(e){if(!ready)offline=true}
+ const st=$('status');if(st&&ready){st.textContent='';st.className='status'}
+ const id=current();if(id==='tareas'){const y=scrollY;render();scrollTo(0,y)}else if(id==='inicio'||whoNeeded(id))render()}
+function whoNeeded(id){return['cuentas','grabar','clip','video','junta'].includes(id)}
+async function loadHist(){try{const{j}=await api('/api/tareas?historial=1');if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist()}
+const MSG={ptomar:'Listo. Cada día te llegan las tareas de este papel.',psoltar:'Soltaste el papel. Tus tareas abiertas siguen contigo.',tomar:'Listo, la tarea es tuya.',soltar:'La soltaste. Queda en "Por tomar".',
+ terminada:'Terminada. Pasó al historial.',en_proceso:'Marcada en proceso.',pendiente:'Regresó a pendiente.',no_aplica:'Marcada como "no aplica". Queda en el historial.'};
+async function act(accion,id,valor){if(!me){flash('Primero toca tu nombre en "Tareas".');return}
+ busy.add(id);renderBoard();renderHist();
+ try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor})});
+  if(j&&Array.isArray(j.tareas))D=j;
+  if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash('No se guardó. Inténtalo otra vez.');
+  else flash(MSG[accion==='estado'?valor:accion]||'Listo.');
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
- finally{busy.delete(id);renderBoard()}}
+ finally{busy.delete(id);if(current()==='historial')await loadHist();renderBoard();renderHist()}}
 
 document.addEventListener('click',e=>{
- const p=e.target.closest('.pick');if(p){me=p.dataset.name;store.set('gta6-quien',me);renderBoard();return}
- const b=e.target.closest('.btn[data-act]');if(b&&!b.disabled){act(b.dataset.id,b.dataset.act)}});
+ const hb=e.target.closest('[data-hist]');if(hb){histWho=hb.dataset.hist;renderHist();return}
+ const p=e.target.closest('.pick[data-name]');if(p){me=p.dataset.name;store.set('gta6-quien',me);renderBoard();return}
+ const m=e.target.closest('[data-more]');if(m){more[m.dataset.more]=!more[m.dataset.more];renderBoard();renderHist();return}
+ const b=e.target.closest('[data-act]');if(b&&!b.disabled){
+  if(b.dataset.regresar&&!confirm('¿Regresar esta tarea a pendiente? Vuelve a la lista de quien la tiene.'))return;
+  if(b.dataset.val==='no_aplica'&&!confirm('¿Marcar como "no aplica"? Sale de la lista y queda en el historial.'))return;
+  act(b.dataset.act,b.dataset.id,b.dataset.val)}});
 document.addEventListener('change',e=>{const c=e.target.closest('[data-done]');if(!c)return;
  done[c.dataset.done]=c.checked;if(!c.checked)delete done[c.dataset.done];store.set('gta6-hecho-'+PLAN.semana,JSON.stringify(done));c.closest('.step').classList.toggle('done',c.checked)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>30000)load()});
+setInterval(()=>{if(document.visibilityState==='visible'&&current()==='tareas'&&!busy.size)load()},60000);
 $('wk').textContent=PLAN.semana;$('dates').textContent=PLAN.fechas;
 render();load();
 }

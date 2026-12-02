@@ -86,3 +86,7 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - La sección "Fernando" de la página pasó a llamarse "Cuentas y voz".
 - Nueva pasada de diseño: tablero con lugares libres punteados, barra de avance y resumen del reparto en Inicio. Mismo estilo aprobado (blanco, Inter, mayúsculas espaciadas, azul).
 - Fernando pidió más color: cada persona y cada tipo de tarea tiene su color en el tablero, los botones de nombre y las tarjetas.
+- El tablero pasó a ser acumulativo: cada quien toma "papeles" (trabajos que se repiten) y cada día recibe sus tareas. Nada se borra; lo atrasado se queda marcado en rojo y lo terminado pasa al historial con quién lo marcó y cuándo. El plan de papeles está en `api/_plan.js`.
+- Cada tarea tiene estado: pendiente, en proceso o terminada. "No aplica" la saca de la lista y la deja en el historial. Desde el historial se puede regresar.
+- El sitio quedó protegido con la clave del equipo (variable `EQUIPO_CLAVE` en Vercel). La pone Fernando; Claude no la conoce.
+- Pendiente: hoja de grabación sin spoilers en la página, publicada cada mañana por la tarea programada de Claude, y revisión de Drive para marcar solas las tareas con archivo y poner los links de los clips.
