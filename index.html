@@ -2,114 +2,150 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <title>Equipo Canal GTA 6</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%221.5%22 y=%221.5%22 width=%2229%22 height=%2229%22 rx=%227%22 fill=%22white%22 stroke=%22%23257de0%22 stroke-width=%223%22/%3E%3Cpath d=%22M9 16.5l4.5 4.5L23 11.5%22 fill=%22none%22 stroke=%22%23257de0%22 stroke-width=%223.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* VOICE: manual de trabajo de un equipo chico: directo, una sección a la vez.
-   IDEA: la carpeta del equipo: una hoja por tema y una hoja de inscripción para las tareas.
-   PICTURE: cada sección es una lista de pasos con casillas; Tareas es el tablero donde cada quien pone su nombre.
-   COLOUR and TYPE: blanco, tinta negra, azul #257de0; rojo solo en reglas. Inter Tight e Inter, etiquetas en mayúsculas espaciadas (preferencia de Fernando).
-   LAYOUT: barra de secciones arriba, una sección visible, botón "Siguiente" al final; dos columnas en Tareas desde 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#151515,#eef0f3);--mut:light-dark(#5b616a,#a3a9b2);--line:light-dark(#dfe2e6,#2b3038);--blue:light-dark(#257de0,#5aa2f0);--red:light-dark(#c8382c,#ef6b5f);--soft:light-dark(#9aa1aa,#6b727c)}
+   IDEA: la carpeta del equipo: una hoja por tema y una hoja de inscripción donde cada quien pone su nombre.
+   PICTURE: el tablero muestra cada tarea con sus lugares; un lugar libre se ve vacío y punteado, uno tomado lleva el nombre.
+   COLOUR and TYPE: blanco, tinta negra, azul #257de0; rojo solo en reglas. Solo Inter; títulos y etiquetas en mayúsculas espaciadas (preferencia de Fernando). Sin fondos de color ni números decorativos.
+   LAYOUT: barra fija con secciones, una sección visible, botón "Siguiente" al final; dos columnas en Tareas desde 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#121417,#eef0f3);--mut:light-dark(#5b616a,#a3a9b2);--line:light-dark(#e3e6ea,#2b3038);--line2:light-dark(#c9ced4,#3d434c);--blue:light-dark(#257de0,#5aa2f0);--red:light-dark(#c8382c,#ef6b5f);--soft:light-dark(#9aa1aa,#6b727c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+html{scroll-padding-top:130px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px) 72px}
+
+/* barra */
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .in{max-width:980px;margin:0 auto;padding:12px max(5vw,16px) 0}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.bar .in{max-width:1000px;margin:0 auto;padding:14px max(5vw,16px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:800 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.16em}
+.when{font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:8px -4px 0;padding:0 4px}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;font:700 12.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--mut);text-decoration:none;border-bottom:2.5px solid transparent}
+nav a{flex:none;display:flex;align-items:center;min-height:46px;padding:0 12px;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);text-decoration:none;border-bottom:2.5px solid transparent}
+nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
-nav a:focus-visible,.btn:focus-visible,.pick:focus-visible,.next:focus-visible,.box:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.tag{display:inline-block;margin-top:30px;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;border:1.5px solid var(--blue);color:var(--blue);border-radius:8px;padding:6px 11px}
+nav a.go{color:var(--blue)}
+nav a:focus-visible,.btn:focus-visible,.pick:focus-visible,.next:focus-visible,.box:focus-visible,.cta:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* encabezados */
+.tag{display:inline-block;margin-top:34px;font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.15em;border:1.5px solid var(--blue);color:var(--blue);border-radius:8px;padding:6px 11px}
 .tag.red{border-color:var(--red);color:var(--red)}
-.time{display:inline-block;margin:30px 0 0 6px;font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px}
-h1{font:800 clamp(32px,6vw,46px)/1.05 "Inter Tight",Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:14px 0 8px;text-wrap:balance}
-h2{font:800 15px "Inter Tight",Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin:28px 0 4px;color:var(--blue)}
-.intro{color:var(--mut);margin:0 0 18px;max-width:62ch;font-size:16.5px}
-.lbl{font:700 11.5px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--blue)}
-.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.time{display:inline-block;margin:34px 0 0 6px;font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px}
+h1{font:800 clamp(34px,6.4vw,52px)/1.02 Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:16px 0 10px;text-wrap:balance}
+h2{font:800 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.15em;margin:40px 0 10px;color:var(--ink);display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.intro{color:var(--mut);margin:0 0 22px;max-width:60ch;font-size:17px}
+.lbl{font:700 11px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--blue)}
+
+/* pasos */
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:15px 0;border-top:1px solid var(--line)}
 .step:last-child{border-bottom:1px solid var(--line)}
-.box{appearance:none;width:22px;height:22px;margin:2px 0 0;border:1.7px solid var(--ink);border-radius:5px;cursor:pointer;display:grid;place-content:center;background:transparent}
+.box{appearance:none;width:22px;height:22px;margin:2px 0 0;border:1.7px solid var(--line2);border-radius:6px;cursor:pointer;display:grid;place-content:center;background:transparent;transition:border-color .15s}
+.box:hover{border-color:var(--ink)}
 .box:checked::after{content:"";width:11px;height:6px;border-left:2.4px solid var(--blue);border-bottom:2.4px solid var(--blue);transform:rotate(-45deg) translate(1px,-1px)}
 .box:checked{border-color:var(--blue)}
 .step.done .t{text-decoration:line-through;text-decoration-color:var(--soft);color:var(--mut)}
-.t{font:700 16.5px/1.35 Inter,sans-serif;margin:3px 0 2px}
+.t{font:700 16.5px/1.35 Inter,sans-serif;margin:4px 0 3px}
 .d{font:400 15px/1.55 Inter,sans-serif;color:var(--mut);margin:0}
 .x{width:22px;height:22px;position:relative;margin-top:3px}
 .x::before,.x::after{content:"";position:absolute;left:10px;top:0;width:2.2px;height:22px;background:var(--red);border-radius:1px}
 .x::before{transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
-.card{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+
+/* tarjetas */
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
 .card p{margin:6px 0 0;color:var(--mut);font-size:15px}
-.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.goal{border:1.5px solid var(--ink);border-radius:14px;padding:18px 20px;margin-top:6px}
-.goal p{margin:8px 0 0;font:500 17px/1.5 Inter,sans-serif}
+.card .t{color:var(--ink);margin-top:8px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.goal{border:1.5px solid var(--ink);border-radius:16px;padding:20px 22px;margin-top:6px}
+.goal p{margin:8px 0 0;font:500 18px/1.5 Inter,sans-serif;max-width:62ch}
 .goal p+p{font-weight:400;font-size:15px;color:var(--mut)}
-.how{counter-reset:h;margin:0;padding:0;list-style:none}
-.how li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.how li:last-child{border-bottom:1px solid var(--line)}
-.how li::before{counter-increment:h;content:counter(h);font:800 15px "Inter Tight",Inter,sans-serif;color:var(--blue);border:1.5px solid var(--blue);border-radius:8px;width:28px;height:28px;display:grid;place-content:center}
+.sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border:1.5px solid var(--blue);border-radius:16px;padding:18px 20px;margin-top:14px}
+.sum .t{margin:6px 0 0;font-size:17px}
+.meter{height:6px;border-radius:3px;border:1px solid var(--line2);overflow:hidden;margin-top:10px;max-width:340px}
+.meter i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border:2px solid var(--blue);border-radius:12px;color:var(--blue);text-decoration:none;font:800 12.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.13em;white-space:nowrap}
+.cta::after,.next::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
 .flow{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
-.flow div{border:1.5px solid var(--line);border-radius:12px;padding:10px}
-.flow em{display:block;font:800 15px "Inter Tight",Inter,sans-serif;font-style:normal;white-space:nowrap}
-.flow b{display:block;margin-top:2px;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--blue)}
-.flow span{display:block;margin-top:3px;font-size:13.5px;line-height:1.35}
+.flow div{border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.flow em{display:block;font:800 15px Inter,sans-serif;font-style:normal;white-space:nowrap}
+.flow b{display:block;margin-top:4px;font:700 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--blue)}
+.flow span{display:block;margin-top:4px;font-size:13.5px;line-height:1.35;color:var(--mut)}
 .wk{display:grid;gap:6px;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wk div{border:1.5px solid var(--line);border-radius:10px;padding:9px 8px}
-.wk b{display:block;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
-.wk span{display:block;font-size:13px;line-height:1.3;margin-top:3px}
+.wk div{border:1.5px solid var(--line);border-radius:10px;padding:10px 9px}
+.wk b{display:block;font:700 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--blue)}
+.wk span{display:block;font-size:13px;line-height:1.3;margin-top:4px}
 .wk .off b,.wk .off span{color:var(--mut)}
-@media(max-width:700px){.flow{grid-template-columns:1fr}.flow div{display:grid;grid-template-columns:64px 1fr;align-items:baseline;column-gap:10px}.flow span{grid-column:2}.flow b{grid-column:2;margin:0}.flow em{grid-row:1/3}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.note{margin-top:8px;font-size:14px;color:var(--mut)}
-.next{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:48px;padding:0 18px;border:1.5px solid var(--blue);border-radius:10px;color:var(--blue);text-decoration:none;font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em}
-.next::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+@media(max-width:700px){.flow{grid-template-columns:1fr}.flow div{display:grid;grid-template-columns:70px 1fr;align-items:baseline;column-gap:10px}.flow span{grid-column:2}.flow b{grid-column:2;margin:0}.flow em{grid-row:1/3}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{margin-top:10px;font-size:14px;color:var(--mut)}
+.next{display:inline-flex;align-items:center;gap:10px;margin-top:34px;min-height:48px;padding:0 18px;border:1.5px solid var(--blue);border-radius:12px;color:var(--blue);text-decoration:none;font:700 12.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em}
 .grid{display:grid;grid-template-columns:minmax(84px,1.3fr) repeat(4,minmax(0,1fr));border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
 .grid div{padding:9px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;min-height:38px}
 .grid div:nth-child(5n){border-right:0}
 .grid .h{font:700 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .grid .r{font-weight:600}
-/* tareas */
-.who{border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:8px}
-.who .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;max-width:520px}
-.pick{min-height:48px;padding:0 6px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:700 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+
+/* tablero */
+.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border:1.5px solid var(--ink);border-radius:16px;padding:16px 18px}
+.who .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1 1 300px;max-width:460px;border:1.5px solid var(--line);border-radius:12px;padding:4px}
+.pick{min-height:46px;padding:0 6px;border:1.5px solid transparent;border-radius:9px;background:transparent;color:var(--mut);font:800 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
+.pick:hover{color:var(--ink)}
 .pick[aria-pressed=true]{border:2px solid var(--blue);color:var(--blue)}
-.status{min-height:22px;margin:6px 0 14px;font-size:14.5px;color:var(--mut)}
-.status.warn{color:var(--ink)}
-.cols{display:grid;gap:30px}
-@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
-.head h3{margin:0;font:800 19px "Inter Tight",Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
-.head span{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
-.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
-.task .in{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
-.task a{color:var(--blue);font-size:13.5px}
-.chip{display:inline-block;border:1.4px solid var(--ink);border-radius:6px;padding:2px 8px;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em}
-.chip.me{border-color:var(--blue);color:var(--blue)}
-.chip.fix{border-color:var(--soft);color:var(--mut)}
-.btn{min-height:44px;min-width:104px;padding:0 14px;border:1.5px solid var(--blue);border-radius:10px;background:transparent;color:var(--blue);font:700 12.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;white-space:nowrap;align-self:center}
-.btn.out{border-color:var(--line);color:var(--mut)}
+.progress{margin:18px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.progress .meter{flex:1 1 200px;margin:0;max-width:none}
+.progress span{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.status{min-height:22px;margin:8px 0 10px;font-size:14.5px;color:var(--mut)}
+.status.warn{color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px}
+.cols{display:grid;gap:34px;margin-top:10px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px}
+.head h3{margin:0;font:800 15px Inter,sans-serif;text-transform:uppercase;letter-spacing:.13em}
+.head span{font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.list{display:grid;gap:10px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;transition:border-color .15s}
+.task.mine{border-color:var(--blue)}
+.task .t{margin:5px 0 3px}
+.task .d{font-size:14.5px}
+.task .d a{white-space:nowrap}
+.slots{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.slot{display:inline-flex;align-items:center;min-height:28px;border:1.5px solid var(--ink);border-radius:8px;padding:0 10px;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em}
+.slot.me{border-color:var(--blue);color:var(--blue)}
+.slot.free{border:1.5px dashed var(--line2);color:var(--soft)}
+.slot.auto{border-color:var(--line2);color:var(--mut)}
+.btn{min-height:44px;min-width:108px;padding:0 14px;border:2px solid var(--blue);border-radius:10px;background:transparent;color:var(--blue);font:800 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.13em;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
+.btn.out{border:1.5px solid var(--line2);color:var(--mut)}
 .btn:disabled{opacity:.45;cursor:default}
-.person{border:1.5px solid var(--line);border-radius:14px;padding:2px 16px;margin-top:12px}
+@media(max-width:520px){.task{grid-template-columns:1fr}.task .btn{width:100%}}
+.person{border:1.5px solid var(--line);border-radius:16px;padding:4px 16px 14px;margin-bottom:12px}
 .person.mine{border:2px solid var(--blue)}
-.person .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 0 4px}
-.person .ph b{font:800 15.5px "Inter Tight",Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em}
-.person .ph span{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
-.person .task:last-child{border-bottom:0}
-.empty{padding:14px 0;color:var(--mut);font-size:14.5px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.person .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px}
+.person .ph b{font:800 14.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.person .ph span{font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.person ul{list-style:none;margin:0;padding:0}
+.person li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.person li p{margin:0;font-weight:600;font-size:15px}
+.person li small{display:block;font:600 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--mut);margin-top:3px}
+.person li .btn{min-height:38px;min-width:0;padding:0 12px;font-size:11px}
+.empty{padding:12px 0 4px;color:var(--mut);font-size:14.5px;margin:0}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,520px);background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;box-shadow:0 8px 28px rgba(0,0,0,.12)}
 .toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.toast,.meter i,.task,.box{transition:none}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="bar"><div class="in">
-<div class="top"><span>Canal GTA 6 · <span id="wk">Semana 1</span></span><span id="dates">1 al 7 de diciembre de 2026</span></div>
+<div class="top"><span class="brand">Canal GTA 6</span><span class="when"><span id="wk">Semana 1</span> · <span id="dates">1 al 7 de diciembre de 2026</span></span></div>
 <nav id="nav" aria-label="Secciones"></nav>
 </div></div>
 <main class="wrap" id="main"></main>
@@ -125,7 +161,7 @@ const PLAN={
 const SECTIONS=[
  {id:'inicio',nav:'Inicio'},
  {id:'equipo',nav:'Equipo'},
- {id:'fernando',nav:'Fernando'},
+ {id:'cuentas',nav:'Cuentas y voz'},
  {id:'grabar',nav:'Grabar'},
  {id:'clip',nav:'Clip vertical'},
  {id:'video',nav:'Video largo'},
@@ -157,37 +193,38 @@ const STEPS={
   ['Al grabar','Pantalla horizontal y en la máxima calidad','En PS5, con el botón Create. En Xbox, con el botón Compartir.'],
   ['Al grabar','Empieza 3 segundos antes y termina 3 segundos después','La hoja dice dónde empezar y dónde parar, sin contar nada de la historia.'],
   ['Antes de las 4 p.m.','Sube el video a Drive','A "1 Clips grabados", en la carpeta de la semana. Nómbralo con la fecha, la toma y tu nombre, por ejemplo: 2 dic toma 3 Hugo.'],
-  ['Si algo falla','Avisa en el grupo','Si no llegas al lugar o no aparece lo que dice la hoja, sáltalo y Fernando te da otra toma.']
+  ['Si algo falla','Avisa en el grupo','Si no llegas al lugar o no aparece lo que dice la hoja, sáltalo y quien reparte te da otra toma.']
  ],
  clip:[
   ['Paso 1','Baja la toma del día y la voz de Fernando','La toma está en "1 Clips grabados" y la voz en "4 Voces e idiomas" desde las 10 de la mañana.'],
   ['Paso 2','Edita en vertical','El gancho en los primeros 2 segundos, subtítulos grandes y menos de 40 segundos en total.'],
   ['Paso 3','Exporta un archivo limpio','Sin marca de agua de ninguna app. Ese mismo archivo va a las cuatro redes.'],
-  ['Antes de las 7 p.m.','Déjalo en Drive','En "2 Clips verticales listos", con la fecha en el nombre. Fernando lo publica a las 8.']
+  ['Antes de las 7 p.m.','Déjalo en Drive','En "2 Clips verticales listos", con la fecha en el nombre. Se publica a las 8.']
  ],
  video:[
   ['Miércoles a viernes','Escoge las mejores tomas','Revisa "1 Clips grabados" y aparta las que van en el video del domingo.'],
-  ['Sábado','Arma el video horizontal de 3 a 5 minutos','Con la narración que Fernando sube a "4 Voces e idiomas" el sábado antes de mediodía.'],
+  ['Sábado','Arma el video horizontal de 3 a 5 minutos','Con la narración que se sube a "4 Voces e idiomas" el sábado antes de mediodía.'],
   ['Sábado','Haz la portada','Letras grandes y pocas palabras, por ejemplo "Secretos de GTA 6 que casi nadie conoce".'],
-  ['Sábado en la noche','Deja el video y la portada en Drive','En "3 Video largo y portada". Fernando lo sube el domingo.']
+  ['Sábado en la noche','Deja el video y la portada en Drive','En "3 Video largo y portada". Se sube a YouTube el domingo.']
  ],
  junta:[
-  ['Fernando','Si ya están las cuentas, el Drive y esta página compartidos','Y cómo le fue al primer clip.'],
+  ['Quien maneja las cuentas','Si ya están las cuentas, el Drive y esta página compartidos','Y cómo le fue al primer clip.'],
   ['Quien edita el clip','Cuánto tardó el primer clip y qué costó más',''],
   ['Quien arma el video largo','Qué tomas lleva para el domingo',''],
-  ['Los tres','Revisar "Tareas" y las horas','Que nadie quede cargado y que las horas funcionen. Fernando le pasa los cambios a Claude para el plan del martes.']
+  ['Los tres','Revisar "Tareas" y las horas','Que nadie quede cargado y que las horas funcionen. Quien lleva los números le pasa los cambios a Claude para el plan del martes.']
  ],
  reglas:[
   ['Nada de material filtrado',''],
   ['Nada de generadores de dinero, monedas o APKs','Son estafas.'],
   ['Nada de spoilers sin avisar al inicio',''],
   ['Nada sin comprobar','Si no hay video o prueba en el juego, no se publica.'],
-  ['Nadie comparte contraseñas','Solo las tiene Fernando; el trabajo se pasa por Drive.']
+  ['Nadie comparte contraseñas','Solo las tiene quien maneja las cuentas; el trabajo se pasa por Drive.']
  ]
 };
 /* ===== FIN DEL CONTENIDO ===== */
 
 const NAMES=['Emiliano','Fernando','Hugo'],ORDER=['Emiliano','Fernando','Hugo','Claude'];
+const HOWTO={cuentas:'cuentas',grabar:'grabar',clip:'clip',video:'video'};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -203,31 +240,35 @@ function rules(list){return list.map(r=>`<div class="step"><div class="x" aria-h
 function nextLink(id){const i=SECTIONS.findIndex(s=>s.id===id);const n=SECTIONS[i+1];return n?`<a class="next" href="#${n.id}">Siguiente: ${esc(n.nav)}</a>`:''}
 function head(tag,title,intro,time,red){return`<span class="tag${red?' red':''}">${esc(tag)}</span>${time?`<span class="time">${esc(time)}</span>`:''}<h1>${esc(title)}</h1>${intro?`<p class="intro">${esc(intro)}</p>`:''}`}
 function whoDoes(page){if(!ready)return'';const ts=tasks.filter(t=>t.page===page&&!t.fixed);if(!ts.length)return'';
- return`<div class="card" style="margin:0 0 14px"><div class="lbl">Quién lo hace esta semana</div>${ts.map(t=>`<p><b style="color:var(--ink)">${esc(t.title)}:</b> ${t.takers.length?esc(t.takers.join(' y ')):'nadie todavía, <a href="#tareas">tómala</a>'}</p>`).join('')}</div>`}
+ return`<div class="card" style="margin:0 0 18px"><div class="lbl">Quién lo hace esta semana</div>${ts.map(t=>`<p><b style="color:var(--ink)">${esc(t.title)}:</b> ${t.takers.length?esc(t.takers.join(' y ')):'nadie todavía, <a href="#tareas">tómala</a>'}</p>`).join('')}</div>`}
+function counts(){const open=tasks.filter(t=>!t.fixed);const slots=open.reduce((a,t)=>a+t.slots,0);const taken=open.reduce((a,t)=>a+Math.min(t.takers.length,t.slots),0);
+ const full=open.filter(t=>t.takers.length>0).length;return{n:open.length,full,slots,taken,pct:slots?Math.round(taken/slots*100):0}}
+function summary(){if(!ready)return'';const c=counts();const mine=me?tasks.filter(t=>!t.fixed&&t.takers.includes(me)).length:0;
+ return`<div class="sum"><div style="flex:1 1 260px"><div class="lbl">Reparto de la semana</div><p class="t">${c.full} de ${c.n} tareas ya tienen nombre${me?` · tú llevas ${mine}`:''}</p><div class="meter" aria-hidden="true"><i style="width:${c.pct}%"></i></div></div><a class="cta" href="#tareas">Escoger mis tareas</a></div>`}
 
 const VIEWS={
- inicio:()=>`${head('Plan del equipo',PLAN.semana,'Fernando · Emiliano · Hugo')}
+ inicio:()=>`${head('Plan del equipo',PLAN.semana,'Emiliano · Fernando · Hugo')}
   <div class="goal"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p><p>Esta página reemplaza a los planes anteriores.</p></div>
+  ${summary()}
   <h2>Cómo funciona</h2>
-  <ol class="how">
-   <li><div><p class="t">Escoge tus tareas</p><p class="d">En "Tareas" toca tu nombre y luego "La tomo" en lo que mejor te sale o más te gusta. Las de Fernando son fijas.</p></div></li>
-   <li><div><p class="t">Lee solo la sección de lo que tomaste</p><p class="d">Grabar, Clip vertical o Video largo. Cada una dice qué hacer y a qué hora.</p></div></li>
-   <li><div><p class="t">Nos vemos el jueves</p><p class="d">Una junta corta a la semana. Todo lo demás, por el grupo de WhatsApp.</p></div></li>
-  </ol>
-  <a class="next" href="#tareas">Escoger mis tareas</a>`,
+  <div class="cards">
+   <div class="card"><div class="lbl">Primero</div><p class="t">Escoge tus tareas</p><p>En "Tareas" toca tu nombre y luego "La tomo". Todas se escogen; nadie tiene tareas fijas.</p></div>
+   <div class="card"><div class="lbl">Luego</div><p class="t">Lee solo lo que tomaste</p><p>Cuentas y voz, Grabar, Clip vertical o Video largo. Cada sección dice qué hacer y a qué hora.</p></div>
+   <div class="card"><div class="lbl">Jueves</div><p class="t">Junta corta</p><p>Una a la semana. Todo lo demás, por el grupo de WhatsApp.</p></div>
+  </div>
+  ${!ready?'<a class="next" href="#tareas">Escoger mis tareas</a>':''}`,
  equipo:()=>`${head('El equipo','Quién hace qué','Los archivos van a Drive, a la carpeta "Canal GTA 6". Los avisos van al grupo de WhatsApp "Canal GTA 6". Nada más.')}
   <div class="cards">
-   <div class="card"><div class="lbl">Fernando · fijo</div><p>Las cuentas y contraseñas, su voz, repartir las tomas y publicar.</p></div>
-   <div class="card"><div class="lbl">Emiliano y Hugo · a escoger</div><p>Grabar, el clip vertical y el video largo. Cada quien toma lo suyo en "Tareas".</p></div>
-   <div class="card"><div class="lbl">Claude · fijo</div><p>La lista y la hoja del día, el guion del video largo y el plan de cada martes.</p></div>
+   <div class="card"><div class="lbl">Emiliano, Fernando y Hugo</div><p class="t">Todo se escoge</p><p>Las cuentas, la voz, grabar, el clip vertical, el video largo y publicar. Cada quien toma lo suyo en "Tareas".</p></div>
+   <div class="card"><div class="lbl">Claude</div><p class="t">Lo de siempre</p><p>La lista y la hoja del día, el guion del video largo y el plan de cada martes.</p></div>
   </div>
   <h2>Un día con clip, de miércoles a sábado</h2>
   <div class="flow">
    <div><em>7 a.m.</em><b>Claude</b><span>Lista y hoja del día</span></div>
-   <div><em>10 a.m.</em><b>Fernando</b><span>Reparte las tomas y sube su voz</span></div>
+   <div><em>10 a.m.</em><b>Quien reparte</b><span>Reparte las tomas; se sube la voz</span></div>
    <div><em>4 p.m.</em><b>Quienes graban</b><span>Suben la toma a Drive</span></div>
    <div><em>7 p.m.</em><b>Quien edita</b><span>Deja el clip vertical</span></div>
-   <div><em>8 p.m.</em><b>Fernando</b><span>Publica</span></div>
+   <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube a las cuatro redes</span></div>
   </div>
   <p class="note">Cada hora es el límite: antes está bien. Si una no le acomoda a alguien, se cambia en la junta.</p>
   <h2>La semana</h2>
@@ -235,59 +276,61 @@ const VIEWS={
    <div><b>Martes</b><span>Llega el plan</span></div><div><b>Miércoles</b><span>Clip</span></div><div><b>Jueves</b><span>Clip y junta</span></div><div><b>Viernes</b><span>Clip y guion del video largo</span></div><div><b>Sábado</b><span>Clip y video largo</span></div><div><b>Domingo</b><span>Video largo en YouTube</span></div><div class="off"><b>Lunes</b><span>Descanso</span></div>
   </div>
   <h2>Los otros idiomas</h2>
-  <p class="d">No se graba nada extra. Instagram traduce cada Reel con la voz de Fernando y YouTube dobla el video largo solo. Los dos lo marcan como traducido con IA.</p>
+  <p class="d">No se graba nada extra. Instagram traduce cada Reel con la misma voz del canal y YouTube dobla el video largo solo. Los dos lo marcan como traducido con IA.</p>
   ${nextLink('equipo')}`,
- fernando:()=>`${head('Fernando · martes 1','Abrir las cuentas','Mismo nombre, mismo usuario (@), misma foto y mismo correo en todas. Las contraseñas solo las tienes tú.','Aprox. 2 horas, una vez')}
-  ${steps('f1',STEPS.fernando1)}
+ cuentas:()=>`${head('Quien tome las cuentas','Cuentas y voz','Mismo nombre, mismo usuario (@), misma foto y mismo correo en todas las redes.','Aprox. 2 horas, una vez')}
+  ${whoDoes('cuentas')}${steps('f1',STEPS.fernando1)}
   <h2>Cada día, desde el miércoles</h2>${steps('f2',STEPS.fernando2)}
   <h2>Cada semana</h2>${steps('f3',STEPS.fernando3)}
-  ${nextLink('fernando')}`,
- grabar:()=>`${head('Quien tome "Grabar"','Cómo grabar','Cada mañana Fernando dice en el grupo qué toma te toca y manda la hoja sin spoilers.','Aprox. 30 min al día')}
+  ${nextLink('cuentas')}`,
+ grabar:()=>`${head('Quien tome "Grabar"','Cómo grabar','Cada mañana quien reparte las tomas dice en el grupo cuál te toca y manda la hoja sin spoilers.','Aprox. 30 min al día')}
   ${whoDoes('grabar')}${steps('g',STEPS.grabar)}${nextLink('grabar')}`,
- clip:()=>`${head('Quien tome el clip','El clip vertical','Dejas listo el clip que Fernando publica a las 8 de la noche.','Aprox. 45 min al día')}
+ clip:()=>`${head('Quien tome el clip','El clip vertical','Dejas listo el clip que se publica a las 8 de la noche.','Aprox. 45 min al día')}
   ${whoDoes('clip')}${steps('c',STEPS.clip)}${nextLink('clip')}`,
  video:()=>`${head('Quien tome el video largo','El video largo','El video de YouTube de la semana. Pueden repartírselo: uno escoge tomas, otro arma, otro hace la portada.','Aprox. 3 horas el sábado')}
   ${whoDoes('video')}${steps('v',STEPS.video)}${nextLink('video')}`,
  junta:()=>`${head('Jueves 3 de diciembre','La junta semanal','Cada jueves. Esta primera es de arranque: ver que todo camina. Desde el jueves 10 se revisan los números.','Aprox. 20 minutos')}
-  ${steps('j',STEPS.junta)}
+  ${whoDoes('junta')}${steps('j',STEPS.junta)}
   <h2>Para el jueves 10 · vistas por clip</h2>
   <div class="grid"><div class="h"></div><div class="h">TikTok</div><div class="h">Reels</div><div class="h">Shorts</div><div class="h">Facebook</div>
   ${['Miércoles 2','Jueves 3','Viernes 4','Sábado 5'].map(d=>`<div class="r">${d}</div><div></div><div></div><div></div><div></div>`).join('')}</div>
-  <p class="note">Fernando lo llena con los números de cada app.</p>
+  <p class="note">Lo llena quien lleva los números, con lo que marca cada app.</p>
   ${nextLink('junta')}`,
  reglas:()=>`${head('Siempre','Las reglas','Para que no nos bajen videos ni perdamos confianza.','',true)}
   ${rules(STEPS.reglas)}
-  <div class="goal" style="border-color:var(--blue);margin-top:24px"><div class="lbl">Lo que sigue</div><p>El plan de la semana 2 llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>
+  <div class="goal" style="border-color:var(--blue);margin-top:28px"><div class="lbl">Lo que sigue</div><p>El plan de la semana 2 llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>
   ${nextLink('reglas')}`,
  tareas:()=>`${head('Los tres','Escoge tus tareas','Toca tu nombre y luego "La tomo" en lo que mejor te sale o más te gusta. Todos ven el reparto al momento.')}
   <div class="who"><div class="lbl">¿Quién eres?</div><div class="row">${NAMES.map(n=>`<button class="pick" type="button" data-name="${n}" aria-pressed="${n===me}">${n}</button>`).join('')}</div></div>
+  <div class="progress" id="progress"></div>
   <p class="status${offline?' warn':''}" id="status" role="status">${!ready?'Cargando las tareas…':offline?'Las tareas todavía no se pueden guardar: falta conectar el almacén en Vercel.':''}</p>
-  <div class="cols"><section><div class="head"><h3>Por tomar</h3><span id="openCount"></span></div><div id="open"></div></section>
+  <div class="cols"><section><div class="head"><h3>Por tomar</h3><span id="openCount"></span></div><div class="list" id="open"></div></section>
   <section><div class="head"><h3>Quién hace qué</h3><span>Por nombre</span></div><div id="people"></div></section></div>
-  <p class="note" style="margin-top:22px">Las tareas fijas no se escogen: las de Fernando necesitan sus contraseñas o su voz. Si cambias de opinión, toca "Soltar".</p>`
+  <p class="note" style="margin-top:24px">Todas las tareas se escogen. Las de Claude salen solas cada día. Si cambias de opinión, toca "Soltar".</p>`
 };
 
-function chips(list){return list.map(n=>`<span class="chip${n===me?' me':''}">${esc(n)}</span>`).join('')}
+function slots(t){const out=[];for(const n of t.takers)out.push(`<span class="slot${n===me?' me':''}">${esc(n)}</span>`);
+ for(let i=t.takers.length;i<t.slots;i++)out.push('<span class="slot free">Libre</span>');return out.join('')}
 function actionBtn(t){if(t.fixed)return'';const dis=(offline||!ready||busy.has(t.id))?' disabled':'';
  if(me&&t.takers.includes(me))return`<button class="btn out" type="button" data-act="drop" data-id="${esc(t.id)}"${dis}>Soltar</button>`;
  if(t.takers.length>=t.slots)return'';return`<button class="btn" type="button" data-act="take" data-id="${esc(t.id)}"${dis}>La tomo</button>`}
-function taskHTML(t,person){const left=t.slots-t.takers.length;let info='';
- if(t.fixed)info='<span class="chip fix">Fija</span>';
- else if(!person)info=(t.takers.length?chips(t.takers):'')+`<span>${left===1?'Queda 1 lugar':'Quedan '+left+' lugares'}${t.slots>1?' de '+t.slots:''}</span>`;
- else if(t.takers.length>1)info='<span>Con</span>'+chips(t.takers.filter(n=>n!==person));
- const how=(!t.fixed&&['grabar','clip','video'].includes(t.page))?` <a href="#${t.page}">Cómo se hace</a>`:'';
- return`<div class="task"><div><div class="lbl">${esc(t.when)}</div><p class="t">${esc(t.title)}</p>${t.desc?`<p class="d">${esc(t.desc)}${how}</p>`:''}</div>${person&&person!==me?'':actionBtn(t)}${info?`<div class="in">${info}</div>`:''}</div>`}
+function taskHTML(t){const how=HOWTO[t.page]?` <a href="#${HOWTO[t.page]}">Cómo se hace</a>`:'';
+ return`<div class="task${me&&t.takers.includes(me)?' mine':''}"><div><div class="lbl">${esc(t.when)}</div><p class="t">${esc(t.title)}</p>${t.desc||how?`<p class="d">${esc(t.desc)}${how}</p>`:''}</div>${actionBtn(t)}<div class="slots">${slots(t)}</div></div>`}
+function personRow(t,n){const btn=(n===me&&!t.fixed)?actionBtn(t):'';const others=t.takers.filter(x=>x!==n);
+ return`<li><div><p>${esc(t.title)}</p><small>${esc(t.when)}${others.length?' · con '+esc(others.join(' y ')):''}</small></div>${btn}</li>`}
 function renderBoard(){if(!$('open'))return;
  for(const b of document.querySelectorAll('.pick'))b.setAttribute('aria-pressed',String(b.dataset.name===me));
  const open=tasks.filter(t=>!t.fixed&&t.takers.length<t.slots);
+ const c=counts();
+ $('progress').innerHTML=ready?`<div class="meter" aria-hidden="true"><i style="width:${c.pct}%"></i></div><span>${c.taken} de ${c.slots} lugares con nombre</span>`:'';
  $('openCount').textContent=ready?(open.length===1?'1 tarea':open.length+' tareas'):'';
- $('open').innerHTML=!ready?'':open.length?open.map(t=>taskHTML(t,null)).join(''):'<p class="empty">Todas las tareas ya tienen nombre.</p>';
- $('people').innerHTML=!ready?'':ORDER.map(n=>{const mine=tasks.filter(t=>t.takers.includes(n)).sort((a,b)=>(a.fixed?1:0)-(b.fixed?1:0));
-  return`<div class="person${n===me?' mine':''}"><div class="ph"><b>${esc(n)}${n===me?' · tú':''}</b><span>${mine.length===1?'1 tarea':mine.length+' tareas'}</span></div>${mine.length?mine.map(t=>taskHTML(t,n)).join(''):'<p class="empty">Todavía sin tareas.</p>'}</div>`}).join('')}
+ $('open').innerHTML=!ready?'':open.length?open.map(taskHTML).join(''):'<p class="empty">Todas las tareas ya tienen nombre.</p>';
+ $('people').innerHTML=!ready?'':ORDER.map(n=>{const mine=tasks.filter(t=>t.takers.includes(n));
+  return`<div class="person${n===me?' mine':''}"><div class="ph"><b>${esc(n)}${n===me?' · tú':''}</b><span>${mine.length===1?'1 tarea':mine.length+' tareas'}</span></div>${mine.length?`<ul>${mine.map(t=>personRow(t,n)).join('')}</ul>`:'<p class="empty">Todavía sin tareas.</p>'}</div>`}).join('')}
 
-function current(){const h=location.hash.slice(1);return SECTIONS.some(s=>s.id===h)?h:'inicio'}
+function current(){const h=location.hash.slice(1);if(h==='fernando')return'cuentas';return SECTIONS.some(s=>s.id===h)?h:'inicio'}
 function render(){const id=current();
- $('nav').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}"${s.id===id?' aria-current="page"':''}>${esc(s.nav)}</a>`).join('');
+ $('nav').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}"${s.id===id?' aria-current="page"':''}${s.id==='tareas'?' class="go"':''}>${esc(s.nav)}</a>`).join('');
  $('main').innerHTML=VIEWS[id]();renderBoard();
  const a=$('nav').querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
@@ -298,13 +341,13 @@ async function load(){lastLoad=Date.now();
   if(j&&j.tasks){tasks=norm(j);ready=true}
   offline=r.status===503;
  }catch(e){if(!ready)offline=true}
- if($('status')&&ready&&!offline)$('status').textContent='';
- if(current()==='tareas'||['grabar','clip','video'].includes(current()))render()}
+ render()}
 async function act(id,action){if(!me){flash('Primero toca tu nombre arriba.');return}
  busy.add(id);renderBoard();
  try{const r=await fetch('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({taskId:id,name:me,action})});
   const j=await r.json().catch(()=>null);if(j&&j.tasks)tasks=norm(j);
   if(r.status===409)flash('Ya no hay lugar en esta tarea.');else if(!r.ok)flash('No se guardó. Inténtalo otra vez.');
+  else flash(action==='take'?'Listo, la tarea es tuya.':'Listo, la soltaste.');
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
  finally{busy.delete(id);renderBoard()}}
 

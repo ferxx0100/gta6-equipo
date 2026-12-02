@@ -4,7 +4,7 @@
 - Escribe en español de México, con frases cortas y bien puntuadas.
 - Diseño aprobado por Fernando: fondo blanco, fuente Inter, títulos y etiquetas en mayúsculas con letras espaciadas, acento azul `#257de0`, rojo `#c8382c` solo en reglas. Nunca serif ni cursiva, ni fondos de color, ni números decorativos grandes.
 - El sitio es público. Nunca pongas contraseñas, tokens, teléfonos ni correos en `index.html` ni en `api/`. `CONTEXTO.md`, `CLAUDE.md` y `docs/` no se publican (están en `.vercelignore`).
-- Los únicos nombres del tablero son Emiliano, Fernando y Hugo. Las tareas de Fernando y de Claude son fijas; las demás se escogen.
+- Los únicos nombres del tablero son Emiliano, Fernando y Hugo. Todas las tareas de personas se escogen (decisión del 2 de diciembre de 2026); solo las de Claude son fijas.
 - Cada martes:
   1. Actualiza `PLAN` y `STEPS` en `index.html` (bloque `CONTENIDO DE LA SEMANA`).
   2. Actualiza `WEEK`, `PREFIX` (`semana-N/`) y `TASKS` en `api/tareas.js`.

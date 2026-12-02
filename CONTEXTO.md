@@ -10,8 +10,7 @@ Un canal en redes sobre GTA 6 (salió el 19 de noviembre de 2026 en PS5 y Xbox S
 
 ## Equipo y papeles
 
-- **Fernando (fijo).** Dueño de todas las cuentas y el único con contraseñas. Reparte las tomas cada mañana, graba su voz en español, publica y lleva los números a la junta.
-- **Emiliano y Hugo (a escoger).** Cada semana escogen sus tareas en la pestaña "Tareas" de la página: grabar, editar el clip vertical, escoger tomas, armar el video largo, hacer la portada o traer ideas.
+- **Emiliano, Fernando y Hugo (todo a escoger).** Desde el 2 de diciembre de 2026 nadie tiene tareas fijas. Cada semana escogen en la pestaña "Tareas": abrir y manejar las cuentas, repartir las tomas, grabar la voz, publicar, llevar los números, grabar tomas, editar el clip vertical, escoger tomas, armar el video largo, hacer la portada o traer ideas. Las contraseñas las tiene solo quien maneja las cuentas.
 - **Claude (fijo).** Lista y hoja del día (7 a.m.), guion del video largo (viernes) y plan de la semana (martes).
 - Una junta a la semana, los **jueves**. Archivos en Google Drive; avisos en el grupo de WhatsApp "Canal GTA 6".
 
@@ -80,3 +79,9 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - Compartir la carpeta de Drive con Emiliano y Hugo (faltan sus correos).
 - Ajustar la lista diaria (guion de 30 a 40 segundos, dos personas que graban, hoja en Drive): Fernando tiene que aprobar el cambio.
 - Decidir si se apaga el informe diario duplicado.
+
+## Decisiones del 2 de diciembre de 2026
+
+- Todas las tareas de personas se escogen en el tablero; las de Fernando dejaron de ser fijas. Solo las de Claude siguen fijas.
+- La sección "Fernando" de la página pasó a llamarse "Cuentas y voz".
+- Nueva pasada de diseño: tablero con lugares libres punteados, barra de avance y resumen del reparto en Inicio. Mismo estilo aprobado (blanco, Inter, mayúsculas espaciadas, azul).
