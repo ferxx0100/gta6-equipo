@@ -1,4 +1,4 @@
-// Motor del tablero.
+// Motor del tablero (sirve para los tres canales; cada canal está en _canales.js).
 //
 // Todo lo que pasa se guarda como un registro nuevo en Vercel Blob y nunca se borra ni se sobrescribe:
 // tomar o soltar un papel, tomar o soltar una tarea, y cambiar su estado.
@@ -6,9 +6,9 @@
 // Por eso nada se pierde al cambiar de semana o al editar el plan.
 
 import { put, list } from '@vercel/blob';
-import { INICIO, NOMBRES, PAPELES, UNICAS } from './_plan.js';
+import { NOMBRES, canal as elegir } from './_canales.js';
 
-const PREFIJO = 'registro/';
+// Cada canal guarda sus registros en su propio prefijo (ver _canales.js). GTA 6 usa 'registro/'.
 const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
 const ZONA = 'America/Mexico_City';
 export const ESTADOS = ['pendiente', 'en_proceso', 'terminada', 'no_aplica'];
@@ -24,7 +24,8 @@ const sumaDia = (f) => fechaMX(Date.parse(f + 'T12:00:00-06:00') + DIA_MS);
 
 // ---------- registros ----------
 
-export async function leerRegistros() {
+export async function leerRegistros(c = elegir()) {
+  const PREFIJO = c.prefijo;
   const out = [];
   let cursor;
   do {
@@ -42,7 +43,8 @@ export async function leerRegistros() {
   return out;
 }
 
-export async function escribirRegistro(tipo, obj, quien, valor = '-') {
+export async function escribirRegistro(c, tipo, obj, quien, valor = '-') {
+  const PREFIJO = c.prefijo;
   const ts = String(Date.now()).padStart(13, '0');
   const azar = Math.random().toString(36).slice(2, 8);
   const ruta = `${PREFIJO}${ts}-${azar}~${tipo}~${obj}~${quien}~${valor}.txt`;
@@ -54,7 +56,7 @@ export async function escribirRegistro(tipo, obj, quien, valor = '-') {
 // ---------- cálculo ----------
 
 // Dueños de cada papel en el momento "hasta" (en orden de llegada, sin pasar de los lugares).
-function duenosEn(registros, hasta) {
+function duenosEn(PAPELES, registros, hasta) {
   const d = {};
   for (const p of PAPELES) d[p.id] = [];
   for (const r of registros) {
@@ -69,7 +71,8 @@ function duenosEn(registros, hasta) {
 }
 
 // Todas las tareas que el plan generó desde INICIO hasta hoy.
-function generar(registros, ahora) {
+function generar(c, registros, ahora) {
+  const { INICIO, PAPELES, UNICAS } = c;
   const hoy = fechaMX(ahora);
   const papeles = registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar');
   const tareas = [];
@@ -78,7 +81,7 @@ function generar(registros, ahora) {
   }
   for (let f = INICIO; f <= hoy; f = sumaDia(f)) {
     const corte = f === hoy ? ahora : finDelDia(f);
-    const duenos = duenosEn(papeles, corte);
+    const duenos = duenosEn(PAPELES, papeles, corte);
     const dia = diaSemana(f);
     for (const p of PAPELES) {
       for (const t of p.tareas) {
@@ -100,9 +103,10 @@ function generar(registros, ahora) {
   return tareas;
 }
 
-export function calcular(registros, ahora = Date.now()) {
+export function calcular(c, registros, ahora = Date.now()) {
+  const { PAPELES } = c;
   const hoy = fechaMX(ahora);
-  const tareas = generar(registros, ahora);
+  const tareas = generar(c, registros, ahora);
   const porId = new Map(tareas.map((t) => [t.id, t]));
   for (const t of tareas) { t.estado = 'pendiente'; t.marco = null; t.cuando = null; }
   for (const r of registros) {
@@ -113,7 +117,7 @@ export function calcular(registros, ahora = Date.now()) {
     if (r.tipo === 'estado' && ESTADOS.includes(r.valor)) { t.estado = r.valor; t.marco = r.quien; t.cuando = r.ts; }
   }
   for (const t of tareas) t.atrasada = t.fecha < hoy && (t.estado === 'pendiente' || t.estado === 'en_proceso');
-  const duenos = duenosEn(registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar'), ahora);
+  const duenos = duenosEn(PAPELES, registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar'), ahora);
   const papeles = PAPELES.map((p) => ({
     id: p.id, nombre: p.nombre, tipo: p.tipo, seccion: p.seccion, lugares: p.lugares, resumen: p.resumen,
     duenos: duenos[p.id],
@@ -122,8 +126,4 @@ export function calcular(registros, ahora = Date.now()) {
   return { hoy, tareas, papeles };
 }
 
-export function existeTarea(registros, id, ahora = Date.now()) {
-  return calcular(registros, ahora).tareas.find((t) => t.id === id) || null;
-}
-
-export { NOMBRES, PAPELES };
+export { NOMBRES };

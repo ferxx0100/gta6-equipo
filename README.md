@@ -1,8 +1,8 @@
-# gta6-equipo
+# gta6-equipo · Hex Entertainment
 
-Página del equipo del canal GTA 6: el plan de la semana en secciones cortas y el tablero donde cada quien escoge sus tareas.
+Página del equipo de Hex Entertainment, con tres canales: GTA 6, Noticias de IA y Finanzas personales. Cada canal tiene su tablero acumulativo de tareas, su historial y su Registro.
 
-- Sitio: https://gta6-equipo.vercel.app
+- Sitio: https://gta6-equipo-blue.vercel.app
 - Contexto completo del proyecto: [CONTEXTO.md](CONTEXTO.md)
 - Documentos (investigación y planes en PDF): [docs/](docs/)
 
@@ -11,9 +11,11 @@ Página del equipo del canal GTA 6: el plan de la semana en secciones cortas y e
 | Archivo | Qué es |
 | --- | --- |
 | `index.html` | La página. Cada martes solo cambia el bloque `CONTENIDO DE LA SEMANA`. |
-| `api/_plan.js` | Papeles y tareas que se repiten. |
+| `api/_canales.js` | Los canales y dónde guarda cada uno. |
+| `api/_plan.js`, `api/_plan-ia.js`, `api/_plan-finanzas.js` | Papeles y tareas que se repiten en cada canal. |
 | `api/_motor.js` | Calcula las tareas de cada día con los registros guardados en Vercel Blob. Nada se borra. |
-| `api/tareas.js` | API del tablero. |
+| `api/tareas.js` | API del tablero (`?canal=gta6\|ia\|finanzas`). |
+| `api/registro.js` | Registro de cada canal: publicaciones, números, uso de herramientas, gastos, ideas y decisiones. |
 | `middleware.js`, `api/entrar.js`, `api/salir.js` | Clave del equipo (`EQUIPO_CLAVE`). |
 | `docs/` | Investigación y planes. No se publican en el sitio. |
 

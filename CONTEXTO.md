@@ -57,13 +57,16 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 
 - **Google Drive:** carpeta "Canal GTA 6" (id `1b0vP4vRiE9jQCNFXH4OJDQeh9sZwTE3D`), con una subcarpeta por semana y dentro: "1 Clips grabados", "2 Clips verticales listos", "3 Video largo y portada", "4 Voces e idiomas".
 - **Tareas programadas de Claude:** "Lista de grabación diaria GTA 6" (todos los días, 6:34 a.m. hora de Ciudad de México), "Plan semanal canal GTA 6" (martes, 6:35 a.m.) y "GTA 6 · Informe diario de trucos y secretos" (6:43 a.m., casi duplicado de la lista; pendiente de apagar si Fernando lo confirma).
-- **Esta página:** https://gta6-equipo.vercel.app (plan de la semana y tablero de tareas).
+- **Esta página:** https://gta6-equipo-blue.vercel.app (los tres canales, con la clave del equipo).
 
 ## Cómo funciona esta página
 
-- `index.html`: toda la página. El bloque `CONTENIDO DE LA SEMANA` (objetos `PLAN` y `STEPS`) es lo único que cambia cada martes.
-- `api/tareas.js`: lista de tareas de la semana (`TASKS`), semana (`WEEK`) y carpeta del almacén (`PREFIX`). Al cambiar `PREFIX` (por ejemplo `semana-2/`) el tablero empieza sin nombres.
-- Almacén: Vercel Blob. Cada nombre en una tarea es un archivo `semana-N/<tarea>/<Nombre>.txt`; tomar una tarea lo crea y soltarla lo borra. Necesita la variable `BLOB_READ_WRITE_TOKEN`, que Vercel pone sola al conectar el almacén al proyecto.
+- Es la página de **Hex Entertainment**, con tres canales en el mismo sitio: GTA 6, Noticias de IA y Finanzas personales. Arriba se escoge el canal.
+- `index.html`: toda la página. El bloque `CONTENIDO DE LA SEMANA` (objetos `PLAN` y `STEPS`) es solo de GTA 6. Lo de los otros canales (meta y reglas) está en `CHS`.
+- `api/_canales.js`: la lista de canales y dónde guarda cada uno. Los planes de tareas: `api/_plan.js` (GTA 6), `api/_plan-ia.js` y `api/_plan-finanzas.js`.
+- `api/_motor.js` y `api/tareas.js`: el tablero acumulativo (papeles, tareas, historial). Igual para los tres canales.
+- `api/registro.js`: el **Registro** de cada canal: publicaciones, números, uso de herramientas (con cantidad y unidad), gastos, ideas, decisiones y notas. La página suma lo del mes: producción (tareas terminadas), uso de Claude y ElevenLabs, publicaciones por red y gastos.
+- Almacén: Vercel Blob. Nada se borra ni se sobrescribe. GTA 6 guarda el tablero en `registro/` y su Registro en `gta6/bitacora/`; IA en `ia/registro/` e `ia/bitacora/`; Finanzas en `finanzas/registro/` y `finanzas/bitacora/`.
 - Cada push a `main` publica en Vercel.
 
 ## Historial de decisiones
@@ -98,6 +101,33 @@ Fernando quiere sumar dos canales más, separados de GTA 6 y automatizados con l
 1. **Noticias de IA.** Primer tema que mencionó: una entrevista a Jensen Huang (NVIDIA), en privado el 3 de diciembre y en público el jueves 4, según Fernando. Idea: publicar rápido y cortar clips.
 2. **Finanzas personales.**
 
-Propuesta de Claude: un sitio por canal (repo, proyecto de Vercel, almacén Blob y clave propios), copiando el motor de este repo y cambiando solo `api/_plan.js` y el contenido. Pendiente que Fernando defina quién trabaja en cada canal y los nombres.
+Decisión de Fernando (2 de diciembre): los tres canales van en este mismo repo y sitio, como Hex Entertainment, con el mismo formato. Cada canal tiene su plan, su tablero, su historial y su Registro por separado. Por ahora trabajan los mismos tres (Emiliano, Fernando y Hugo); falta que Fernando confirme si cambia.
 
 Sobre los clips de entrevistas: no hace falta capturadora (sirve para consolas o cámaras por HDMI). No se deben bajar ni volver a subir entrevistas ajenas completas: Content ID las reclama y YouTube no monetiza contenido reutilizado. El formato seguro es comentario: fragmentos cortos con la voz del canal, contexto y traducción al español, citando la fuente. En Shorts, la función "Remix" de YouTube permite usar hasta 5 segundos de un video que lo tenga habilitado.
+
+## Herramientas de los canales nuevos y lo que se va a producir (2 de diciembre de 2026)
+
+Fernando dijo que lo principal es **Claude** y **ElevenLabs**. Para GTA 6 sigue la voz de Fernando (decisión del 1 de diciembre); ElevenLabs es para IA y Finanzas.
+
+Lo que producen los planes por semana:
+
+| Canal | Clips | Videos largos | Voz por semana (aprox.) |
+| --- | --- | --- | --- |
+| GTA 6 | 4 (mié a sáb) | 1 (domingo) | Voz de Fernando |
+| Noticias de IA | 5 (lun a vie) | 1 resumen (sábado) | 3 min de clips + 4 min del resumen |
+| Finanzas personales | 3 (lun, mié, vie) | 1 (sábado) | 2 min de clips + 4 min del largo |
+| **Total** | **12 (unos 52 al mes)** | **3 (unos 13 al mes)** | **Unos 13 min de ElevenLabs por semana (unos 55 al mes)** |
+
+Supuestos: clips de 35 segundos y videos largos de 4 minutos. En español, un minuto de voz son unos 900 caracteres: unos 50,000 caracteres al mes en ElevenLabs.
+
+Claude, cada día: verificar noticias con fuentes, escribir guiones de los tres canales, la lista de grabación de GTA 6 y el plan de cada martes. Es uso diario y de varias horas, sobre todo con tareas programadas.
+
+Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que usa (tipo "Uso de herramientas": Claude en mensajes u horas, ElevenLabs en minutos de voz o caracteres) y lo que se paga (tipo "Gasto"). Con esos totales del mes se escoge el plan.
+
+## Pendientes por decidir
+
+- **Plan de Claude:** comparar los planes de pago contra el uso anotado en Registro. Si se topa con el límite seguido, subir de plan.
+- **Plan de ElevenLabs:** escoger el que cubra unos 50,000 caracteres al mes, con margen, y revisar que permita uso comercial.
+- **Herramienta de edición:** todavía no se escoge (CapCut, Descript, DaVinci u otra). Se decide cuando haya clips de los canales nuevos.
+- **Quién trabaja en cada canal nuevo** (por ahora los tres).
+- **Nombres y cuentas** de los canales de IA y Finanzas (son tareas en sus tableros).

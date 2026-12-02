@@ -149,6 +149,21 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .k-video{--c:light-dark(#047857,#34d399)}
 .k-junta{--c:light-dark(#b45309,#fbbf24)}
 .k-claude{--c:light-dark(#4b5563,#9ca3af)}
+.k-fuentes{--c:light-dark(#0369a1,#7dd3fc)}
+/* canales y registro */
+.chans{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.chans button{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line2);background:var(--bg);color:var(--mut);cursor:pointer}
+.chans button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.form{display:grid;gap:12px;margin:12px 0 8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.form label{display:grid;gap:5px;font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box;text-transform:none;letter-spacing:0}
+.form textarea{min-height:76px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.totals{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0 6px}
+.totals ul{margin:6px 0 0;padding:0;list-style:none}
+.totals li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.totals li b{font-variant-numeric:tabular-nums}
 .p-Emiliano{--pc:light-dark(#0f766e,#2dd4bf)}
 .p-Fernando{--pc:light-dark(#1d6fd1,#5aa2f0)}
 .p-Hugo{--pc:light-dark(#c2410c,#fb923c)}
@@ -232,7 +247,8 @@ details.person[open] summary b::after{content:"  ▴"}
 </head>
 <body>
 <div class="bar"><div class="in">
-<div class="top"><span class="brand">Canal GTA 6</span><span class="when"><span id="wk">Semana 1</span> · <span id="dates">1 al 7 de diciembre de 2026</span> · <a class="out" href="/api/salir">Salir</a></span></div>
+<div class="top"><span class="brand">Hex Entertainment</span><span class="when"><span id="wk">Semana 1</span> · <span id="dates">1 al 7 de diciembre de 2026</span> · <a class="out" href="/api/salir">Salir</a></span></div>
+<div class="chans" id="chans" role="group" aria-label="Canal"></div>
 <nav id="nav" aria-label="Secciones"></nav>
 </div></div>
 <main class="wrap" id="main"></main>
@@ -245,7 +261,7 @@ const PLAN={
  meta:'Para el domingo 6: las cuentas abiertas, 4 clips publicados y el primer video largo en YouTube. Todo en español: YouTube e Instagram lo doblan solos a otros idiomas.',
  siguiente:{plan:'martes 8',junta:'jueves 10',texto:'Con los números del jueves 10 vemos qué idiomas traen vistas en YouTube e Instagram. Si alguno pega fuerte, se piensa una cuenta en ese idioma.'}
 };
-const SECTIONS=[
+const SECS_GTA=[
  {id:'inicio',nav:'Inicio'},
  {id:'equipo',nav:'Equipo'},
  {id:'cuentas',nav:'Cuentas y voz'},
@@ -255,7 +271,8 @@ const SECTIONS=[
  {id:'junta',nav:'Junta'},
  {id:'reglas',nav:'Reglas'},
  {id:'tareas',nav:'Tareas'},
- {id:'historial',nav:'Historial'}
+ {id:'historial',nav:'Historial'},
+ {id:'registro',nav:'Registro'}
 ];
 const STEPS={
  fernando1:[
@@ -314,14 +331,26 @@ const STEPS={
 const NAMES=['Emiliano','Fernando','Hugo'],ORDER=['Emiliano','Fernando','Hugo','Claude'];
 const HOWTO={cuentas:'cuentas',grabar:'grabar',clip:'clip',video:'video'};
 const KIND={cuentas:'cuentas',grabar:'grabar',clip:'clip',video:'video',junta:'junta',equipo:'claude'};
-const KNAME={cuentas:'Cuentas y voz',grabar:'Grabar',clip:'Clip',video:'Video largo',junta:'Junta',claude:'Claude'};
+const KNAME={fuentes:'Fuentes',cuentas:'Cuentas y voz',grabar:'Grabar',clip:'Clip',video:'Video largo',junta:'Junta',claude:'Claude'};
 const kc=page=>KIND[page]||'claude';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* ===== CANALES (los planes de cada canal están en api/_plan*.js) ===== */
+const CHS=[
+ {id:'gta6',n:'GTA 6'},
+ {id:'ia',n:'Noticias de IA',dias:'Clip de lunes a viernes',meta:'Un clip diario de lunes a viernes con la noticia de IA más importante, verificada, y un resumen de la semana el sábado. Primera cobertura: la entrevista de Jensen Huang de Nvidia.',
+  reglas:[['Cada noticia con dos fuentes','La fuente original (el anuncio, el blog o el video de la empresa) y un medio serio. Sin eso, no se publica.'],['Rumores, solo dichos como rumores','Nunca como hecho.'],['Entrevistas: fragmentos cortos con comentario','Nada de resubir la entrevista completa. Cada clip agrega contexto y opinión nuestra, y dice de dónde sale.'],['Nada de material filtrado ni de pago','']]},
+ {id:'finanzas',n:'Finanzas personales',dias:'Clip lunes, miércoles y viernes',meta:'Tres clips a la semana (lunes, miércoles y viernes) con un tema de dinero explicado fácil, con fuentes oficiales, y un video largo el sábado.',
+  reglas:[['Nunca consejos de inversión','Se explica cómo funciona algo; no se dice en qué meter el dinero.'],['Fuentes oficiales y con fecha','Banxico, CONDUSEF, SAT, INEGI o el banco que lo publica. Las tasas y cifras cambian: siempre decir de cuándo son.'],['Nada de promesas de ganancias','Ni "hazte rico", ni esquemas, ni cripto milagro.'],['Nada patrocinado sin decirlo','']]}
+];
+const SECS_OTRO=[{id:'inicio',nav:'Inicio'},{id:'tareas',nav:'Tareas'},{id:'historial',nav:'Historial'},{id:'registro',nav:'Registro'},{id:'reglas',nav:'Reglas'}];
+let CH=store.get('hex-canal');if(!CHS.some(c=>c.id===CH))CH='gta6';
+let SECTIONS=CH==='gta6'?SECS_GTA:SECS_OTRO;
+const chInfo=()=>CHS.find(c=>c.id===CH);
 let me=store.get('gta6-quien');if(!NAMES.includes(me))me=null;
 let done={};try{done=JSON.parse(store.get('gta6-hecho-'+PLAN.semana)||'{}')||{}}catch(e){done={}}
-let D=null,ready=false,offline=false,busy=new Set(),lastLoad=0,hist=null,histWho='',more={};
+let D=null,ready=false,offline=false,busy=new Set(),lastLoad=0,hist=null,histWho='',more={},REG=null,regBusy=false;
 let tt=null;
 function flash(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200)}
 function steps(key,list){return list.map((s,i)=>{const id=key+'-'+i;const on=!!done[id];
@@ -403,9 +432,37 @@ const VIEWS={
   <div id="hist"><p class="status">Cargando el historial…</p></div>`
 };
 
+{const gtaInicio=VIEWS.inicio,gtaReglas=VIEWS.reglas;
+ VIEWS.inicio=()=>CH==='gta6'?gtaInicio():`${head('Hex Entertainment',chInfo().n,'')}<div class="names">${NAMES.map(n=>`<span class="slot p-${n}">${n}</span>`).join('')}</div><div style="height:18px"></div>
+  <div class="goal"><div class="lbl">El canal</div><p>${esc(chInfo().meta)}</p><p>Funciona igual que GTA 6: papeles, tareas que se acumulan, historial y registro. Cada canal guarda lo suyo por separado.</p></div>
+  ${summary()}
+  <h2>Cómo funciona</h2>
+  <div class="cards">
+   <div class="card k-fuentes"><div class="lbl">Primero</div><p class="t">Escoge tus papeles</p><p>En "Tareas" toca tu nombre y toma un papel. Cada día te llegan sus tareas, en orden.</p></div>
+   <div class="card k-video"><div class="lbl">Luego</div><p class="t">Avanza y márcalo</p><p>Pendiente, en proceso o terminada. Lo terminado pasa al historial. Nada se borra solo.</p></div>
+   <div class="card k-junta"><div class="lbl">Siempre</div><p class="t">Anota en "Registro"</p><p>Cada publicación, los números, lo que se usó de Claude y ElevenLabs, y lo que se gastó. Con eso decidimos los planes.</p></div>
+  </div>`;
+ VIEWS.reglas=()=>CH==='gta6'?gtaReglas():`${head('Siempre','Las reglas','Para que no nos bajen videos ni perdamos confianza.','',true)}${rules(chInfo().reglas)}`;
+ VIEWS.registro=()=>`${head('Lo que pasa en el canal','Registro','Publicaciones, números, uso de herramientas, gastos, ideas y decisiones. Nada se borra: para corregir algo, se anota otra entrada.')}
+  <div class="who"><div class="lbl">¿Quién eres?</div><div class="row">${NAMES.map(n=>`<button class="pick p-${n}" type="button" data-name="${n}" aria-pressed="${n===me}">${n}</button>`).join('')}</div></div>
+  <form class="form" id="regform" autocomplete="off">
+   <label>Tipo<select name="tipo">${Object.entries(RTIPOS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+   <label>Dónde<input name="donde" list="rdonde" maxlength="60" placeholder="Claude, ElevenLabs, TikTok…"></label>
+   <label>Cantidad<input name="cantidad" type="number" step="any" inputmode="decimal" placeholder="Opcional"></label>
+   <label>Unidad<input name="unidad" list="runidad" maxlength="40" placeholder="minutos de voz, pesos…"></label>
+   <label class="full">Qué pasó<textarea name="texto" maxlength="600" placeholder="Ej.: clip de la entrevista de Jensen Huang publicado en TikTok"></textarea></label>
+   <div class="full"><button class="btn" type="submit" id="regbtn">Anotar</button> <span class="note" id="rhint" style="margin-left:8px">${esc(RHINT.publicacion)}</span></div>
+  </form>
+  <datalist id="rdonde">${['Claude','ElevenLabs','Edición','TikTok','Instagram','YouTube','Facebook','Drive'].map(x=>`<option value="${x}">`).join('')}</datalist>
+  <datalist id="runidad">${['minutos de voz','caracteres','mensajes','horas','vistas','seguidores','pesos'].map(x=>`<option value="${x}">`).join('')}</datalist>
+  <div id="reg"><p class="status">Cargando el registro…</p></div>`;
+}
+const RTIPOS={publicacion:'Publicación',numeros:'Números',uso:'Uso de herramientas',gasto:'Gasto',idea:'Idea',decision:'Decisión',nota:'Nota'};
+const RKIND={publicacion:'clip',numeros:'junta',uso:'cuentas',gasto:'grabar',idea:'fuentes',decision:'video',nota:'claude'};
+const RHINT={publicacion:'Qué se publicó y en qué red.',numeros:'Ej.: 12000 vistas en TikTok del clip del 3 dic.',uso:'Ej.: ElevenLabs, 2.5 minutos de voz. O Claude, 40 mensajes.',gasto:'Ej.: 399 pesos, plan de ElevenLabs.',idea:'Un tema o un formato para probar.',decision:'Lo que se decidió y por qué.',nota:'Cualquier cosa que deba quedar escrita.'};
 const ESTN={pendiente:'Pendiente',en_proceso:'En proceso',terminada:'Terminada'};
 function dis(id){return(offline||!ready||busy.has(id))?' disabled':''}
-function howLink(t){return HOWTO[t.seccion]?` <a href="#${HOWTO[t.seccion]}">Cómo se hace</a>`:''}
+function howLink(t){return CH==='gta6'&&HOWTO[t.seccion]?` <a href="#${HOWTO[t.seccion]}">Cómo se hace</a>`:''}
 function taskCard(t,modo){
  const top=`<div><div class="lbl"><span class="kind">${esc(KNAME[t.tipo]||'')}</span>${esc(dia(t.fecha))} · ${esc(t.hora)}${t.atrasada?' <span class="late-tag">Atrasada</span>':''}</div><p class="t">${esc(t.titulo)}</p>${t.desc?`<p class="d">${esc(t.desc)}${howLink(t)}</p>`:''}</div>`;
  if(modo==='mia'){return`<div class="task own k-${t.tipo}${t.atrasada?' late':''}">${top}
@@ -450,46 +507,77 @@ function renderHist(){const box=$('hist');if(!box)return;if(!hist){box.innerHTML
  h+=limited('hist',keys,7,k=>`<h2>${esc(dia(k))==='Hoy'?'Hoy':esc(dia(k))}</h2><ul class="hlist">${grupos[k].map(t=>`<li class="k-${t.tipo}"><div><span class="dot" aria-hidden="true"></span><div><p>${esc(t.titulo)}${t.estado==='no_aplica'?' <span class="stat">No aplica</span>':''}</p><small>Del ${esc(dia(t.fecha))} · marcó <b class="p-${esc(t.marco)}" style="color:var(--pc)">${esc(t.marco||'')}</b> · ${esc(cuando(t.cuando))}</small></div></div><button class="btn out" type="button" data-act="estado" data-val="pendiente" data-id="${esc(t.id)}" data-regresar="1"${dis(t.id)}>Regresar</button></li>`).join('')}</ul>`);
  box.innerHTML=h}
 
+function mesDe(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit'}).format(new Date(ms))}
+const num=v=>Number(v).toLocaleString('es-MX',{maximumFractionDigits:2});
+function renderReg(){const box=$('reg');if(!box)return;if(!REG){box.innerHTML='<p class="status">Cargando el registro…</p>';return}
+ const mes=mesDe(Date.now());const deMes=REG.filter(e=>mesDe(e.ts)===mes);
+ const prod={};for(const t of(hist||[]))if(t.estado==='terminada'&&t.cuando&&mesDe(t.cuando)===mes)prod[t.titulo]=(prod[t.titulo]||0)+1;
+ const suma=(tipo)=>{const o={};for(const e of deMes)if(e.tipo===tipo&&e.cantidad!=null){const k=(e.donde||'Sin lugar')+(e.unidad?' · '+e.unidad:'');o[k]=(o[k]||0)+e.cantidad}return o};
+ const lista=(o,vacio)=>{const k=Object.entries(o).sort((a,b)=>b[1]-a[1]);return k.length?`<ul>${k.map(([a,b])=>`<li><span>${esc(a)}</span><b>${num(b)}</b></li>`).join('')}</ul>`:`<p class="empty">${vacio}</p>`};
+ const pub={};for(const e of deMes)if(e.tipo==='publicacion'){const k=e.donde||'Sin red';pub[k]=(pub[k]||0)+1}
+ let h=`<h2>Este mes</h2><div class="totals">
+  <div class="card k-video"><div class="lbl">Producción (tareas terminadas)</div>${lista(prod,'Nada terminado este mes.')}</div>
+  <div class="card k-cuentas"><div class="lbl">Uso de herramientas</div>${lista(suma('uso'),'Anota cuánto se usa de Claude y ElevenLabs.')}</div>
+  <div class="card k-clip"><div class="lbl">Publicaciones</div>${lista(pub,'Sin publicaciones anotadas.')}</div>
+  <div class="card k-grabar"><div class="lbl">Gastos</div>${lista(suma('gasto'),'Sin gastos anotados.')}</div>
+ </div><h2>Entradas</h2>`;
+ if(!REG.length){box.innerHTML=h+'<p class="empty">Todavía no hay nada anotado en este canal.</p>';return}
+ h+=`<ul class="hlist">${limited('reg',REG,15,e=>`<li class="k-${RKIND[e.tipo]||'claude'}"><div><span class="dot" aria-hidden="true"></span><div><p><span class="kind lbl">${esc(RTIPOS[e.tipo]||e.tipo)}</span> ${esc(e.texto)}${e.cantidad!=null?` <b>${esc(num(e.cantidad))}${e.unidad?' '+esc(e.unidad):''}</b>`:''}</p><small>${e.donde?esc(e.donde)+' · ':''}<b class="p-${esc(e.quien)}" style="color:var(--pc)">${esc(e.quien)}</b> · ${esc(cuando(e.ts))}</small></div></div></li>`)}</ul>`;
+ box.innerHTML=h}
+async function loadReg(){const c=CH;try{const{r,j}=await api('/api/registro?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.entradas))REG=j.entradas;else if(r.status===503)REG=[]}catch(e){}renderReg()}
 function current(){const h=location.hash.slice(1);if(h==='fernando')return'cuentas';return SECTIONS.some(s=>s.id===h)?h:'inicio'}
+function chans(){$('chans').innerHTML=CHS.map(c=>`<button type="button" data-ch="${c.id}" aria-pressed="${c.id===CH}">${esc(c.n)}</button>`).join('');
+ $('wk').textContent=CH==='gta6'?PLAN.semana:chInfo().n;$('dates').textContent=CH==='gta6'?PLAN.fechas:chInfo().dias}
+function setCh(c){if(c===CH)return;CH=c;store.set('hex-canal',c);SECTIONS=c==='gta6'?SECS_GTA:SECS_OTRO;D=null;ready=false;offline=false;hist=null;REG=null;more={};chans();
+ if(!SECTIONS.some(s=>s.id===location.hash.slice(1)))history.replaceState(null,'','#inicio');render();load();scrollTo(0,0)}
 function render(){const id=current();
  $('nav').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}"${s.id===id?' aria-current="page"':''}${s.id==='tareas'?' class="go"':''}>${KIND[s.id]&&s.id!=='equipo'?`<span class="dot k-${KIND[s.id]}" aria-hidden="true"></span>`:''}${esc(s.nav)}</a>`).join('');
  $('main').className='wrap'+(KIND[id]&&id!=='equipo'?' k-'+KIND[id]:'');$('main').innerHTML=VIEWS[id]();renderBoard();renderHist();
- if(id==='historial')loadHist();
+ if(id==='historial'||id==='registro')loadHist();if(id==='registro')loadReg();renderReg();
  const a=$('nav').querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 
 async function api(url,opt){const r=await fetch(url,{cache:'no-store',...opt});if(r.status===401){location.reload();throw new Error('sesion')}const j=await r.json().catch(()=>null);return{r,j}}
 async function load(){lastLoad=Date.now();
- try{const{r,j}=await api('/api/tareas');if(j&&Array.isArray(j.tareas)){D=j;ready=true}offline=r.status===503}catch(e){if(!ready)offline=true}
+ const c=CH;try{const{r,j}=await api('/api/tareas?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.tareas)){D=j;ready=true}offline=r.status===503}catch(e){if(!ready)offline=true}
  const st=$('status');if(st&&ready){st.textContent='';st.className='status'}
  const id=current();if(id==='tareas'){const y=scrollY;render();scrollTo(0,y)}else if(id==='inicio'||whoNeeded(id))render()}
 function whoNeeded(id){return['cuentas','grabar','clip','video','junta'].includes(id)}
-async function loadHist(){try{const{j}=await api('/api/tareas?historial=1');if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist()}
+async function loadHist(){const c=CH;try{const{j}=await api('/api/tareas?historial=1&canal='+c);if(c!==CH)return;if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist();renderReg()}
 const MSG={ptomar:'Listo. Cada día te llegan las tareas de este papel.',psoltar:'Soltaste el papel. Tus tareas abiertas siguen contigo.',tomar:'Listo, la tarea es tuya.',soltar:'La soltaste. Queda en "Por tomar".',
  terminada:'Terminada. Pasó al historial.',en_proceso:'Marcada en proceso.',pendiente:'Regresó a pendiente.',no_aplica:'Marcada como "no aplica". Queda en el historial.'};
 async function act(accion,id,valor){if(!me){flash('Primero toca tu nombre en "Tareas".');return}
  busy.add(id);renderBoard();renderHist();
- try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor})});
-  if(j&&Array.isArray(j.tareas))D=j;
+ try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor,canal:CH})});
+  if(j&&Array.isArray(j.tareas)&&j.canal===CH)D=j;
   if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash('No se guardó. Inténtalo otra vez.');
   else flash(MSG[accion==='estado'?valor:accion]||'Listo.');
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
  finally{busy.delete(id);if(current()==='historial')await loadHist();renderBoard();renderHist()}}
 
 document.addEventListener('click',e=>{
+ const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  const hb=e.target.closest('[data-hist]');if(hb){histWho=hb.dataset.hist;renderHist();return}
- const p=e.target.closest('.pick[data-name]');if(p){me=p.dataset.name;store.set('gta6-quien',me);renderBoard();return}
- const m=e.target.closest('[data-more]');if(m){more[m.dataset.more]=!more[m.dataset.more];renderBoard();renderHist();return}
+ const p=e.target.closest('.pick[data-name]');if(p){me=p.dataset.name;store.set('gta6-quien',me);for(const x of document.querySelectorAll('.pick[data-name]'))x.setAttribute('aria-pressed',String(x.dataset.name===me));renderBoard();return}
+ const m=e.target.closest('[data-more]');if(m){more[m.dataset.more]=!more[m.dataset.more];renderBoard();renderHist();renderReg();return}
  const b=e.target.closest('[data-act]');if(b&&!b.disabled){
   if(b.dataset.regresar&&!confirm('¿Regresar esta tarea a pendiente? Vuelve a la lista de quien la tiene.'))return;
   if(b.dataset.val==='no_aplica'&&!confirm('¿Marcar como "no aplica"? Sale de la lista y queda en el historial.'))return;
   act(b.dataset.act,b.dataset.id,b.dataset.val)}});
-document.addEventListener('change',e=>{const c=e.target.closest('[data-done]');if(!c)return;
+document.addEventListener('submit',async e=>{const f=e.target.closest('#regform');if(!f)return;e.preventDefault();
+ if(!me){flash('Primero toca tu nombre arriba.');return}if(regBusy)return;
+ const d=Object.fromEntries(new FormData(f));if(!d.texto.trim()&&d.cantidad===''){flash('Escribe qué pasó o una cantidad.');return}
+ regBusy=true;$('regbtn').disabled=true;const c=CH;
+ try{const{r,j}=await api('/api/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,quien:me,canal:c})});
+  if(r.ok&&j&&Array.isArray(j.entradas)){if(c===CH)REG=j.entradas;f.texto.value='';f.cantidad.value='';flash('Anotado en el registro.')}else flash(r.status===503?'Falta conectar el almacén en Vercel.':'No se guardó. Inténtalo otra vez.')}
+ catch(err){flash('No se guardó. Revisa tu conexión.')}
+ finally{regBusy=false;const b=$('regbtn');if(b)b.disabled=false;renderReg()}});
+document.addEventListener('change',e=>{const ts=e.target.closest('#regform select[name=tipo]');if(ts){$('rhint').textContent=RHINT[ts.value]||'';return}const c=e.target.closest('[data-done]');if(!c)return;
  done[c.dataset.done]=c.checked;if(!c.checked)delete done[c.dataset.done];store.set('gta6-hecho-'+PLAN.semana,JSON.stringify(done));c.closest('.step').classList.toggle('done',c.checked)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>30000)load()});
 setInterval(()=>{if(document.visibilityState==='visible'&&current()==='tareas'&&!busy.size)load()},60000);
-$('wk').textContent=PLAN.semana;$('dates').textContent=PLAN.fechas;
-render();load();
+if(!SECTIONS.some(s=>s.id===location.hash.slice(1))&&location.hash&&location.hash!=='#fernando')history.replaceState(null,'','#inicio');
+chans();render();load();
 }
 </script>
 </body>

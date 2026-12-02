@@ -1,5 +1,6 @@
-// Tablero del equipo. El plan de tareas está en _plan.js y la lógica en _motor.js.
+// Tablero del equipo. Los planes están en _plan.js (GTA 6), _plan-ia.js y _plan-finanzas.js y la lógica en _motor.js.
 //
+// Todas las rutas aceptan ?canal=gta6|ia|finanzas (o "canal" en el cuerpo). Sin canal se usa gta6.
 // GET  /api/tareas              → papeles, tareas abiertas y resumen del historial
 // GET  /api/tareas?historial=1  → todas las tareas terminadas o marcadas "no aplica"
 // POST /api/tareas  { accion, id, quien, valor }
@@ -7,7 +8,8 @@
 //   valor (solo con "estado"): pendiente | en_proceso | terminada | no_aplica
 
 import { sesionValida } from './_auth.js';
-import { leerRegistros, escribirRegistro, calcular, ESTADOS, NOMBRES, PAPELES } from './_motor.js';
+import { leerRegistros, escribirRegistro, calcular, ESTADOS, NOMBRES } from './_motor.js';
+import { canal, CANALES } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
 const campos = (t) => ({
@@ -36,16 +38,20 @@ export default async function handler(req, res) {
   if (!sesionValida(req)) return res.status(401).json({ error: 'sin_sesion' });
   if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({ error: 'sin_almacen' });
   try {
+    const q = new URL(req.url, 'http://x').searchParams;
     if (req.method === 'GET') {
-      const historial = String(req.query?.historial || new URL(req.url, 'http://x').searchParams.get('historial') || '') === '1';
-      return res.status(200).json(respuesta(calcular(await leerRegistros()), historial));
+      const c = canal(String(req.query?.canal || q.get('canal') || ''));
+      const historial = String(req.query?.historial || q.get('historial') || '') === '1';
+      return res.status(200).json({ canal: c.id, canales: Object.values(CANALES).map((x) => ({ id: x.id, nombre: x.nombre })), ...respuesta(calcular(c, await leerRegistros(c)), historial) });
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'metodo' }); }
 
-    const { accion, id, quien, valor } = cuerpo(req);
+    const b = cuerpo(req);
+    const { accion, id, quien, valor } = b;
+    const k = canal(String(b.canal || q.get('canal') || ''));
     if (!NOMBRES.includes(quien)) return res.status(400).json({ error: 'datos' });
-    const registros = await leerRegistros();
-    const c = calcular(registros);
+    const registros = await leerRegistros(k);
+    const c = calcular(k, registros);
 
     if (accion === 'ptomar' || accion === 'psoltar') {
       const p = c.papeles.find((x) => x.id === id);
@@ -53,27 +59,27 @@ export default async function handler(req, res) {
       if (accion === 'ptomar') {
         if (!p.duenos.includes(quien)) {
           if (p.duenos.length >= p.lugares) return res.status(409).json({ error: 'lleno', ...respuesta(c) });
-          await escribirRegistro('ptomar', id, quien);
+          await escribirRegistro(k, 'ptomar', id, quien);
         }
       } else if (p.duenos.includes(quien)) {
-        await escribirRegistro('psoltar', id, quien);
+        await escribirRegistro(k, 'psoltar', id, quien);
       }
     } else if (accion === 'tomar' || accion === 'soltar' || accion === 'estado') {
       const t = c.tareas.find((x) => x.id === id);
       if (!t) return res.status(400).json({ error: 'datos' });
       if (accion === 'tomar') {
         if (t.dueno && t.dueno !== quien) return res.status(409).json({ error: 'ocupada', ...respuesta(c) });
-        if (t.dueno !== quien) await escribirRegistro('tomar', id, quien);
+        if (t.dueno !== quien) await escribirRegistro(k, 'tomar', id, quien);
       } else if (accion === 'soltar') {
-        if (t.dueno === quien) await escribirRegistro('soltar', id, quien);
+        if (t.dueno === quien) await escribirRegistro(k, 'soltar', id, quien);
       } else {
         if (!ESTADOS.includes(valor)) return res.status(400).json({ error: 'datos' });
-        if (t.estado !== valor) await escribirRegistro('estado', id, quien, valor);
+        if (t.estado !== valor) await escribirRegistro(k, 'estado', id, quien, valor);
       }
     } else {
       return res.status(400).json({ error: 'datos' });
     }
-    return res.status(200).json(respuesta(calcular(await leerRegistros())));
+    return res.status(200).json({ canal: k.id, ...respuesta(calcular(k, await leerRegistros(k))) });
   } catch (e) {
     console.error(e);
     return res.status(500).json({ error: 'servidor' });
