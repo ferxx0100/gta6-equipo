@@ -61,7 +61,7 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 
 ## Cómo funciona esta página
 
-- Es la página de **Hex Entertainment**, con tres canales en el mismo sitio: GTA 6, Noticias de IA y Finanzas personales. Arriba se escoge el canal.
+- Es la página de **Hex Records**, con tres canales en el mismo sitio: GTA 6, Noticias de IA y Finanzas personales. Arriba se escoge el canal.
 - `index.html`: toda la página. El bloque `CONTENIDO DE LA SEMANA` (objetos `PLAN` y `STEPS`) es solo de GTA 6. Lo de los otros canales (meta y reglas) está en `CHS`.
 - `api/_canales.js`: la lista de canales y dónde guarda cada uno. Los planes de tareas: `api/_plan.js` (GTA 6), `api/_plan-ia.js` y `api/_plan-finanzas.js`.
 - `api/_motor.js` y `api/tareas.js`: el tablero acumulativo (papeles, tareas, historial). Igual para los tres canales.
@@ -104,6 +104,10 @@ Fernando quiere sumar dos canales más, separados de GTA 6 y automatizados con l
 Decisión de Fernando (2 de diciembre): los tres canales van en este mismo repo y sitio, como Hex Entertainment, con el mismo formato. Cada canal tiene su plan, su tablero, su historial y su Registro por separado. Por ahora trabajan los mismos tres (Emiliano, Fernando y Hugo); falta que Fernando confirme si cambia.
 
 Sobre los clips de entrevistas: no hace falta capturadora (sirve para consolas o cámaras por HDMI). No se deben bajar ni volver a subir entrevistas ajenas completas: Content ID las reclama y YouTube no monetiza contenido reutilizado. El formato seguro es comentario: fragmentos cortos con la voz del canal, contexto y traducción al español, citando la fuente. En Shorts, la función "Remix" de YouTube permite usar hasta 5 segundos de un video que lo tenga habilitado.
+
+## Diseño Hex Records (2 de diciembre de 2026)
+
+Fernando pidió que se entienda mejor: que se pueda escribir, que el color diga si algo ya está resuelto y que los botones no se vean revueltos. Se tomó como modelo el panel de HEX (repo `Max-SGR/hex-panel`) en color aqua para Hex Records, que agrupa todo lo de entretenimiento. Fondo oscuro, una lista a la vez, pestañas abajo, un botón principal por tarjeta y "Nueva tarea" para escribir tareas propias.
 
 ## Herramientas de los canales nuevos y lo que se va a producir (2 de diciembre de 2026)
 

@@ -12,7 +12,7 @@ import { NOMBRES, canal as elegir } from './_canales.js';
 const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
 const ZONA = 'America/Mexico_City';
 export const ESTADOS = ['pendiente', 'en_proceso', 'terminada', 'no_aplica'];
-const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado'];
+const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear'];
 const DIA_MS = 86400000;
 
 export function fechaMX(ms) {
@@ -78,6 +78,15 @@ function generar(c, registros, ahora) {
   const tareas = [];
   for (const u of UNICAS) {
     if (u.fecha <= hoy) tareas.push({ id: u.id, titulo: u.titulo, desc: u.desc, tipo: u.tipo, seccion: u.seccion, fecha: u.fecha, hora: u.hora, orden: u.orden, papel: '', dueno: null });
+  }
+  // Tareas que escribió alguien del equipo ("Nueva tarea"). valor = M|L + '.' + título en base64url.
+  for (const r of registros) {
+    if (r.tipo !== 'crear') continue;
+    const [modo, b64] = String(r.valor).split('.');
+    let titulo = '';
+    try { titulo = Buffer.from(b64 || '', 'base64url').toString('utf8'); } catch { titulo = ''; }
+    if (!titulo) continue;
+    tareas.push({ id: r.obj, titulo, desc: '', tipo: 'nota', seccion: '', fecha: fechaMX(r.ts), hora: 'Agregada por ' + r.quien, orden: 5, papel: '', dueno: modo === 'M' ? r.quien : null });
   }
   for (let f = INICIO; f <= hoy; f = sumaDia(f)) {
     const corte = f === hoy ? ahora : finDelDia(f);

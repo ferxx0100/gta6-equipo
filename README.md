@@ -1,6 +1,6 @@
-# gta6-equipo · Hex Entertainment
+# gta6-equipo · Hex Records
 
-Página del equipo de Hex Entertainment, con tres canales: GTA 6, Noticias de IA y Finanzas personales. Cada canal tiene su tablero acumulativo de tareas, su historial y su Registro.
+Página del equipo de Hex Records, con tres canales: GTA 6, Noticias de IA y Finanzas personales. Cada canal tiene su tablero acumulativo de tareas, su historial y su Registro.
 
 - Sitio: https://gta6-equipo-blue.vercel.app
 - Contexto completo del proyecto: [CONTEXTO.md](CONTEXTO.md)

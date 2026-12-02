@@ -2,11 +2,13 @@
 
 - Antes de cambiar algo, lee `CONTEXTO.md`: ahí están el equipo, los papeles, las horas, las reglas, las decisiones y lo pendiente.
 - Escribe en español de México, con frases cortas y bien puntuadas.
-- Diseño aprobado por Fernando: fondo blanco, fuente Inter, títulos y etiquetas en mayúsculas con letras espaciadas, acento azul `#257de0`, rojo `#c8382c` solo en reglas. Nunca serif ni cursiva, ni números decorativos grandes.
-- Color (pedido de Fernando, 2 de diciembre de 2026): cada persona y cada tipo de tarea tiene su color, en recuadros con fondo claro del mismo tono. Personas: Emiliano verde azulado, Fernando azul, Hugo naranja, Claude gris. Tareas: Fuentes azul cielo, Cuentas y voz índigo, Grabar rosa, Clip morado, Video largo verde, Junta ámbar. Los colores están en las clases `.k-*` y `.p-*` de `index.html`.
+- Diseño (pedido de Fernando, 2 de diciembre de 2026): **Hex Records**, parecido al panel de HEX (`Max-SGR/hex-panel`) pero con acento aqua `#7ee8df`. Fondo oscuro `#0c1011`, Chakra Petch para leer y Orbitron solo en la marca. Etiquetas en mayúsculas con letras espaciadas. Nunca serif ni cursiva, ni números decorativos.
+- El color dice el estado, no adorna: gris pendiente, ámbar en proceso, aqua terminada, rojo atrasada (clases `.s-*`). Los tipos de tarea solo llevan un punto de color (`.k-*`) y las personas su color en el nombre (`.p-*`). Un botón principal claro por tarjeta; lo demás va como enlace.
+- Navegación: barra de pestañas abajo (Inicio, Tareas, Historial, Registro, Guía). En Tareas se ve una lista a la vez: Mías, Por tomar, Papeles, Equipo.
 - El sitio está protegido con la clave del equipo (variable `EQUIPO_CLAVE` en Vercel; `middleware.js` la pide). Aun así, nunca pongas contraseñas, tokens, teléfonos ni correos en el código. `CONTEXTO.md`, `CLAUDE.md` y `docs/` no se publican (están en `.vercelignore`).
 - Los únicos nombres del tablero son Emiliano, Fernando y Hugo. Todas las tareas de personas se escogen; solo las de Claude son fijas.
-- Hay tres canales en el mismo sitio (Hex Entertainment): GTA 6, Noticias de IA y Finanzas personales. Están en `api/_canales.js`; cada uno tiene su plan (`api/_plan.js`, `api/_plan-ia.js`, `api/_plan-finanzas.js`) y guarda por separado. Nunca cambies el `prefijo` ni la `bitacora` de un canal que ya tiene datos.
+- Hay tres canales en el mismo sitio (Hex Records): GTA 6, Noticias de IA y Finanzas personales. Están en `api/_canales.js`; cada uno tiene su plan (`api/_plan.js`, `api/_plan-ia.js`, `api/_plan-finanzas.js`) y guarda por separado. Nunca cambies el `prefijo` ni la `bitacora` de un canal que ya tiene datos.
+- Cualquiera puede escribir una tarea con "Nueva tarea" (acción `crear`; el título va en el registro, en base64url).
 - El Registro (`api/registro.js`) es igual de solo-agregar: nunca borres archivos de `*/bitacora/`.
 - El tablero es acumulativo (decisión del 2 de diciembre de 2026):
   - Las tareas que se repiten salen de los "papeles" de `api/_plan.js`. Cada día el papel genera sus tareas y se las asigna a quien lo tiene; si nadie lo tiene, quedan "Por tomar".

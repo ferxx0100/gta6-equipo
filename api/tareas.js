@@ -4,7 +4,7 @@
 // GET  /api/tareas              → papeles, tareas abiertas y resumen del historial
 // GET  /api/tareas?historial=1  → todas las tareas terminadas o marcadas "no aplica"
 // POST /api/tareas  { accion, id, quien, valor }
-//   accion: ptomar | psoltar (papeles), tomar | soltar | estado (tareas)
+//   accion: ptomar | psoltar (papeles), tomar | soltar | estado (tareas), crear { titulo, libre }
 //   valor (solo con "estado"): pendiente | en_proceso | terminada | no_aplica
 
 import { sesionValida } from './_auth.js';
@@ -53,7 +53,12 @@ export default async function handler(req, res) {
     const registros = await leerRegistros(k);
     const c = calcular(k, registros);
 
-    if (accion === 'ptomar' || accion === 'psoltar') {
+    if (accion === 'crear') {
+      const titulo = String(b.titulo || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+      if (titulo.length < 3) return res.status(400).json({ error: 'datos' });
+      const nuevo = 'n-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      await escribirRegistro(k, 'crear', nuevo, quien, (b.libre ? 'L' : 'M') + '.' + Buffer.from(titulo, 'utf8').toString('base64url'));
+    } else if (accion === 'ptomar' || accion === 'psoltar') {
       const p = c.papeles.find((x) => x.id === id);
       if (!p) return res.status(400).json({ error: 'datos' });
       if (accion === 'ptomar') {
