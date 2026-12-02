@@ -140,6 +140,54 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,520px);background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;box-shadow:0 8px 28px rgba(0,0,0,.12)}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast,.meter i,.task,.box{transition:none}}
+
+/* color: cada tipo de tarea y cada persona tiene su color */
+:root{--on:light-dark(#fff,#0f1115)}
+.k-cuentas{--c:light-dark(#4f46e5,#a5a1ff)}
+.k-grabar{--c:light-dark(#db2777,#f472b6)}
+.k-clip{--c:light-dark(#7c3aed,#c4b5fd)}
+.k-video{--c:light-dark(#047857,#34d399)}
+.k-junta{--c:light-dark(#b45309,#fbbf24)}
+.k-claude{--c:light-dark(#4b5563,#9ca3af)}
+.p-Emiliano{--pc:light-dark(#0f766e,#2dd4bf)}
+.p-Fernando{--pc:light-dark(#1d6fd1,#5aa2f0)}
+.p-Hugo{--pc:light-dark(#c2410c,#fb923c)}
+.p-Claude{--pc:light-dark(#4b5563,#9ca3af)}
+.lbl{color:var(--c,var(--blue))}
+.tag{border-color:var(--c,var(--blue));color:var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 9%,var(--bg))}
+.box:checked{border-color:var(--c,var(--blue))}
+.box:checked::after{border-color:var(--c,var(--blue))}
+.tint{background:color-mix(in srgb,var(--c) 8%,var(--bg));border-color:color-mix(in srgb,var(--c) 38%,var(--bg))}
+.goal{background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+.sum{background:color-mix(in srgb,var(--blue) 9%,var(--bg))}
+.cta{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+nav a .dot{margin-right:8px}
+.kind{display:inline-block;background:var(--c);color:var(--on);border-radius:6px;padding:3px 8px;font:800 10px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+.task[class*=k-]{background:color-mix(in srgb,var(--c) 7%,var(--bg));border-color:color-mix(in srgb,var(--c) 32%,var(--bg));border-left:6px solid var(--c)}
+.task.mine{box-shadow:0 0 0 2px var(--c)}
+.btn{background:var(--c,var(--blue));border-color:var(--c,var(--blue));color:var(--on)}
+.btn:hover{filter:brightness(.92);border-color:var(--c,var(--blue));color:var(--on)}
+.btn.out{background:var(--bg);border:1.5px solid var(--line2);color:var(--mut)}
+.btn.out:hover{color:var(--ink);filter:none}
+.who{background:color-mix(in srgb,var(--ink) 3%,var(--bg))}
+.who .row{border:0;padding:0;gap:8px}
+.pick[class*=p-]{color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,var(--bg));border:2px solid color-mix(in srgb,var(--pc) 35%,var(--bg))}
+.pick[class*=p-]:hover{border-color:var(--pc)}
+.pick[class*=p-][aria-pressed=true]{background:var(--pc);color:var(--on);border-color:var(--pc)}
+.slot[class*=p-]{background:var(--pc);border-color:var(--pc);color:var(--on)}
+.slot.me{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--pc)}
+.person[class*=p-]{border:1.5px solid color-mix(in srgb,var(--pc) 35%,var(--bg));border-top:6px solid var(--pc);background:color-mix(in srgb,var(--pc) 5%,var(--bg))}
+.person.mine{box-shadow:0 0 0 2px var(--pc)}
+.person .ph b{color:var(--pc)}
+.person li>div{display:flex;gap:10px;align-items:baseline}
+.person li .dot{transform:translateY(-1px)}
+.person li{border-top-color:color-mix(in srgb,var(--pc) 22%,var(--bg))}
+.progress .meter i,.sum .meter i{background:var(--blue)}
+.flow div[class*=k-],.cards .card[class*=k-]{background:color-mix(in srgb,var(--c) 8%,var(--bg));border-color:color-mix(in srgb,var(--c) 38%,var(--bg))}
+.flow div[class*=k-] b{color:var(--c)}
+.cards .card[class*=p-]{background:color-mix(in srgb,var(--pc) 7%,var(--bg));border-color:color-mix(in srgb,var(--pc) 35%,var(--bg))}
+.names{display:inline-flex;gap:6px;flex-wrap:wrap}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -225,6 +273,9 @@ const STEPS={
 
 const NAMES=['Emiliano','Fernando','Hugo'],ORDER=['Emiliano','Fernando','Hugo','Claude'];
 const HOWTO={cuentas:'cuentas',grabar:'grabar',clip:'clip',video:'video'};
+const KIND={cuentas:'cuentas',grabar:'grabar',clip:'clip',video:'video',junta:'junta',equipo:'claude'};
+const KNAME={cuentas:'Cuentas y voz',grabar:'Grabar',clip:'Clip',video:'Video largo',junta:'Junta',claude:'Claude'};
+const kc=page=>KIND[page]||'claude';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -247,28 +298,28 @@ function summary(){if(!ready)return'';const c=counts();const mine=me?tasks.filte
  return`<div class="sum"><div style="flex:1 1 260px"><div class="lbl">Reparto de la semana</div><p class="t">${c.full} de ${c.n} tareas ya tienen nombre${me?` · tú llevas ${mine}`:''}</p><div class="meter" aria-hidden="true"><i style="width:${c.pct}%"></i></div></div><a class="cta" href="#tareas">Escoger mis tareas</a></div>`}
 
 const VIEWS={
- inicio:()=>`${head('Plan del equipo',PLAN.semana,'Emiliano · Fernando · Hugo')}
+ inicio:()=>`${head('Plan del equipo',PLAN.semana,'')}<div class="names">${NAMES.map(n=>`<span class="slot p-${n}">${n}</span>`).join('')}</div><div style="height:18px"></div>
   <div class="goal"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p><p>Esta página reemplaza a los planes anteriores.</p></div>
   ${summary()}
   <h2>Cómo funciona</h2>
   <div class="cards">
-   <div class="card"><div class="lbl">Primero</div><p class="t">Escoge tus tareas</p><p>En "Tareas" toca tu nombre y luego "La tomo". Todas se escogen; nadie tiene tareas fijas.</p></div>
-   <div class="card"><div class="lbl">Luego</div><p class="t">Lee solo lo que tomaste</p><p>Cuentas y voz, Grabar, Clip vertical o Video largo. Cada sección dice qué hacer y a qué hora.</p></div>
-   <div class="card"><div class="lbl">Jueves</div><p class="t">Junta corta</p><p>Una a la semana. Todo lo demás, por el grupo de WhatsApp.</p></div>
+   <div class="card k-cuentas"><div class="lbl">Primero</div><p class="t">Escoge tus tareas</p><p>En "Tareas" toca tu nombre y luego "La tomo". Todas se escogen; nadie tiene tareas fijas.</p></div>
+   <div class="card k-video"><div class="lbl">Luego</div><p class="t">Lee solo lo que tomaste</p><p>Cuentas y voz, Grabar, Clip vertical o Video largo. Cada sección dice qué hacer y a qué hora.</p></div>
+   <div class="card k-junta"><div class="lbl">Jueves</div><p class="t">Junta corta</p><p>Una a la semana. Todo lo demás, por el grupo de WhatsApp.</p></div>
   </div>
   ${!ready?'<a class="next" href="#tareas">Escoger mis tareas</a>':''}`,
  equipo:()=>`${head('El equipo','Quién hace qué','Los archivos van a Drive, a la carpeta "Canal GTA 6". Los avisos van al grupo de WhatsApp "Canal GTA 6". Nada más.')}
   <div class="cards">
-   <div class="card"><div class="lbl">Emiliano, Fernando y Hugo</div><p class="t">Todo se escoge</p><p>Las cuentas, la voz, grabar, el clip vertical, el video largo y publicar. Cada quien toma lo suyo en "Tareas".</p></div>
-   <div class="card"><div class="lbl">Claude</div><p class="t">Lo de siempre</p><p>La lista y la hoja del día, el guion del video largo y el plan de cada martes.</p></div>
+   <div class="card p-Fernando"><div class="lbl">Emiliano, Fernando y Hugo</div><p class="t">Todo se escoge</p><p>Las cuentas, la voz, grabar, el clip vertical, el video largo y publicar. Cada quien toma lo suyo en "Tareas".</p></div>
+   <div class="card k-claude"><div class="lbl">Claude</div><p class="t">Lo de siempre</p><p>La lista y la hoja del día, el guion del video largo y el plan de cada martes.</p></div>
   </div>
   <h2>Un día con clip, de miércoles a sábado</h2>
   <div class="flow">
-   <div><em>7 a.m.</em><b>Claude</b><span>Lista y hoja del día</span></div>
-   <div><em>10 a.m.</em><b>Quien reparte</b><span>Reparte las tomas; se sube la voz</span></div>
-   <div><em>4 p.m.</em><b>Quienes graban</b><span>Suben la toma a Drive</span></div>
-   <div><em>7 p.m.</em><b>Quien edita</b><span>Deja el clip vertical</span></div>
-   <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube a las cuatro redes</span></div>
+   <div class="k-claude"><em>7 a.m.</em><b>Claude</b><span>Lista y hoja del día</span></div>
+   <div class="k-cuentas"><em>10 a.m.</em><b>Quien reparte</b><span>Reparte las tomas; se sube la voz</span></div>
+   <div class="k-grabar"><em>4 p.m.</em><b>Quienes graban</b><span>Suben la toma a Drive</span></div>
+   <div class="k-clip"><em>7 p.m.</em><b>Quien edita</b><span>Deja el clip vertical</span></div>
+   <div class="k-cuentas"><em>8 p.m.</em><b>Quien publica</b><span>Lo sube a las cuatro redes</span></div>
   </div>
   <p class="note">Cada hora es el límite: antes está bien. Si una no le acomoda a alguien, se cambia en la junta.</p>
   <h2>La semana</h2>
@@ -301,7 +352,7 @@ const VIEWS={
   <div class="goal" style="border-color:var(--blue);margin-top:28px"><div class="lbl">Lo que sigue</div><p>El plan de la semana 2 llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>
   ${nextLink('reglas')}`,
  tareas:()=>`${head('Los tres','Escoge tus tareas','Toca tu nombre y luego "La tomo" en lo que mejor te sale o más te gusta. Todos ven el reparto al momento.')}
-  <div class="who"><div class="lbl">¿Quién eres?</div><div class="row">${NAMES.map(n=>`<button class="pick" type="button" data-name="${n}" aria-pressed="${n===me}">${n}</button>`).join('')}</div></div>
+  <div class="who"><div class="lbl">¿Quién eres?</div><div class="row">${NAMES.map(n=>`<button class="pick p-${n}" type="button" data-name="${n}" aria-pressed="${n===me}">${n}</button>`).join('')}</div></div>
   <div class="progress" id="progress"></div>
   <p class="status${offline?' warn':''}" id="status" role="status">${!ready?'Cargando las tareas…':offline?'Las tareas todavía no se pueden guardar: falta conectar el almacén en Vercel.':''}</p>
   <div class="cols"><section><div class="head"><h3>Por tomar</h3><span id="openCount"></span></div><div class="list" id="open"></div></section>
@@ -309,15 +360,15 @@ const VIEWS={
   <p class="note" style="margin-top:24px">Todas las tareas se escogen. Las de Claude salen solas cada día. Si cambias de opinión, toca "Soltar".</p>`
 };
 
-function slots(t){const out=[];for(const n of t.takers)out.push(`<span class="slot${n===me?' me':''}">${esc(n)}</span>`);
+function slots(t){const out=[];for(const n of t.takers)out.push(`<span class="slot p-${esc(n)}${n===me?' me':''}">${esc(n)}</span>`);
  for(let i=t.takers.length;i<t.slots;i++)out.push('<span class="slot free">Libre</span>');return out.join('')}
 function actionBtn(t){if(t.fixed)return'';const dis=(offline||!ready||busy.has(t.id))?' disabled':'';
  if(me&&t.takers.includes(me))return`<button class="btn out" type="button" data-act="drop" data-id="${esc(t.id)}"${dis}>Soltar</button>`;
  if(t.takers.length>=t.slots)return'';return`<button class="btn" type="button" data-act="take" data-id="${esc(t.id)}"${dis}>La tomo</button>`}
 function taskHTML(t){const how=HOWTO[t.page]?` <a href="#${HOWTO[t.page]}">Cómo se hace</a>`:'';
- return`<div class="task${me&&t.takers.includes(me)?' mine':''}"><div><div class="lbl">${esc(t.when)}</div><p class="t">${esc(t.title)}</p>${t.desc||how?`<p class="d">${esc(t.desc)}${how}</p>`:''}</div>${actionBtn(t)}<div class="slots">${slots(t)}</div></div>`}
+ const k=kc(t.page);return`<div class="task k-${k}${me&&t.takers.includes(me)?' mine':''}"><div><div class="lbl"><span class="kind">${esc(KNAME[k])}</span>${esc(t.when)}</div><p class="t">${esc(t.title)}</p>${t.desc||how?`<p class="d">${esc(t.desc)}${how}</p>`:''}</div>${actionBtn(t)}<div class="slots">${slots(t)}</div></div>`}
 function personRow(t,n){const btn=(n===me&&!t.fixed)?actionBtn(t):'';const others=t.takers.filter(x=>x!==n);
- return`<li><div><p>${esc(t.title)}</p><small>${esc(t.when)}${others.length?' · con '+esc(others.join(' y ')):''}</small></div>${btn}</li>`}
+ return`<li class="k-${kc(t.page)}"><div><span class="dot" aria-hidden="true"></span><div><p>${esc(t.title)}</p><small>${esc(t.when)}${others.length?' · con '+esc(others.join(' y ')):''}</small></div></div>${btn}</li>`}
 function renderBoard(){if(!$('open'))return;
  for(const b of document.querySelectorAll('.pick'))b.setAttribute('aria-pressed',String(b.dataset.name===me));
  const open=tasks.filter(t=>!t.fixed&&t.takers.length<t.slots);
@@ -326,12 +377,12 @@ function renderBoard(){if(!$('open'))return;
  $('openCount').textContent=ready?(open.length===1?'1 tarea':open.length+' tareas'):'';
  $('open').innerHTML=!ready?'':open.length?open.map(taskHTML).join(''):'<p class="empty">Todas las tareas ya tienen nombre.</p>';
  $('people').innerHTML=!ready?'':ORDER.map(n=>{const mine=tasks.filter(t=>t.takers.includes(n));
-  return`<div class="person${n===me?' mine':''}"><div class="ph"><b>${esc(n)}${n===me?' · tú':''}</b><span>${mine.length===1?'1 tarea':mine.length+' tareas'}</span></div>${mine.length?`<ul>${mine.map(t=>personRow(t,n)).join('')}</ul>`:'<p class="empty">Todavía sin tareas.</p>'}</div>`}).join('')}
+  return`<div class="person p-${n}${n===me?' mine':''}"><div class="ph"><b>${esc(n)}${n===me?' · tú':''}</b><span>${mine.length===1?'1 tarea':mine.length+' tareas'}</span></div>${mine.length?`<ul>${mine.map(t=>personRow(t,n)).join('')}</ul>`:'<p class="empty">Todavía sin tareas.</p>'}</div>`}).join('')}
 
 function current(){const h=location.hash.slice(1);if(h==='fernando')return'cuentas';return SECTIONS.some(s=>s.id===h)?h:'inicio'}
 function render(){const id=current();
- $('nav').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}"${s.id===id?' aria-current="page"':''}${s.id==='tareas'?' class="go"':''}>${esc(s.nav)}</a>`).join('');
- $('main').innerHTML=VIEWS[id]();renderBoard();
+ $('nav').innerHTML=SECTIONS.map(s=>`<a href="#${s.id}"${s.id===id?' aria-current="page"':''}${s.id==='tareas'?' class="go"':''}>${KIND[s.id]&&s.id!=='equipo'?`<span class="dot k-${KIND[s.id]}" aria-hidden="true"></span>`:''}${esc(s.nav)}</a>`).join('');
+ $('main').className='wrap'+(KIND[id]&&id!=='equipo'?' k-'+KIND[id]:'');$('main').innerHTML=VIEWS[id]();renderBoard();
  const a=$('nav').querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 

@@ -85,3 +85,4 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - Todas las tareas de personas se escogen en el tablero; las de Fernando dejaron de ser fijas. Solo las de Claude siguen fijas.
 - La sección "Fernando" de la página pasó a llamarse "Cuentas y voz".
 - Nueva pasada de diseño: tablero con lugares libres punteados, barra de avance y resumen del reparto en Inicio. Mismo estilo aprobado (blanco, Inter, mayúsculas espaciadas, azul).
+- Fernando pidió más color: cada persona y cada tipo de tarea tiene su color en el tablero, los botones de nombre y las tarjetas.

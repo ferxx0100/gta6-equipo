@@ -2,7 +2,8 @@
 
 - Antes de cambiar algo, lee `CONTEXTO.md`: ahí están el equipo, los papeles, las horas, las reglas, las decisiones y lo pendiente.
 - Escribe en español de México, con frases cortas y bien puntuadas.
-- Diseño aprobado por Fernando: fondo blanco, fuente Inter, títulos y etiquetas en mayúsculas con letras espaciadas, acento azul `#257de0`, rojo `#c8382c` solo en reglas. Nunca serif ni cursiva, ni fondos de color, ni números decorativos grandes.
+- Diseño aprobado por Fernando: fondo blanco, fuente Inter, títulos y etiquetas en mayúsculas con letras espaciadas, acento azul `#257de0`, rojo `#c8382c` solo en reglas. Nunca serif ni cursiva, ni números decorativos grandes.
+- Color (pedido de Fernando, 2 de diciembre de 2026): cada persona y cada tipo de tarea tiene su color, en recuadros con fondo claro del mismo tono. Personas: Emiliano verde azulado, Fernando azul, Hugo naranja, Claude gris. Tareas: Cuentas y voz índigo, Grabar rosa, Clip morado, Video largo verde, Junta ámbar. Los colores están en las clases `.k-*` y `.p-*` de `index.html`.
 - El sitio es público. Nunca pongas contraseñas, tokens, teléfonos ni correos en `index.html` ni en `api/`. `CONTEXTO.md`, `CLAUDE.md` y `docs/` no se publican (están en `.vercelignore`).
 - Los únicos nombres del tablero son Emiliano, Fernando y Hugo. Todas las tareas de personas se escogen (decisión del 2 de diciembre de 2026); solo las de Claude son fijas.
 - Cada martes:
