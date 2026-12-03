@@ -4,7 +4,7 @@
 - Escribe en español de México, con frases cortas y bien puntuadas.
 - Diseño (pedido de Fernando, 2 de diciembre de 2026): **Hex Records**, parecido al panel de HEX (`Max-SGR/hex-panel`) pero con acento aqua `#7ee8df`. Fondo oscuro `#0c1011`, Chakra Petch para leer y Orbitron solo en la marca. Etiquetas en mayúsculas con letras espaciadas. Nunca serif ni cursiva, ni números decorativos.
 - El color dice el estado, no adorna: gris pendiente, ámbar en proceso, aqua terminada, rojo atrasada (clases `.s-*`). Los tipos de tarea solo llevan un punto de color (`.k-*`) y las personas su color en el nombre (`.p-*`). Un botón principal claro por tarjeta; lo demás va como enlace.
-- Navegación: barra de pestañas abajo (Inicio, Tareas, Historial, Registro, Guía). En Tareas se ve una lista a la vez: Mías, Por tomar, Papeles, Equipo.
+- Navegación (3 de diciembre de 2026): barra de pestañas abajo. GTA 6: Plan (la semana día por día, con el clip y el lugar), Clips (qué grabar, ubicaciones y voz), Tareas, Registro y Más (historial y guías). IA y Finanzas: Plan, Tareas, Registro y Más. En Tareas se ve una lista a la vez: Mías, Por tomar, Papeles, Equipo. La semana día por día sale de `SEMANA`.
 - El sitio está protegido con la clave del equipo (variable `EQUIPO_CLAVE` en Vercel; `middleware.js` la pide). Aun así, nunca pongas contraseñas, tokens, teléfonos ni correos en el código. `CONTEXTO.md`, `CLAUDE.md` y `docs/` no se publican (están en `.vercelignore`).
 - Los únicos nombres del tablero son Emiliano, Fernando y Hugo. Todas las tareas de personas se escogen; solo las de Claude son fijas.
 - Hay tres canales en el mismo sitio (Hex Records): GTA 6, Noticias de IA y Finanzas personales. Están en `api/_canales.js`; cada uno tiene su plan (`api/_plan.js`, `api/_plan-ia.js`, `api/_plan-finanzas.js`) y guarda por separado. Nunca cambies el `prefijo` ni la `bitacora` de un canal que ya tiene datos.
@@ -18,7 +18,7 @@
 - Cada martes:
   1. Actualiza `PLAN` y `STEPS` en `index.html` (bloque `CONTENIDO DE LA SEMANA`).
   2. Si cambian las tareas que se repiten, edita `api/_plan.js` con las reglas de arriba. Las tareas de una sola vez van en `UNICAS`.
-  3. Actualiza el plan de clips (`CLIPS`, `RESERVA` y `VIDEO_LARGO`, en el mismo bloque): sin spoilers de la historia, con lugar, hora del juego, requisito, toma 1, toma 2, qué no mostrar, guion de voz y qué comprobar. Solo secretos que aparezcan en guías publicadas; lo que no coincida entre guías va en "comprobar".
+  3. Actualiza el plan de clips (`SEMANA`, `CLIPS`, `RESERVA` y `VIDEO_LARGO`, en el mismo bloque): sin spoilers de la historia, con lugar, hora del juego, requisito, toma 1, toma 2, qué no mostrar, guion de voz y qué comprobar. Solo secretos que aparezcan en guías publicadas; lo que no coincida entre guías va en "comprobar".
   4. Guarda el PDF del plan en `docs/`.
   5. Agrega las decisiones nuevas al historial de `CONTEXTO.md`.
   6. Commit y push a `main`; Vercel publica solo.
