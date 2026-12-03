@@ -109,6 +109,10 @@ Sobre los clips de entrevistas: no hace falta capturadora (sirve para consolas o
 
 Fernando pidió que se entienda mejor: que se pueda escribir, que el color diga si algo ya está resuelto y que los botones no se vean revueltos. Se tomó como modelo el panel de HEX (repo `Max-SGR/hex-panel`) en color aqua para Hex Records, que agrupa todo lo de entretenimiento. Fondo oscuro, una lista a la vez, pestañas abajo, un botón principal por tarjeta y "Nueva tarea" para escribir tareas propias.
 
+## Eliminar en el Registro (3 de diciembre de 2026)
+
+Fernando pidió poder eliminar gastos. Cada entrada del Registro tiene "Eliminar": deja de contar en los totales y pasa a "Ver eliminadas", con quién la eliminó y cuándo. Se puede recuperar. El archivo nunca se borra del almacén.
+
 ## Herramientas de los canales nuevos y lo que se va a producir (2 de diciembre de 2026)
 
 Fernando dijo que lo principal es **Claude** y **ElevenLabs**. Para GTA 6 sigue la voz de Fernando (decisión del 1 de diciembre); ElevenLabs es para IA y Finanzas.

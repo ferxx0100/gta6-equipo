@@ -187,6 +187,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .hlist p{margin:4px 0 0;font-weight:600;font-size:15.5px}
 .hlist small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
 .hlist small b{color:var(--pc);font-weight:600}
+.hlist li.gone{opacity:.6}.hlist li.gone p{text-decoration:line-through}
 .hlist .btn{min-height:38px;padding:0 12px;font-size:11.5px}
 .more{width:100%;min-height:46px;border:1px dashed var(--line2);border-radius:var(--r);background:transparent;color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.12em;cursor:pointer;margin-top:4px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--soft));flex:none}
@@ -394,7 +395,7 @@ const VIEWS={
   <p class="status${offline?' warn':''}" id="status" role="status">${!ready?'Cargando las tareas…':offline?'Las tareas todavía no se pueden guardar: falta conectar el almacén en Vercel.':''}</p>
   <div id="board"></div>`,
  historial:()=>`${head(chInfo().n,'Historial','Cada tarea terminada queda aquí, con quién la marcó y cuándo. Si se marcó por error, se puede regresar.')}<div id="hist"><p class="status">Cargando el historial…</p></div>`,
- registro:()=>`${head(chInfo().n,'Registro','Publicaciones, números, uso de herramientas, gastos, ideas y decisiones. Nada se borra: para corregir algo, se anota otra entrada.')}
+ registro:()=>`${head(chInfo().n,'Registro','Publicaciones, números, uso de herramientas, gastos, ideas y decisiones. Si algo quedó mal, elimínalo: deja de contar en los totales y se puede recuperar.')}
   ${whoBox()}
   <form class="form" id="regform" autocomplete="off"><p class="ttl">Anotar algo</p>
    <label>Tipo<select name="tipo">${Object.entries(RTIPOS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
@@ -517,7 +518,7 @@ function renderHist(){const box=$('hist');if(!box)return;if(!hist){box.innerHTML
 function mesDe(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit'}).format(new Date(ms))}
 const num=v=>Number(v).toLocaleString('es-MX',{maximumFractionDigits:2});
 function renderReg(){const box=$('reg');if(!box)return;if(!REG){box.innerHTML='<p class="status">Cargando el registro…</p>';return}
- const mes=mesDe(Date.now());const deMes=REG.filter(e=>mesDe(e.ts)===mes);
+ const mes=mesDe(Date.now());const vivas=REG.filter(e=>!e.anulada),borradas=REG.filter(e=>e.anulada);const deMes=vivas.filter(e=>mesDe(e.ts)===mes);
  const prod={};for(const t of(hist||[]))if(t.estado==='terminada'&&t.cuando&&mesDe(t.cuando)===mes)prod[t.titulo]=(prod[t.titulo]||0)+1;
  const suma=(tipo)=>{const o={};for(const e of deMes)if(e.tipo===tipo&&e.cantidad!=null){const k=(e.donde||'Sin lugar')+(e.unidad?' · '+e.unidad:'');o[k]=(o[k]||0)+e.cantidad}return o};
  const lista=(o,vacio)=>{const k=Object.entries(o).sort((a,b)=>b[1]-a[1]);return k.length?`<ul>${k.map(([a,b])=>`<li><span>${esc(a)}</span><b>${num(b)}</b></li>`).join('')}</ul>`:`<p class="empty">${vacio}</p>`};
@@ -528,8 +529,9 @@ function renderReg(){const box=$('reg');if(!box)return;if(!REG){box.innerHTML='<
   <div class="box2"><div class="lbl">Publicaciones</div>${lista(pub,'Sin publicaciones anotadas.')}</div>
   <div class="box2"><div class="lbl">Gastos</div>${lista(suma('gasto'),'Sin gastos anotados.')}</div>
  </div><h2>Entradas</h2>`;
- if(!REG.length){box.innerHTML=h+'<p class="empty">Todavía no hay nada anotado en este canal.</p>';return}
- h+=`<ul class="hlist">${limited('reg',REG,15,e=>`<li><div><span class="kind"><i class="dot k-${RKIND[e.tipo]||'claude'}"></i>${esc(RTIPOS[e.tipo]||e.tipo)}</span><p>${esc(e.texto)}${e.cantidad!=null?`${e.texto?' · ':''}${esc(num(e.cantidad))}${e.unidad?' '+esc(e.unidad):''}`:''}</p><small>${e.donde?esc(e.donde)+' · ':''}<b class="p-${esc(e.quien)}">${esc(e.quien)}</b> · ${esc(cuando(e.ts))}</small></div></li>`)}</ul>`;
+ const item=(e,borrada)=>`<li${borrada?' class="gone"':''}><div><span class="kind"><i class="dot k-${RKIND[e.tipo]||'claude'}"></i>${esc(RTIPOS[e.tipo]||e.tipo)}</span><p>${esc(e.texto)}${e.cantidad!=null?`${e.texto?' · ':''}${esc(num(e.cantidad))}${e.unidad?' '+esc(e.unidad):''}`:''}</p><small>${e.donde?esc(e.donde)+' · ':''}<b class="p-${esc(e.quien)}">${esc(e.quien)}</b> · ${esc(cuando(e.ts))}${borrada?` · eliminó <b class="p-${esc(e.anulada.quien)}">${esc(e.anulada.quien)}</b> el ${esc(cuando(e.anulada.ts))}`:''}</small></div><div class="links"><button type="button" data-reg="${borrada?'restaurar':'anular'}" data-ref="${esc(e.id)}"${regBusy?' disabled':''}>${borrada?'Recuperar':'Eliminar'}</button></div></li>`;
+ h+=vivas.length?`<ul class="hlist">${limited('reg',vivas,15,e=>item(e,false))}</ul>`:'<p class="empty">Todavía no hay nada anotado en este canal.</p>';
+ if(borradas.length)h+=`<button class="more" type="button" data-more="regx">${more.regx?'Esconder eliminadas':'Ver eliminadas ('+borradas.length+')'}</button>${more.regx?`<p class="note">No cuentan en los totales. Se pueden recuperar.</p><ul class="hlist" style="margin-top:10px">${borradas.map(e=>item(e,true)).join('')}</ul>`:''}`;
  box.innerHTML=h}
 
 /* ---------- navegación ---------- */
@@ -576,11 +578,19 @@ document.addEventListener('click',e=>{
  const v=e.target.closest('[data-vista]');if(v){vista=v.dataset.vista;store.set('hex-vista',vista);renderBoard();return}
  const hb=e.target.closest('[data-hist]');if(hb){histWho=hb.dataset.hist;renderHist();return}
  const p=e.target.closest('.pick[data-name]');if(p){me=p.dataset.name;store.set('gta6-quien',me);picking=false;render();return}
+ const rg=e.target.closest('[data-reg]');if(rg&&!rg.disabled){regMarca(rg.dataset.reg,rg.dataset.ref);return}
  const m=e.target.closest('[data-more]');if(m){more[m.dataset.more]=!more[m.dataset.more];renderBoard();renderHist();renderReg();return}
  const b=e.target.closest('[data-act]');if(b&&!b.disabled){
   if(b.dataset.regresar&&!confirm('¿Regresar esta tarea a pendiente? Vuelve a la lista de quien la tiene.'))return;
   if(b.dataset.val==='no_aplica'&&!confirm('¿Marcar como "no aplica"? Sale de la lista y queda en el historial.'))return;
   act(b.dataset.act,b.dataset.id,b.dataset.val)}});
+async function regMarca(accion,ref){if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(regBusy)return;
+ if(accion==='anular'&&!confirm('¿Eliminar esta entrada? Deja de contar en los totales. Queda en "Ver eliminadas" por si hay que recuperarla.'))return;
+ regBusy=true;renderReg();const c=CH;
+ try{const{r,j}=await api('/api/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,ref,quien:me,canal:c})});
+  if(r.ok&&j&&Array.isArray(j.entradas)){if(c===CH)REG=j.entradas;flash(accion==='anular'?'Eliminada. Ya no cuenta en los totales.':'Recuperada.')}else flash('No se guardó. Inténtalo otra vez.')}
+ catch(err){flash('No se guardó. Revisa tu conexión.')}
+ finally{regBusy=false;renderReg()}}
 document.addEventListener('submit',async e=>{
  const nf=e.target.closest('#newform');
  if(nf){e.preventDefault();const titulo=nf.titulo.value.trim();if(titulo.length<3){flash('Escribe qué hay que hacer.');return}

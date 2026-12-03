@@ -9,7 +9,7 @@
 - Los únicos nombres del tablero son Emiliano, Fernando y Hugo. Todas las tareas de personas se escogen; solo las de Claude son fijas.
 - Hay tres canales en el mismo sitio (Hex Records): GTA 6, Noticias de IA y Finanzas personales. Están en `api/_canales.js`; cada uno tiene su plan (`api/_plan.js`, `api/_plan-ia.js`, `api/_plan-finanzas.js`) y guarda por separado. Nunca cambies el `prefijo` ni la `bitacora` de un canal que ya tiene datos.
 - Cualquiera puede escribir una tarea con "Nueva tarea" (acción `crear`; el título va en el registro, en base64url).
-- El Registro (`api/registro.js`) es igual de solo-agregar: nunca borres archivos de `*/bitacora/`.
+- El Registro (`api/registro.js`) es igual de solo-agregar: nunca borres archivos de `*/bitacora/`. "Eliminar" una entrada (por ejemplo un gasto) agrega una marca `anula`; "Recuperar" agrega `restaura`. Lo eliminado no cuenta en los totales y se ve en "Ver eliminadas".
 - El tablero es acumulativo (decisión del 2 de diciembre de 2026):
   - Las tareas que se repiten salen de los "papeles" de `api/_plan.js`. Cada día el papel genera sus tareas y se las asigna a quien lo tiene; si nadie lo tiene, quedan "Por tomar".
   - Nada se borra. Cada acción se guarda como un registro nuevo en Vercel Blob (`registro/`). Una tarea solo sale de la lista cuando la marcan terminada o "no aplica", y pasa al historial.

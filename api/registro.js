@@ -4,6 +4,7 @@
 //
 // GET  /api/registro?canal=ia            → entradas del canal, de la más nueva a la más vieja
 // POST /api/registro { canal, quien, tipo, texto, cantidad, unidad, donde }
+// POST /api/registro { canal, quien, accion: 'anular' | 'restaurar', ref }  (eliminar o recuperar una entrada)
 
 import { put, list } from '@vercel/blob';
 import { sesionValida } from './_auth.js';
@@ -34,7 +35,21 @@ async function leer(c) {
   const out = await Promise.all(blobs.slice(0, 600).map(async (b) => {
     try { const r = await fetch(b.url, { headers: auth }); return r.ok ? await r.json() : null; } catch { return null; }
   }));
-  return out.filter(Boolean);
+  return aplicarMarcas(out.filter(Boolean));
+}
+
+// "Eliminar" no borra nada: agrega una marca { tipo: 'anula', ref }. "Recuperar" agrega { tipo: 'restaura', ref }.
+// La entrada sigue guardada; la página la esconde y no la suma en los totales.
+function aplicarMarcas(todo) {
+  const marcas = todo.filter((e) => e.tipo === 'anula' || e.tipo === 'restaura').sort((a, b) => a.ts - b.ts);
+  const entradas = todo.filter((e) => TIPOS[e.tipo]);
+  const porId = new Map(entradas.map((e) => [e.id, e]));
+  for (const m of marcas) {
+    const e = porId.get(m.ref);
+    if (!e) continue;
+    e.anulada = m.tipo === 'anula' ? { quien: m.quien, ts: m.ts } : null;
+  }
+  return entradas;
 }
 
 function cuerpo(req) {
@@ -58,6 +73,22 @@ export default async function handler(req, res) {
     const c = canal(String(b.canal || q.get('canal') || ''));
     const quien = String(b.quien || '');
     const tipo = String(b.tipo || '');
+    if (b.accion === 'anular' || b.accion === 'restaurar') {
+      if (!NOMBRES.includes(quien)) return res.status(400).json({ error: 'datos' });
+      const ref = String(b.ref || '');
+      const actuales = await leer(c);
+      const e = actuales.find((x) => x.id === ref);
+      if (!e) return res.status(400).json({ error: 'datos' });
+      const quiere = b.accion === 'anular';
+      if (!!e.anulada !== quiere) {
+        const ts = Date.now();
+        const id = `${String(ts).padStart(13, '0')}-${Math.random().toString(36).slice(2, 8)}`;
+        await put(`${c.bitacora}${id}.json`, JSON.stringify({ id, ts, canal: c.id, quien, tipo: quiere ? 'anula' : 'restaura', ref }), {
+          access: ACCESO, addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json',
+        });
+      }
+      return res.status(200).json({ canal: c.id, tipos: TIPOS, entradas: await leer(c) });
+    }
     if (!NOMBRES.includes(quien) || !TIPOS[tipo]) return res.status(400).json({ error: 'datos' });
     const texto = corta(b.texto, 600);
     const num = b.cantidad === '' || b.cantidad == null ? null : Number(b.cantidad);
