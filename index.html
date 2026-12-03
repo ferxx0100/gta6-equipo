@@ -194,6 +194,19 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .k-cuentas{--c:#a5a1ff}.k-grabar{--c:#f48fc0}.k-clip{--c:#c4b5fd}.k-video{--c:#7fd8a6}.k-junta{--c:#f4c45c}.k-claude{--c:#a8b7b5}.k-fuentes{--c:#8ccfff}.k-nota{--c:#edf4f3}
 
 /* guía */
+.clip{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--aqua);border-radius:var(--r)}
+.clip summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:8px}
+.clip summary::-webkit-details-marker{display:none}
+.clip summary h3{margin:0;font:600 17.5px/1.3 var(--f)}
+.clip summary::after{content:"Ver qué grabar";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.clip[open] summary::after{content:"Cerrar"}
+.cb{padding:0 16px 16px;display:grid;gap:6px}
+.cb .lbl{margin-top:10px}.cb .lbl.red{color:var(--s-late)}
+.cb p{margin:0;font-size:15.5px}
+.cb .voz{background:var(--screen);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;line-height:1.6}
+.tl{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.today{display:grid;gap:4px;margin:0 0 16px;padding:16px;background:color-mix(in srgb,var(--aqua) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--aqua) 45%,transparent);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.today .lbl{color:var(--aqua)}.today b{font:600 19px/1.3 var(--f)}.today span{color:var(--muted);font-size:15px}
 .glist{display:grid;gap:8px}
 .glist a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink)}
 .glist a b{display:block;font-weight:600;font-size:16.5px}
@@ -305,10 +318,62 @@ const STEPS={
   ['Nadie comparte contraseñas','Solo las tiene quien maneja las cuentas; el trabajo se pasa por Drive.']
  ]
 };
+/* PLAN DE CLIPS DE LA SEMANA. Sin spoilers: nada de la historia, solo lugares, horas y cómo grabar.
+   Todo sale de guías publicadas después del lanzamiento; quien graba lo comprueba en el juego antes de publicar.
+   Cada clip: fecha (AAAA-MM-DD), gancho (texto de los primeros 2 segundos), dónde, cuándo en el juego,
+   requisito, toma1 (lo principal), toma2 (contexto), no mostrar, guion de voz (30 a 40 segundos) y qué comprobar. */
+const CLIPS=[
+ {fecha:'2026-12-03',titulo:'El perro que te rescata en el mar',gancho:'Este perro te rescata en GTA 6',
+  donde:'Mar abierto en Gambit Bay, al noroeste de Key Lento. Algunas guías dicen que también sale en Partridge Bay.',
+  cuando:'Cualquier hora. Puede tardar unos 5 minutos en aparecer; es al azar.',
+  requisito:'Ninguno. Solo necesitas un bote para llegar lejos de la costa.',
+  toma1:['Llega en bote lejos de la costa y de cualquier otro barco, y tírate al agua.','Nada alejándote y espera. Primero se oyen ladridos: empieza a grabar desde ahí.','Graba cuando llega el perro en su moto acuática y cuando te subes.','No te bajes: graba el viaje hasta la isla de los perros y cuando desentierra la cartera. Que se vea la cantidad de dinero en pantalla.'],
+  toma2:['Toma de contexto: el mar abierto sin nada alrededor, 10 segundos, con la cámara lenta y baja.','Una vista de la isla de los perros desde lejos, si se alcanza a ver.'],
+  nomostrar:'El mapa con misiones marcadas y cualquier escena de la historia.',
+  voz:'En GTA 6 hay un perro que te rescata en el mar. Y no, no es broma. Aléjate nadando de la costa, lejos de cualquier barco, y espera. Primero escuchas ladridos; luego llega él, en su propia moto acuática. Si te subes y no te bajas, te lleva a una isla llena de perros y ahí desentierra una cartera con dinero para ti. Sale al azar, así que ten paciencia. Guarda este video para cuando lo busques, y síguenos para más secretos de Leonida.',
+  comprobar:'La cantidad de dinero: unas guías dicen 1,200 y otras 1,218 dólares. En la voz se dice la que salga en la toma.'},
+ {fecha:'2026-12-04',titulo:'El huevo de pascua más literal de GTA 6',gancho:'Un huevo de pascua de verdad',
+  donde:'La torre de radio más alta, en el sur del condado de Vice-Dale, al norte de Hamlet. En pantalla debe decir "South Vice-Dale County".',
+  cuando:'De día, para que se vea la altura.',
+  requisito:'Ninguno.',
+  toma1:['Arriba de la torre: graba el nido con los huevos pintados, de cerca.','Toma un huevo, carga el lanzamiento al máximo y aviéntalo al vacío.','Graba completa la escena que sale después, sin cortar.'],
+  toma2:['La torre desde abajo, de cuerpo entero, 5 segundos.','La subida completa (tarda de 5 a 8 minutos). Se acelera en la edición. Ojo: la primera plataforma no es la de arriba; sigue subiendo.'],
+  nomostrar:'El mapa con misiones marcadas.',
+  voz:'El huevo de pascua más literal de GTA 6 está hasta arriba de una torre. Ve al sur del condado de Vice-Dale, al norte de Hamlet, y sube la torre de radio más alta. Son varios minutos, y no te confíes con la primera plataforma: todavía falta. Arriba hay un nido con huevos pintados. Toma uno, carga el lanzamiento al máximo y aviéntalo al vacío. Mira lo que pasa. Síguenos para más secretos de Leonida.',
+  comprobar:'Que sea la torre correcta: las guías no coinciden en cuál es. Si no hay nido arriba, avisa en el grupo y se graba el clip de reserva.'},
+ {fecha:'2026-12-05',titulo:'El Skunk Ape: el pie grande de Leonida',gancho:'Encontré al pie grande de GTA 6',
+  donde:'Los pantanos de Grassrivers, al sureste del lago Cottonmouth y al sur de Hamlet. Si no aparece, busca alrededor de Watson Bay.',
+  cuando:'Cualquier hora. Con la música del juego en cero se oyen mejor los gruñidos.',
+  requisito:'Un aerodeslizador: se consigue en las tiendas Airgator de Grassrivers.',
+  toma1:['Recorre el pantano despacio. Si oyes gruñidos, empieza a grabar y síguelos.','Graba cuando sale corriendo entre los árboles. No le dispares: se va de todas formas.'],
+  toma2:['El aerodeslizador cruzando el pantano, 10 segundos, desde atrás.','Uno de los volantes del Skunk Ape pegados en Key Lento o Hamlet, de cerca.'],
+  nomostrar:'El mapa con misiones marcadas. La misión de búsqueda se menciona, pero no se graba completa.',
+  voz:'En los pantanos de GTA 6 vive el Skunk Ape, el pie grande de Leonida. Ve a Grassrivers, al sur de Hamlet, cerca del lago Cottonmouth, y consigue un aerodeslizador, porque es puro pantano. Escucha bien: si oyes gruñidos, síguelos. Va a salir corriendo entre los árboles, así que no gastes balas. Y si quieres ir más lejos, busca sus volantes en Key Lento y Hamlet: hay toda una búsqueda para encontrarlo. Síguenos para más secretos de Leonida.',
+  comprobar:'El lugar exacto: las guías dan dos zonas. Anota en el grupo dónde salió para el video largo.'}
+];
+/* Clips de reserva: se graban si uno de la semana falla, o para la semana 2. */
+const RESERVA=[
+ {titulo:'Abducción OVNI',gancho:'Me abdujo un OVNI en GTA 6',
+  donde:'Caminos de tierra al noroeste del motel Starlet, en el condado de Kelly, al este de Port Gellhorn.',
+  cuando:'De noche, después de las 2 a.m. del juego. Ve solo.',
+  requisito:'Tener disponible el capítulo 2 en la lista de misiones. Solo lo graba quien ya llegó ahí; no se cuenta nada de la historia.',
+  toma1:['Busca un carro parado en la orilla con las luces prendidas y las puertas abiertas.','Detente cerca, prende la linterna y sigue la luz. Graba todo lo que pase.'],
+  toma2:['El camino de noche, vacío, 10 segundos.'],
+  nomostrar:'Cualquier cosa de la historia o del capítulo.',
+  comprobar:'Sale al azar. Si no aparece, vuelve a cargar una partida guardada antes de la hora y repite.'},
+ {titulo:'El departamento de Dexter',gancho:'El departamento de Dexter está en GTA 6',
+  donde:'Washington Island, en Vice City, cerca de la tienda Top Fun Drones de Vice Beach. Otra guía dice Bay Harbor.',
+  cuando:'De día.',requisito:'Ninguno.',
+  toma1:['La fachada del edificio y la entrada.'],toma2:['La calle y el letrero de la tienda de drones como referencia.'],
+  nomostrar:'El mapa con misiones marcadas.',
+  comprobar:'La ubicación: las guías no coinciden. Si no lo encuentras en 15 minutos, déjalo y avisa.'}
+];
+const VIDEO_LARGO={fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
+ plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. Claude manda el guion de la narración el viernes con lo que haya en Drive.'};
 /* ===== FIN DEL CONTENIDO ===== */
 
 const NAMES=['Emiliano','Fernando','Hugo'];
-const HOWTO={cuentas:'cuentas',grabar:'grabar',clip:'clip',video:'video'};
+const HOWTO={cuentas:'cuentas',grabar:'clips',clip:'clip',video:'video'};
 const KNAME={fuentes:'Fuentes',cuentas:'Cuentas y voz',grabar:'Grabar',clip:'Clip',video:'Video largo',junta:'Junta',claude:'Claude',nota:'Agregada'};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -324,6 +389,7 @@ const CHS=[
 ];
 CHS[0].corto='GTA 6';CHS[1].corto='IA';CHS[2].corto='Finanzas';
 const GUIA_GTA=[
+ {id:'clips',nav:'Plan de clips',d:'Qué clip sale cada día, dónde se graba y la voz. Sin spoilers.'},
  {id:'equipo',nav:'El equipo',d:'Quién hace qué, un día con clip y la semana.'},
  {id:'cuentas',nav:'Cuentas y voz',d:'Abrir las cuentas, la voz diaria y publicar.'},
  {id:'grabar',nav:'Cómo grabar',d:'La toma del día con la hoja sin spoilers.'},
@@ -380,10 +446,32 @@ const COMO=`<h2>Cómo funciona</h2><div class="steps3">
  <div><div><b>Escribe lo que falte</b><p>"Nueva tarea" para algo que no está en la lista, y "Registro" para publicaciones, números, uso de herramientas y gastos.</p></div></div></div>`;
 const LEYENDA=`<div class="legend" aria-label="Colores">${[['pendiente','Pendiente'],['en_proceso','En proceso'],['terminada','Terminada'],['late','Atrasada']].map(([k,v])=>`<span class="s-${k}"><i></i>${v}</span>`).join('')}</div>`;
 
+/* ---------- plan de clips ---------- */
+const hoyMX=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());
+function diaLargo(f){const d=new Date(f+'T12:00:00');return DIASL[d.getDay()]+' '+d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}
+function lista(l){return`<ul class="tl">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+function clipCard(c,abierto){const hoy=hoyMX();const tag=c.fecha?(c.fecha===hoy?pill('en_proceso','Hoy'):c.fecha<hoy?pill('pendiente','Ya pasó'):pill('libre',diaLargo(c.fecha))):pill('libre','Reserva');
+ return`<details class="clip"${abierto?' open':''}><summary><div class="meta">${tag}</div><h3>${esc(c.titulo)}</h3><p class="d">Gancho en pantalla: "${esc(c.gancho)}"</p></summary>
+ <div class="cb"><div class="lbl">Dónde</div><p>${esc(c.donde)}</p><div class="lbl">Cuándo en el juego</div><p>${esc(c.cuando)}</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
+ <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
+ <div class="lbl red">No mostrar</div><p>${esc(c.nomostrar)}</p>
+ ${c.voz?`<div class="lbl">Voz (30 a 40 segundos)</div><p class="voz">${esc(c.voz)}</p>`:''}
+ <div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details>`}
+function clipHoy(){const hoy=hoyMX();const c=CLIPS.find(x=>x.fecha===hoy)||CLIPS.find(x=>x.fecha>hoy);if(!c)return'';
+ return`<a class="today" href="#clips"><div class="lbl">${c.fecha===hoy?'Clip de hoy':'Próximo clip · '+esc(diaLargo(c.fecha))}</div><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}. Toca para ver qué grabar.</span></a>`}
+function vistaClips(){const hoy=hoyMX();
+ return`${head('GTA 6 · '+PLAN.semana,'Plan de clips','Qué clip sale cada día, dónde se graba y qué dice la voz. No hace falta jugar la historia: nada de esto la cuenta.')}
+ <div class="box2" style="margin-bottom:18px"><div class="lbl">Cómo se reparte</div><ul><li><span>Quien tiene la toma 1</span><span>Lo principal</span></li><li><span>Quien tiene la toma 2</span><span>El contexto</span></li><li><span>Subir a Drive</span><span>Antes de las 4 p.m.</span></li></ul><p class="note">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba un clip de reserva.</p></div>
+ <h2>Esta semana</h2><div class="list">${CLIPS.map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
+ <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2><div class="box2"><b>${esc(VIDEO_LARGO.titulo)}</b><p class="note">${esc(VIDEO_LARGO.plan)}</p></div>
+ <h2>De reserva</h2><div class="list">${RESERVA.map(c=>clipCard(c,false)).join('')}</div>
+ <p class="note">Fuentes: guías de Dexerto, Beebom, PC Gamer, GTABase, Gfinity y IBTimes (noviembre y diciembre de 2026).</p>
+ ${nextLink('clips')}`}
+
 /* ---------- vistas ---------- */
 const VIEWS={
  inicio:()=>CH==='gta6'
-  ?`${head('GTA 6 · '+PLAN.semana,'Plan del equipo','')}${whoBox()}<div class="goal"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p></div>${summary()}${COMO}`
+  ?`${head('GTA 6 · '+PLAN.semana,'Plan del equipo','')}${whoBox()}${clipHoy()}<div class="goal"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p></div>${summary()}${COMO}`
   :`${head(chInfo().n,chInfo().n,'')}${whoBox()}<div class="goal"><div class="lbl">El canal</div><p>${esc(chInfo().meta)}</p><p>Mismo formato que GTA 6: papeles, tareas que se acumulan, historial y registro. Cada canal guarda lo suyo por separado.</p></div>${summary()}${COMO}`,
  tareas:()=>`${head(chInfo().n,'Tareas','Toma un papel y cada día te llegan sus tareas. Una tarea solo sale de la lista cuando la marcas terminada.')}
   ${whoBox()}
@@ -409,6 +497,7 @@ const VIEWS={
   <datalist id="rdonde">${['Claude','ElevenLabs','Edición','TikTok','Instagram','YouTube','Facebook','Drive'].map(x=>`<option value="${x}">`).join('')}</datalist>
   <datalist id="runidad">${['minutos de voz','caracteres','mensajes','horas','vistas','seguidores','pesos'].map(x=>`<option value="${x}">`).join('')}</datalist>
   <div id="reg"><p class="status">Cargando el registro…</p></div>`,
+ clips:()=>vistaClips(),
  guia:()=>`${head(chInfo().n,'Guía','Cómo se hace cada parte del trabajo. Ábrela cuando tengas duda.')}<div class="glist">${guia().map(g=>`<a href="#${g.id}"><div><b>${esc(g.nav)}</b><span>${esc(g.d)}</span></div></a>`).join('')}</div>`,
  equipo:()=>`${head('El equipo','Quién hace qué','Los archivos van a Drive, a la carpeta "Canal GTA 6". Los avisos van al grupo de WhatsApp "Canal GTA 6". Nada más.')}
   <div class="cards">

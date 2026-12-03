@@ -113,6 +113,14 @@ Fernando pidió que se entienda mejor: que se pueda escribir, que el color diga 
 
 Fernando pidió poder eliminar gastos. Cada entrada del Registro tiene "Eliminar": deja de contar en los totales y pasa a "Ver eliminadas", con quién la eliminó y cuándo. Se puede recuperar. El archivo nunca se borra del almacén.
 
+## Plan de clips en la página (3 de diciembre de 2026)
+
+Fernando notó que faltaba el plan de los clips (qué se graba y qué sale cada día), no solo las tareas. En Drive solo estaban las carpetas vacías de la semana 1: la lista diaria nunca se guardó en ningún lado. Quedó en la página, en Guía, "Plan de clips", y en Inicio sale "Clip de hoy".
+
+Semana 1, sin spoilers y con base en guías publicadas tras el lanzamiento: jueves 3, el perro de la moto acuática (Gambit Bay); viernes 4, el nido de huevos en la torre de South Vice-Dale; sábado 5, el Skunk Ape en Grassrivers; domingo 6, video largo con todo lo grabado. De reserva: el OVNI (necesita el capítulo 2 disponible) y el departamento de Dexter. El miércoles 2 no tuvo clip.
+
+Pendiente: que la tarea programada "Lista de grabación diaria GTA 6" escriba su lista en `CLIPS` del repo en vez de solo mandarla.
+
 ## Herramientas de los canales nuevos y lo que se va a producir (2 de diciembre de 2026)
 
 Fernando dijo que lo principal es **Claude** y **ElevenLabs**. Para GTA 6 sigue la voz de Fernando (decisión del 1 de diciembre); ElevenLabs es para IA y Finanzas.

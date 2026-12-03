@@ -18,7 +18,8 @@
 - Cada martes:
   1. Actualiza `PLAN` y `STEPS` en `index.html` (bloque `CONTENIDO DE LA SEMANA`).
   2. Si cambian las tareas que se repiten, edita `api/_plan.js` con las reglas de arriba. Las tareas de una sola vez van en `UNICAS`.
-  3. Guarda el PDF del plan en `docs/`.
-  4. Agrega las decisiones nuevas al historial de `CONTEXTO.md`.
-  5. Commit y push a `main`; Vercel publica solo.
+  3. Actualiza el plan de clips (`CLIPS`, `RESERVA` y `VIDEO_LARGO`, en el mismo bloque): sin spoilers de la historia, con lugar, hora del juego, requisito, toma 1, toma 2, qué no mostrar, guion de voz y qué comprobar. Solo secretos que aparezcan en guías publicadas; lo que no coincida entre guías va en "comprobar".
+  4. Guarda el PDF del plan en `docs/`.
+  5. Agrega las decisiones nuevas al historial de `CONTEXTO.md`.
+  6. Commit y push a `main`; Vercel publica solo.
 - Después de publicar, prueba la página en celular. Sin sesión, `/api/tareas` debe responder 401.
