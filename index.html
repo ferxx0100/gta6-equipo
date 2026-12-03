@@ -201,6 +201,9 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .loc{margin:0;font-size:15px;color:var(--muted)}.loc b{color:var(--ink);font-weight:600}
 .clip summary::after{content:"Ver qué grabar, paso a paso";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .clip[open] summary::after{content:"Cerrar"}
+.clip.corto{border-left-color:var(--line)}
+.clip.corto summary::after{content:"Ver cómo grabarlo"}
+.clip.corto[open] summary::after{content:"Cerrar"}
 .cb{padding:0 16px 16px;display:grid;gap:6px}
 .cb .lbl{margin-top:10px}.cb .lbl.red{color:var(--s-late)}
 .cb p{margin:0;font-size:15.5px}
@@ -391,6 +394,39 @@ const RESERVA=[
 ];
 const VIDEO_LARGO={fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
  plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. Claude manda el guion de la narración el viernes con lo que haya en Drive.'};
+/* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
+const CORTOS=[
+ {tipo:'Truco',titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
+  que:['Muestra el carro de cabeza.','Párate al lado, presiona L3 y mantén Cuadrado.','Termina con el carro de pie y arrancando.'],comprobar:'Los botones son de PlayStation; en Xbox cambian.'},
+ {tipo:'Truco',titulo:'Las direccionales sí sirven',gancho:'En GTA 6 los NPC respetan tus direccionales',donde:'Una avenida con tráfico en Vice City.',
+  que:['Prende la direccional con las flechas de la cruceta.','Graba cómo el carro de atrás te deja pasar al cambiar de carril.'],comprobar:'Que se vea claro el foco parpadeando y la reacción del otro carro.'},
+ {tipo:'Truco',titulo:'Sin gasolina: empuja el carro',gancho:'Te quedaste sin gasolina en GTA 6. Esto puedes hacer',donde:'Cerca de una gasolinera, con un carro que se haya secado.',
+  que:['Bájate y empuja el carro.','Llega hasta la bomba y carga.'],comprobar:'Que el carro de verdad esté sin gasolina, no descompuesto.'},
+ {tipo:'Truco',titulo:'Abrir la puerta manejando',gancho:'Abre la puerta en movimiento en GTA 6',donde:'Una banqueta con botes, conos o mesas.',
+  que:['Maneja despacio pegado a la banqueta.','Abre la puerta y tumba lo que haya.'],comprobar:'No atropellar gente: queremos que YouTube lo deje para todo público.'},
+ {tipo:'Truco',titulo:'Esconderte detrás del tablero',gancho:'Escóndete dentro del carro en GTA 6',donde:'Dentro de cualquier carro estacionado.',
+  que:['Mantén agacharse dentro del carro.','Toma desde afuera: el carro parece vacío.'],comprobar:'Que se note el cambio de cámara.'},
+ {tipo:'Detalle',titulo:'El agua de GTA 6',gancho:'Mira cómo se mueve el agua en GTA 6',donde:'Cualquier playa o canal, en moto acuática o lancha. Mejor de día.',
+  que:['Cámara baja junto al agua.','Pasa en la moto acuática y deja que se vean las ondas y la estela.'],comprobar:'Sin interfaz en pantalla (modo foto o cámara libre si se puede).'},
+ {tipo:'Detalle',titulo:'Gritarle a la gente',gancho:'En GTA 6 le puedes gritar a la gente',donde:'Una calle con peatones.',
+  que:['Acércate a un peatón y presiona R3.','Graba su reacción.'],comprobar:'Que la reacción no tenga groserías fuertes.'},
+ {tipo:'Secreto',titulo:'El cangrejo gigante',gancho:'Un cangrejo gigante me atrapó en GTA 6',donde:'Un puesto de investigación abandonado en el pantano al suroeste de Pelican Valley (algunas guías dicen Gullet Marsh). Se llega en lancha.',
+  que:['Llega en lancha al muelle.','Entra a la computadora, escribe CLEAVES y lee el diario.','Al salir, graba al cangrejo que cae del techo.'],comprobar:'La contraseña y los códigos salen de una sola guía. Pruébalo antes de prometerlo en el título.'},
+ {tipo:'Secreto',titulo:'Fantasmas en el faro',gancho:'De noche hay fantasmas en este faro de GTA 6',donde:'Faro St. Lucia, en Little Hardin Island (condado de Leonard). Nada desde Vinewood Beach a la isla de al lado.',
+  que:['Llega de noche y sube el faro.','Graba lo que veas en el balcón de arriba.'],comprobar:'Las guías no coinciden en la hora (de 10 p.m. a 4 a.m.) ni en si hace falta niebla o tormenta. Es una búsqueda larga: aquí solo se graba la primera aparición.'},
+ {tipo:'Secreto',titulo:'La casa rodante del yonke',gancho:'Esta casa rodante de GTA 6 esconde algo',donde:'Yonke Balsero.',
+  que:['Entra a la casa rodante.','Graba la escotilla en el piso y lo que hay abajo.'],comprobar:'El lugar exacto en el mapa; usa el filtro "Enterable only".'},
+ {tipo:'Secreto',titulo:'Búnker en Frampton Islands',gancho:'Encontré un búnker escondido en GTA 6',donde:'Frampton Islands. La puerta tiene teclado.',
+  que:['La entrada del búnker desde afuera.','Mete el código 3612 y graba cómo abre.'],comprobar:'El código sale de guías de fans: pruébalo primero.'},
+ {tipo:'Referencia',titulo:'La mansión estilo Vercetti',gancho:'Esta mansión de GTA 6 te va a recordar a Vice City',donde:'Starfish Island. Solo se pueden recorrer los jardines.',
+  que:['Llega por la reja principal.','Recorre el jardín y la escalinata de frente.'],comprobar:'No decir que es la misma mansión: decir que se parece.'},
+ {tipo:'Referencia',titulo:'El sombrero de vaquero',gancho:'¿El sombrero de Arthur Morgan en GTA 6?',donde:'Una venta de garaje en el sur de Port Gellhorn.',
+  que:['La mesa de la venta de garaje.','Acércate al sombrero.'],comprobar:'Que siga ahí: las ventas de garaje pueden cambiar.'},
+ {tipo:'Referencia',titulo:'La calcomanía de Love Fist',gancho:'Love Fist sigue en GTA 6',donde:'Motel Starlet, al este de Port Gellhorn.',
+  que:['La fachada del motel.','Acércate a la calcomanía.'],comprobar:'En qué parte del motel está exactamente.'},
+ {tipo:'Lugar',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
+  que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado.'}
+];
 /* ===== FIN DEL CONTENIDO ===== */
 
 const NAMES=['Emiliano','Fernando','Hugo'];
@@ -498,13 +534,16 @@ function vistaPlan(){const hoy=hoyMX();
   <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube a TikTok, Reels, Shorts y Facebook.</span></div></div>
  <div class="goal" style="margin-top:22px"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p></div>
  ${summary()}`}
+function cortoCard(c){return`<details class="clip corto"><summary><div class="meta">${pill('libre',c.tipo)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p></summary>
+ <div class="cb"><div class="lbl">Texto en pantalla</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué grabar (10 a 30 segundos)</div>${lista(c.que)}<div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details>`}
 function vistaClips(){const hoy=hoyMX();
  return`${head('GTA 6 · '+PLAN.semana,'Clips','Qué clip sale cada día, en qué lugar del juego se graba y qué dice la voz. No hace falta jugar la historia: nada de esto la cuenta.')}
  <div class="box2" style="margin-bottom:18px"><div class="lbl">Cómo se reparte</div><ul><li><span>Quien tiene la toma 1</span><span>Lo principal</span></li><li><span>Quien tiene la toma 2</span><span>El contexto</span></li><li><span>Subir a Drive</span><span>Antes de las 4 p.m.</span></li></ul><p class="note">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba un clip de reserva.</p></div>
  <h2>Esta semana</h2><div class="list">${CLIPS.map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
  <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2><div class="box2"><b>${esc(VIDEO_LARGO.titulo)}</b><p class="note">${esc(VIDEO_LARGO.plan)}</p></div>
  <h2>De reserva</h2><div class="list">${RESERVA.map(c=>clipCard(c,false)).join('')}</div>
- <p class="note">Fuentes: guías de Dexerto, Beebom, PC Gamer, GTABase, Gfinity y IBTimes (noviembre y diciembre de 2026).</p>
+ <h2>Cortos para subir directo</h2><p class="note" style="margin-top:-6px">Ideas de 10 a 30 segundos que cualquiera graba cuando tenga un rato. No llevan voz larga: solo el texto en pantalla. Al terminar, súbelo a Drive en "2 Clips verticales listos".</p><div class="list">${CORTOS.map(cortoCard).join('')}</div>
+ <p class="note">Fuentes: guías de Dexerto, Beebom, PC Gamer, GTABase, Gfinity, IBTimes, Kotaku, GameSpot, Red Bull, VGC, Fextralife, GTABoom, CruiseHive y Gameriv (noviembre y diciembre de 2026).</p>
  `}
 
 /* ---------- vistas ---------- */

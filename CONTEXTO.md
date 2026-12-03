@@ -147,3 +147,8 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - **Herramienta de edición:** todavía no se escoge (CapCut, Descript, DaVinci u otra). Se decide cuando haya clips de los canales nuevos.
 - **Quién trabaja en cada canal nuevo** (por ahora los tres).
 - **Nombres y cuentas** de los canales de IA y Finanzas (son tareas en sus tableros).
+
+## Cortos para subir directo (3 de diciembre de 2026)
+
+- En la pestaña Clips, debajo de "De reserva", hay un banco de 15 clips cortos (10 a 30 segundos, solo texto en pantalla): trucos de manejo, detalles del agua, secretos (cangrejo gigante, faro, búnker, casa rodante) y referencias (mansión estilo Vercetti, sombrero, Love Fist, crucero). Están en `CORTOS`, en el bloque de contenido de `index.html`.
+- Los códigos y contraseñas (CLEAVES, 3612) salen de guías de fans: se prueban antes de ponerlos en un título.
