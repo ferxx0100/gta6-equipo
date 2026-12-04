@@ -214,3 +214,11 @@ Fernando pidió poder marcar cada clip como subido a Drive, a YouTube, a TikTok 
 4. Todo en español; el doblaje automático de YouTube lleva el video al inglés. No se abre canal en inglés por ahora: primero se mira en YouTube Studio cuántas vistas llegan por el doblaje.
 
 **Pendiente:** que Fernando apruebe los videos largos de 6 a 8 minutos y la versión de TikTok de más de 1 minuto. Revisar en la junta del jueves 10 los primeros números por red.
+
+## Claude ve lo mismo que el equipo (4 de diciembre de 2026)
+
+- Fernando pidió que la IA lleve los clips igual que el equipo y que GTA 6 quede automatizado.
+- Nueva entrada `/api/estado`: Claude lee cómo va cada clip y cada tarea (también en texto, con `?formato=texto`) y puede marcar etapas de clips a su nombre, por ejemplo "En Drive" cuando encuentre el archivo. Usa su propia clave (`CLAUDE_CLAVE` en Vercel), distinta de la del equipo.
+- En el Plan, arriba, "Lo que falta hoy": cada clip atrasado o del día con lo que sigue, y las tareas sin dueño.
+- Pendiente de Fernando: crear `CLAUDE_CLAVE` en Vercel y aprobar que las tareas programadas lean el estado y marquen "En Drive". Pasos en `docs/automatizacion-claude.md`.
+- Las tareas programadas de Claude no están en la cuenta de esta sesión de Claude Code; deben estar en claude.ai o en la app de escritorio.

@@ -12,7 +12,7 @@
 //   Se siguen aceptando las marcas viejas: pendiente | grabado | subido.
 
 import { sesionValida } from './_auth.js';
-import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcaClip, NOMBRES } from './_motor.js';
+import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcarClip, NOMBRES } from './_motor.js';
 import { canal, CANALES } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
@@ -66,22 +66,7 @@ export default async function handler(req, res) {
       const nuevo = 'n-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       await escribirRegistro(k, 'crear', nuevo, quien, (b.libre ? 'L' : 'M') + '.' + Buffer.from(titulo, 'utf8').toString('base64url'));
     } else if (accion === 'clip') {
-      const cid = String(id || '');
-      const m = marcaClip(valor);
-      if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(cid) || !m) return res.status(400).json({ error: 'datos' });
-      const antes = c.clips[cid] && m.etapa ? c.clips[cid].etapas[m.etapa] : null;
-      if (!m.etapa || !antes || antes.hecho !== m.hecho) await escribirRegistro(k, 'clip', cid, quien, valor);
-      const dia = cid.match(/^d-(\d{4}-\d{2}-\d{2})$/);
-      let cierra = [];
-      if (m.vieja === 'grabado' || m.etapa === 'grabado') cierra = ['grabar'];
-      else if (m.vieja === 'subido') cierra = PASOS_CLIP;
-      else if (m.etapa === 'drive') cierra = ['grabar', 'clip'];
-      else if (m.etapa) cierra = b.completo === true ? PASOS_CLIP : ['voz', 'grabar', 'clip'];
-      if (dia && (m.hecho || m.vieja) && cierra.length) {
-        for (const t of c.tareas) {
-          if (t.fecha === dia[1] && cierra.includes(t.papel) && !CERRADAS.includes(t.estado)) await escribirRegistro(k, 'estado', t.id, quien, 'terminada');
-        }
-      }
+      if (!(await marcarClip(k, c, String(id || ''), valor, quien, b.completo))) return res.status(400).json({ error: 'datos' });
     } else if (accion === 'ptomar' || accion === 'psoltar') {
       const p = c.papeles.find((x) => x.id === id);
       if (!p) return res.status(400).json({ error: 'datos' });

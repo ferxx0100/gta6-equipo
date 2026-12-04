@@ -26,6 +26,31 @@ export function marcaClip(valor) {
   return m && ETAPAS_CLIP.includes(m[1]) ? { etapa: m[1], hecho: m[2] === 'si' } : null;
 }
 const DIA_MS = 86400000;
+// Claude (con su propia clave, en /api/estado) solo puede marcar etapas de clips; al hacerlo también cierra tareas del día.
+const DE_CLAUDE = ['clip', 'estado'];
+const CERRADAS = ['terminada', 'no_aplica'];
+const PASOS_CLIP = ['voz', 'grabar', 'clip', 'publica'];
+
+// Marca una etapa de un clip (o una marca vieja) y cierra las tareas de ese día que ya quedaron atrás.
+// grabado → tomas; drive → tomas y edición; una red → voz, tomas y edición; con completo (todas sus redes) → también publicar.
+export async function marcarClip(k, c, cid, valor, quien, completo) {
+  const m = marcaClip(valor);
+  if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(String(cid || '')) || !m) return false;
+  const antes = c.clips[cid] && m.etapa ? c.clips[cid].etapas[m.etapa] : null;
+  if (!m.etapa || !antes || antes.hecho !== m.hecho) await escribirRegistro(k, 'clip', cid, quien, valor);
+  const dia = cid.match(/^d-(\d{4}-\d{2}-\d{2})$/);
+  let cierra = [];
+  if (m.vieja === 'grabado' || m.etapa === 'grabado') cierra = ['grabar'];
+  else if (m.vieja === 'subido') cierra = PASOS_CLIP;
+  else if (m.etapa === 'drive') cierra = ['grabar', 'clip'];
+  else if (m.etapa) cierra = completo === true ? PASOS_CLIP : ['voz', 'grabar', 'clip'];
+  if (dia && (m.hecho || m.vieja) && cierra.length) {
+    for (const t of c.tareas) {
+      if (t.fecha === dia[1] && cierra.includes(t.papel) && !CERRADAS.includes(t.estado)) await escribirRegistro(k, 'estado', t.id, quien, 'terminada');
+    }
+  }
+  return true;
+}
 
 export function fechaMX(ms) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: ZONA, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
@@ -46,7 +71,7 @@ export async function leerRegistros(c = elegir()) {
       const nombre = b.pathname.slice(PREFIJO.length).replace(/\.txt$/, '');
       const [marca, tipo, obj, quien, valor] = nombre.split('~');
       const ts = Number((marca || '').split('-')[0]);
-      if (!ts || !TIPOS.includes(tipo) || !NOMBRES.includes(quien)) continue;
+      if (!ts || !TIPOS.includes(tipo) || !(NOMBRES.includes(quien) || (quien === 'Claude' && DE_CLAUDE.includes(tipo)))) continue;
       out.push({ marca, ts, tipo, obj, quien, valor: valor || '' });
     }
     cursor = r.hasMore ? r.cursor : undefined;

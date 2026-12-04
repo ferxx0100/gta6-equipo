@@ -13,3 +13,16 @@ export function sesionValida(req) {
   const a = Buffer.from(m[1]), b = Buffer.from(huella(clave));
   return a.length === b.length && timingSafeEqual(a, b);
 }
+
+// Clave de Claude (variable CLAUDE_CLAVE en Vercel), para /api/estado. Va en el encabezado "Authorization: Bearer <clave>".
+// Es distinta de la del equipo: se puede cambiar o quitar sin sacar a nadie del sitio.
+export function claudeValido(req) {
+  const clave = process.env.CLAUDE_CLAVE;
+  if (!clave || clave.trim().length < 16) return false;
+  const h = req.headers.authorization || req.headers.Authorization || '';
+  const m = String(h).match(/^Bearer\s+(.+)$/);
+  if (!m) return false;
+  const a = createHash('sha256').update(m[1].trim()).digest();
+  const b = createHash('sha256').update(clave.trim()).digest();
+  return timingSafeEqual(a, b);
+}

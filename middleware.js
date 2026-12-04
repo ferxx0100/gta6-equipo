@@ -1,7 +1,8 @@
 // Protege todo el sitio con la clave del equipo (variable EQUIPO_CLAVE en Vercel).
 // Sin sesión: las páginas muestran la pantalla de entrada y /api responde 401.
 
-export const config = { matcher: ['/((?!api/entrar).*)'] };
+// /api/estado se protege solo: acepta la sesión del equipo o la clave de Claude (ver api/estado.js).
+export const config = { matcher: ['/((?!api/entrar|api/estado).*)'] };
 
 async function huella(clave) {
   const datos = new TextEncoder().encode('gta6-equipo:' + String(clave).trim());

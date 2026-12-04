@@ -247,7 +247,7 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .pasos li>span{display:grid;gap:1px;flex:1;min-width:0}
 .pasos li b{font-weight:600}
 .pasos li small{color:var(--muted);font-size:13.5px}
-.pasos .lk{background:none;border:0;padding:6px 0 6px 8px;color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}.pasos .lk:disabled{opacity:.4;cursor:default}
+.pasos a.lk{text-decoration:underline}.pasos .lk{background:none;border:0;padding:6px 0 6px 8px;color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}.pasos .lk:disabled{opacity:.4;cursor:default}
 .ruta li{padding:8px 12px}.ruta{margin:6px 0 0}
 .rutad summary{list-style:none;cursor:pointer;padding:6px 0 2px;font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .rutad summary::-webkit-details-marker{display:none}.rutad summary .b,.rutad[open] summary .a{display:none}.rutad[open] summary .b{display:inline}
@@ -668,11 +668,19 @@ function clipCard(c,abierto){const hoy=hoyMX();const id=idClip(c);const e=edoCli
  <div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details></article>`}
 function clipHoy(){const hoy=hoyMX();const c=CLIPS.find(x=>x.fecha===hoy)||CLIPS.find(x=>x.fecha>hoy);if(!c)return'';
  return`<a class="today" href="#clips"><div class="lbl">${c.fecha===hoy?'Clip de hoy':'Próximo clip · '+esc(diaLargo(c.fecha))}</div><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}. Toca para ver qué grabar.</span></a>`}
+/* Lo que falta hoy: cada clip cuyo día ya llegó y no está en todas sus redes, con lo que le falta. */
+function falta(){if(!ready)return'';const hoy=hoyMX();
+ const xs=[...CLIPS,VIDEO_LARGO].filter(c=>c.fecha<=hoy).map(c=>({c,e:edoClip(c)})).filter(x=>x.e.st!=='subido');
+ const sd=D.tareas.filter(t=>!t.dueno).length;
+ if(!xs.length&&!sd)return`<div class="box2" style="margin-bottom:16px"><div class="lbl">Lo que falta hoy</div><p class="note">Nada: todos los clips que tocaban ya están en sus redes.</p></div>`;
+ return`<h2 style="margin-top:0">Lo que falta hoy</h2><ul class="pasos ruta">${xs.map(({c,e})=>{const fr=e.total-e.subidas;const sig=e.sig.red?(fr===1?'Falta: '+e.sig.n:'Faltan '+fr+' redes: '+e.et.filter(x=>x.red&&!x.ok).map(x=>x.n).join(', ')):'Sigue: '+e.sig.n+' · luego '+fr+' redes';
+  return`<li class="s-${e.late?'late':EC[e.st][0]}"><i></i><span><b>${esc(c.titulo)}</b><small>${e.late?'Atrasado · ':''}${esc(sig)}</small></span><a class="lk" href="#clips">Marcar</a></li>`}).join('')}
+  ${sd?`<li class="s-pendiente"><i></i><span><b>${sd===1?'1 tarea sin dueño':sd+' tareas sin dueño'}</b><small>Escógelas en Tareas.</small></span><a class="lk" href="#tareas">Ver</a></li>`:''}</ul>`}
 function vistaPlan(){const hoy=hoyMX();
  const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?edoClip(c):null;const st=(d.fecha===hoy?'<span class="when">Hoy</span>':d.fecha<hoy?'<span class="when">Ya pasó</span>':'')+(ec?pillsClip(ec):'');
   return`<li class="${d.fecha===hoy?'now':''}${d.fecha<hoy?' past':''}"><div class="dd"><b>${esc(DIASL[new Date(d.fecha+'T12:00:00').getDay()])}</b><span>${new Date(d.fecha+'T12:00:00').getDate()} dic</span></div><div class="dc">${st}${c?`<a href="#clips"><span class="lbl">Clip</span><b>${esc(c.titulo)}</b></a><p class="loc"><b>Dónde:</b> ${esc(c.donde.split('.')[0])}.</p>${d.extra?`<p class="loc">${esc(d.extra)}</p>`:''}`:`<b>${esc(d.que)}</b>${d.sub?`<p class="loc">${esc(d.sub)}</p>`:''}`}</div></li>`}).join('');
  return`${head('GTA 6 · '+PLAN.semana+' · '+PLAN.fechas,'El plan de la semana','Un clip vertical al día de jueves a sábado y un video largo el domingo. Aquí ves qué sale cada día y en qué lugar del juego se graba.')}
- ${whoBox()}${clipHoy()}
+ ${whoBox()}${clipHoy()}${falta()}
  <h2>Día por día</h2><ul class="week">${dias}</ul>
  <a class="btn primary wide" href="#clips" style="margin-top:14px">Ver qué grabar en cada clip</a>
  <h2>Un día con clip</h2><div class="flow">
