@@ -502,9 +502,9 @@ def main():
                               "-map", "[m]", "-f", "null", "-"], capture_output=True, text=True).stderr
         m = json.loads(med[med.rfind("{"):med.rfind("}") + 1])
         # Ganancia fija (no cambia la mezcla entre ambiente y voces) y un limitador
-        # que deja los picos en -2 dB, con margen para lo que suba al codificar en AAC.
+        # que deja los picos en -3 dB, con margen para lo que suba al codificar en AAC.
         ganancia = -14.0 - float(m["input_i"])
-        limitar = "aresample=192000,alimiter=limit=0.794:attack=1:release=60:level=false,aresample=48000"
+        limitar = "aresample=192000,alimiter=limit=0.708:attack=1:release=60:level=false,aresample=48000"
         # El limitador baja un poco el volumen total; se mide otra vez y se compensa
         # (hasta 2 dB) para quedar en -14 LUFS.
         med2 = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", a.entrada, "-filter_complex",
