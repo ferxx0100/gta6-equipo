@@ -152,3 +152,11 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 
 - En la pestaña Clips, debajo de "De reserva", hay un banco de 15 clips cortos (10 a 30 segundos, solo texto en pantalla): trucos de manejo, detalles del agua, secretos (cangrejo gigante, faro, búnker, casa rodante) y referencias (mansión estilo Vercetti, sombrero, Love Fist, crucero). Están en `CORTOS`, en el bloque de contenido de `index.html`.
 - Los códigos y contraseñas (CLEAVES, 3612) salen de guías de fans: se prueban antes de ponerlos en un título.
+
+## Repaso de diseño (4 de diciembre de 2026)
+
+- Clips se divide en tres listas: Esta semana (el clip de hoy primero, lo pasado al final), Cortos y Reserva.
+- Las tareas de "Grabar tu toma del día" y "Editar el clip vertical" muestran qué clip toca ese día y dónde se graba.
+- En el Plan, los días pasados dicen "Ya pasó" en gris (el aqua es solo para lo terminado). La meta dice 3 clips.
+- Registro: "Qué pasó" va justo después del tipo, con un ejemplo de cada canal.
+- Plurales corregidos ("1 abierta") y los contadores en cero van en gris.

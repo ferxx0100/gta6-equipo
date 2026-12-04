@@ -86,6 +86,9 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 /* segmentos (filtros) */
 .seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding-bottom:2px}
 .seg::-webkit-scrollbar{display:none}
+.seg.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.seg.three button{padding:6px 4px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;letter-spacing:.04em}
+.seg.three button .c{margin:0;font-size:12px;letter-spacing:0;text-transform:none}
 .seg.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
 .seg.four button{padding:6px 4px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;letter-spacing:.04em}
 .seg.four button .c{margin:0;font-size:12px;letter-spacing:0;text-transform:none}
@@ -120,6 +123,9 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .state button[aria-pressed=true]{background:var(--sc);border-color:var(--sc);color:#0c1011}
 .state button:disabled{opacity:.45;cursor:default}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tclip{display:grid;gap:2px;margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--aqua);border-radius:8px;color:var(--ink);text-decoration:none}
+.tclip b{font-weight:600}
+.tclip span:last-child{color:var(--muted);font-size:14px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
 /* papeles */
@@ -140,7 +146,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .person{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 16px;margin-bottom:10px}
 .person summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0}
 .person summary::-webkit-details-marker{display:none}
-.person summary b{font:600 15px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--pc)}
+.person summary b{white-space:nowrap;font:600 15px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--pc)}
 .person summary .counts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .person ul{list-style:none;margin:0;padding:0 0 8px}
 .person li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
@@ -277,7 +283,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 /* ===== CONTENIDO DE LA SEMANA (lo único que cambia cada martes) ===== */
 const PLAN={
  semana:'Semana 1',fechas:'1 al 7 de diciembre de 2026',
- meta:'Para el domingo 6: las cuentas abiertas, 4 clips publicados y el primer video largo en YouTube. Todo en español: YouTube e Instagram lo doblan solos a otros idiomas.',
+ meta:'Para el domingo 6: las cuentas abiertas, 3 clips publicados y el primer video largo en YouTube. Todo en español: YouTube e Instagram lo doblan solos a otros idiomas.',
  siguiente:{plan:'martes 8',junta:'jueves 10',texto:'Con los números del jueves 10 vemos qué idiomas traen vistas en YouTube e Instagram. Si alguno pega fuerte, se piensa una cuenta en ese idioma.'}
 };
 const STEPS={
@@ -493,7 +499,7 @@ const urgent=(a,b)=>(b.atrasada-a.atrasada)||((b.estado==='en_proceso')-(a.estad
 function mineOf(n){return D?D.tareas.filter(t=>t.dueno===n).sort(urgent):[]}
 function stats(n){const l=mineOf(n);return{at:l.filter(t=>t.atrasada).length,proc:l.filter(t=>t.estado==='en_proceso').length,pend:l.filter(t=>t.estado==='pendiente'&&!t.atrasada).length,total:l.length,hechas:(D.hechas||{})[n]||0}}
 function pill(cls,txt){return`<span class="pill s-${cls}">${esc(txt)}</span>`}
-function countPills(s){return[s.at?pill('late',s.at+(s.at===1?' atrasada':' atrasadas')):'',s.proc?pill('en_proceso',s.proc+' en proceso'):'',s.pend?pill('pendiente',s.pend+(s.pend===1?' pendiente':' pendientes')):'',pill('terminada',s.hechas+(s.hechas===1?' terminada':' terminadas'))].join('')}
+function countPills(s){return[s.at?pill('late',s.at+(s.at===1?' atrasada':' atrasadas')):'',s.proc?pill('en_proceso',s.proc+' en proceso'):'',s.pend?pill('pendiente',s.pend+(s.pend===1?' pendiente':' pendientes')):'',pill(s.hechas?'terminada':'pendiente',s.hechas+(s.hechas===1?' terminada':' terminadas'))].join('')}
 function whoDoes(sec){if(!ready)return'';const ps=D.papeles.filter(p=>p.seccion===sec);if(!ps.length)return'';
  return`<div class="box2" style="margin:0 0 18px"><div class="lbl">Quién lo tiene</div><ul>${ps.map(p=>`<li><span>${esc(p.nombre)}</span><span class="slots">${p.duenos.length?p.duenos.map(n=>`<span class="slot p-${esc(n)}">${esc(n)}</span>`).join(''):'<a href="#tareas">Nadie, tómalo</a>'}</span></li>`).join('')}</ul></div>`}
 function summary(){if(!ready)return'';const libres=D.papeles.filter(p=>!p.duenos.length).length;
@@ -521,7 +527,7 @@ function clipCard(c,abierto){const hoy=hoyMX();const tag=c.fecha?(c.fecha===hoy?
 function clipHoy(){const hoy=hoyMX();const c=CLIPS.find(x=>x.fecha===hoy)||CLIPS.find(x=>x.fecha>hoy);if(!c)return'';
  return`<a class="today" href="#clips"><div class="lbl">${c.fecha===hoy?'Clip de hoy':'Próximo clip · '+esc(diaLargo(c.fecha))}</div><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}. Toca para ver qué grabar.</span></a>`}
 function vistaPlan(){const hoy=hoyMX();
- const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const st=d.fecha===hoy?pill('en_proceso','Hoy'):d.fecha<hoy?pill('terminada','Pasó'):'';
+ const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const st=d.fecha===hoy?pill('en_proceso','Hoy'):d.fecha<hoy?'<span class="when">Ya pasó</span>':'';
   return`<li class="${d.fecha===hoy?'now':''}${d.fecha<hoy?' past':''}"><div class="dd"><b>${esc(DIASL[new Date(d.fecha+'T12:00:00').getDay()])}</b><span>${new Date(d.fecha+'T12:00:00').getDate()} dic</span></div><div class="dc">${st}${c?`<a href="#clips"><span class="lbl">Clip</span><b>${esc(c.titulo)}</b></a><p class="loc"><b>Dónde:</b> ${esc(c.donde.split('.')[0])}.</p>${d.extra?`<p class="loc">${esc(d.extra)}</p>`:''}`:`<b>${esc(d.que)}</b>${d.sub?`<p class="loc">${esc(d.sub)}</p>`:''}`}</div></li>`}).join('');
  return`${head('GTA 6 · '+PLAN.semana+' · '+PLAN.fechas,'El plan de la semana','Un clip vertical al día de jueves a sábado y un video largo el domingo. Aquí ves qué sale cada día y en qué lugar del juego se graba.')}
  ${whoBox()}${clipHoy()}
@@ -536,13 +542,18 @@ function vistaPlan(){const hoy=hoyMX();
  ${summary()}`}
 function cortoCard(c){return`<details class="clip corto"><summary><div class="meta">${pill('libre',c.tipo)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p></summary>
  <div class="cb"><div class="lbl">Texto en pantalla</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué grabar (10 a 30 segundos)</div>${lista(c.que)}<div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details>`}
-function vistaClips(){const hoy=hoyMX();
+let cvista=store.get('hex-cvista')||'semana';
+function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includes(cvista))cvista='semana';
+ const CV=[['semana','Esta semana',CLIPS.length+' clips'],['cortos','Cortos',CORTOS.length+' ideas'],['reserva','Reserva',RESERVA.length+' clips']];
+ const seg=`<div class="seg three" role="group" aria-label="Ver">${CV.map(([k,v,c])=>`<button type="button" data-cvista="${k}" aria-pressed="${cvista===k}">${v}<span class="c">${c}</span></button>`).join('')}</div>`;
  return`${head('GTA 6 · '+PLAN.semana,'Clips','Qué clip sale cada día, en qué lugar del juego se graba y qué dice la voz. No hace falta jugar la historia: nada de esto la cuenta.')}
  <div class="box2" style="margin-bottom:18px"><div class="lbl">Cómo se reparte</div><ul><li><span>Quien tiene la toma 1</span><span>Lo principal</span></li><li><span>Quien tiene la toma 2</span><span>El contexto</span></li><li><span>Subir a Drive</span><span>Antes de las 4 p.m.</span></li></ul><p class="note">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba un clip de reserva.</p></div>
- <h2>Esta semana</h2><div class="list">${CLIPS.map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
+${seg}
+ ${cvista==='semana'?`<div class="list">${[...CLIPS].sort((x,y)=>((x.fecha<hoy)-(y.fecha<hoy))||(x.fecha<y.fecha?-1:1)).map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
  <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2><div class="box2"><b>${esc(VIDEO_LARGO.titulo)}</b><p class="note">${esc(VIDEO_LARGO.plan)}</p></div>
- <h2>De reserva</h2><div class="list">${RESERVA.map(c=>clipCard(c,false)).join('')}</div>
- <h2>Cortos para subir directo</h2><p class="note" style="margin-top:-6px">Ideas de 10 a 30 segundos que cualquiera graba cuando tenga un rato. No llevan voz larga: solo el texto en pantalla. Al terminar, súbelo a Drive en "2 Clips verticales listos".</p><div class="list">${CORTOS.map(cortoCard).join('')}</div>
+`:cvista==='cortos'?`<p class="note" style="margin-top:0">Ideas de 10 a 30 segundos que cualquiera graba cuando tenga un rato. No llevan voz larga: solo el texto en pantalla. Al terminar, súbelo a Drive en "2 Clips verticales listos".</p><div class="list">${CORTOS.map(cortoCard).join('')}</div>
+ `:`<p class="note" style="margin-top:0">Se graban si un clip de la semana falla, o para la semana que sigue.</p><div class="list">${RESERVA.map(c=>clipCard(c,false)).join('')}</div>
+`}
  <p class="note">Fuentes: guías de Dexerto, Beebom, PC Gamer, GTABase, Gfinity, IBTimes, Kotaku, GameSpot, Red Bull, VGC, Fextralife, GTABoom, CruiseHive y Gameriv (noviembre y diciembre de 2026).</p>
  `}
 
@@ -565,10 +576,10 @@ const VIEWS={
   ${whoBox()}
   <form class="form" id="regform" autocomplete="off"><p class="ttl">Anotar algo</p>
    <label>Tipo<select name="tipo">${Object.entries(RTIPOS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
-   <label>Dónde<input name="donde" list="rdonde" maxlength="60" placeholder="Ej.: ElevenLabs"></label>
+   <label>Dónde<input name="donde" list="rdonde" maxlength="60" placeholder="Ej.: TikTok"></label>
+   <label class="full">Qué pasó<textarea name="texto" maxlength="600" placeholder="${esc(REJ[CH]||REJ.gta6)}"></textarea></label>
    <label>Cantidad<input name="cantidad" type="number" step="any" inputmode="decimal" placeholder="Opcional"></label>
    <label>Unidad<input name="unidad" list="runidad" maxlength="40" placeholder="Ej.: minutos"></label>
-   <label class="full">Qué pasó<textarea name="texto" maxlength="600" placeholder="Ej.: clip de la entrevista de Jensen Huang publicado en TikTok"></textarea></label>
    <p class="note full" id="rhint" style="margin:0">${esc(RHINT.publicacion)}</p>
    <div class="full"><button class="btn primary wide" type="submit" id="regbtn">Anotar</button></div>
   </form>
@@ -627,14 +638,17 @@ const RKIND={publicacion:'clip',numeros:'junta',uso:'cuentas',gasto:'grabar',ide
 const RHINT={publicacion:'Qué se publicó y en qué red.',numeros:'Ej.: 12000 vistas en TikTok del clip del 3 dic.',uso:'Ej.: ElevenLabs, 2.5 minutos de voz. O Claude, 40 mensajes.',gasto:'Ej.: 399 pesos, plan de ElevenLabs.',idea:'Un tema o un formato para probar.',decision:'Lo que se decidió y por qué.',nota:'Cualquier cosa que deba quedar escrita.'};
 
 /* ---------- tablero ---------- */
+const REJ={gta6:'Ej.: clip del perro en moto acuática publicado en TikTok',ia:'Ej.: clip de la entrevista de Jensen Huang publicado en TikTok',finanzas:'Ej.: clip de cómo leer tu estado de cuenta publicado en Reels'};
 const ESTN={pendiente:'Pendiente',en_proceso:'En proceso',terminada:'Terminada',no_aplica:'No aplica'};
 function dis(id){return(offline||!ready||busy.has(id))?' disabled':''}
 function howLink(t){return CH==='gta6'&&HOWTO[t.seccion]?` <a href="#${HOWTO[t.seccion]}">Cómo se hace</a>`:''}
+function clipDe(t){if(CH!=='gta6'||!['grabar','clip'].includes(t.seccion))return'';const c=CLIPS.find(x=>x.fecha===t.fecha);
+ return c?`<a class="tclip" href="#clips"><span class="lbl">Clip de este día</span><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}.</span></a>`:''}
 function taskCard(t,modo){
  const st=t.atrasada?'late':modo==='libre'?'libre':t.estado;
  const pills=(t.atrasada?pill('late','Atrasada'):'')+(modo==='libre'?pill('libre','Sin dueño'):(t.atrasada&&t.estado==='pendiente'?'':pill(t.estado,ESTN[t.estado])));
  const top=`<div class="meta">${pills}<span class="kind"><i class="dot k-${esc(t.tipo)}"></i>${esc(KNAME[t.tipo]||'')}</span><span class="when">${esc(dia(t.fecha))} · ${esc(t.hora)}</span></div>
-  <h3>${esc(t.titulo)}</h3>${t.desc?`<p class="d">${esc(t.desc)}${howLink(t)}</p>`:''}`;
+  <h3>${esc(t.titulo)}</h3>${t.desc?`<p class="d">${esc(t.desc)}${howLink(t)}</p>`:''}${clipDe(t)}`;
  if(modo==='mia')return`<article class="task s-${st}">${top}
   <div class="state" role="group" aria-label="Cambiar estado">${['pendiente','en_proceso','terminada'].map(v=>`<button type="button" class="s-${v}" data-act="estado" data-id="${esc(t.id)}" data-val="${v}" aria-pressed="${t.estado===v}"${dis(t.id)}>${ESTN[v]}</button>`).join('')}</div>
   <div class="links"><button type="button" data-act="soltar" data-id="${esc(t.id)}"${dis(t.id)}>Soltar</button><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div></article>`;
@@ -655,7 +669,7 @@ function renderBoard(){const b=$('board');if(!b)return;
  const sinDueno=D.papeles.filter(p=>!p.duenos.length).length;
  if(!['mias','libres','papeles','equipo'].includes(vista))vista='mias';
  const atM=mias.filter(t=>t.atrasada).length;
- const V=[['mias','Mías',me?(atM?atM+' atrasadas':mias.length+' abiertas'):'elige nombre',atM],['libres','Por tomar',libres.length+' sin dueño',0],['papeles','Papeles',sinDueno?sinDueno+' libres':'todos con dueño',0],['equipo','Equipo','3 personas',0]];
+ const V=[['mias','Mías',me?(atM?atM+(atM===1?' atrasada':' atrasadas'):mias.length+(mias.length===1?' abierta':' abiertas')):'elige nombre',atM],['libres','Por tomar',libres.length+' sin dueño',0],['papeles','Papeles',sinDueno?sinDueno+' libres':'todos con dueño',0],['equipo','Equipo','3 personas',0]];
  let h=`<div class="seg four" role="group" aria-label="Ver">${V.map(([k,v,c,late])=>`<button type="button" data-vista="${k}" aria-pressed="${vista===k}">${v}${c!==''?`<span class="c${late?' late':''}">${esc(c)}</span>`:''}</button>`).join('')}</div>`;
  if(vista==='mias'){
   h+=LEYENDA;
@@ -742,6 +756,7 @@ document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
+ const cv=e.target.closest('[data-cvista]');if(cv){cvista=cv.dataset.cvista;store.set('hex-cvista',cvista);render();return}
  const v=e.target.closest('[data-vista]');if(v){vista=v.dataset.vista;store.set('hex-vista',vista);renderBoard();return}
  const hb=e.target.closest('[data-hist]');if(hb){histWho=hb.dataset.hist;renderHist();return}
  const p=e.target.closest('.pick[data-name]');if(p){me=p.dataset.name;store.set('gta6-quien',me);picking=false;render();return}
