@@ -57,7 +57,7 @@ export const PAPELES = [
     resumen: 'Publica el clip diario en las cuatro redes y el video largo en YouTube.',
     tareas: [
       { id: 'publica', titulo: 'Publicar el clip en las cuatro redes', hora: '8 p.m.', orden: 40, dias: [3, 4, 5, 6],
-        desc: 'TikTok, Reels, Shorts y Facebook. En Instagram, enciende la traducción de voz.' },
+        desc: 'En este orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, enciende la traducción de voz. Marca cada red en la tarjeta del clip.' },
       { id: 'youtube', titulo: 'Subir el video largo a YouTube', hora: 'Domingo', orden: 41, dias: [0],
         desc: 'Con el doblaje automático encendido.' },
     ],

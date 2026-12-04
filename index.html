@@ -240,6 +240,12 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .seguir td i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sc);vertical-align:middle}
 .seguir td.s-pendiente i{background:transparent;border:2px solid var(--s-pend)}
 .seguir td.na{color:var(--line2)}
+.metab{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--aqua);border-radius:var(--r);padding:14px 16px;margin:0 0 6px}
+.metab p{margin:6px 0 0;line-height:1.5}.metab .note{font-size:13.5px}
+.prog{height:8px;border-radius:99px;background:var(--line);margin:12px 0 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--aqua);border-radius:99px}
+.lk-row{display:inline-block;margin:10px 0 18px;color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;text-underline-offset:4px}
+.box2 li .r{color:var(--muted);text-align:right;max-width:60%}
+.quien-l{font-size:14px;color:var(--muted);margin:0}.quien-l b{color:var(--ink);font-weight:600}
 .pasos{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:8px}
 .pasos li{--sc:var(--s-pend);display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}
 .pasos li:first-child{border-top:0}
@@ -500,12 +506,14 @@ const CORTOS=[
 const REDES={
  base:'La meta es ganar dinero. Lo que más paga es el video largo en YouTube: sus horas de visualización abren la monetización y pagan más por cada mil vistas. Los clips de 35 segundos sirven para que la gente llegue al canal. Todo se graba una sola vez, en español de México, y las plataformas lo doblan.',
  lista:[
-  {red:'YouTube (video largo)',que:'Video horizontal de cada semana',cuando:'Domingo',paga:'Sí. Pide 1,000 suscriptores y 4,000 horas en 12 meses. Desde el 1 de febrero de 2027 serán 8,000 horas para canales nuevos. Gaming paga unos 1.5 a 3 dólares por cada mil vistas en Estados Unidos; en español, menos.',idioma:'Español, con doblaje automático al inglés y otros idiomas.',como:'Prioridad uno. Desde la semana 2, que dure de 6 a 8 minutos para sumar horas. Voz propia siempre y nada de violencia fuerte en los primeros segundos.'},
-  {red:'YouTube Shorts',que:'Clip vertical de cada día',cuando:'Cada día con clip, 8 p.m.',paga:'Poco. Las vistas de Shorts no cuentan como horas, y desde febrero de 2027 un canal necesita 10 millones de vistas en 90 días para cobrar Shorts.',idioma:'Español, con doblaje automático.',como:'Se sube primero: es la puerta al canal de YouTube. Con 500 suscriptores se abren membresías y Super Thanks.'},
-  {red:'TikTok',que:'Clip diario y versión de más de 1 minuto del video largo',cuando:'Cada día con clip, 8 p.m.; la versión larga el domingo',paga:'Sí en México, desde octubre de 2025: pide 10,000 seguidores, 100,000 vistas en 30 días, 18 años y videos de más de 1 minuto. Los clips de 35 segundos no cobran.',idioma:'Solo español: TikTok no dobla videos normales.',como:'El clip diario es para crecer. La versión de 60 a 90 segundos (dos secretos juntos) es la que puede cobrar.'},
-  {red:'Instagram Reels',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',paga:'Casi nada en México: regalos desde 5,000 seguidores. Sirve para crecer y para que nos encuentren las marcas.',idioma:'Español, y Meta lo traduce con la misma voz.',como:'Antes de publicar, enciende "Traducir tu voz con Meta AI".'},
-  {red:'Facebook',que:'El mismo clip y el video largo',cuando:'Con el clip y el domingo',paga:'Solo si Facebook invita al canal a su monetización.',idioma:'Español. La traducción de Meta se abre con 1,000 seguidores.',como:'Se sube porque no cuesta nada, pero es lo último de la lista.'}
+  {red:'YouTube (video largo)',corto:'El video del domingo. Es lo que más paga.',que:'Video horizontal de cada semana',cuando:'Domingo',paga:'Sí. Pide 1,000 suscriptores y 4,000 horas en 12 meses. Desde el 1 de febrero de 2027 serán 8,000 horas para canales nuevos. Gaming paga unos 1.5 a 3 dólares por cada mil vistas en Estados Unidos; en español, menos.',idioma:'Español, con doblaje automático al inglés y otros idiomas.',como:'Prioridad uno. Desde la semana 2, que dure de 6 a 8 minutos para sumar horas. Voz propia siempre y nada de violencia fuerte en los primeros segundos.'},
+  {red:'YouTube Shorts',corto:'El clip diario, primero. Trae suscriptores.',que:'Clip vertical de cada día',cuando:'Cada día con clip, 8 p.m.',paga:'Poco. Las vistas de Shorts no cuentan como horas, y desde febrero de 2027 un canal necesita 10 millones de vistas en 90 días para cobrar Shorts.',idioma:'Español, con doblaje automático.',como:'Se sube primero: es la puerta al canal de YouTube. Con 500 suscriptores se abren membresías y Super Thanks.'},
+  {red:'TikTok',corto:'El clip diario, y una versión de más de 1 minuto: solo esa cobra.',que:'Clip diario y versión de más de 1 minuto del video largo',cuando:'Cada día con clip, 8 p.m.; la versión larga el domingo',paga:'Sí en México, desde octubre de 2025: pide 10,000 seguidores, 100,000 vistas en 30 días, 18 años y videos de más de 1 minuto. Los clips de 35 segundos no cobran.',idioma:'Solo español: TikTok no dobla videos normales.',como:'El clip diario es para crecer. La versión de 60 a 90 segundos (dos secretos juntos) es la que puede cobrar.'},
+  {red:'Instagram Reels',corto:'El clip diario. Para crecer y para marcas.',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',paga:'Casi nada en México: regalos desde 5,000 seguidores. Sirve para crecer y para que nos encuentren las marcas.',idioma:'Español, y Meta lo traduce con la misma voz.',como:'Antes de publicar, enciende "Traducir tu voz con Meta AI".'},
+  {red:'Facebook',corto:'El clip y el video largo, al final.',que:'El mismo clip y el video largo',cuando:'Con el clip y el domingo',paga:'Solo si Facebook invita al canal a su monetización.',idioma:'Español. La traducción de Meta se abre con 1,000 seguidores.',como:'Se sube porque no cuesta nada, pero es lo último de la lista.'}
  ],
+ resumen:'Todo en español. YouTube lo dobla solo al inglés, que paga más. Instagram lo traduce con "Traducir tu voz con Meta AI".',
+ fuente:'Revisado el 4 de diciembre de 2026 con las páginas de ayuda y noticias de YouTube, TikTok y Meta. Las reglas cambian: se revisan cada mes en la junta.',
  regla:'Sin la música ni el radio del juego, sin cinemáticas completas ni spoilers (Rockstar los baja) y siempre con voz o texto propio. No se paga doblaje ni se abre un canal en inglés por ahora: primero vemos en YouTube Studio cuántas vistas llegan por el doblaje. Cada jueves, en la junta, se revisan los números.'
 };
 /* RUTA DE CADA CLIP: por dónde pasa y en qué redes se sube, en orden de prioridad (estrategia del 4 de diciembre de 2026, en REDES).
@@ -554,6 +562,7 @@ const CHS=[
 ];
 CHS[0].corto='GTA 6';CHS[1].corto='IA';CHS[2].corto='Finanzas';
 const GUIA_GTA=[
+  {id:'estrategia',nav:'Dónde se sube y qué paga',d:'La estrategia para ganar dinero: redes, orden e idiomas.'},
   {id:'equipo',nav:'El equipo',d:'Quién hace qué, un día con clip y la semana.'},
  {id:'cuentas',nav:'Cuentas y voz',d:'Abrir las cuentas, la voz diaria y publicar.'},
  {id:'grabar',nav:'Cómo grabar',d:'La toma del día con la hoja sin spoilers.'},
@@ -649,19 +658,17 @@ function accionesClip(c,e){const id=idClip(c);const dia=c.fecha&&rutaDe(c)!=='la
   const link=x.ok?(x.marca?`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-no"${dis(id)}>Deshacer</button>`:''):(e.sig&&e.sig.e===x.e?'':`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-si"${dia}${dis(id)}>Marcar</button>`);
   return`<li class="s-${x.ok?(x.red?'terminada':'en_proceso'):(e.late&&x.red?'late':'pendiente')}"><i></i><span><b>${esc(x.n)}</b>${det?`<small>${det}</small>`:''}</span>${link}</li>`}).join('');
  const k='ruta-'+id;return`<div class="cact">${btn}</div><details class="rutad" data-k="${esc(k)}"${abre(k,false)?' open':''}><summary><span class="a">Ver la ruta · ${e.subidas} de ${e.total} redes</span><span class="b">Cerrar la ruta</span></summary><ul class="pasos ruta">${filas}</ul></details>`}
-function avance(f){const ps=pasosDe(f);if(!ps.length)return'';let k=0;
- return`<div class="lbl">Avance del clip</div><ul class="pasos">${ps.map(x=>{const n=x.papel==='grabar'?'Toma '+(++k):PASO_N[x.papel];const st=x.atrasada?'late':x.estado;
-  const mio=me&&x.dueno===me&&!['terminada','no_aplica'].includes(x.estado);
-  const acc=mio?(x.estado==='en_proceso'?`<button class="btn small go-terminada" type="button" data-act="estado" data-val="terminada" data-id="${esc(x.id)}"${dis(x.id)}>Terminar</button>`:`<button class="btn small go-en_proceso" type="button" data-act="estado" data-val="en_proceso" data-id="${esc(x.id)}"${dis(x.id)}>Empezar</button>`)
-   :!x.dueno&&!['terminada','no_aplica'].includes(x.estado)?`<button class="btn small" type="button" data-act="tomar" data-id="${esc(x.id)}"${dis(x.id)}>La tomo</button>`:'';
-  return`<li class="s-${st}"><i></i><span><b>${esc(n)}</b><small>${['terminada','no_aplica'].includes(x.estado)&&x.marco?`${esc(ESTN[x.estado])} · la marcó <span class="p-${esc(x.marco)}">${esc(x.marco)}</span>`:`${x.dueno?`<span class="p-${esc(x.dueno)}">${esc(x.dueno)}</span>`:'Sin dueño'} · ${esc(x.atrasada?'Atrasada':ESTN[x.estado])}`}</small></span>${acc}</li>`}).join('')}</ul>`}
+/* Quién tiene cada paso abierto del clip del día. Las tareas se toman y se terminan en Tareas. */
+function quienLinea(f){const ps=pasosDe(f).filter(x=>!['terminada','no_aplica'].includes(x.estado));if(!ps.length)return'';let k=0;
+ const sinD=ps.some(x=>!x.dueno);
+ return`<p class="quien-l"><b>Pendiente:</b> ${ps.map(x=>`${esc(x.papel==='grabar'?'Toma '+(++k):PASO_N[x.papel])} (${x.dueno?`<span class="p-${esc(x.dueno)}">${esc(x.dueno)}</span>`:'sin dueño'})`).join(' · ')}${sinD?` · <a href="#tareas">Tomar en Tareas</a>`:''}</p>`}
 function abre(id,def){return abiertos.has(id)?abiertos.get(id):def}
 function clipCard(c,abierto){const hoy=hoyMX();const id=idClip(c);const e=edoClip(c);
  const cuando=c.fecha?`<span class="when">${c.fecha===hoy?'Hoy':esc(diaLargo(c.fecha))}</span>`:'<span class="when">Reserva</span>';
  return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta">${cuando}${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p>
- ${accionesClip(c,e)}
+ ${c.fecha?quienLinea(c.fecha):''}${accionesClip(c,e)}
  <details data-k="${esc(id)}"${abre(id,abierto)?' open':''}><summary><span class="a">Ver qué grabar, paso a paso</span><span class="b">Cerrar</span></summary>
- <div class="cb">${c.fecha?avance(c.fecha):''}<a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Texto en pantalla, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
+ <div class="cb"><a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Texto en pantalla, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
  <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
  <div class="lbl red">No mostrar</div><p>${esc(c.nomostrar)}</p>
  ${c.voz?`<div class="lbl">Voz (30 a 40 segundos)</div><p class="voz">${esc(c.voz)}</p>`:''}
@@ -676,23 +683,30 @@ function falta(){if(!ready)return'';const hoy=hoyMX();
  return`<h2 style="margin-top:0">Lo que falta hoy</h2><ul class="pasos ruta">${xs.map(({c,e})=>{const fr=e.total-e.subidas;const sig=e.sig.red?(fr===1?'Falta: '+e.sig.n:'Faltan '+fr+' redes: '+e.et.filter(x=>x.red&&!x.ok).map(x=>x.n).join(', ')):'Sigue: '+e.sig.n+' · luego '+fr+' redes';
   return`<li class="s-${e.late?'late':EC[e.st][0]}"><i></i><span><b>${esc(c.titulo)}</b><small>${e.late?'Atrasado · ':''}${esc(sig)}</small></span><a class="lk" href="#clips">Marcar</a></li>`}).join('')}
   ${sd?`<li class="s-pendiente"><i></i><span><b>${sd===1?'1 tarea sin dueño':sd+' tareas sin dueño'}</b><small>Escógelas en Tareas.</small></span><a class="lk" href="#tareas">Ver</a></li>`:''}</ul>`}
+/* El Plan es "Hoy": la meta con su avance, lo tuyo, el clip del día, lo que falta y la semana. Lo de consulta va en Más. */
+function metaBox(){const n=CLIPS.length;const pub=CLIPS.filter(c=>edoClip(c).st==='subido').length;const el=edoClip(VIDEO_LARGO);
+ const pct=Math.round(100*(pub+(el.st==='subido'?1:0))/(n+1));
+ return`<div class="metab"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p>
+ <div class="prog" role="img" aria-label="${pct}% de la meta"><i style="width:${pct}%"></i></div>
+ <p class="note">${pub} de ${n} clips en todas sus redes · video largo: ${esc(EC[el.st][1].toLowerCase())}</p></div>`}
+function misHoy(){if(!ready||!me)return'';const hoy=hoyMX();
+ const xs=D.tareas.filter(t=>t.dueno===me&&t.fecha<=hoy).sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.orden||0)-(b.orden||0));
+ if(!xs.length)return`<h2>Lo tuyo hoy</h2><div class="box2" style="margin-bottom:16px"><p class="note" style="margin:0">No tienes nada pendiente para hoy.</p><a class="btn wide" href="#tareas" style="margin-top:12px">Escoger tareas</a></div>`;
+ return`<h2>Lo tuyo hoy</h2><ul class="pasos ruta mio">${xs.map(t=>{const st=t.atrasada?'late':t.estado;const sig=t.estado==='en_proceso'?['terminada','Terminar']:['en_proceso','Empezar'];
+  return`<li class="s-${st}"><i></i><span><b>${esc(t.titulo)}</b><small>${t.atrasada?'Atrasada · ':''}${esc(dia(t.fecha))} · ${esc(t.hora||'')}</small></span><button class="btn small go-${sig[0]}" type="button" data-act="estado" data-val="${sig[0]}" data-id="${esc(t.id)}"${dis(t.id)}>${sig[1]}</button></li>`}).join('')}</ul>
+ <a class="lk-row" href="#tareas">Ver todas tus tareas</a>`}
+function redesCorto(){return`<h2>Dónde se sube</h2><div class="box2"><ul>${REDES.lista.map(x=>`<li><span>${esc(x.red)}</span><span class="r">${esc(x.corto)}</span></li>`).join('')}</ul>
+ <p class="note">${esc(REDES.resumen)}</p></div><a class="lk-row" href="#estrategia">Ver la estrategia completa: qué paga cada red y en qué idioma</a>`}
 function vistaPlan(){const hoy=hoyMX();
- const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?edoClip(c):null;const st=(d.fecha===hoy?'<span class="when">Hoy</span>':d.fecha<hoy?'<span class="when">Ya pasó</span>':'')+(ec?pillsClip(ec):'');
-  return`<li class="${d.fecha===hoy?'now':''}${d.fecha<hoy?' past':''}"><div class="dd"><b>${esc(DIASL[new Date(d.fecha+'T12:00:00').getDay()])}</b><span>${new Date(d.fecha+'T12:00:00').getDate()} dic</span></div><div class="dc">${st}${c?`<a href="#clips"><span class="lbl">Clip</span><b>${esc(c.titulo)}</b></a><p class="loc"><b>Dónde:</b> ${esc(c.donde.split('.')[0])}.</p>${d.extra?`<p class="loc">${esc(d.extra)}</p>`:''}`:`<b>${esc(d.que)}</b>${d.sub?`<p class="loc">${esc(d.sub)}</p>`:''}`}</div></li>`}).join('');
- return`${head('GTA 6 · '+PLAN.semana+' · '+PLAN.fechas,'El plan de la semana','Un clip vertical al día de jueves a sábado y un video largo el domingo. Aquí ves qué sale cada día y en qué lugar del juego se graba.')}
- ${whoBox()}${clipHoy()}${falta()}
- <h2>Día por día</h2><ul class="week">${dias}</ul>
- <a class="btn primary wide" href="#clips" style="margin-top:14px">Ver qué grabar en cada clip</a>
- <h2>Un día con clip</h2><div class="flow">
-  <div><em>Mañana</em><b>Quien reparte</b><span>Abre "Clips", le pasa la toma 1 a uno y la toma 2 a otro. Quien hace la voz la graba con el guion del clip.</span></div>
-  <div><em>4 p.m.</em><b>Quienes graban</b><span>Suben su toma a Drive, a "1 Clips grabados".</span></div>
-  <div><em>7 p.m.</em><b>Quien edita</b><span>Deja el clip vertical en "2 Clips verticales listos".</span></div>
-  <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube en este orden: YouTube Shorts, TikTok, Instagram y Facebook. Después de cada red la marca en la tarjeta del clip.</span></div></div>
- <h2>Dónde se publica y qué paga</h2><p class="note" style="margin:-4px 0 12px">${esc(REDES.base)}</p>
- <div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>
- <p class="note">${esc(REDES.regla)}</p>
- <div class="goal" style="margin-top:22px"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p></div>
- ${summary()}`}
+ const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?edoClip(c):null;const pasado=d.fecha<hoy;
+  const st=(d.fecha===hoy?'<span class="when">Hoy</span>':'')+(ec?pillsClip(ec):'');const dd=new Date(d.fecha+'T12:00:00');
+  const cuerpo=c?`<a href="#clips"><span class="lbl">Clip</span><b>${esc(c.titulo)}</b></a>${pasado?'':`<p class="loc"><b>Dónde:</b> ${esc(c.donde.split('.')[0])}.</p>${d.extra?`<p class="loc">${esc(d.extra)}</p>`:''}`}`
+   :`<b>${esc(d.que)}</b>${d.sub&&!pasado?`<p class="loc">${esc(d.sub)}</p>`:''}`;
+  return`<li class="${d.fecha===hoy?'now':''}${pasado?' past':''}"><div class="dd"><b>${esc(DIASL[dd.getDay()])}</b><span>${dd.getDate()} dic</span></div><div class="dc">${st}${cuerpo}</div></li>`}).join('');
+ return`${head('GTA 6 · '+PLAN.semana+' · '+PLAN.fechas,'Hoy','')}
+ ${whoBox()}${metaBox()}${misHoy()}${clipHoy()}${falta()}
+ <h2>La semana</h2><ul class="week">${dias}</ul>
+ ${redesCorto()}`}
 /* Video largo: el plan y, cuando ya está, el guion de la narración por partes. */
 function largoCard(){const v=VIDEO_LARGO;const g=v.guion||[];const e=edoClip(v);
  return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta"><span class="when">${esc(diaLargo(v.fecha))}</span>${pillsClip(e)}${g.length?'<span class="when">Guion listo</span>':''}</div><h3>${esc(v.titulo)}</h3><p class="loc">${esc(v.plan)}</p>${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}
@@ -724,7 +738,7 @@ function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includ
  const CV=[['semana','Esta semana',CLIPS.length+' clips'],['cortos','Cortos',CORTOS.length+' ideas'],['reserva','Reserva',RESERVA.length+' clips']];
  const seg=`<div class="seg three" role="group" aria-label="Ver">${CV.map(([k,v,c])=>`<button type="button" data-cvista="${k}" aria-pressed="${cvista===k}">${v}<span class="c">${c}</span></button>`).join('')}</div>`;
  return`${head('GTA 6 · '+PLAN.semana,'Clips','Qué clip sale cada día, en qué lugar del juego se graba y qué dice la voz. No hace falta jugar la historia: nada de esto la cuenta.')}
- <div class="box2" style="margin-bottom:18px"><div class="lbl">Cómo se reparte</div><ul><li><span>Quien tiene la toma 1</span><span>Lo principal</span></li><li><span>Quien tiene la toma 2</span><span>El contexto</span></li><li><span>Subir a Drive</span><span>Antes de las 4 p.m.</span></li></ul><p class="note">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba un clip de reserva.</p></div>
+ <p class="note" style="margin:-6px 0 18px">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba uno de reserva.</p>
 <h2 style="margin-top:0">Dónde está cada clip</h2>${seguimiento()}
 ${seg}
  ${cvista==='semana'?`<div class="list">${[...CLIPS].sort((x,y)=>((x.fecha<hoy)-(y.fecha<hoy))||(x.fecha<y.fecha?-1:1)).map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
@@ -805,6 +819,9 @@ const VIEWS={
   ${['Miércoles 2','Jueves 3','Viernes 4','Sábado 5'].map(d=>`<div class="r">${d}</div><div></div><div></div><div></div><div></div>`).join('')}</div>
   <p class="note">Lo llena quien lleva los números, con lo que marca cada app.</p>
   ${nextLink('junta')}`,
+ estrategia:()=>`${head('GTA 6 · Estrategia','Dónde se sube y qué paga',REDES.base)}
+  <div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>
+  <p class="note">${esc(REDES.regla)}</p><p class="note">${esc(REDES.fuente)}</p>`,
  reglas:()=>`${head('Siempre','Las reglas','Para que no nos bajen videos ni perdamos confianza.','',true)}
   ${rules(STEPS.reglas)}
   <div class="goal" style="border-color:var(--blue);margin-top:28px"><div class="lbl">Lo que sigue</div><p>El plan de la semana 2 llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>

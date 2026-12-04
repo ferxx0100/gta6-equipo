@@ -222,3 +222,17 @@ Fernando pidió poder marcar cada clip como subido a Drive, a YouTube, a TikTok 
 - En el Plan, arriba, "Lo que falta hoy": cada clip atrasado o del día con lo que sigue, y las tareas sin dueño.
 - Pendiente de Fernando: crear `CLAUDE_CLAVE` en Vercel y aprobar que las tareas programadas lean el estado y marquen "En Drive". Pasos en `docs/automatizacion-claude.md`.
 - Las tareas programadas de Claude no están en la cuenta de esta sesión de Claude Code; deben estar en claude.ai o en la app de escritorio.
+
+## Repaso de diseño y organización (4 de diciembre de 2026)
+
+Fernando pidió analizar qué conviene más en diseño y organización.
+
+**Qué se encontró:** el Plan medía casi 5,000 píxeles en el celular y mezclaba lo del día con lo de consulta. "Tus tareas" estaba hasta abajo. La tarjeta de clip tenía dos sistemas encimados ("Ya se grabó" y "Avance del clip" con sus propios botones).
+
+**Qué cambió:**
+- El Plan se titula "Hoy" y va en este orden: meta de la semana con barra de avance, "Lo tuyo hoy" (tus tareas con un botón cada una), el clip de hoy, "Lo que falta hoy", la semana y "Dónde se sube" en corto. Quedó en unos 2,800 píxeles.
+- Los días que ya pasaron se ven en corto, sin el lugar.
+- La estrategia completa (qué paga cada red, idiomas, orden) es una guía nueva en Más: "Dónde se sube y qué paga".
+- "Un día con clip" ya estaba en la guía "El equipo"; se quitó del Plan.
+- Tarjeta de clip: un solo botón (la siguiente etapa) y una línea "Pendiente:" con quién tiene cada paso del día. Las tareas se toman y se terminan en Tareas.
+- La tarea "Publicar" dice el orden de las redes: YouTube Shorts, TikTok, Instagram y Facebook.
