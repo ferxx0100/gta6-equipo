@@ -12,11 +12,10 @@
 //   Se siguen aceptando las marcas viejas: pendiente | grabado | subido.
 
 import { sesionValida } from './_auth.js';
-import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcarClip, NOMBRES } from './_motor.js';
+import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcarClip, esPasoClip, NOMBRES } from './_motor.js';
 import { canal, CANALES } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
-const PASOS_CLIP = ['voz', 'grabar', 'clip', 'publica'];
 const campos = (t) => ({
   id: t.id, titulo: t.titulo, desc: t.desc, tipo: t.tipo, seccion: t.seccion, fecha: t.fecha, hora: t.hora,
   orden: t.orden, papel: t.papel, dueno: t.dueno, estado: t.estado, atrasada: t.atrasada, marco: t.marco, cuando: t.cuando,
@@ -29,7 +28,7 @@ function respuesta(c, conHistorial) {
   for (const n of NOMBRES) hechas[n] = cerradas.filter((t) => t.estado === 'terminada' && (t.marco === n || t.dueno === n)).length;
   const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length, clips: c.clips };
   // Pasos de cada clip (voz, tomas, edición y publicación), abiertos y cerrados: con ellos la página calcula el estado del clip.
-  out.pasos = c.tareas.filter((t) => PASOS_CLIP.includes(t.papel)).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada }));
+  out.pasos = c.tareas.filter(esPasoClip).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada }));
   if (conHistorial) out.historial = cerradas.sort((a, b) => (b.cuando || 0) - (a.cuando || 0)).map(campos);
   return out;
 }

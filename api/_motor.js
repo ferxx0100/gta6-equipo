@@ -30,6 +30,10 @@ const DIA_MS = 86400000;
 const DE_CLAUDE = ['clip', 'estado'];
 const CERRADAS = ['terminada', 'no_aplica'];
 const PASOS_CLIP = ['voz', 'grabar', 'clip', 'publica'];
+// Los pasos del clip del día son estas plantillas, cada una en su papel. Las demás tareas de esos papeles
+// (la narración del sábado, la versión larga de TikTok, los cortos o la guía) no son pasos del clip.
+const PASOS = { voz: 'voz', toma: 'grabar', clip: 'clip', publica: 'publica' };
+export const esPasoClip = (t) => !!t.plantilla && PASOS[t.plantilla] === t.papel;
 
 // Marca una etapa de un clip (o una marca vieja) y cierra las tareas de ese día que ya quedaron atrás.
 // grabado → tomas; drive → tomas y edición; una red → voz, tomas y edición; con completo (todas sus redes) → también publicar.
@@ -46,7 +50,7 @@ export async function marcarClip(k, c, cid, valor, quien, completo) {
   else if (m.etapa) cierra = completo === true ? PASOS_CLIP : ['voz', 'grabar', 'clip'];
   if (dia && (m.hecho || m.vieja) && cierra.length) {
     for (const t of c.tareas) {
-      if (t.fecha === dia[1] && cierra.includes(t.papel) && !CERRADAS.includes(t.estado)) await escribirRegistro(k, 'estado', t.id, quien, 'terminada');
+      if (t.fecha === dia[1] && cierra.includes(t.papel) && esPasoClip(t) && !CERRADAS.includes(t.estado)) await escribirRegistro(k, 'estado', t.id, quien, 'terminada');
     }
   }
   return true;
@@ -132,6 +136,8 @@ function generar(c, registros, ahora) {
     for (const p of PAPELES) {
       for (const t of p.tareas) {
         if (!t.dias.includes(dia)) continue;
+        // fechas (opcional): la tarea solo sale en esos días exactos (por ejemplo, cada 15 días o cuatro domingos).
+        if (t.fechas && !t.fechas.includes(f)) continue;
         if (t.desde && f < t.desde) continue;
         if (t.hasta && f > t.hasta) continue;
         const ds = duenos[p.id];
@@ -140,7 +146,7 @@ function generar(c, registros, ahora) {
         for (let i = 0; i < cuantas; i++) {
           tareas.push({
             id: `${f}.${t.id}.${i + 1}`, titulo: t.titulo, desc: t.desc, tipo: p.tipo, seccion: p.seccion,
-            fecha: f, hora: t.hora, orden: t.orden, papel: p.id, dueno: ds[i] || null,
+            fecha: f, hora: t.hora, orden: t.orden, papel: p.id, plantilla: t.id, dueno: ds[i] || null,
           });
         }
       }
@@ -164,10 +170,16 @@ export function calcular(c, registros, ahora = Date.now()) {
   }
   for (const t of tareas) t.atrasada = t.fecha < hoy && (t.estado === 'pendiente' || t.estado === 'en_proceso');
   const duenos = duenosEn(PAPELES, registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar'), ahora);
+  // Los días de cada papel son los de sus tareas de cada semana; las de fechas exactas (la guía, los directos) no cuentan,
+  // salvo en un papel que solo tiene de esas.
+  const diasDe = (p) => {
+    const fijas = p.tareas.filter((t) => !t.fechas);
+    return [...new Set((fijas.length ? fijas : p.tareas).flatMap((t) => t.dias))];
+  };
   const papeles = PAPELES.map((p) => ({
     id: p.id, nombre: p.nombre, tipo: p.tipo, seccion: p.seccion, lugares: p.lugares, resumen: p.resumen,
     duenos: duenos[p.id],
-    dias: [...new Set(p.tareas.flatMap((t) => t.dias))],
+    dias: diasDe(p),
   }));
   const clips = {};
   for (const r of registros) {
