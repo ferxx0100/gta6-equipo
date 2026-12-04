@@ -74,6 +74,9 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .btn.ghost{color:var(--muted)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.wide{width:100%}
+.btn.small{min-height:40px;padding:0 16px;font-size:12px}
+.task.compact{gap:8px;padding:12px 16px}
+.task.compact h3{font-size:16px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
 .links{display:flex;gap:18px;flex-wrap:wrap}
 .links button{background:none;border:0;padding:6px 0;color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -122,6 +125,17 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .state button:hover{border-color:var(--sc);color:var(--ink)}
 .state button[aria-pressed=true]{background:var(--sc);border-color:var(--sc);color:#0c1011}
 .state button:disabled{opacity:.45;cursor:default}
+.btn.go-terminada{background:var(--s-done);border-color:var(--s-done);color:#0c1011}
+.btn.go-en_proceso{background:var(--s-proc);border-color:var(--s-proc);color:#0c1011}
+h2 .n{color:var(--ink);letter-spacing:0}
+.fold{margin-top:28px;border-top:1px solid var(--line)}
+.fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary>span{display:grid;gap:3px}
+.fold summary b{font:600 12.5px var(--f);text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.fold summary small{font-size:14px;color:var(--soft)}
+.fold summary::after{content:"Ver";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.fold[open] summary::after{content:"Cerrar"}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tclip{display:grid;gap:2px;margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--aqua);border-radius:8px;color:var(--ink);text-decoration:none}
 .tclip b{font-weight:600}
@@ -562,7 +576,7 @@ const VIEWS={
  inicio:()=>CH==='gta6'
   ?vistaPlan()
   :`${head(chInfo().n,chInfo().n,'')}${whoBox()}<div class="goal"><div class="lbl">El canal</div><p>${esc(chInfo().meta)}</p><p>Mismo formato que GTA 6: papeles, tareas que se acumulan, historial y registro. Cada canal guarda lo suyo por separado.</p></div>${summary()}${COMO}`,
- tareas:()=>`${head(chInfo().n,'Tareas','Toma un papel y cada día te llegan sus tareas. Una tarea solo sale de la lista cuando la marcas terminada.')}
+ tareas:()=>`${head(chInfo().n,'Tareas de '+(CH==='gta6'?'GTA 6':chInfo().n),'Todo en una sola lista: arriba lo tuyo, luego lo que nadie ha tomado. Una tarea solo sale de aquí cuando se marca terminada.')}
   ${whoBox()}
   <div class="actions"><button class="btn primary" type="button" data-nueva>${nueva?'Cerrar':'Nueva tarea'}</button></div>
   ${nueva?`<form class="form" id="newform" autocomplete="off"><p class="ttl">Nueva tarea</p>
@@ -649,13 +663,14 @@ function taskCard(t,modo){
  const pills=(t.atrasada?pill('late','Atrasada'):'')+(modo==='libre'?pill('libre','Sin dueño'):(t.atrasada&&t.estado==='pendiente'?'':pill(t.estado,ESTN[t.estado])));
  const top=`<div class="meta">${pills}<span class="kind"><i class="dot k-${esc(t.tipo)}"></i>${esc(KNAME[t.tipo]||'')}</span><span class="when">${esc(dia(t.fecha))} · ${esc(t.hora)}</span></div>
   <h3>${esc(t.titulo)}</h3>${t.desc?`<p class="d">${esc(t.desc)}${howLink(t)}</p>`:''}${clipDe(t)}`;
- if(modo==='mia')return`<article class="task s-${st}">${top}
-  <div class="state" role="group" aria-label="Cambiar estado">${['pendiente','en_proceso','terminada'].map(v=>`<button type="button" class="s-${v}" data-act="estado" data-id="${esc(t.id)}" data-val="${v}" aria-pressed="${t.estado===v}"${dis(t.id)}>${ESTN[v]}</button>`).join('')}</div>
-  <div class="links"><button type="button" data-act="soltar" data-id="${esc(t.id)}"${dis(t.id)}>Soltar</button><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div></article>`;
+ if(modo==='mia'){const sig=t.estado==='en_proceso'?['terminada','Terminar']:['en_proceso','Empezar'];
+  return`<article class="task s-${st}">${top}
+  <button class="btn primary wide go-${sig[0]}" type="button" data-act="estado" data-id="${esc(t.id)}" data-val="${sig[0]}"${dis(t.id)}>${sig[1]}</button>
+  <div class="links">${t.estado==='en_proceso'?`<button type="button" data-act="estado" data-val="pendiente" data-id="${esc(t.id)}"${dis(t.id)}>Regresar a pendiente</button>`:`<button type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}"${dis(t.id)}>Ya está hecha</button>`}<button type="button" data-act="soltar" data-id="${esc(t.id)}"${dis(t.id)}>Soltar</button><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div></article>`}
  if(modo==='equipo')return`<article class="task s-${st}">${top}<div class="slots"><span class="slot p-${esc(t.dueno)}">${esc(t.dueno)}</span></div></article>`;
- return`<article class="task s-${st}">${top}
-  <div class="row2"><button class="btn primary" type="button" data-act="tomar" data-id="${esc(t.id)}"${dis(t.id)}>La tomo</button><button class="btn" type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}"${dis(t.id)}>Ya está hecha</button></div>
-  <div class="links"><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div></article>`}
+ return`<article class="task s-${st} compact">${top.replace(/<p class="d">[\s\S]*?<\/p>/,'')}
+  <div class="foot"><button class="btn small" type="button" data-act="tomar" data-id="${esc(t.id)}"${dis(t.id)}>La tomo</button>
+  <div class="links"><button type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}"${dis(t.id)}>Ya está hecha</button><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div></div></article>`}
 function limited(key,list,n,fn){const all=more[key];const shown=all?list:list.slice(0,n);let h=shown.map(fn).join('');
  if(list.length>n)h+=`<button class="more" type="button" data-more="${key}">${all?'Ver menos':'Ver '+(list.length-n)+' más'}</button>`;return h}
 function roleCard(p){const mine=me&&p.duenos.includes(me);const lleno=p.duenos.length>=p.lugares;
@@ -666,24 +681,18 @@ function roleCard(p){const mine=me&&p.duenos.includes(me);const lleno=p.duenos.l
 function renderBoard(){const b=$('board');if(!b)return;
  if(!ready){b.innerHTML='';return}
  const mias=me?mineOf(me):[],libres=D.tareas.filter(t=>!t.dueno).sort((a,b)=>(b.atrasada-a.atrasada)||((a.fecha===D.hoy?0:1)-(b.fecha===D.hoy?0:1))||byOrder(a,b));
- const sinDueno=D.papeles.filter(p=>!p.duenos.length).length;
- if(!['mias','libres','papeles','equipo'].includes(vista))vista='mias';
- const atM=mias.filter(t=>t.atrasada).length;
- const V=[['mias','Mías',me?(atM?atM+(atM===1?' atrasada':' atrasadas'):mias.length+(mias.length===1?' abierta':' abiertas')):'elige nombre',atM],['libres','Por tomar',libres.length+' sin dueño',0],['papeles','Papeles',sinDueno?sinDueno+' libres':'todos con dueño',0],['equipo','Equipo','3 personas',0]];
- let h=`<div class="seg four" role="group" aria-label="Ver">${V.map(([k,v,c,late])=>`<button type="button" data-vista="${k}" aria-pressed="${vista===k}">${v}${c!==''?`<span class="c${late?' late':''}">${esc(c)}</span>`:''}</button>`).join('')}</div>`;
- if(vista==='mias'){
-  h+=LEYENDA;
-  if(!me)h+='<p class="empty">Toca tu nombre arriba para ver tus tareas.</p>';
-  else h+=`<div class="list">${mias.length?limited('mias',mias,8,t=>taskCard(t,'mia')):'<p class="empty">No tienes tareas abiertas. Ve a "Papeles" y toma uno: cada día te llegan sus tareas.</p>'}</div>`;
- }else if(vista==='libres'){
-  h+=`<div class="list">${libres.length?limited('libres',libres,6,t=>taskCard(t,'libre')):'<p class="empty">Ninguna tarea sin dueño.</p>'}</div>`;
- }else if(vista==='papeles'){
-  const ps=[...D.papeles].sort((a,b)=>((me&&b.duenos.includes(me))-(me&&a.duenos.includes(me)))||((!b.duenos.length)-(!a.duenos.length)));
-  h+=`<p class="note" style="margin:0 0 12px">Un papel es un trabajo que se repite. Quien lo toma recibe sus tareas cada día hasta que lo suelta.</p><div class="list">${ps.map(roleCard).join('')}</div>`;
- }else{
-  h+=NAMES.map(n=>{const s=stats(n),l=mineOf(n);
-   return`<details class="person p-${n}"${n===me?' open':''}><summary><b>${esc(n)}${n===me?' <span class="mine-tag">· tú</span>':''}</b><span class="counts">${countPills(s)}</span></summary>${l.length?`<ul>${l.map(t=>`<li><div><span>${esc(t.titulo)}</span><small>${esc(dia(t.fecha))}</small></div>${t.atrasada?pill('late','Atrasada'):pill(t.estado,ESTN[t.estado])}</li>`).join('')}</ul>`:'<p class="empty" style="margin-bottom:14px">Sin tareas abiertas.</p>'}</details>`}).join('');
- }
+ const otras=D.tareas.filter(t=>t.dueno&&t.dueno!==me).sort(urgent);
+ const misPapeles=me?D.papeles.filter(p=>p.duenos.includes(me)):[];
+ const ps=[...D.papeles].sort((a,b)=>((me&&b.duenos.includes(me))-(me&&a.duenos.includes(me)))||((!b.duenos.length)-(!a.duenos.length)));
+ const n=(x)=>`<span class="n">${x}</span>`;
+ let h=LEYENDA;
+ if(!me){b.innerHTML=h+'<p class="empty">Toca tu nombre arriba para ver tus tareas.</p>';return}
+ h+=`<h2 style="margin-top:8px">Tuyas ${n(mias.length)}</h2><div class="list">${mias.length?limited('mias',mias,8,t=>taskCard(t,'mia')):`<p class="empty">${misPapeles.length?'Nada pendiente. Cuando te toque algo, aparece aquí.':'Todavía no tienes trabajo. Abre "Trabajos fijos" aquí abajo y toma uno.'}</p>`}</div>`;
+ h+=`<h2>Sin dueño ${n(libres.length)}</h2>${libres.length?`<p class="note" style="margin:-4px 0 12px">Si puedes hacer una, tómala.</p>`:''}<div class="list">${libres.length?limited('libres',libres,4,t=>taskCard(t,'libre')):'<p class="empty">Todas tienen dueño.</p>'}</div>`;
+ h+=`<details class="fold" id="papeles"${misPapeles.length?'':' open'}><summary><span><b>Trabajos fijos</b><small>${misPapeles.length?'Tienes: '+esc(misPapeles.map(p=>p.nombre).join(', ')):'No tienes ninguno todavía'}</small></span></summary>
+  <p class="note" style="margin:0 0 12px">Un trabajo fijo se repite. Quien lo toma recibe sus tareas cada día hasta que lo suelta.</p><div class="list">${ps.map(roleCard).join('')}</div></details>`;
+ h+=`<details class="fold"><summary><span><b>Lo que tiene el equipo</b><small>${otras.length?otras.length+(otras.length===1?' tarea abierta':' tareas abiertas')+' de los demás':'Los demás no tienen nada abierto'}</small></span></summary>
+  <div class="list">${otras.length?otras.map(t=>taskCard(t,'equipo')).join(''):''}</div></details>`;
  b.innerHTML=h}
 
 function renderHist(){const box=$('hist');if(!box)return;if(!hist){box.innerHTML='<p class="status">Cargando el historial…</p>';return}
@@ -778,7 +787,7 @@ document.addEventListener('submit',async e=>{
  if(nf){e.preventDefault();const titulo=nf.titulo.value.trim();if(titulo.length<3){flash('Escribe qué hay que hacer.');return}
   const libre=nf.para.value==='libre';const btn=$('newbtn');if(btn)btn.disabled=true;
   const ok=await act('crear','nueva','',{titulo,libre});
-  if(ok){nueva=false;vista=libre?'libres':'mias';store.set('hex-vista',vista);render()}else if(btn)btn.disabled=false;return}
+  if(ok){nueva=false;render()}else if(btn)btn.disabled=false;return}
  const f=e.target.closest('#regform');if(!f)return;e.preventDefault();
  if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(regBusy)return;
  const d=Object.fromEntries(new FormData(f));if(!d.texto.trim()&&d.cantidad===''){flash('Escribe qué pasó o una cantidad.');return}

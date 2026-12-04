@@ -160,3 +160,10 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - En el Plan, los días pasados dicen "Ya pasó" en gris (el aqua es solo para lo terminado). La meta dice 3 clips.
 - Registro: "Qué pasó" va justo después del tipo, con un ejemplo de cada canal.
 - Plurales corregidos ("1 abierta") y los contadores en cero van en gris.
+
+## Tareas en una sola lista (4 de diciembre de 2026)
+
+- Fernando sintió las tareas revueltas: cuatro pestañas (Mías, Por tomar, Papeles, Equipo) y tres botones iguales en cada tarjeta.
+- Ahora cada canal tiene una sola lista: "Tuyas" arriba, "Sin dueño" abajo (tarjetas cortas), y plegados "Trabajos fijos" (papeles) y "Lo que tiene el equipo".
+- Cada tarea tuya tiene un solo botón con el siguiente paso: "Empezar" (ámbar) y luego "Terminar" (aqua). "Ya está hecha", "Soltar" y "No aplica" van como enlaces.
+- La lógica no cambió: papeles, tareas acumulativas e historial siguen igual.
