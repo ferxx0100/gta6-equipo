@@ -56,51 +56,103 @@ def info(ruta):
 
 # ---------- 1. Pausas ----------
 
-def tramos_silencio(ruta, umbral_db, minimo):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", ruta, "-vn", "-af",
-                        f"silencedetect=noise={umbral_db}dB:d={minimo}", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    ini = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
-    fin = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
-    return list(zip(ini, fin + [None] * (len(ini) - len(fin))))
+PASO = 0.1  # el análisis va en ventanas de 0.1 s
 
 
-def tramos_quietos(ruta, minimo):
-    # Se analiza en baja resolución para que sea rápido.
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", ruta, "-an", "-vf",
-                        f"scale=320:-2,freezedetect=n=0.004:d={minimo}", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    ini = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r.stderr)]
-    fin = [float(x) for x in re.findall(r"freeze_end: ([\d.]+)", r.stderr)]
-    return list(zip(ini, fin + [None] * (len(ini) - len(fin))))
+def medir_movimiento(ruta):
+    """Cuánto cambia la imagen en cada ventana (0-255, promedio de 160x90 en gris)."""
+    import numpy as np
+    W, H = 160, 90
+    v = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", ruta, "-an", "-vf",
+                        f"fps={1 / PASO:g},scale={W}:{H},format=gray", "-f", "rawvideo", "-"],
+                       capture_output=True).stdout
+    f = np.frombuffer(v, np.uint8).reshape(-1, H, W).astype(np.float32)
+    return np.r_[0.0, np.abs(np.diff(f, axis=0)).mean((1, 2))]
 
 
-def unir(tramos):
-    tramos = sorted(tramos)
-    out = []
-    for a, b in tramos:
-        if out and a <= out[-1][1]:
-            out[-1][1] = max(out[-1][1], b)
-        else:
-            out.append([a, b])
+def medir_audio(ruta, filtro):
+    """Volumen en dB de cada ventana, con un filtro de ffmpeg antes (por ejemplo, banda de voz)."""
+    import numpy as np
+    a = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", ruta, "-vn", "-ac", "1",
+                        "-ar", "16000", "-af", filtro, "-f", "s16le", "-"], capture_output=True).stdout
+    x = np.frombuffer(a, np.int16).astype(np.float32) / 32768
+    n = int(16000 * PASO)
+    k = len(x) // n
+    x = x[:k * n].reshape(k, n)
+    return 20 * np.log10(np.sqrt((x ** 2).mean(1)) + 1e-6)
+
+
+def tramos(mascara):
+    """[(inicio, fin)] en ventanas, de cada racha de True."""
+    out, ini = [], None
+    for k, m in enumerate(list(mascara) + [False]):
+        if m and ini is None:
+            ini = k
+        elif not m and ini is not None:
+            out.append((ini, k))
+            ini = None
     return out
 
 
-def calcular_cortes(ruta, dur, tiene_audio, pausa, margen, umbral_db):
-    pausas = []
+def calcular_cortes(ruta, dur, tiene_audio, pausa, margen, umbral_db, umbral_mov=0.65,
+                    palabras=None):
+    """Decide qué tramos quitar.
+
+    Un tramo es "muerto" si la imagen casi no se mueve (personaje parado, menú, mapa)
+    o si hay silencio, y además nadie habla. La voz se detecta por la banda de voz
+    (300-3400 Hz) cuando sube 7 dB sobre el ambiente del clip, y por la transcripción
+    si la hay. Así nunca se corta a media frase aunque la cámara esté quieta.
+    """
+    import numpy as np
+    mov = medir_movimiento(ruta)
+    n = len(mov)
     if tiene_audio:
-        # Silencio largo: el doble del mínimo, para no cortar respiros normales.
-        for a, b in tramos_silencio(ruta, umbral_db, pausa * 2):
-            pausas.append((a, b if b is not None else dur))
-    for a, b in tramos_quietos(ruta, pausa):
-        pausas.append((a, b if b is not None else dur))
-    # Se deja margen de aire a cada lado de cada pausa.
+        full = medir_audio(ruta, "anull")
+        voz_db = medir_audio(ruta, "highpass=f=300,lowpass=f=3400")
+        n = min(n, len(full), len(voz_db))
+        full, voz_db = full[:n], voz_db[:n]
+    mov = mov[:n]
+    # Movimiento suavizado con mediana de 1 s, para que un brinco suelto no cuente.
+    suave = np.array([np.median(mov[max(0, k - 5):k + 5]) for k in range(n)])
+    quieto = suave < umbral_mov
+    if tiene_audio:
+        silencio = full < umbral_db
+        prom = np.convolve(voz_db, np.ones(3) / 3, mode="same")
+        voz = prom > np.percentile(voz_db, 20) + 7
+    else:
+        silencio = np.zeros(n, bool)
+        voz = np.zeros(n, bool)
+    for p in palabras or []:
+        voz[max(0, int((p[1] - 0.25) / PASO)):int((p[2] + 0.25) / PASO) + 1] = True
+    # La voz protege medio segundo antes y después.
+    proteg = np.convolve(voz.astype(float), np.ones(11), mode="same") > 0
+    muerto = (quieto | silencio) & ~proteg
+
     quitar = []
-    for a, b in unir(pausas):
-        a2 = a + margen if a > 0.05 else 0.0
-        b2 = b - margen if b < dur - 0.05 else dur
-        if b2 - a2 >= 0.3:
-            quitar.append([a2, b2])
+    for a, b in tramos(muerto):
+        if (b - a) * PASO < pausa:
+            continue
+        # Si justo antes hay un cambio brusco de imagen (se abre el mapa o un menú),
+        # el corte empieza ahí, para que no quede un destello.
+        ventana = mov[max(1, a - 15):a + 1]
+        if len(ventana) and ventana.max() > max(8.0, 5 * np.median(mov)):
+            a = max(1, a - 15) + int(ventana.argmax())
+        t0 = a * PASO + margen if a > 0 else 0.0
+        t1 = b * PASO - margen if b < n else dur
+        if t1 - t0 >= 0.3:
+            quitar.append([round(t0, 3), round(t1, 3)])
+    # Si entre dos cortes queda un pedazo corto (menos de 2 s) sin voz, se ve como
+    # tirón: se unen en un solo corte.
+    unidos = []
+    for a, b in quitar:
+        if unidos:
+            pa, pb = unidos[-1]
+            k0, k1 = int(pb / PASO), int(a / PASO) + 1
+            if a - pb < 2.0 and not proteg[k0:k1].any():
+                unidos[-1][1] = b
+                continue
+        unidos.append([a, b])
+    quitar = unidos
     conservar, t = [], 0.0
     for a, b in quitar:
         if a > t:
@@ -108,6 +160,15 @@ def calcular_cortes(ruta, dur, tiene_audio, pausa, margen, umbral_db):
         t = b
     if t < dur:
         conservar.append([round(t, 3), round(dur, 3)])
+    conservar = [c for c in conservar if c[1] - c[0] >= 0.4 or c[0] == 0.0]
+    # Los cortes caen en la rejilla de cuadros de 60 fps, para que audio y video corten igual.
+    rej = lambda t: round(round(t * 60) / 60, 4)
+    conservar = [[rej(a), rej(b)] for a, b in conservar]
+    quitar = [[conservar[k][1], conservar[k + 1][0]] for k in range(len(conservar) - 1)]
+    if conservar and conservar[0][0] > 0:
+        quitar.insert(0, [0.0, conservar[0][0]])
+    if conservar and conservar[-1][1] < rej(dur):
+        quitar.append([conservar[-1][1], rej(dur)])
     return conservar, quitar
 
 
@@ -144,8 +205,37 @@ def medir_color(ruta, dur, conservar=None, muestras=48):
     luz = px @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     mx, mn = px.max(1), px.min(1)
     sat = np.where(mx > 8, (mx - mn) / np.maximum(mx, 1), 0)
+    global _CUADROS
+    _CUADROS = pix  # se guardan para simular la corrección en filtro_color
     return {"negro": float(np.percentile(luz, 0.5)), "blanco": float(np.percentile(luz, 99.7)),
             "luz": float(np.median(luz)), "sat": float(sat.mean()), "cuadros": len(pix)}
+
+
+_CUADROS = []
+
+
+def simular(px, lo, hi, g, sat, con):
+    """Aproxima colorlevels + eq de ffmpeg sobre píxeles RGB (0-255). Devuelve RGB."""
+    import numpy as np
+    x = np.clip((px - lo) / (hi - lo), 0, 1)
+    y = x @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    c = x - y[:, None]  # color sin la luz
+    y2 = np.clip((y - 0.5) * con + 0.5, 0, 1) ** (1 / g)
+    return (y2[:, None] + c * sat) * 255
+
+
+def quemado_extra(cuadros, lo, hi, g, sat, con):
+    """El peor cuadro: % de píxeles que se queman de más por la corrección."""
+    import numpy as np
+    if not cuadros:
+        return 0.0
+    extra = []
+    for f in cuadros:
+        f = f.astype(np.float32)
+        antes = (f >= 254).any(1).mean()
+        despues = (simular(f, lo, hi, g, sat, con) >= 254).any(1).mean()
+        extra.append(100 * max(0.0, despues - antes))
+    return float(max(extra))
 
 
 def filtro_color(m):
@@ -160,7 +250,8 @@ def filtro_color(m):
     if not m:
         return "eq=saturation=1.08", {}
     lo = max(0.0, min(m["negro"] - 2, 40.0))
-    hi = min(255.0, max(m["blanco"] + 2, 200.0))
+    # El blanco solo se estira si viene apagado (el juego casi siempre llega a ~240-255).
+    hi = 255.0 if m["blanco"] >= 225 else max(m["blanco"] + 8, 200.0)
     imin, imax = lo / 255, hi / 255
     niveles = (f"colorlevels=rimin={imin:.4f}:gimin={imin:.4f}:bimin={imin:.4f}"
                f":rimax={imax:.4f}:gimax={imax:.4f}:bimax={imax:.4f}")
@@ -170,7 +261,22 @@ def filtro_color(m):
     g = 1 + (g - 1) * 0.5
     g = max(0.88, min(1.22, g))
     sat = max(1.0, min(1.22, 1 + (0.36 - m["sat"]) * 1.1))
-    ajuste = f"eq=gamma={g:.3f}:saturation={sat:.3f}:contrast=1.03"
+    # Protección de altas luces: se simula la corrección en los cuadros medidos y se
+    # suaviza (primero gamma, luego saturación) hasta que ningún cuadro queme más
+    # del 1 % de la imagen además de lo que ya venía quemado.
+    for _ in range(30):
+        if quemado_extra(_CUADROS, lo, hi, g, sat, 1.0) <= 1.0:
+            break
+        if g > 1.0:
+            g = max(1.0, g - 0.02)
+        elif sat > 1.0:
+            sat = max(1.0, sat - 0.02)
+        else:
+            hi = min(255.0, hi + 2)
+            imax = hi / 255
+            niveles = (f"colorlevels=rimin={imin:.4f}:gimin={imin:.4f}:bimin={imin:.4f}"
+                       f":rimax={imax:.4f}:gimax={imax:.4f}:bimax={imax:.4f}")
+    ajuste = f"eq=gamma={g:.3f}:saturation={sat:.3f}"
     nitidez = "unsharp=5:5:0.40:3:3:0"
     return ",".join([niveles, ajuste, nitidez]), {"negro_a_0": round(lo, 1), "blanco_a_255": round(hi, 1),
                                                     "gamma": round(g, 3), "saturacion": round(sat, 3)}
@@ -198,6 +304,16 @@ def leer_palabras(ruta):
                 out.append((p, a + (b2 - a) * i / len(pals), a + (b2 - a) * (i + 1) / len(pals)))
         return out
     d = json.load(open(ruta, encoding="utf-8"))
+    if isinstance(d, dict) and "transcripts" in d:  # respuesta completa de ElevenLabs
+        d = d["transcripts"][0]
+    idioma = d.get("language_code", "spa") if isinstance(d, dict) else "spa"
+    if not str(idioma).startswith(("spa", "es")) and not os.environ.get("SUBS_CUALQUIER_IDIOMA"):
+        # En el canal todo el diálogo es en español. Otro idioma casi siempre es la
+        # radio o música del juego: no se subtitula y se avisa.
+        sys.stderr.write(f"AVISO: la transcripción viene en '{idioma}', no en español. "
+                         "Puede ser música del juego (la regla es dejarla en cero). "
+                         "No se ponen subtítulos.\n")
+        return []
     pals = d.get("words", d) if isinstance(d, dict) else d
     out = []
     for w in pals:
@@ -276,7 +392,8 @@ def main():
     p.add_argument("--formato", choices=["vertical", "horizontal"], default="vertical")
     p.add_argument("--pausa", type=float, default=0.8)
     p.add_argument("--margen", type=float, default=0.15)
-    p.add_argument("--umbral-db", type=float, default=-38)
+    p.add_argument("--umbral-db", type=float, default=-45)
+    p.add_argument("--umbral-mov", type=float, default=0.65)
     p.add_argument("--sin-cortes", action="store_true")
     p.add_argument("--sin-color", action="store_true")
     p.add_argument("--solo-analisis", action="store_true")
@@ -287,10 +404,12 @@ def main():
     rep = {"entrada": os.path.basename(a.entrada), "duracion_original": round(i["dur"], 2),
            "resolucion": f'{i["w"]}x{i["h"]}', "fps": round(i["fps"], 2)}
 
+    palabras = leer_palabras(a.subs) if a.subs else None
     if a.sin_cortes:
         conservar, quitar = [[0.0, i["dur"]]], []
     else:
-        conservar, quitar = calcular_cortes(a.entrada, i["dur"], i["audio"], a.pausa, a.margen, a.umbral_db)
+        conservar, quitar = calcular_cortes(a.entrada, i["dur"], i["audio"], a.pausa, a.margen,
+                                            a.umbral_db, a.umbral_mov, palabras)
     rep["cortes"] = quitar
     rep["segundos_quitados"] = round(sum(b - x for x, b in quitar), 2)
     rep["duracion_final"] = round(sum(b - x for x, b in conservar), 2)
@@ -308,10 +427,17 @@ def main():
     # Corte en una sola pasada: se dejan solo los cuadros y muestras de los tramos que
     # se conservan y se renumeran los tiempos. Usa poca memoria (no guarda cuadros).
     fps_out = 60 if i["fps"] >= 45 else 30
-    cond = "+".join(f"between(t,{x},{y})" for x, y in conservar)
+    # Video: select por cuadro (los cortes ya caen en la rejilla de 60 fps).
+    # Audio: atrim por tramo y concat, exacto a la muestra, para que no se adelante.
+    cond = "+".join(f"gte(t,{x - 0.001:.4f})*lt(t,{y - 0.001:.4f})" for x, y in conservar)
     partes = [f"[0:v]fps={fps_out},select='{cond}',setpts=N/({fps_out}*TB)[vc]"]
+    cadena_audio = []
     if i["audio"]:
-        partes.append(f"[0:a]aselect='{cond}',asetpts=N/SR/TB[ac]")
+        for k, (x, y) in enumerate(conservar):
+            cadena_audio.append(f"[0:a]atrim={x}:{y},asetpts=PTS-STARTPTS[a{k}]")
+        cadena_audio.append("".join(f"[a{k}]" for k in range(len(conservar)))
+                            + f"concat=n={len(conservar)}:v=0:a=1[ac]")
+        partes += cadena_audio
 
     partes.append(f"[vc]{fcolor},format=yuv420p[vg]")
     if a.formato == "vertical":
@@ -339,7 +465,16 @@ def main():
         rep["subtitulos"] = len(lineas)
 
     if i["audio"]:
-        partes.append("[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[ao]")
+        # Volumen en dos pasadas: primero se mide y luego se aplica una ganancia fija,
+        # así se respeta la diferencia entre ambiente y voces y se llega a -14 LUFS.
+        med = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", a.entrada, "-filter_complex",
+                              ";".join(cadena_audio) + ";[ac]loudnorm=I=-14:TP=-1.5:LRA=20:print_format=json[m]",
+                              "-map", "[m]", "-f", "null", "-"], capture_output=True, text=True).stderr
+        m = json.loads(med[med.rfind("{"):med.rfind("}") + 1])
+        partes.append(f"[ac]loudnorm=I=-14:TP=-1.5:LRA=20:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+                      f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}"
+                      f":offset={m['target_offset']}:linear=true,aresample=48000[ao]")
+        rep["volumen_medido_lufs"] = float(m["input_i"])
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", a.entrada,
            "-filter_complex", ";".join(partes), "-map", f"[{ultimo}]"]

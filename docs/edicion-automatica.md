@@ -6,13 +6,14 @@
 
 Un clip crudo que se sube a Drive sale listo para redes, sin abrir un editor:
 
-1. **Quita las pausas.** Corta los tramos en silencio largo y los tramos donde la imagen no se mueve (menús, mapa, pantalla quieta). Deja un poco de aire a cada lado para que no se sienta brusco.
+1. **Quita las pausas.** Mide cada décima de segundo cuánto se mueve la imagen y cuánta voz hay. Corta los tramos donde casi nada se mueve (personaje parado, menús, mapa) o hay silencio, **siempre que nadie esté hablando**: la voz se protege medio segundo antes y después, así nunca corta a media frase aunque la cámara esté quieta. Si entre dos cortes queda un pedazo de menos de 2 s, los une para que no se vea como tirón. Si justo antes de una pausa se abre el mapa o un menú, el corte empieza ahí para que no quede un destello. Los cortes caen en la rejilla de cuadros, y el audio se corta exacto a la muestra para que no se adelante.
 2. **Corrige el color.** Mide 48 cuadros de cada clip (histograma real) y ajusta:
-   - el negro real pasa a negro y el blanco real a blanco (recorta como máximo el 0.5 % más oscuro y el 0.3 % más claro, así nada se quema);
+   - el negro real pasa a negro; el blanco solo se estira si viene apagado (el juego casi siempre ya llega al blanco);
    - levanta los tonos medios si el clip viene oscuro, solo a medias, para respetar atardeceres y noches;
-   - sube la saturación solo si viene lavada, y agrega un poco de nitidez.
+   - sube la saturación solo si viene lavada, y agrega un poco de nitidez;
+   - antes de aplicar, simula la corrección en los cuadros medidos y la suaviza hasta que ningún cuadro queme más del 1 % de la imagen.
 3. **Subtítulos grandes.** ElevenLabs (Scribe) transcribe el diálogo con el tiempo de cada palabra. El script arma frases cortas en mayúsculas, con contorno negro, como 5 veces más altas que las del juego. En vertical van debajo de la imagen del juego.
-4. **Formato.** Vertical 1080x1920 (el juego al centro, el mismo cuadro desenfocado de fondo) u horizontal 1920x1080. Audio a -14 LUFS, el volumen que piden YouTube y TikTok.
+4. **Formato.** Vertical 1080x1920 (el juego al centro, el mismo cuadro desenfocado de fondo) u horizontal 1920x1080. Audio a -14 LUFS (el volumen que piden YouTube y TikTok), medido en dos pasadas para que la ganancia sea fija y el ambiente no suba más que las voces.
 
 La herramienta es `herramientas/editar_clip.py` (Python 3 y ffmpeg). Escribe junto al video un `.json` con lo que cortó y cómo corrigió el color, para revisarlo.
 
@@ -38,13 +39,27 @@ Opciones:
    - saca el audio (mp3 mono, unos 1.2 MB por 2.5 minutos) y lo sube a Drive para que ElevenLabs lo lea;
    - corre `editar_clip.py` con la transcripción;
    - sube el clip listo a "2 Clips verticales listos" y marca la etapa "En Drive" con `/api/estado` (ver `automatizacion-claude.md`).
-3. **ElevenLabs:** transcribe el audio (Scribe). Cuesta unos 91 créditos por cada 2.5 minutos de audio (menos de 1 centavo de dólar).
+3. **ElevenLabs:** transcribe el audio (Scribe). En la prueba del 4 de diciembre, 2.5 minutos costaron **1,365 créditos** (unos 14 centavos de dólar). La estimación previa decía 91: hay que tomar el cobro real. Con un clip diario son unos 41,000 créditos al mes, casi lo mismo que los 50,000 que ya se calcularon para las voces.
 
 ## Lo que necesita para correr solo
 
 - **Acceso a los videos.** El conector de Drive solo baja archivos de menos de 10 MB. Los clips (150 a 180 MB) se bajan por enlace, así que la carpeta de clips crudos debe tener "Cualquier persona con el enlace" como Lector.
 - **El audio para ElevenLabs.** ElevenLabs lo lee por enlace. Los archivos que Claude sube a una carpeta con enlace lo heredan; si no, alguien del equipo comparte la carpeta.
 - **Plan de ElevenLabs.** Con el plan gratis, a veces Scribe dice "ocupado" y hay que reintentar más tarde.
+
+## Lo que salió en la prueba (4 de diciembre de 2026)
+
+- Tres clips crudos de 2.5 a 3 minutos: casa y auto, choque con auto en llamas y gimnasio.
+- Una revisión independiente (un agente por clip y otro que verifica cada problema) encontró en la primera versión: cortes a media frase en el diálogo, 26 s de personaje parado sin cortar, el mapa como destello, altas luces quemadas, audio que se adelantaba y volumen bajo. Todo se corrigió en el script.
+- **El clip del gimnasio trae la radio del juego con una canción en inglés.** Scribe transcribió la letra. Rompe la regla de música en cero y puede traer reclamos de Content ID. El script ya no subtitula transcripciones que no estén en español y avisa. Ese clip hay que volver a grabarlo con la radio apagada.
+- El conector de Drive solo sube archivos de hasta 10 MB. Un clip vertical de 2.5 minutos pesa unos 80 MB. Falta decidir cómo regresan a Drive (ver pendientes).
+
+## Pendientes
+
+- Cómo sube Claude los clips listos a Drive: con una clave de la API de Drive guardada de forma segura en el ambiente, o subiendo solo los clips cortos (30 a 40 s, que caben en 10 MB con buena calidad).
+- Que la carpeta de los audios para ElevenLabs tenga enlace de lector (lo comparte alguien del equipo).
+- Plan de ElevenLabs: el gratis dijo "ocupado" durante unos 20 minutos.
+- Recortar a 45-60 s para vertical (escoger los mejores momentos) es decisión editorial: el script quita pausas, no escoge momentos.
 
 ## Reglas
 
