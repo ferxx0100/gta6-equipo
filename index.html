@@ -405,7 +405,7 @@ const SEMANA=[
  {fecha:'2026-12-01',que:'Llega el plan de la semana',sub:'Cada quien escoge sus papeles en "Tareas".'},
  {fecha:'2026-12-02',que:'Arranque: abrir las cuentas',sub:'Sin clip este día.'},
  {fecha:'2026-12-03',clip:0,extra:'Junta del equipo.'},
- {fecha:'2026-12-04',clip:1,extra:'Claude manda el guion del video largo.'},
+ {fecha:'2026-12-04',clip:1,extra:'Listo el guion del video largo: está en Clips.'},
  {fecha:'2026-12-05',clip:2,extra:'Se graba la narración y se arma el video largo.'},
  {fecha:'2026-12-06',que:'Video largo en YouTube',sub:'"Secretos de GTA 6 que casi nadie ha visto", con todo lo grabado de la semana.'},
  {fecha:'2026-12-07',que:'Descanso',sub:''}
@@ -428,7 +428,28 @@ const RESERVA=[
   comprobar:'La ubicación: las guías no coinciden. Si no lo encuentras en 15 minutos, déjalo y avisa.'}
 ];
 const VIDEO_LARGO={fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
- plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. Claude manda el guion de la narración el viernes con lo que haya en Drive.'};
+ plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. La narración se graba el sábado antes de mediodía con el guion de abajo.',
+ /* Guion de la narración (viernes 4 de diciembre). Unos 4 minutos. Sin spoilers: solo lugares y cómo llegar.
+    Cada parte: nombre, tiempo aproximado, qué se ve (tomas) y la voz. La narración se graba el sábado antes de mediodía. */
+ duracion:'Unos 4 minutos, en horizontal.',
+ guion:[
+  {parte:'Entrada',tiempo:'0:00 a 0:20',ve:['Lo mejor de cada clip en cortes rápidos: el perro llegando en su moto acuática, el huevo cayendo de la torre y el Skunk Ape corriendo entre los árboles.','Termina en el título en pantalla.'],
+   voz:'Leonida es enorme, y entre misión y misión se esconden cosas que casi nadie ha visto. Un perro que te rescata en el mar, un huevo de pascua hasta arriba de una torre y el pie grande de los pantanos. Hoy te enseño dónde está cada uno y cómo encontrarlo, sin spoilers de la historia. Quédate hasta el final, porque el último es el más difícil de ver.'},
+  {parte:'1. El perro que te rescata en el mar',tiempo:'0:20 a 1:20',ve:['El mar abierto en Gambit Bay, sin nada alrededor (toma 2).','El personaje nadando lejos del bote; se oyen los ladridos.','El perro llega en la moto acuática y el personaje se sube.','El viaje completo, acelerado, hasta la isla de los perros.','El perro desentierra la cartera; que se vea el dinero en pantalla.'],
+   voz:'Empezamos en el mar. Ve a Gambit Bay, al noroeste de Key Lento, y aléjate en bote hasta que no veas la costa ni otros barcos. Tírate al agua y nada un poco más. Aquí hay que tener paciencia: puede tardar unos cinco minutos. Primero vas a escuchar ladridos, y luego aparece él, en su propia moto acuática. Súbete y no te bajes. Te lleva hasta una isla llena de perros, y ahí desentierra una cartera con dinero para ti. Sale al azar, así que si no llega, aléjate más y vuelve a intentarlo.'},
+  {parte:'2. El huevo de pascua más literal',tiempo:'1:20 a 2:30',ve:['La torre de radio desde abajo, de cuerpo entero (toma 2).','La subida completa, acelerada; una pausa en la primera plataforma.','El nido con los huevos pintados, de cerca.','El lanzamiento cargado al máximo y la escena completa, sin cortes.'],
+   voz:'El segundo está en las alturas. Ve al sur del condado de Vice-Dale, al norte de Hamlet, y busca la torre de radio más alta. En pantalla tiene que decir South Vice-Dale County. La subida tarda varios minutos, y aquí mucha gente se rinde: la primera plataforma no es la de arriba. Sigue subiendo. Hasta arriba hay un nido con huevos pintados. Sí, un huevo de pascua de verdad. Toma uno, carga el lanzamiento al máximo y aviéntalo al vacío. Lo que pasa después, mejor velo tú mismo.'},
+  {parte:'3. El Skunk Ape, el pie grande de Leonida',tiempo:'2:30 a 3:40',ve:['El aerodeslizador cruzando el pantano, desde atrás (toma 2).','Uno de los volantes del Skunk Ape en Key Lento o Hamlet, de cerca.','El recorrido lento por el pantano, con los gruñidos de fondo.','El Skunk Ape corriendo entre los árboles. Si hay, la toma más larga del tercer día.'],
+   voz:'Y el último, el más difícil de ver. En los pantanos de Grassrivers, al sur de Hamlet y cerca del lago Cottonmouth, vive el Skunk Ape, el pie grande de Leonida. Primero consigue un aerodeslizador en una tienda Airgator, porque ahí todo es agua y lodo. Baja la música del juego a cero y recorre el pantano despacio. Si oyes gruñidos, síguelos. Cuando aparece, sale corriendo entre los árboles, así que ten la cámara lista y no gastes balas. Y si te quedas con ganas, busca sus volantes pegados en Key Lento y Hamlet: hay toda una búsqueda para encontrarlo.'},
+  {parte:'Extra, solo si se grabó: el OVNI',tiempo:'3:40 a 4:00',ve:['El camino de tierra de noche, vacío.','El carro abandonado con las luces prendidas y lo que pasa al seguir la luz.'],
+   voz:'Uno más, de regalo. De noche, después de las dos de la mañana del juego, recorre los caminos de tierra cerca del motel Starlet, en el condado de Kelly. Si ves un carro abandonado con las luces prendidas, detente y sigue la luz. Ya me contarás qué encontraste.'},
+  {parte:'Cierre',tiempo:'4:00 a 4:20',ve:['Las tres escenas en pantalla dividida, o la mejor toma de la semana en cámara lenta.','Al final, la pantalla de "Suscríbete" de YouTube.'],
+   voz:'¿Cuál vas a buscar primero? Dímelo en los comentarios, y si encontraste un secreto que no salió aquí, cuéntanos: lo probamos y te damos crédito. Cada semana subimos más secretos de GTA 6, sin spoilers. Suscríbete para no perderte el siguiente.'}
+ ],
+ portada:'Letras grandes: "SECRETOS ESCONDIDOS". De fondo, el Skunk Ape entre los árboles o el perro en su moto acuática. Nada de la historia ni de personajes de misiones.',
+ descripcion:'Tres secretos de GTA 6 que casi nadie ha visto, sin spoilers de la historia: el perro que te rescata en el mar, el huevo de pascua de la torre de Vice-Dale y el Skunk Ape de los pantanos. Te decimos dónde está cada uno y cómo encontrarlo.',
+ capitulos:['0:00 Entrada','0:20 El perro que te rescata en el mar','1:20 El huevo de pascua de la torre','2:30 El Skunk Ape','4:00 ¿Cuál buscas primero?'],
+ comprobar:'Si un clip no se grabó, quita su parte y cambia en la entrada "tres secretos" por los que sí hay. Si no hay OVNI, quita el extra y los capítulos se recorren. Los tiempos se ajustan a las tomas reales antes de pegar los capítulos en la descripción. Si en las tomas cambió algo (otra torre, otra zona del pantano), dilo como salió en el juego.'};
 /* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
 const CORTOS=[
  {tipo:'Truco',id:'k-voltear',titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
@@ -619,6 +640,13 @@ function vistaPlan(){const hoy=hoyMX();
  <p class="note">${esc(REDES.regla)}</p>
  <div class="goal" style="margin-top:22px"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p></div>
  ${summary()}`}
+/* Video largo: el plan y, cuando ya está, el guion de la narración por partes. */
+function largoCard(){const v=VIDEO_LARGO;const g=v.guion||[];
+ return`<article class="clip"><div class="meta"><span class="when">${esc(diaLargo(v.fecha))}</span>${g.length?pill('terminada','Guion listo'):pill('pendiente','Sin guion')}</div><h3>${esc(v.titulo)}</h3><p class="loc">${esc(v.plan)}</p>${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}
+ ${g.length?`<details data-k="largo"${abre('largo',false)?' open':''}><summary><span class="a">Ver el guion de la narración</span><span class="b">Cerrar</span></summary>
+ <div class="cb">${g.map(x=>`<div class="lbl">${esc(x.parte)} · ${esc(x.tiempo)}</div>${lista(x.ve)}<p class="voz">${esc(x.voz)}</p>`).join('')}
+ ${v.portada?`<div class="lbl">Portada</div><p>${esc(v.portada)}</p>`:''}${v.descripcion?`<div class="lbl">Descripción para YouTube</div><p>${esc(v.descripcion)}</p>`:''}${v.capitulos?`<div class="lbl">Capítulos</div>${lista(v.capitulos)}`:''}
+ ${v.comprobar?`<div class="lbl">Comprobar antes de subir</div><p>${esc(v.comprobar)}</p>`:''}</div></details>`:''}</article>`}
 function cortoCard(c){const e=edoClip(c);
  return`<article class="clip corto s-${EC[e.st][0]}"><div class="meta"><span class="when">${esc(c.tipo)}</span>${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>
  ${accionesClip(c,e)}
@@ -634,7 +662,7 @@ function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includ
  <div class="box2" style="margin-bottom:18px"><div class="lbl">Cómo se reparte</div><ul><li><span>Quien tiene la toma 1</span><span>Lo principal</span></li><li><span>Quien tiene la toma 2</span><span>El contexto</span></li><li><span>Subir a Drive</span><span>Antes de las 4 p.m.</span></li></ul><p class="note">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba un clip de reserva.</p></div>
 ${seg}
  ${cvista==='semana'?`<div class="list">${[...CLIPS].sort((x,y)=>((x.fecha<hoy)-(y.fecha<hoy))||(x.fecha<y.fecha?-1:1)).map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
- <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2><div class="box2"><b>${esc(VIDEO_LARGO.titulo)}</b><p class="note">${esc(VIDEO_LARGO.plan)}</p></div>
+ <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2>${largoCard()}
 `:cvista==='cortos'?`<p class="note" style="margin-top:0">Ideas de 10 a 30 segundos que cualquiera graba cuando tenga un rato. No llevan voz larga: solo el texto en pantalla. Al terminar, súbelo a Drive en "2 Clips verticales listos".</p><div class="list">${CORTOS.map(cortoCard).join('')}</div>
  `:`<p class="note" style="margin-top:0">Se graban si un clip de la semana falla, o para la semana que sigue.</p><div class="list">${RESERVA.map(c=>clipCard(c,false)).join('')}</div>
 `}

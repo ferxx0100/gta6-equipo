@@ -2,7 +2,7 @@
 
 Este archivo es la memoria del proyecto. Si alguien (o Claude) retoma el trabajo, empieza aquí. No se publica en la página (está en `.vercelignore`).
 
-Última actualización: 1 de diciembre de 2026.
+Última actualización: 4 de diciembre de 2026.
 
 ## Qué es
 
@@ -182,3 +182,10 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - En Tareas, abajo, "Lo terminado" lleva al historial: nada se borra.
 - En Plan hay una sección nueva, "Dónde se publica y en qué idioma". Base en español de México; TikTok solo en español (su doblaje es para anuncios); Instagram con "Traducir tu voz con Meta AI"; Facebook igual desde 1,000 seguidores; YouTube Shorts y video largo con doblaje automático (hasta 27 idiomas). Revisado el 4 de diciembre con las páginas de YouTube, Meta y TikTok.
 - Automatización: las tareas del día se generan solas en el sitio. Las tres tareas programadas de Claude (lista diaria 6:34, plan del martes 6:35 e informe 6:43) mandan documentos, pero todavía no actualizan el sitio. Pendiente: que el plan del martes también actualice `SEMANA`, `CLIPS`, `RESERVA` y `CORTOS`, si Fernando lo aprueba.
+
+## Guion del video largo de la semana 1 (4 de diciembre de 2026)
+
+- Es la tarea fija de Claude de los viernes. Quedó en `VIDEO_LARGO.guion` (bloque de contenido de `index.html`) y sale en Clips, en "Video largo", con "Ver el guion de la narración".
+- Unos 4 minutos: entrada, el perro del mar, el huevo de la torre, el Skunk Ape, un extra del OVNI (solo si se grabó) y cierre. Cada parte dice qué se ve y qué dice la voz. También van la portada, la descripción para YouTube, los capítulos y qué comprobar.
+- En Drive no había tomas todavía cuando se escribió. Por eso no dice la cantidad de dinero de la cartera, y "comprobar" explica qué quitar si un clip no se grabó.
+- Pendiente: que la tarea programada del viernes escriba el guion aquí cada semana, si Fernando lo aprueba.
