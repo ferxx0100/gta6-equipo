@@ -236,3 +236,24 @@ Fernando pidió analizar qué conviene más en diseño y organización.
 - "Un día con clip" ya estaba en la guía "El equipo"; se quitó del Plan.
 - Tarjeta de clip: un solo botón (la siguiente etapa) y una línea "Pendiente:" con quién tiene cada paso del día. Las tareas se toman y se terminan en Tareas.
 - La tarea "Publicar" dice el orden de las redes: YouTube Shorts, TikTok, Instagram y Facebook.
+
+## Estrategia para monetizar, revisada (4 de diciembre de 2026)
+
+Fernando pidió leer bien la estrategia (a dónde subir qué y en qué idiomas) porque el fin es monetizar, y que se refleje en la página.
+
+**Lo que se confirmó:**
+- YouTube cambia su programa de socios el 1 de febrero de 2027: un canal nuevo necesitará 1,000 suscriptores y 8,000 horas de video largo en 12 meses, o 20 millones de vistas de Shorts en 90 días (página de ayuda "Changes to the YouTube Partner Program"). No vamos a llegar antes de febrero: la meta real son 8,000 horas, unas 670 al mes.
+- Las vistas de Shorts no cuentan como horas. Para un canal chico, Shorts casi no paga; sirve para atraer gente.
+- El inglés paga varias veces más por cada mil vistas que el español de Latinoamérica (estudios de terceros, sin dato oficial). El doblaje automático de YouTube está abierto a todos, en 27 idiomas; español, inglés y portugués tienen voz expresiva.
+- TikTok México paga desde octubre de 2025, pero solo videos originales de más de 1 minuto, con 10,000 seguidores y 100,000 vistas en 30 días.
+- Facebook: monetización solo por invitación; México parece incluido, sin lista oficial que lo confirme.
+
+**Decisiones (las toma Claude porque Fernando pidió "lo que más nos convenga"; se revisan en la junta del jueves 10):**
+1. El video largo dura de 8 a 10 minutos desde la semana 2: clips de la semana, dos o tres cortos y lo que no cupo.
+2. Cada video largo lleva título y descripción en inglés y portugués, que Claude escribe con el guion. Se pegan en YouTube Studio, "Idiomas". Para la semana 1 ya están en Clips.
+3. Cada Short se liga al video largo más reciente con "Video relacionado".
+4. Cada domingo, una versión vertical de 60 a 90 segundos para TikTok (tarea nueva `tiktok1m` en el papel "Armar el video largo", desde el 6 de diciembre).
+5. Nada de canal en inglés por ahora. Regla: si en 4 semanas más de una cuarta parte de las horas del video largo llegan por el audio doblado, se piensa un canal en inglés con la voz de Fernando en ElevenLabs.
+6. "Llevar los números" ahora incluye las horas del video largo, los suscriptores y las vistas por audio doblado.
+
+En la página: guía "Dónde se sube y qué paga" (Más) con lo que hay que juntar para cobrar, los idiomas y cada red en orden; "Dónde se sube" en corto en el Plan; notas nuevas en la ruta de cada clip.

@@ -24,6 +24,7 @@
   1. Actualiza `PLAN` y `STEPS` en `index.html` (bloque `CONTENIDO DE LA SEMANA`).
   2. Si cambian las tareas que se repiten, edita `api/_plan.js` con las reglas de arriba. Las tareas de una sola vez van en `UNICAS`.
   3. Actualiza el plan de clips (`SEMANA`, `CLIPS`, `RESERVA` y `VIDEO_LARGO`, en el mismo bloque): sin spoilers de la historia, con lugar, hora del juego, requisito, toma 1, toma 2, qué no mostrar, guion de voz y qué comprobar. Solo secretos que aparezcan en guías publicadas; lo que no coincida entre guías va en "comprobar".
+     El video largo (desde la semana 2) dura de 8 a 10 minutos y lleva en `VIDEO_LARGO.traducciones` el título y la descripción en inglés y portugués, para pegarlos en YouTube Studio. La estrategia (qué red, qué idioma y por qué) está en `REDES`; si cambia, cambia también `RUTAS` y las tareas de `api/_plan.js`.
   4. Guarda el PDF del plan en `docs/`.
   5. Agrega las decisiones nuevas al historial de `CONTEXTO.md`.
   6. Commit y push a `main`; Vercel publica solo.

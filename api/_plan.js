@@ -59,7 +59,7 @@ export const PAPELES = [
       { id: 'publica', titulo: 'Publicar el clip en las cuatro redes', hora: '8 p.m.', orden: 40, dias: [3, 4, 5, 6],
         desc: 'En este orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, enciende la traducción de voz. Marca cada red en la tarjeta del clip.' },
       { id: 'youtube', titulo: 'Subir el video largo a YouTube', hora: 'Domingo', orden: 41, dias: [0],
-        desc: 'Con el doblaje automático encendido.' },
+        desc: 'En YouTube Studio, "Idiomas": pega el título y la descripción en inglés y portugués (vienen en Clips, en el video largo). Revisa el doblaje automático y liga este video en los Shorts de la semana.' },
     ],
   },
   {
@@ -72,10 +72,12 @@ export const PAPELES = [
   },
   {
     id: 'video', nombre: 'Armar el video largo', tipo: 'video', lugares: 1, seccion: 'video',
-    resumen: 'Horizontal, de 3 a 5 minutos, con la narración del sábado.',
+    resumen: 'Horizontal, con la narración del sábado. Desde la semana 2, de 8 a 10 minutos, y cada domingo una versión de más de 1 minuto para TikTok.',
     tareas: [
       { id: 'video', titulo: 'Armar el video largo', hora: 'Sábado en la noche', orden: 51, dias: [6],
-        desc: 'Déjalo en "3 Video largo y portada".' },
+        desc: 'Déjalo en "3 Video largo y portada". Desde la semana 2, de 8 a 10 minutos: suma los clips de la semana, dos o tres cortos y lo que no cupo.' },
+      { id: 'tiktok1m', titulo: 'Versión de TikTok de más de 1 minuto', hora: 'Domingo', orden: 53, dias: [0], desde: '2026-12-06',
+        desc: 'Vertical, de 60 a 90 segundos, con dos secretos del video largo. TikTok solo paga videos de más de 1 minuto. Súbela y márcala en la tarjeta del video largo.' },
     ],
   },
   {
@@ -91,7 +93,7 @@ export const PAPELES = [
     resumen: 'Las vistas de cada clip en las cuatro redes, para la junta del jueves.',
     tareas: [
       { id: 'numeros', titulo: 'Llevar los números a la junta', hora: 'Jueves', orden: 60, dias: [4],
-        desc: 'Las vistas de cada clip en TikTok, Reels, Shorts y Facebook.' },
+        desc: 'Las vistas de cada clip en Shorts, TikTok, Instagram y Facebook. De YouTube Studio: horas del video largo, suscriptores y cuántas vistas llegan por el audio doblado. Anótalo en Registro.' },
     ],
   },
   {
@@ -99,7 +101,7 @@ export const PAPELES = [
     resumen: 'Un tema para el próximo video largo. Pueden tomarlo los tres.',
     tareas: [
       { id: 'idea', titulo: 'Traer una idea para el video largo', hora: 'Jueves', orden: 61, dias: [4],
-        desc: 'Un tema que dé para 3 a 5 minutos.' },
+        desc: 'Un tema que dé para 8 a 10 minutos.' },
     ],
   },
 ];
