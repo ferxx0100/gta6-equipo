@@ -7,24 +7,33 @@ Uso:
 La ficha dice qué tramos del crudo usar y qué texto va en cada uno:
   {
     "titulo": "El gym te da un tatuaje",
+    "estilo": "clave",        # "clave" (por defecto), "caja" o "doble"
+    "look": "vivo",           # color: "natural", "vivo" (por defecto), "cine" o "punch"
+    "zoom": 1.3,              # agranda el cuadro del juego (1.0 = completo, recorta los lados).
+                              # Cada tramo puede llevar su propio "zoom" (1.0 si un aviso del
+                              # juego en la orilla es la prueba del dato).
+    "audio": "sin",           # "sin" (por defecto) o "juego"
     "tramos": [
-      {"desde": 146.0, "hasta": 148.9, "texto": "EL GYM DE GTA 6\\nTE DA UN TATUAJE"},
-      {"desde": 30.0,  "hasta": 35.0,  "texto": "PRESS DE BANCA · 10"}
-    ],
-    "audio": "sin"            # "sin" (por defecto) o "juego"
+      {"desde": 146.3, "hasta": 148.8, "texto": "EL GYM DE GTA 6\\nTE DA UN *TATUAJE*", "zoom": 1.0},
+      {"desde": 30.0,  "hasta": 34.5,  "texto": "PRESS DE BANCA", "sub": "10 REPETICIONES"}
+    ]
   }
+
+Estilos de texto (Inter Black, mayúsculas, arriba del cuadro del juego):
+- clave: blanco con contorno y sombra; lo que va entre *asteriscos* sale en aqua.
+- caja: texto oscuro sobre una caja aqua (#7ee8df, el color de Hex Records).
+- doble: frase grande en blanco y debajo una línea más chica en aqua ("sub").
+Cada texto entra con un pequeño salto (crece de 85 % a 100 % en 0.15 s).
 
 Reglas del canal que aplica (ver CONTEXTO.md y la guía de estrategia):
 - Corto de solo texto: 10 a 30 s, con texto propio en español (en los cortos sí va
   texto quemado; en los clips con voz, no).
 - Sin audio del juego por defecto: la radio o la música del juego traen reclamos de
-  Content ID. Quien publica puede poner un sonido de la biblioteca de cada red.
-- Mismo color que editar_clip.py (medido en los tramos que se usan) y formato
-  vertical 1080x1920 con el cuadro del juego al centro y fondo desenfocado.
-- Texto grande, sans serif, en mayúsculas, arriba del cuadro del juego.
+  Content ID. Quien publica pone un sonido de la biblioteca de cada red.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -32,32 +41,61 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import editar_clip as e  # noqa: E402
 
 W, H = 1080, 1920
+AQUA = "&H00DFE87E"     # #7ee8df en formato ASS (azul, verde, rojo)
+OSCURO = "&H00110F0C"   # #0c1011
+POP = r"{\fad(60,0)\fscx85\fscy85\t(0,150,\fscx100\fscy100)}"
+
+ESTILOS = f"""Style: Clave,Inter Black,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,6,8,60,60,{{mv}},1
+Style: Caja,Inter Black,92,{OSCURO},{OSCURO},{AQUA},{AQUA},0,0,0,0,100,100,0,0,3,18,0,8,60,60,{{mv}},1
+Style: Doble,Inter Black,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,6,8,60,60,{{mv}},1
+Style: DobleSub,Inter ExtraBold,72,{AQUA},{AQUA},&H00000000,&H90000000,0,0,0,0,100,100,2,0,1,5,4,8,60,60,{{mvs}},1
+"""
 
 
-def ass(tramos, ruta):
-    tam = 86
+def limpiar(texto):
+    return texto.upper().replace("{", "(").replace("}", ")").replace("\n", "\\N")
+
+
+def marcar(texto, estilo):
+    """*palabra* sale en aqua (en "caja" no hace falta: toda la caja es aqua)."""
+    if estilo == "caja":
+        return texto.replace("*", "")
+    return re.sub(r"\*([^*]+)\*", lambda m: "{\\c" + AQUA + "&}" + m.group(1) + "{\\c&H00FFFFFF&}", texto)
+
+
+def ass(tramos, ruta, estilo, alto_juego):
+    # El texto va centrado en la franja de arriba, entre el borde y el cuadro del juego.
+    arriba = (H - alto_juego) // 2
+    mv = max(120, arriba // 2 - 110)
     cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
-WrapStyle: 0
+WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Texto,{e.FUENTE},{tam},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,6,3,8,70,70,330,1
-
+{ESTILOS.format(mv=mv, mvs=mv + 300)}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+    nombre = {"clave": "Clave", "caja": "Caja", "doble": "Doble"}[estilo]
     t = 0.0
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(cab)
         for tr in tramos:
             d = tr["hasta"] - tr["desde"]
-            texto = tr.get("texto", "").upper().replace("\n", "\\N").replace("{", "(").replace("}", ")")
+            ini, fin = e.ass_tiempo(t), e.ass_tiempo(t + d)
+            texto = tr.get("texto", "")
             if texto:
-                f.write(f"Dialogue: 0,{e.ass_tiempo(t)},{e.ass_tiempo(t + d)},Texto,,0,0,0,,{texto}\n")
+                f.write(f"Dialogue: 0,{ini},{fin},{nombre},,0,0,0,,{POP}{marcar(limpiar(texto), estilo)}\n")
+            if estilo == "doble" and tr.get("sub"):
+                f.write(f"Dialogue: 0,{ini},{fin},DobleSub,,0,0,0,,{POP}{limpiar(tr['sub']).replace('*', '')}\n")
+            elif tr.get("sub"):
+                # En los otros estilos, "sub" va como segunda línea del mismo texto.
+                f.write(f"Dialogue: 0,{ini},{fin},{nombre},,0,0,{mv + 240},,{POP}"
+                        f"{marcar(limpiar(tr['sub']), estilo)}\n")
             t += d
     return t
 
@@ -66,6 +104,9 @@ def main():
     ficha_ruta, crudo, salida = sys.argv[1:4]
     ficha = json.load(open(ficha_ruta, encoding="utf-8"))
     tramos = ficha["tramos"]
+    estilo = ficha.get("estilo", "clave")
+    look = ficha.get("look", e.LOOK_DEFECTO)
+    zoom = max(1.0, min(1.8, float(ficha.get("zoom", 1.3))))
     con_audio = ficha.get("audio", "sin") == "juego"
     info = e.info(crudo)
     fps = 60 if info["fps"] >= 45 else 30
@@ -79,10 +120,12 @@ def main():
 
     conservar = [[tr["desde"], tr["hasta"]] for tr in tramos]
     medida = e.medir_color(crudo, info["dur"], conservar)
-    fcolor, ajustes = e.filtro_color(medida)
+    fcolor, ajustes = e.filtro_color(medida, look)
 
+    # Cuadro del juego: ancho W*zoom, recortado a W. Con zoom 1.3 ocupa 41 % del alto.
+    alto_juego = int(round(W * zoom * info["h"] / info["w"] / 2)) * 2
     base = os.path.splitext(salida)[0]
-    dur = ass(tramos, base + ".ass")
+    dur = ass(tramos, base + ".ass", estilo, alto_juego)
     if not 10 <= dur <= 30:
         sys.stderr.write(f"AVISO: el corto dura {dur:.1f} s; la regla es de 10 a 30 s.\n")
 
@@ -96,19 +139,25 @@ def main():
         # Pista de audio en silencio: algunas redes rechazan videos sin audio.
         entradas += ["-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
     partes = []
-    for k in range(n):
-        partes.append(f"[{k}:v]fps={fps},setpts=PTS-STARTPTS[v{k}]")
+    color = f"{fcolor},format=yuv420p"
+    for k, tr in enumerate(tramos):
+        # Cada tramo se arma completo en vertical (fondo desenfocado y cuadro del juego con
+        # su propio zoom) y luego se unen. Así un tramo puede ir sin zoom para que se vea
+        # entero un aviso del juego que está en la orilla.
+        z = max(1.0, min(1.8, float(tr.get("zoom", zoom))))
+        alto = int(round(W * z * info["h"] / info["w"] / 2)) * 2
+        partes.append(f"[{k}:v]fps={fps},setpts=PTS-STARTPTS,{color},split[a{k}x][b{k}x]")
+        partes.append(f"[a{k}x]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+                      f"boxblur=30:2,eq=brightness=-0.18[f{k}]")
+        partes.append(f"[b{k}x]scale=-2:{alto},crop={W}:{alto}[g{k}]")
+        partes.append(f"[f{k}][g{k}]overlay=(W-w)/2:(H-h)/2,setsar=1[v{k}]")
         if con_audio:
             partes.append(f"[{k}:a]asetpts=PTS-STARTPTS[a{k}]")
     if con_audio:
         partes.append("".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac]")
     else:
         partes.append("".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[vc]")
-    partes.append(f"[vc]{fcolor},format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv[vg]")
-    partes.append("[vg]split[fa][fb]")
-    partes.append(f"[fa]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.10[fondo]")
-    partes.append(f"[fb]scale={W}:-2[frente]")
-    partes.append("[fondo][frente]overlay=(W-w)/2:(H-h)/2[vf]")
+    partes.append("[vc]setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv[vf]")
     partes.append(f"[vf]ass='{base}.ass'[vs]")
     if con_audio:
         partes.append("[ac]loudnorm=I=-14:TP=-2[ao]")
@@ -123,7 +172,7 @@ def main():
             "-movflags", "+faststart", salida]
     e.correr(cmd)
     rep = {"titulo": ficha.get("titulo"), "duracion": round(dur, 2), "tramos": len(tramos),
-           "audio": "juego" if con_audio else "sin", "color": ajustes}
+           "estilo": estilo, "zoom": zoom, "audio": "juego" if con_audio else "sin", "color": ajustes}
     json.dump(rep, open(base + ".json", "w"), indent=2, ensure_ascii=False)
     print(json.dumps(rep, indent=2, ensure_ascii=False))
 

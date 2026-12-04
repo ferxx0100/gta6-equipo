@@ -19,6 +19,27 @@ python3 herramientas/armar_corto.py ficha.json crudo.mp4 corto.mp4
 
 La ficha dice qué tramos del crudo usar y el texto de cada uno (ver el encabezado del script). Hace el mismo color que `editar_clip.py`, vertical 1080x1920 con fondo desenfocado, texto grande arriba y una pista de audio en silencio (quien publica pone un sonido de la biblioteca de la red). Avisa si dura fuera de 10 a 30 s y recorta los tramos que pasen del final del crudo.
 
+Opciones de la ficha:
+
+- `estilo`: `clave` (blanco con la palabra entre `*asteriscos*` en aqua), `caja` (texto oscuro en caja aqua) o `doble` (frase grande y línea chica en aqua, con `sub`). Cada texto entra con un salto corto.
+- `look`: color, igual que `--look` de `editar_clip.py`.
+- `zoom`: agranda el cuadro del juego (1.3 por defecto). Un tramo puede llevar `"zoom": 1.0` cuando un aviso del juego en la orilla es la prueba del dato.
+
+## Color: looks
+
+Después de la corrección medida se aplica un look (`--look` en `editar_clip.py`, `look` en la ficha):
+
+- `natural`: solo la corrección y nitidez (el de antes).
+- `vivo` (por defecto): curva en S suave, más color en lo que viene apagado, nitidez adaptable.
+- `cine`: S más fuerte, sombras frías y luces cálidas.
+- `punch`: S fuerte, mucho color, un poco más cálido.
+
+Falta que el equipo escoja uno; mientras, va `vivo`.
+
+## Música
+
+Ver `musica-y-monetizacion.md`. Resumen: la música nunca va quemada en el archivo; se agrega en cada app desde su biblioteca. La del juego (radio y original) nunca.
+
 Primera prueba (4 de diciembre): "El gym de GTA 6 te da un tatuaje", 23.5 s, con el clip del gimnasio. Todos los datos se ven en pantalla en el crudo: 10 repeticiones de press de banca, 12 dominadas, 5 de peso muerto, "Fuerza", "Rutina completada, nivel 4/4" y el aviso del tatuaje nuevo en los estudios. Es borrador: no se marca nada en el tablero.
 
 ## Qué hace

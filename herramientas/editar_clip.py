@@ -268,7 +268,21 @@ def quemado_extra(cuadros, lo, hi, g, sat, con):
     return float(max(extra))
 
 
-def filtro_color(m):
+# Looks que se aplican después de la corrección medida. Se comparan en
+# docs/edicion-automatica.md; "vivo" es el de por defecto hasta que el equipo escoja.
+_S_SUAVE = "curves=all='0/0 0.12/0.09 0.5/0.5 0.88/0.91 1/1'"
+_S_FUERTE = "curves=all='0/0 0.10/0.06 0.30/0.26 0.5/0.5 0.75/0.79 0.92/0.95 1/1'"
+LOOKS = {
+    "natural": "unsharp=5:5:0.40:3:3:0",
+    "vivo": f"{_S_SUAVE},vibrance=intensity=0.25,cas=strength=0.5",
+    "cine": (f"{_S_FUERTE},colorbalance=rs=-0.06:bs=0.08:rh=0.06:gh=0.02:bh=-0.05:pl=1,"
+             "vibrance=intensity=0.15,cas=strength=0.5"),
+    "punch": f"{_S_FUERTE},vibrance=intensity=0.40,colortemperature=temperature=6000:mix=0.3,cas=strength=0.7",
+}
+LOOK_DEFECTO = "vivo"
+
+
+def filtro_color(m, look=LOOK_DEFECTO):
     """Arma la corrección según la medición, sin cambiar el estilo del juego.
 
     - Niveles: el negro real del clip pasa a negro y el blanco real a blanco.
@@ -278,7 +292,7 @@ def filtro_color(m):
     - Saturación: sube solo si el clip viene lavado.
     """
     if not m:
-        return "eq=saturation=1.08", {}
+        return f"eq=saturation=1.08,{LOOKS[look]}", {"look": look}
     lo = max(0.0, min(m["negro"] - 2, 40.0))
     # El blanco solo se estira si viene apagado (el juego casi siempre llega a ~240-255).
     hi = 255.0 if m["blanco"] >= 225 else max(m["blanco"] + 8, 200.0)
@@ -307,9 +321,9 @@ def filtro_color(m):
             niveles = (f"colorlevels=rimin={imin:.4f}:gimin={imin:.4f}:bimin={imin:.4f}"
                        f":rimax={imax:.4f}:gimax={imax:.4f}:bimax={imax:.4f}")
     ajuste = f"eq=gamma={g:.3f}:saturation={sat:.3f}"
-    nitidez = "unsharp=5:5:0.40:3:3:0"
-    return ",".join([niveles, ajuste, nitidez]), {"negro_a_0": round(lo, 1), "blanco_a_255": round(hi, 1),
-                                                    "gamma": round(g, 3), "saturacion": round(sat, 3)}
+    return ",".join([niveles, ajuste, LOOKS[look]]), {"negro_a_0": round(lo, 1), "blanco_a_255": round(hi, 1),
+                                                        "gamma": round(g, 3), "saturacion": round(sat, 3),
+                                                        "look": look}
 
 
 # ---------- 3. Subtítulos ----------
@@ -428,6 +442,7 @@ def main():
     p.add_argument("--sin-color", action="store_true")
     p.add_argument("--solo-analisis", action="store_true")
     p.add_argument("--crf", type=int, default=20)
+    p.add_argument("--look", choices=sorted(LOOKS), default=LOOK_DEFECTO)
     a = p.parse_args()
 
     i = info(a.entrada)
@@ -445,7 +460,7 @@ def main():
     rep["duracion_final"] = round(sum(b - x for x, b in conservar), 2)
 
     medida = None if a.sin_color else medir_color(a.entrada, i["dur"], conservar)
-    fcolor, ajustes = ("null", {}) if a.sin_color else filtro_color(medida)
+    fcolor, ajustes = ("null", {}) if a.sin_color else filtro_color(medida, a.look)
     rep["color_medido"], rep["color_aplicado"] = medida, ajustes
 
     if a.solo_analisis:
