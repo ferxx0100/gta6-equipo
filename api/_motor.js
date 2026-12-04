@@ -13,8 +13,18 @@ const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
 const ZONA = 'America/Mexico_City';
 export const ESTADOS = ['pendiente', 'en_proceso', 'terminada', 'no_aplica'];
 const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear', 'clip'];
-// Marcas de los clips (GTA 6): obj = id del clip, valor = pendiente | grabado | subido. La última manda.
+// Marcas de los clips (GTA 6). obj = id del clip.
+// Desde el 4 de diciembre de 2026 cada etapa se marca sola: valor = <etapa>-si | <etapa>-no. La última marca de cada etapa manda.
+// Etapas: grabado, drive (el archivo final en Drive) y una por plataforma (shorts, tiktok, reels, facebook, youtube).
+// Marcas viejas (antes de las etapas): pendiente | grabado | subido. "subido" era "ya está en las cuatro redes".
 export const ESTADOS_CLIP = ['pendiente', 'grabado', 'subido'];
+export const ETAPAS_CLIP = ['grabado', 'drive', 'shorts', 'tiktok', 'reels', 'facebook', 'youtube'];
+const VIEJAS = { grabado: ['grabado'], subido: ['grabado', 'drive', 'shorts', 'tiktok', 'reels', 'facebook'] };
+export function marcaClip(valor) {
+  if (ESTADOS_CLIP.includes(valor)) return { vieja: valor };
+  const m = /^([a-z]+)-(si|no)$/.exec(valor || '');
+  return m && ETAPAS_CLIP.includes(m[1]) ? { etapa: m[1], hecho: m[2] === 'si' } : null;
+}
 const DIA_MS = 86400000;
 
 export function fechaMX(ms) {
@@ -136,7 +146,14 @@ export function calcular(c, registros, ahora = Date.now()) {
   }));
   const clips = {};
   for (const r of registros) {
-    if (r.tipo === 'clip' && ESTADOS_CLIP.includes(r.valor)) clips[r.obj] = { estado: r.valor, quien: r.quien, ts: r.ts };
+    if (r.tipo !== 'clip') continue;
+    const m = marcaClip(r.valor);
+    if (!m) continue;
+    const c = (clips[r.obj] ||= { etapas: {} });
+    const pon = (e, hecho) => { c.etapas[e] = { hecho, quien: r.quien, ts: r.ts }; };
+    if (m.etapa) pon(m.etapa, m.hecho);
+    else if (m.vieja === 'pendiente') for (const e of Object.keys(c.etapas)) pon(e, false);
+    else for (const e of VIEJAS[m.vieja]) pon(e, true);
   }
   return { hoy, tareas, papeles, clips };
 }

@@ -189,3 +189,28 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - Unos 4 minutos: entrada, el perro del mar, el huevo de la torre, el Skunk Ape, un extra del OVNI (solo si se grabó) y cierre. Cada parte dice qué se ve y qué dice la voz. También van la portada, la descripción para YouTube, los capítulos y qué comprobar.
 - En Drive no había tomas todavía cuando se escribió. Por eso no dice la cantidad de dinero de la cartera, y "comprobar" explica qué quitar si un clip no se grabó.
 - Pendiente: que la tarea programada del viernes escriba el guion aquí cada semana, si Fernando lo aprueba.
+
+## Ruta de cada clip y estrategia para ganar dinero (4 de diciembre de 2026)
+
+Fernando pidió poder marcar cada clip como subido a Drive, a YouTube, a TikTok y a cada red que convenga, con trazabilidad, y escoger las redes pensando en ganar dinero.
+
+**Cómo quedó en la página:**
+- Cada clip tiene su ruta: Grabado, En Drive y una etapa por red. Cada etapa guarda quién la marcó y cuándo; nada se borra.
+- El botón de la tarjeta es siempre la siguiente etapa ("Ya está en Drive", "Ya está en YouTube Shorts"…). Las demás se marcan en "Ver la ruta".
+- Arriba de Clips, "Dónde está cada clip": una tabla con todos los clips y sus etapas.
+- El video largo también tiene ruta: armado, Drive, YouTube, una versión de más de 1 minuto para TikTok y Facebook.
+
+**Lo que dice la investigación (búsquedas del 4 de diciembre; las páginas oficiales de YouTube no se pudieron abrir desde aquí):**
+- YouTube: hoy pide 1,000 suscriptores y 4,000 horas en 12 meses, o 10 millones de vistas de Shorts en 90 días. Desde el 1 de febrero de 2027, los canales nuevos necesitarán 8,000 horas o 20 millones de vistas de Shorts, y los Shorts solo pagarán con 10 millones de vistas en 90 días. Con 500 suscriptores hay membresías y Super Thanks.
+- Lo que paga YouTube por cada mil vistas en gaming: unos 1.5 a 3 dólares en video largo (Estados Unidos); los Shorts pagan mucho menos. En español, menos (sin confirmar).
+- TikTok: el programa de recompensas existe en México desde octubre de 2025. Pide 10,000 seguidores, 100,000 vistas en 30 días, 18 años y **videos de más de 1 minuto**. Los clips de 35 segundos no cobran.
+- Facebook: monetización solo por invitación. Instagram: casi no paga en México (regalos desde 5,000 seguidores); sirve para crecer y para marcas.
+- Rockstar permite gameplay, pero baja cinemáticas, spoilers y filtraciones. YouTube castiga el contenido reutilizado: siempre voz o texto propio. La violencia fuerte en los primeros segundos quita anuncios.
+
+**Estrategia que se tomó:**
+1. Prioridad uno: el video largo de YouTube. Desde la semana 2, de 6 a 8 minutos para sumar horas.
+2. Los clips diarios atraen gente: primero YouTube Shorts, luego TikTok, Instagram y Facebook.
+3. Cada semana, una versión vertical de 60 a 90 segundos para TikTok (dos secretos juntos): es la que puede cobrar.
+4. Todo en español; el doblaje automático de YouTube lleva el video al inglés. No se abre canal en inglés por ahora: primero se mira en YouTube Studio cuántas vistas llegan por el doblaje.
+
+**Pendiente:** que Fernando apruebe los videos largos de 6 a 8 minutos y la versión de TikTok de más de 1 minuto. Revisar en la junta del jueves 10 los primeros números por red.

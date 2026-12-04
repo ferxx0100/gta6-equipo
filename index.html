@@ -231,6 +231,15 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .fold.lnk b{font:600 12.5px var(--f);text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
 .fold.lnk small{font-size:14px;color:var(--soft)}
 .fold.lnk::after{content:"Ver";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.seguir{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.seguir table{border-collapse:collapse;width:100%;font-size:13px}
+.seguir th,.seguir td{padding:8px 4px;border-top:1px solid var(--line);text-align:center}
+.seguir thead th{border-top:0;font:600 10px var(--f);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.seguir tbody th{text-align:left;font-weight:400;min-width:112px;padding-left:12px}
+.seguir tbody th b{display:block;font-weight:600;font-size:13.5px;line-height:1.25}.seguir tbody th small{color:var(--muted);font-size:12px}
+.seguir td i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sc);vertical-align:middle}
+.seguir td.s-pendiente i{background:transparent;border:2px solid var(--s-pend)}
+.seguir td.na{color:var(--line2)}
 .pasos{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:8px}
 .pasos li{--sc:var(--s-pend);display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}
 .pasos li:first-child{border-top:0}
@@ -238,6 +247,10 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .pasos li>span{display:grid;gap:1px;flex:1;min-width:0}
 .pasos li b{font-weight:600}
 .pasos li small{color:var(--muted);font-size:13.5px}
+.pasos .lk{background:none;border:0;padding:6px 0 6px 8px;color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}.pasos .lk:disabled{opacity:.4;cursor:default}
+.ruta li{padding:8px 12px}.ruta{margin:6px 0 0}
+.rutad summary{list-style:none;cursor:pointer;padding:6px 0 2px;font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.rutad summary::-webkit-details-marker{display:none}.rutad summary .b,.rutad[open] summary .a{display:none}.rutad[open] summary .b{display:inline}
 .pasos li.s-en_proceso{--sc:var(--s-proc)}.pasos li.s-terminada{--sc:var(--s-done)}.pasos li.s-late{--sc:var(--s-late)}.pasos li.s-no_aplica{--sc:var(--line2)}
 .cb{padding:4px 0 0;display:grid;gap:6px}
 .cb .lbl{margin-top:10px}.cb .lbl.red{color:var(--s-late)}
@@ -327,7 +340,7 @@ const STEPS={
  fernando2:[
   ['Antes de las 10 a.m.','Reparte las tomas en el grupo','Escoge 2 de la lista de Claude, una para cada quien tomó "Grabar". Manda la hoja sin spoilers y di qué toma le toca a cada uno.'],
   ['Antes de las 10 a.m.','Graba tu voz y súbela a Drive','El guion del clip del día, recortado a 30 o 40 segundos. Va a "4 Voces e idiomas", con la fecha en el nombre.'],
-  ['8 p.m.','Publica el clip en las cuatro redes','Bájalo de "2 Clips verticales listos". En Instagram, antes de publicar, enciende la opción de traducir tu voz con Meta AI: sale en inglés, portugués e hindi con tu propia voz.']
+  ['8 p.m.','Publica el clip en las cuatro redes','Bájalo de "2 Clips verticales listos". El orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, antes de publicar, enciende la opción de traducir tu voz con Meta AI. Después de cada red, márcala en la tarjeta del clip.']
  ],
  fernando3:[
   ['Viernes','Pídele a Claude el guion del video largo','Claude revisa las tomas que hay en Drive y te da el guion, el título y la descripción.'],
@@ -427,7 +440,7 @@ const RESERVA=[
   nomostrar:'El mapa con misiones marcadas.',
   comprobar:'La ubicación: las guías no coinciden. Si no lo encuentras en 15 minutos, déjalo y avisa.'}
 ];
-const VIDEO_LARGO={fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
+const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
  plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. La narración se graba el sábado antes de mediodía con el guion de abajo.',
  /* Guion de la narración (viernes 4 de diciembre). Unos 4 minutos. Sin spoilers: solo lugares y cómo llegar.
     Cada parte: nombre, tiempo aproximado, qué se ve (tomas) y la voz. La narración se graba el sábado antes de mediodía. */
@@ -483,17 +496,44 @@ const CORTOS=[
  {tipo:'Lugar',id:'k-crucero',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
   que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado.'}
 ];
-/* Dónde se publica y en qué idioma (decisión del 1 de diciembre de 2026, revisada el 4 de diciembre). */
+/* Dónde se publica, en qué idioma y qué paga (estrategia del 4 de diciembre de 2026, investigada con las páginas de YouTube, TikTok y Meta). */
 const REDES={
- base:'Todo se graba una sola vez, en español de México. El mismo archivo vertical, limpio y sin marca de agua, va a las cuatro redes. Los otros idiomas los ponen las plataformas, sin costo.',
+ base:'La meta es ganar dinero. Lo que más paga es el video largo en YouTube: sus horas de visualización abren la monetización y pagan más por cada mil vistas. Los clips de 35 segundos sirven para que la gente llegue al canal. Todo se graba una sola vez, en español de México, y las plataformas lo doblan.',
  lista:[
-  {red:'TikTok',que:'Clip vertical',cuando:'Cada día con clip, 8 p.m.',idioma:'Solo español.',como:'TikTok no dobla los videos de cuentas normales; su doblaje es solo para anuncios. Enciende los subtítulos automáticos.'},
-  {red:'Instagram Reels',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',idioma:'Español, y Meta lo traduce con la misma voz a inglés, portugués, hindi y otros.',como:'Antes de publicar, enciende "Traducir tu voz con Meta AI". La sincronización de labios no hace falta: no sale nadie a cámara.'},
-  {red:'Facebook Reels',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',idioma:'Español. La traducción de Meta se abre al llegar a 1,000 seguidores.',como:'Mientras tanto se publica solo en español.'},
-  {red:'YouTube Shorts',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',idioma:'Español, y YouTube lo dobla solo a los idiomas que pueda.',como:'El doblaje automático se deja encendido una vez en YouTube Studio. Para ver si un Short salió doblado, revisa "Idiomas" en ese video.'},
-  {red:'YouTube',que:'Video largo horizontal, de 3 a 5 minutos',cuando:'Domingo',idioma:'Español, con doblaje automático (hasta 27 idiomas).',como:'Después de subirlo, revisa en "Idiomas" que se haya generado el doblaje.'}
+  {red:'YouTube (video largo)',que:'Video horizontal de cada semana',cuando:'Domingo',paga:'Sí. Pide 1,000 suscriptores y 4,000 horas en 12 meses. Desde el 1 de febrero de 2027 serán 8,000 horas para canales nuevos. Gaming paga unos 1.5 a 3 dólares por cada mil vistas en Estados Unidos; en español, menos.',idioma:'Español, con doblaje automático al inglés y otros idiomas.',como:'Prioridad uno. Desde la semana 2, que dure de 6 a 8 minutos para sumar horas. Voz propia siempre y nada de violencia fuerte en los primeros segundos.'},
+  {red:'YouTube Shorts',que:'Clip vertical de cada día',cuando:'Cada día con clip, 8 p.m.',paga:'Poco. Las vistas de Shorts no cuentan como horas, y desde febrero de 2027 un canal necesita 10 millones de vistas en 90 días para cobrar Shorts.',idioma:'Español, con doblaje automático.',como:'Se sube primero: es la puerta al canal de YouTube. Con 500 suscriptores se abren membresías y Super Thanks.'},
+  {red:'TikTok',que:'Clip diario y versión de más de 1 minuto del video largo',cuando:'Cada día con clip, 8 p.m.; la versión larga el domingo',paga:'Sí en México, desde octubre de 2025: pide 10,000 seguidores, 100,000 vistas en 30 días, 18 años y videos de más de 1 minuto. Los clips de 35 segundos no cobran.',idioma:'Solo español: TikTok no dobla videos normales.',como:'El clip diario es para crecer. La versión de 60 a 90 segundos (dos secretos juntos) es la que puede cobrar.'},
+  {red:'Instagram Reels',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',paga:'Casi nada en México: regalos desde 5,000 seguidores. Sirve para crecer y para que nos encuentren las marcas.',idioma:'Español, y Meta lo traduce con la misma voz.',como:'Antes de publicar, enciende "Traducir tu voz con Meta AI".'},
+  {red:'Facebook',que:'El mismo clip y el video largo',cuando:'Con el clip y el domingo',paga:'Solo si Facebook invita al canal a su monetización.',idioma:'Español. La traducción de Meta se abre con 1,000 seguidores.',como:'Se sube porque no cuesta nada, pero es lo último de la lista.'}
  ],
- regla:'No se paga doblaje (ElevenLabs) por ahora. Cada jueves, en la junta, se ve qué idiomas traen vistas. Solo si uno pega fuerte se piensa una cuenta en ese idioma.'
+ regla:'Sin la música ni el radio del juego, sin cinemáticas completas ni spoilers (Rockstar los baja) y siempre con voz o texto propio. No se paga doblaje ni se abre un canal en inglés por ahora: primero vemos en YouTube Studio cuántas vistas llegan por el doblaje. Cada jueves, en la junta, se revisan los números.'
+};
+/* RUTA DE CADA CLIP: por dónde pasa y en qué redes se sube, en orden de prioridad (estrategia del 4 de diciembre de 2026, en REDES).
+   e: etapa (no se cambia: así se guarda). red: 1 si es una plataforma. boton: el botón principal cuando es la siguiente. nota: qué cuidar. */
+const RUTAS={
+ vertical:[
+  {e:'grabado',n:'Grabado',boton:'Ya se grabó',nota:'Las dos tomas en "1 Clips grabados".'},
+  {e:'drive',n:'En Drive',boton:'Ya está en Drive',nota:'El clip vertical, limpio, en "2 Clips verticales listos".'},
+  {e:'shorts',red:1,n:'YouTube Shorts',boton:'Ya está en YouTube Shorts',nota:'Primero aquí: trae suscriptores al canal que sí paga. Doblaje automático encendido.'},
+  {e:'tiktok',red:1,n:'TikTok',boton:'Ya está en TikTok',nota:'Para crecer: un clip de 35 segundos no cobra. Subtítulos automáticos.'},
+  {e:'reels',red:1,n:'Instagram Reels',boton:'Ya está en Instagram',nota:'Con "Traducir tu voz con Meta AI". Sirve para crecer y para marcas.'},
+  {e:'facebook',red:1,n:'Facebook Reels',boton:'Ya está en Facebook',nota:'Solo paga por invitación; subirlo no cuesta nada.'}
+ ],
+ corto:[
+  {e:'grabado',n:'Grabado',boton:'Ya se grabó'},
+  {e:'drive',n:'En Drive',boton:'Ya está en Drive',nota:'En "2 Clips verticales listos".'},
+  {e:'shorts',red:1,n:'YouTube Shorts',boton:'Ya está en YouTube Shorts',nota:'Con texto propio en pantalla, para que YouTube no lo tome como contenido reutilizado.'},
+  {e:'tiktok',red:1,n:'TikTok',boton:'Ya está en TikTok',nota:'Para crecer.'},
+  {e:'reels',red:1,n:'Instagram Reels',boton:'Ya está en Instagram'},
+  {e:'facebook',red:1,n:'Facebook Reels',boton:'Ya está en Facebook'}
+ ],
+ largo:[
+  {e:'grabado',n:'Narración y video armados',boton:'Ya está armado',nota:'Con la voz de Fernando: YouTube pide aporte propio.'},
+  {e:'drive',n:'Video y portada en Drive',boton:'Ya está en Drive',nota:'En "3 Video largo y portada".'},
+  {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Es lo que más paga: sus horas cuentan para monetizar. Revisa en "Idiomas" que salga el doblaje al inglés.'},
+  {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 60 a 90 segundos, con dos secretos. TikTok solo paga videos de más de 1 minuto.'},
+  {e:'facebook',red:1,n:'Facebook, video',boton:'Ya está en Facebook',nota:'El mismo video horizontal. Paga si Facebook invita al canal.'}
+ ]
 };
 /* ===== FIN DEL CONTENIDO ===== */
 
@@ -586,24 +626,29 @@ const MAPA='https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
    Cortos y reserva: solo la marca de la tarjeta. Atrasado: un clip con fecha que pasó sin subirse. */
 const PASO_N={voz:'Voz',grabar:'Toma',clip:'Edición',publica:'Publicar'};
 function pasosDe(f){return D&&D.pasos?D.pasos.filter(x=>x.fecha===f).sort((a,b)=>Object.keys(PASO_N).indexOf(a.papel)-Object.keys(PASO_N).indexOf(b.papel)||(a.id<b.id?-1:1)):[]}
-const RANGO={pendiente:0,en_proceso:1,grabado:2,subido:3};
-const EC={pendiente:['pendiente','Por grabar'],en_proceso:['en_proceso','En proceso'],grabado:['en_proceso','Grabado'],subido:['terminada','Subido']};
+/* Ruta de cada clip (RUTAS, en el bloque de contenido): grabado, en Drive y cada plataforma. Cada etapa se marca sola y nada se borra.
+   En los clips de la semana también cuentan sus tareas del día: tomas terminadas = grabado, edición = en Drive, publicar = todas sus redes. */
 const idClip=c=>c.id||('d-'+c.fecha);
-function porTareas(f){const ps=pasosDe(f);if(!ps.length)return'pendiente';const hecho=x=>x.estado==='terminada'||x.estado==='no_aplica';
- const pub=ps.find(x=>x.papel==='publica');if(pub&&pub.estado==='terminada')return'subido';
- const tomas=ps.filter(x=>x.papel==='grabar');if(tomas.length&&tomas.every(hecho))return'grabado';
- return ps.some(x=>x.estado==='en_proceso'||hecho(x))?'en_proceso':'pendiente'}
-function edoClip(c){const m=D&&D.clips?D.clips[idClip(c)]:null;const t=c.fecha?porTareas(c.fecha):'pendiente';
- const mm=m&&RANGO[m.estado]!=null?m.estado:'pendiente';const manual=RANGO[mm]>RANGO[t];const st=manual?mm:t;
- return{st,manual,m,late:!!c.fecha&&c.fecha<hoyMX()&&st!=='subido'}}
-function pillsClip(e){return pill(EC[e.st][0],EC[e.st][1])+(e.late?pill('late','Atrasado'):'')}
-function accionesClip(c,e){const id=idClip(c);const dia=c.fecha?' data-dia="1"':'';
- const b=(v,t,cls)=>`<button class="btn wide ${cls}" type="button" data-clip="${esc(id)}" data-val="${v}"${dia}${dis(id)}>${t}</button>`;
- const pub=c.fecha?pasosDe(c.fecha).find(x=>x.papel==='publica'):null;const qn=e.manual&&e.m?e.m.quien:(e.st==='subido'&&pub?pub.marco:null);
- const quien=qn?` · lo marcó <span class="p-${esc(qn)}">${esc(qn)}</span>`:'';
- const h=e.st==='subido'?`<p class="hecho">Ya se subió${quien}.</p>`:e.st==='grabado'?b('subido','Ya se subió','primary go-terminada'):b('grabado','Ya se grabó','primary go-en_proceso');
- const atras=e.manual?(e.st==='subido'?'grabado':'pendiente'):null;
- return`<div class="cact">${h}${atras?`<div class="links">${e.st!=='subido'&&quien?`<span class="quien">Grabado${quien}</span>`:''}<button type="button" data-clip="${esc(id)}" data-val="${atras}"${dis(id)}>Deshacer</button></div>`:''}</div>`}
+const rutaDe=c=>c.ruta||(c.tipo&&!c.fecha?'corto':'vertical');
+function etapasClip(c){const id=idClip(c);const m=D&&D.clips&&D.clips[id]?D.clips[id].etapas:{};const ps=c.fecha&&rutaDe(c)!=='largo'?pasosDe(c.fecha):[];
+ const hecho=x=>x.estado==='terminada'||x.estado==='no_aplica';const tomas=ps.filter(x=>x.papel==='grabar');const ed=ps.find(x=>x.papel==='clip');const pub=ps.find(x=>x.papel==='publica');
+ const por={grabado:tomas.length&&tomas.every(hecho)?tomas[tomas.length-1]:null,drive:ed&&ed.estado==='terminada'?ed:null};
+ return RUTAS[rutaDe(c)].map(r=>{const mk=m[r.e];const t=por[r.e]||(r.red&&pub&&pub.estado==='terminada'?pub:null);
+  const ok=mk?mk.hecho:!!t;return{...r,ok,quien:ok?(mk?mk.quien:t.marco):null,ts:ok&&mk?mk.ts:null,marca:!!mk&&mk.hecho,porTarea:ok&&!mk}})
+  .map((x,i,a)=>!x.red&&!x.ok&&a.slice(i+1).some(y=>y.ok)?{...x,ok:true,porTarea:false,implicito:true}:x)}
+function edoClip(c){const et=etapasClip(c);const redes=et.filter(x=>x.red);const subidas=redes.filter(x=>x.ok).length;
+ const g=et.find(x=>x.e==='grabado'),d=et.find(x=>x.e==='drive');
+ const st=subidas===redes.length?'subido':subidas?'subiendo':d&&d.ok?'drive':g&&g.ok?'grabado':'pendiente';
+ return{et,st,subidas,total:redes.length,sig:et.find(x=>!x.ok),late:!!c.fecha&&c.fecha<hoyMX()&&st!=='subido'}}
+const EC={pendiente:['pendiente','Por grabar'],grabado:['en_proceso','Grabado'],drive:['en_proceso','En Drive'],subiendo:['en_proceso','Subiendo'],subido:['terminada','Publicado']};
+function pillsClip(e){return pill(EC[e.st][0],e.st==='subiendo'?`En ${e.subidas} de ${e.total} redes`:EC[e.st][1])+(e.late?pill('late','Atrasado'):'')}
+const fcorta=ts=>{const d=new Date(ts);return d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]+', '+d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',timeZone:'America/Mexico_City'})};
+function accionesClip(c,e){const id=idClip(c);const dia=c.fecha&&rutaDe(c)!=='largo'?' data-dia="1"':'';
+ const btn=e.sig?`<button class="btn wide primary ${e.sig.red?'go-terminada':'go-en_proceso'}" type="button" data-clip="${esc(id)}" data-val="${e.sig.e}-si"${dia}${dis(id)}>${esc(e.sig.boton)}</button>`:'<p class="hecho">Publicado en todas sus redes.</p>';
+ const filas=e.et.map(x=>{const det=x.ok?`${x.quien?`<span class="p-${esc(x.quien)}">${esc(x.quien)}</span>`:''}${x.ts?' · '+esc(fcorta(x.ts)):''}${x.porTarea?' · por su tarea':''}${x.implicito?'Se da por hecho: ya va más adelante.':''}`:esc(x.nota||'');
+  const link=x.ok?(x.marca?`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-no"${dis(id)}>Deshacer</button>`:''):(e.sig&&e.sig.e===x.e?'':`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-si"${dia}${dis(id)}>Marcar</button>`);
+  return`<li class="s-${x.ok?(x.red?'terminada':'en_proceso'):(e.late&&x.red?'late':'pendiente')}"><i></i><span><b>${esc(x.n)}</b>${det?`<small>${det}</small>`:''}</span>${link}</li>`}).join('');
+ const k='ruta-'+id;return`<div class="cact">${btn}</div><details class="rutad" data-k="${esc(k)}"${abre(k,false)?' open':''}><summary><span class="a">Ver la ruta · ${e.subidas} de ${e.total} redes</span><span class="b">Cerrar la ruta</span></summary><ul class="pasos ruta">${filas}</ul></details>`}
 function avance(f){const ps=pasosDe(f);if(!ps.length)return'';let k=0;
  return`<div class="lbl">Avance del clip</div><ul class="pasos">${ps.map(x=>{const n=x.papel==='grabar'?'Toma '+(++k):PASO_N[x.papel];const st=x.atrasada?'late':x.estado;
   const mio=me&&x.dueno===me&&!['terminada','no_aplica'].includes(x.estado);
@@ -634,19 +679,31 @@ function vistaPlan(){const hoy=hoyMX();
   <div><em>Mañana</em><b>Quien reparte</b><span>Abre "Clips", le pasa la toma 1 a uno y la toma 2 a otro. Quien hace la voz la graba con el guion del clip.</span></div>
   <div><em>4 p.m.</em><b>Quienes graban</b><span>Suben su toma a Drive, a "1 Clips grabados".</span></div>
   <div><em>7 p.m.</em><b>Quien edita</b><span>Deja el clip vertical en "2 Clips verticales listos".</span></div>
-  <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube a TikTok, Reels, Shorts y Facebook, y en la tarjeta del clip toca "Ya se subió".</span></div></div>
- <h2>Dónde se publica y en qué idioma</h2><p class="note" style="margin:-4px 0 12px">${esc(REDES.base)}</p>
- <div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p><p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>
+  <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube en este orden: YouTube Shorts, TikTok, Instagram y Facebook. Después de cada red la marca en la tarjeta del clip.</span></div></div>
+ <h2>Dónde se publica y qué paga</h2><p class="note" style="margin:-4px 0 12px">${esc(REDES.base)}</p>
+ <div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>
  <p class="note">${esc(REDES.regla)}</p>
  <div class="goal" style="margin-top:22px"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p></div>
  ${summary()}`}
 /* Video largo: el plan y, cuando ya está, el guion de la narración por partes. */
-function largoCard(){const v=VIDEO_LARGO;const g=v.guion||[];
- return`<article class="clip"><div class="meta"><span class="when">${esc(diaLargo(v.fecha))}</span>${g.length?pill('terminada','Guion listo'):pill('pendiente','Sin guion')}</div><h3>${esc(v.titulo)}</h3><p class="loc">${esc(v.plan)}</p>${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}
+function largoCard(){const v=VIDEO_LARGO;const g=v.guion||[];const e=edoClip(v);
+ return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta"><span class="when">${esc(diaLargo(v.fecha))}</span>${pillsClip(e)}${g.length?'<span class="when">Guion listo</span>':''}</div><h3>${esc(v.titulo)}</h3><p class="loc">${esc(v.plan)}</p>${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}
+ ${accionesClip(v,e)}
  ${g.length?`<details data-k="largo"${abre('largo',false)?' open':''}><summary><span class="a">Ver el guion de la narración</span><span class="b">Cerrar</span></summary>
  <div class="cb">${g.map(x=>`<div class="lbl">${esc(x.parte)} · ${esc(x.tiempo)}</div>${lista(x.ve)}<p class="voz">${esc(x.voz)}</p>`).join('')}
  ${v.portada?`<div class="lbl">Portada</div><p>${esc(v.portada)}</p>`:''}${v.descripcion?`<div class="lbl">Descripción para YouTube</div><p>${esc(v.descripcion)}</p>`:''}${v.capitulos?`<div class="lbl">Capítulos</div>${lista(v.capitulos)}`:''}
  ${v.comprobar?`<div class="lbl">Comprobar antes de subir</div><p>${esc(v.comprobar)}</p>`:''}</div></details>`:''}</article>`}
+/* Seguimiento: cada clip con sus etapas. Salen los de la semana, el video largo y los cortos o de reserva que ya tengan alguna marca. */
+const ABREV={grabado:'Grab',drive:'Drive',youtube:'YT',shorts:'Shorts',tiktok:'TikTok',reels:'IG',facebook:'FB'};
+function seguimiento(){const hoy=hoyMX();const marc=x=>D&&D.clips&&D.clips[idClip(x)];
+ const filas=[...CLIPS,VIDEO_LARGO,...CORTOS.filter(marc),...RESERVA.filter(marc)];
+ const cols=Object.keys(ABREV);
+ const tr=filas.map(c=>{const e=edoClip(c);const by=Object.fromEntries(e.et.map(x=>[x.e,x]));
+  return`<tr><th scope="row"><b>${esc(c.titulo)}</b><small>${c.fecha?esc(c.fecha===hoy?'Hoy':['dom','lun','mar','mié','jue','vie','sáb'][new Date(c.fecha+'T12:00:00').getDay()]+' '+new Date(c.fecha+'T12:00:00').getDate()+(rutaDe(c)==='largo'?' · video largo':'')):esc(c.tipo||'Reserva')}</small></th>${cols.map(k=>{const x=by[k];
+   if(!x)return'<td class="na" title="No va aquí">–</td>';const cl=x.ok?(x.red?'terminada':'en_proceso'):(e.late&&x.red?'late':'pendiente');
+   return`<td class="s-${cl}" title="${esc(x.n)}: ${x.ok?'listo':'falta'}"><i></i></td>`}).join('')}</tr>`}).join('');
+ return`<div class="seguir"><table><thead><tr><th scope="col">Clip</th>${cols.map(k=>`<th scope="col">${esc(ABREV[k]||k)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div>
+ <p class="note" style="margin-top:6px">Gris: falta. Ámbar: grabado o en Drive. Aqua: ya está en esa red. Rojo: ya pasó su día y falta subirlo. Una raya: ese clip no va en esa red. YT es el video largo; Shorts, los clips.</p>`}
 function cortoCard(c){const e=edoClip(c);
  return`<article class="clip corto s-${EC[e.st][0]}"><div class="meta"><span class="when">${esc(c.tipo)}</span>${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>
  ${accionesClip(c,e)}
@@ -660,6 +717,7 @@ function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includ
  const seg=`<div class="seg three" role="group" aria-label="Ver">${CV.map(([k,v,c])=>`<button type="button" data-cvista="${k}" aria-pressed="${cvista===k}">${v}<span class="c">${c}</span></button>`).join('')}</div>`;
  return`${head('GTA 6 · '+PLAN.semana,'Clips','Qué clip sale cada día, en qué lugar del juego se graba y qué dice la voz. No hace falta jugar la historia: nada de esto la cuenta.')}
  <div class="box2" style="margin-bottom:18px"><div class="lbl">Cómo se reparte</div><ul><li><span>Quien tiene la toma 1</span><span>Lo principal</span></li><li><span>Quien tiene la toma 2</span><span>El contexto</span></li><li><span>Subir a Drive</span><span>Antes de las 4 p.m.</span></li></ul><p class="note">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba un clip de reserva.</p></div>
+<h2 style="margin-top:0">Dónde está cada clip</h2>${seguimiento()}
 ${seg}
  ${cvista==='semana'?`<div class="list">${[...CLIPS].sort((x,y)=>((x.fecha<hoy)-(y.fecha<hoy))||(x.fecha<y.fecha?-1:1)).map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
  <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2>${largoCard()}
@@ -847,7 +905,7 @@ async function load(){lastLoad=Date.now();
  const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||id==='clips'||['cuentas','grabar','clip','video','junta'].includes(id)){const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y)}}
 async function loadHist(){const c=CH;try{const{j}=await api('/api/tareas?historial=1&canal='+c);if(c!==CH)return;if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist();renderReg()}
 async function loadReg(){const c=CH;try{const{r,j}=await api('/api/registro?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.entradas))REG=j.entradas;else if(r.status===503)REG=[]}catch(e){}renderReg()}
-const MSGC={grabado:'Marcado como grabado.',subido:'Marcado como subido.',pendiente:'Regresó a "Por grabar".'};
+const MSGC=v=>/-no$/.test(v)?'Se deshizo la marca.':'Marcado: '+((Object.values(RUTAS).flat().find(r=>r.e+'-si'===v)||{}).n||'listo')+'.';
 const MSG={ptomar:'Listo. Cada día te llegan las tareas de este papel.',psoltar:'Soltaste el papel. Tus tareas abiertas siguen contigo.',tomar:'Listo, la tarea es tuya.',soltar:'La soltaste. Queda en "Por tomar".',crear:'Tarea guardada.',
  terminada:'Terminada. Pasó al historial.',en_proceso:'Marcada en proceso.',pendiente:'Regresó a pendiente.',no_aplica:'Marcada como "no aplica". Queda en el historial.'};
 async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.');picking=true;render();return false}
@@ -855,7 +913,7 @@ async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.
  try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor,canal:CH,...extra})});
   if(j&&Array.isArray(j.tareas)&&j.canal===CH)D=j;
   if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash('No se guardó. Inténtalo otra vez.');
-  else{ok=true;flash((accion==='clip'?MSGC[valor]:MSG[accion==='estado'?valor:accion])||'Listo.')}
+  else{ok=true;flash((accion==='clip'?MSGC(valor):MSG[accion==='estado'?valor:accion])||'Listo.')}
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
  finally{busy.delete(id);if(current()==='historial')await loadHist();chrome();renderBoard();renderHist();if(['clips','inicio'].includes(current())){const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}}
  return ok}
@@ -865,9 +923,12 @@ document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
- const cl=e.target.closest('[data-clip]');if(cl){const v=cl.dataset.val;
-  if(cl.dataset.dia&&(v==='grabado'||v==='subido')&&!confirm(v==='subido'?'¿Ya se subió a las redes? Las tareas de ese clip que sigan abiertas se dan por terminadas.':'¿Ya se grabaron las tomas? Las tomas de ese día que sigan abiertas se dan por terminadas.'))return;
-  act('clip',cl.dataset.clip,v);return}
+ const cl=e.target.closest('[data-clip]');if(cl&&!cl.disabled){const v=cl.dataset.val,id=cl.dataset.clip;let extra;
+  if(/-si$/.test(v)){const c=[...CLIPS,...CORTOS,...RESERVA,VIDEO_LARGO].find(x=>idClip(x)===id);
+   if(c){const e=edoClip(c);const r=e.et.find(x=>x.e+'-si'===v);if(r&&r.red&&e.et.filter(x=>x.red&&!x.ok).length===1)extra={completo:true};
+    const cierra=cl.dataset.dia&&pasosDe(c.fecha).some(x=>!['terminada','no_aplica'].includes(x.estado)&&(v==='grabado-si'?x.papel==='grabar':v==='drive-si'?['grabar','clip'].includes(x.papel):(extra?true:x.papel!=='publica')));
+    if(cierra&&!confirm('¿Seguro? Las tareas de ese día que ya quedaron atrás se dan por terminadas.'))return}}
+  act('clip',id,v,extra);return}
  const cv=e.target.closest('[data-cvista]');if(cv){cvista=cv.dataset.cvista;store.set('hex-cvista',cvista);render();return}
  const v=e.target.closest('[data-vista]');if(v){vista=v.dataset.vista;store.set('hex-vista',vista);renderBoard();return}
  const hb=e.target.closest('[data-hist]');if(hb){histWho=hb.dataset.hist;renderHist();return}
