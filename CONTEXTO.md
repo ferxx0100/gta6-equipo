@@ -173,3 +173,12 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - Fernando pidió dejar por ahora solo GTA 6 en Hex Records. IA y Finanzas no se borraron: se esconden con `VISIBLES` en `index.html`.
 - Cada clip tiene estado, calculado con sus tareas del día para no marcar dos veces lo mismo: pendiente, en proceso, publicado o atrasado. En la tarjeta del clip sale "Avance del clip" con voz, toma 1, toma 2, edición y publicar, cada uno con su dueño, su color y un solo botón (La tomo, Empezar o Terminar).
 - Los cortos y los de reserva no tienen estado: son ideas sin fecha. Cuando se publique uno, se anota en Registro.
+
+## Marcar clips como grabados o subidos, y redes e idiomas en el sitio (4 de diciembre de 2026)
+
+- Fernando pidió poder marcar los clips (también los cortos) como realizados o subidos, sin que nada se borre.
+- Cada tarjeta de clip tiene un solo botón: "Ya se grabó" (ámbar) y luego "Ya se subió" (aqua). Estados: Por grabar, En proceso, Grabado, Subido y Atrasado. Cada marca es un registro nuevo; "Deshacer" agrega otra.
+- En los clips de la semana, marcar "Ya se grabó" da por terminadas las tomas abiertas de ese día y "Ya se subió" todos sus pasos abiertos, para que Tareas no quede con pendientes viejos. Antes pregunta si se está seguro.
+- En Tareas, abajo, "Lo terminado" lleva al historial: nada se borra.
+- En Plan hay una sección nueva, "Dónde se publica y en qué idioma". Base en español de México; TikTok solo en español (su doblaje es para anuncios); Instagram con "Traducir tu voz con Meta AI"; Facebook igual desde 1,000 seguidores; YouTube Shorts y video largo con doblaje automático (hasta 27 idiomas). Revisado el 4 de diciembre con las páginas de YouTube, Meta y TikTok.
+- Automatización: las tareas del día se generan solas en el sitio. Las tres tareas programadas de Claude (lista diaria 6:34, plan del martes 6:35 e informe 6:43) mandan documentos, pero todavía no actualizan el sitio. Pendiente: que el plan del martes también actualice `SEMANA`, `CLIPS`, `RESERVA` y `CORTOS`, si Fernando lo aprueba.

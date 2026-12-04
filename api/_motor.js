@@ -12,7 +12,9 @@ import { NOMBRES, canal as elegir } from './_canales.js';
 const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
 const ZONA = 'America/Mexico_City';
 export const ESTADOS = ['pendiente', 'en_proceso', 'terminada', 'no_aplica'];
-const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear'];
+const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear', 'clip'];
+// Marcas de los clips (GTA 6): obj = id del clip, valor = pendiente | grabado | subido. La última manda.
+export const ESTADOS_CLIP = ['pendiente', 'grabado', 'subido'];
 const DIA_MS = 86400000;
 
 export function fechaMX(ms) {
@@ -132,7 +134,11 @@ export function calcular(c, registros, ahora = Date.now()) {
     duenos: duenos[p.id],
     dias: [...new Set(p.tareas.flatMap((t) => t.dias))],
   }));
-  return { hoy, tareas, papeles };
+  const clips = {};
+  for (const r of registros) {
+    if (r.tipo === 'clip' && ESTADOS_CLIP.includes(r.valor)) clips[r.obj] = { estado: r.valor, quien: r.quien, ts: r.ts };
+  }
+  return { hoy, tareas, papeles, clips };
 }
 
 export { NOMBRES };

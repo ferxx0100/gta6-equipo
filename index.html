@@ -215,14 +215,22 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .k-cuentas{--c:#a5a1ff}.k-grabar{--c:#f48fc0}.k-clip{--c:#c4b5fd}.k-video{--c:#7fd8a6}.k-junta{--c:#f4c45c}.k-claude{--c:#a8b7b5}.k-fuentes{--c:#8ccfff}.k-nota{--c:#edf4f3}
 
 /* guía */
-.clip{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--aqua);border-radius:var(--r)}
-.clip summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:8px}
-.clip summary::-webkit-details-marker{display:none}
-.clip summary h3{margin:0;font:600 17.5px/1.3 var(--f)}
+.clip{--sc:var(--s-pend);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sc);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
+.clip h3{margin:0;font:600 17.5px/1.3 var(--f)}
 .loc{margin:0;font-size:15px;color:var(--muted)}.loc b{color:var(--ink);font-weight:600}
-.clip summary::after{content:"Ver qué grabar, paso a paso";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
-.clip[open] summary::after{content:"Cerrar"}
-.clip.s-en_proceso{border-left-color:var(--s-proc)}.clip.s-terminada{border-left-color:var(--s-done)}.clip.s-late{border-left-color:var(--s-late)}.clip.s-pendiente{border-left-color:var(--s-pend)}
+.clip details summary{list-style:none;cursor:pointer;padding:6px 0 2px;font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.clip details summary::-webkit-details-marker{display:none}
+.clip details summary .b,.clip details[open] summary .a{display:none}.clip details[open] summary .b{display:inline}
+.cact{display:grid;gap:4px;margin-top:4px}
+.cact .hecho{margin:0;color:var(--s-done);font-weight:600}
+.cact .links{align-items:center}.cact .quien{color:var(--muted);font-size:14px}
+.redsoc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:grid;gap:4px}
+.redsoc>b{font:600 16.5px var(--f)}
+.fold.lnk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;text-decoration:none}
+.fold.lnk>span{display:grid;gap:3px}
+.fold.lnk b{font:600 12.5px var(--f);text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.fold.lnk small{font-size:14px;color:var(--soft)}
+.fold.lnk::after{content:"Ver";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .pasos{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:8px}
 .pasos li{--sc:var(--s-pend);display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}
 .pasos li:first-child{border-top:0}
@@ -231,10 +239,7 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .pasos li b{font-weight:600}
 .pasos li small{color:var(--muted);font-size:13.5px}
 .pasos li.s-en_proceso{--sc:var(--s-proc)}.pasos li.s-terminada{--sc:var(--s-done)}.pasos li.s-late{--sc:var(--s-late)}.pasos li.s-no_aplica{--sc:var(--line2)}
-.clip.corto{border-left-color:var(--line)}
-.clip.corto summary::after{content:"Ver cómo grabarlo"}
-.clip.corto[open] summary::after{content:"Cerrar"}
-.cb{padding:0 16px 16px;display:grid;gap:6px}
+.cb{padding:4px 0 0;display:grid;gap:6px}
 .cb .lbl{margin-top:10px}.cb .lbl.red{color:var(--s-late)}
 .cb p{margin:0;font-size:15.5px}
 .cb .voz{background:var(--screen);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;line-height:1.6}
@@ -407,7 +412,7 @@ const SEMANA=[
 ];
 /* Clips de reserva: se graban si uno de la semana falla, o para la semana 2. */
 const RESERVA=[
- {titulo:'Abducción OVNI',gancho:'Me abdujo un OVNI en GTA 6',
+ {id:'r-ovni',titulo:'Abducción OVNI',gancho:'Me abdujo un OVNI en GTA 6',
   donde:'Caminos de tierra al noroeste del motel Starlet, en el condado de Kelly, al este de Port Gellhorn.',
   cuando:'De noche, después de las 2 a.m. del juego. Ve solo.',
   requisito:'Tener disponible el capítulo 2 en la lista de misiones. Solo lo graba quien ya llegó ahí; no se cuenta nada de la historia.',
@@ -415,7 +420,7 @@ const RESERVA=[
   toma2:['El camino de noche, vacío, 10 segundos.'],
   nomostrar:'Cualquier cosa de la historia o del capítulo.',
   comprobar:'Sale al azar. Si no aparece, vuelve a cargar una partida guardada antes de la hora y repite.'},
- {titulo:'El departamento de Dexter',gancho:'El departamento de Dexter está en GTA 6',
+ {id:'r-dexter',titulo:'El departamento de Dexter',gancho:'El departamento de Dexter está en GTA 6',
   donde:'Washington Island, en Vice City, cerca de la tienda Top Fun Drones de Vice Beach. Otra guía dice Bay Harbor.',
   cuando:'De día.',requisito:'Ninguno.',
   toma1:['La fachada del edificio y la entrada.'],toma2:['La calle y el letrero de la tienda de drones como referencia.'],
@@ -426,37 +431,49 @@ const VIDEO_LARGO={fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie h
  plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. Claude manda el guion de la narración el viernes con lo que haya en Drive.'};
 /* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
 const CORTOS=[
- {tipo:'Truco',titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
+ {tipo:'Truco',id:'k-voltear',titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
   que:['Muestra el carro de cabeza.','Párate al lado, presiona L3 y mantén Cuadrado.','Termina con el carro de pie y arrancando.'],comprobar:'Los botones son de PlayStation; en Xbox cambian.'},
- {tipo:'Truco',titulo:'Las direccionales sí sirven',gancho:'En GTA 6 los NPC respetan tus direccionales',donde:'Una avenida con tráfico en Vice City.',
+ {tipo:'Truco',id:'k-direccionales',titulo:'Las direccionales sí sirven',gancho:'En GTA 6 los NPC respetan tus direccionales',donde:'Una avenida con tráfico en Vice City.',
   que:['Prende la direccional con las flechas de la cruceta.','Graba cómo el carro de atrás te deja pasar al cambiar de carril.'],comprobar:'Que se vea claro el foco parpadeando y la reacción del otro carro.'},
- {tipo:'Truco',titulo:'Sin gasolina: empuja el carro',gancho:'Te quedaste sin gasolina en GTA 6. Esto puedes hacer',donde:'Cerca de una gasolinera, con un carro que se haya secado.',
+ {tipo:'Truco',id:'k-gasolina',titulo:'Sin gasolina: empuja el carro',gancho:'Te quedaste sin gasolina en GTA 6. Esto puedes hacer',donde:'Cerca de una gasolinera, con un carro que se haya secado.',
   que:['Bájate y empuja el carro.','Llega hasta la bomba y carga.'],comprobar:'Que el carro de verdad esté sin gasolina, no descompuesto.'},
- {tipo:'Truco',titulo:'Abrir la puerta manejando',gancho:'Abre la puerta en movimiento en GTA 6',donde:'Una banqueta con botes, conos o mesas.',
+ {tipo:'Truco',id:'k-puerta',titulo:'Abrir la puerta manejando',gancho:'Abre la puerta en movimiento en GTA 6',donde:'Una banqueta con botes, conos o mesas.',
   que:['Maneja despacio pegado a la banqueta.','Abre la puerta y tumba lo que haya.'],comprobar:'No atropellar gente: queremos que YouTube lo deje para todo público.'},
- {tipo:'Truco',titulo:'Esconderte detrás del tablero',gancho:'Escóndete dentro del carro en GTA 6',donde:'Dentro de cualquier carro estacionado.',
+ {tipo:'Truco',id:'k-tablero',titulo:'Esconderte detrás del tablero',gancho:'Escóndete dentro del carro en GTA 6',donde:'Dentro de cualquier carro estacionado.',
   que:['Mantén agacharse dentro del carro.','Toma desde afuera: el carro parece vacío.'],comprobar:'Que se note el cambio de cámara.'},
- {tipo:'Detalle',titulo:'El agua de GTA 6',gancho:'Mira cómo se mueve el agua en GTA 6',donde:'Cualquier playa o canal, en moto acuática o lancha. Mejor de día.',
+ {tipo:'Detalle',id:'k-agua',titulo:'El agua de GTA 6',gancho:'Mira cómo se mueve el agua en GTA 6',donde:'Cualquier playa o canal, en moto acuática o lancha. Mejor de día.',
   que:['Cámara baja junto al agua.','Pasa en la moto acuática y deja que se vean las ondas y la estela.'],comprobar:'Sin interfaz en pantalla (modo foto o cámara libre si se puede).'},
- {tipo:'Detalle',titulo:'Gritarle a la gente',gancho:'En GTA 6 le puedes gritar a la gente',donde:'Una calle con peatones.',
+ {tipo:'Detalle',id:'k-gritar',titulo:'Gritarle a la gente',gancho:'En GTA 6 le puedes gritar a la gente',donde:'Una calle con peatones.',
   que:['Acércate a un peatón y presiona R3.','Graba su reacción.'],comprobar:'Que la reacción no tenga groserías fuertes.'},
- {tipo:'Secreto',titulo:'El cangrejo gigante',gancho:'Un cangrejo gigante me atrapó en GTA 6',donde:'Un puesto de investigación abandonado en el pantano al suroeste de Pelican Valley (algunas guías dicen Gullet Marsh). Se llega en lancha.',
+ {tipo:'Secreto',id:'k-cangrejo',titulo:'El cangrejo gigante',gancho:'Un cangrejo gigante me atrapó en GTA 6',donde:'Un puesto de investigación abandonado en el pantano al suroeste de Pelican Valley (algunas guías dicen Gullet Marsh). Se llega en lancha.',
   que:['Llega en lancha al muelle.','Entra a la computadora, escribe CLEAVES y lee el diario.','Al salir, graba al cangrejo que cae del techo.'],comprobar:'La contraseña y los códigos salen de una sola guía. Pruébalo antes de prometerlo en el título.'},
- {tipo:'Secreto',titulo:'Fantasmas en el faro',gancho:'De noche hay fantasmas en este faro de GTA 6',donde:'Faro St. Lucia, en Little Hardin Island (condado de Leonard). Nada desde Vinewood Beach a la isla de al lado.',
+ {tipo:'Secreto',id:'k-faro',titulo:'Fantasmas en el faro',gancho:'De noche hay fantasmas en este faro de GTA 6',donde:'Faro St. Lucia, en Little Hardin Island (condado de Leonard). Nada desde Vinewood Beach a la isla de al lado.',
   que:['Llega de noche y sube el faro.','Graba lo que veas en el balcón de arriba.'],comprobar:'Las guías no coinciden en la hora (de 10 p.m. a 4 a.m.) ni en si hace falta niebla o tormenta. Es una búsqueda larga: aquí solo se graba la primera aparición.'},
- {tipo:'Secreto',titulo:'La casa rodante del yonke',gancho:'Esta casa rodante de GTA 6 esconde algo',donde:'Yonke Balsero.',
+ {tipo:'Secreto',id:'k-rodante',titulo:'La casa rodante del yonke',gancho:'Esta casa rodante de GTA 6 esconde algo',donde:'Yonke Balsero.',
   que:['Entra a la casa rodante.','Graba la escotilla en el piso y lo que hay abajo.'],comprobar:'El lugar exacto en el mapa; usa el filtro "Enterable only".'},
- {tipo:'Secreto',titulo:'Búnker en Frampton Islands',gancho:'Encontré un búnker escondido en GTA 6',donde:'Frampton Islands. La puerta tiene teclado.',
+ {tipo:'Secreto',id:'k-bunker',titulo:'Búnker en Frampton Islands',gancho:'Encontré un búnker escondido en GTA 6',donde:'Frampton Islands. La puerta tiene teclado.',
   que:['La entrada del búnker desde afuera.','Mete el código 3612 y graba cómo abre.'],comprobar:'El código sale de guías de fans: pruébalo primero.'},
- {tipo:'Referencia',titulo:'La mansión estilo Vercetti',gancho:'Esta mansión de GTA 6 te va a recordar a Vice City',donde:'Starfish Island. Solo se pueden recorrer los jardines.',
+ {tipo:'Referencia',id:'k-vercetti',titulo:'La mansión estilo Vercetti',gancho:'Esta mansión de GTA 6 te va a recordar a Vice City',donde:'Starfish Island. Solo se pueden recorrer los jardines.',
   que:['Llega por la reja principal.','Recorre el jardín y la escalinata de frente.'],comprobar:'No decir que es la misma mansión: decir que se parece.'},
- {tipo:'Referencia',titulo:'El sombrero de vaquero',gancho:'¿El sombrero de Arthur Morgan en GTA 6?',donde:'Una venta de garaje en el sur de Port Gellhorn.',
+ {tipo:'Referencia',id:'k-sombrero',titulo:'El sombrero de vaquero',gancho:'¿El sombrero de Arthur Morgan en GTA 6?',donde:'Una venta de garaje en el sur de Port Gellhorn.',
   que:['La mesa de la venta de garaje.','Acércate al sombrero.'],comprobar:'Que siga ahí: las ventas de garaje pueden cambiar.'},
- {tipo:'Referencia',titulo:'La calcomanía de Love Fist',gancho:'Love Fist sigue en GTA 6',donde:'Motel Starlet, al este de Port Gellhorn.',
+ {tipo:'Referencia',id:'k-lovefist',titulo:'La calcomanía de Love Fist',gancho:'Love Fist sigue en GTA 6',donde:'Motel Starlet, al este de Port Gellhorn.',
   que:['La fachada del motel.','Acércate a la calcomanía.'],comprobar:'En qué parte del motel está exactamente.'},
- {tipo:'Lugar',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
+ {tipo:'Lugar',id:'k-crucero',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
   que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado.'}
 ];
+/* Dónde se publica y en qué idioma (decisión del 1 de diciembre de 2026, revisada el 4 de diciembre). */
+const REDES={
+ base:'Todo se graba una sola vez, en español de México. El mismo archivo vertical, limpio y sin marca de agua, va a las cuatro redes. Los otros idiomas los ponen las plataformas, sin costo.',
+ lista:[
+  {red:'TikTok',que:'Clip vertical',cuando:'Cada día con clip, 8 p.m.',idioma:'Solo español.',como:'TikTok no dobla los videos de cuentas normales; su doblaje es solo para anuncios. Enciende los subtítulos automáticos.'},
+  {red:'Instagram Reels',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',idioma:'Español, y Meta lo traduce con la misma voz a inglés, portugués, hindi y otros.',como:'Antes de publicar, enciende "Traducir tu voz con Meta AI". La sincronización de labios no hace falta: no sale nadie a cámara.'},
+  {red:'Facebook Reels',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',idioma:'Español. La traducción de Meta se abre al llegar a 1,000 seguidores.',como:'Mientras tanto se publica solo en español.'},
+  {red:'YouTube Shorts',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',idioma:'Español, y YouTube lo dobla solo a los idiomas que pueda.',como:'El doblaje automático se deja encendido una vez en YouTube Studio. Para ver si un Short salió doblado, revisa "Idiomas" en ese video.'},
+  {red:'YouTube',que:'Video largo horizontal, de 3 a 5 minutos',cuando:'Domingo',idioma:'Español, con doblaje automático (hasta 27 idiomas).',como:'Después de subirlo, revisa en "Idiomas" que se haya generado el doblaje.'}
+ ],
+ regla:'No se paga doblaje (ElevenLabs) por ahora. Cada jueves, en la junta, se ve qué idiomas traen vistas. Solo si uno pega fuerte se piensa una cuenta en ese idioma.'
+};
 /* ===== FIN DEL CONTENIDO ===== */
 
 const NAMES=['Emiliano','Fernando','Hugo'];
@@ -543,32 +560,50 @@ const hoyMX=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}
 function diaLargo(f){const d=new Date(f+'T12:00:00');return DIASL[d.getDay()]+' '+d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}
 function lista(l){return`<ul class="tl">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
 const MAPA='https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
-/* El estado de un clip sale de sus tareas del día: voz, las 2 tomas, la edición y la publicación.
-   Pendiente: nadie ha empezado. En proceso: algún paso empezó o terminó. Terminado: ya se publicó. Atrasado: pasó el día y no se publicó. */
+/* Estado de cada clip: Por grabar, En proceso, Grabado o Subido. Nada se borra: cada marca es un registro nuevo.
+   Clips de la semana: manda lo que vaya más adelante entre sus tareas del día (voz, 2 tomas, edición, publicar) y la marca de la tarjeta.
+   Cortos y reserva: solo la marca de la tarjeta. Atrasado: un clip con fecha que pasó sin subirse. */
 const PASO_N={voz:'Voz',grabar:'Toma',clip:'Edición',publica:'Publicar'};
 function pasosDe(f){return D&&D.pasos?D.pasos.filter(x=>x.fecha===f).sort((a,b)=>Object.keys(PASO_N).indexOf(a.papel)-Object.keys(PASO_N).indexOf(b.papel)||(a.id<b.id?-1:1)):[]}
-function estadoClip(f){const ps=pasosDe(f);if(!ps.length)return null;const hecho=x=>x.estado==='terminada'||x.estado==='no_aplica';
- const pub=ps.find(x=>x.papel==='publica');if(pub&&pub.estado==='terminada')return'terminada';
- if(f<hoyMX())return'late';return ps.some(x=>x.estado==='en_proceso'||hecho(x))?'en_proceso':'pendiente'}
-const ECLIP={pendiente:'Pendiente',en_proceso:'En proceso',terminada:'Publicado',late:'Atrasado'};
+const RANGO={pendiente:0,en_proceso:1,grabado:2,subido:3};
+const EC={pendiente:['pendiente','Por grabar'],en_proceso:['en_proceso','En proceso'],grabado:['en_proceso','Grabado'],subido:['terminada','Subido']};
+const idClip=c=>c.id||('d-'+c.fecha);
+function porTareas(f){const ps=pasosDe(f);if(!ps.length)return'pendiente';const hecho=x=>x.estado==='terminada'||x.estado==='no_aplica';
+ const pub=ps.find(x=>x.papel==='publica');if(pub&&pub.estado==='terminada')return'subido';
+ const tomas=ps.filter(x=>x.papel==='grabar');if(tomas.length&&tomas.every(hecho))return'grabado';
+ return ps.some(x=>x.estado==='en_proceso'||hecho(x))?'en_proceso':'pendiente'}
+function edoClip(c){const m=D&&D.clips?D.clips[idClip(c)]:null;const t=c.fecha?porTareas(c.fecha):'pendiente';
+ const mm=m&&RANGO[m.estado]!=null?m.estado:'pendiente';const manual=RANGO[mm]>RANGO[t];const st=manual?mm:t;
+ return{st,manual,m,late:!!c.fecha&&c.fecha<hoyMX()&&st!=='subido'}}
+function pillsClip(e){return pill(EC[e.st][0],EC[e.st][1])+(e.late?pill('late','Atrasado'):'')}
+function accionesClip(c,e){const id=idClip(c);const dia=c.fecha?' data-dia="1"':'';
+ const b=(v,t,cls)=>`<button class="btn wide ${cls}" type="button" data-clip="${esc(id)}" data-val="${v}"${dia}${dis(id)}>${t}</button>`;
+ const pub=c.fecha?pasosDe(c.fecha).find(x=>x.papel==='publica'):null;const qn=e.manual&&e.m?e.m.quien:(e.st==='subido'&&pub?pub.marco:null);
+ const quien=qn?` · lo marcó <span class="p-${esc(qn)}">${esc(qn)}</span>`:'';
+ const h=e.st==='subido'?`<p class="hecho">Ya se subió${quien}.</p>`:e.st==='grabado'?b('subido','Ya se subió','primary go-terminada'):b('grabado','Ya se grabó','primary go-en_proceso');
+ const atras=e.manual?(e.st==='subido'?'grabado':'pendiente'):null;
+ return`<div class="cact">${h}${atras?`<div class="links">${e.st!=='subido'&&quien?`<span class="quien">Grabado${quien}</span>`:''}<button type="button" data-clip="${esc(id)}" data-val="${atras}"${dis(id)}>Deshacer</button></div>`:''}</div>`}
 function avance(f){const ps=pasosDe(f);if(!ps.length)return'';let k=0;
  return`<div class="lbl">Avance del clip</div><ul class="pasos">${ps.map(x=>{const n=x.papel==='grabar'?'Toma '+(++k):PASO_N[x.papel];const st=x.atrasada?'late':x.estado;
   const mio=me&&x.dueno===me&&!['terminada','no_aplica'].includes(x.estado);
   const acc=mio?(x.estado==='en_proceso'?`<button class="btn small go-terminada" type="button" data-act="estado" data-val="terminada" data-id="${esc(x.id)}"${dis(x.id)}>Terminar</button>`:`<button class="btn small go-en_proceso" type="button" data-act="estado" data-val="en_proceso" data-id="${esc(x.id)}"${dis(x.id)}>Empezar</button>`)
    :!x.dueno&&!['terminada','no_aplica'].includes(x.estado)?`<button class="btn small" type="button" data-act="tomar" data-id="${esc(x.id)}"${dis(x.id)}>La tomo</button>`:'';
-  return`<li class="s-${st}"><i></i><span><b>${esc(n)}</b><small>${x.dueno?`<span class="p-${esc(x.dueno)}">${esc(x.dueno)}</span>`:'Sin dueño'} · ${esc(x.atrasada?'Atrasada':ESTN[x.estado])}</small></span>${acc}</li>`}).join('')}</ul>`}
-function clipCard(c,abierto){const hoy=hoyMX();const ec=c.fecha?estadoClip(c.fecha):null;if(c.fecha&&abiertos.has(c.fecha))abierto=true;
- const tag=c.fecha?`<span class="when">${c.fecha===hoy?'Hoy':esc(diaLargo(c.fecha))}</span>${ec?pill(ec,ECLIP[ec]):''}`:pill('libre','Reserva');
- return`<details class="clip${ec?' s-'+ec:''}"${c.fecha?` data-f="${c.fecha}"`:''}${abierto?' open':''}><summary><div class="meta">${tag}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p></summary>
+  return`<li class="s-${st}"><i></i><span><b>${esc(n)}</b><small>${['terminada','no_aplica'].includes(x.estado)&&x.marco?`${esc(ESTN[x.estado])} · la marcó <span class="p-${esc(x.marco)}">${esc(x.marco)}</span>`:`${x.dueno?`<span class="p-${esc(x.dueno)}">${esc(x.dueno)}</span>`:'Sin dueño'} · ${esc(x.atrasada?'Atrasada':ESTN[x.estado])}`}</small></span>${acc}</li>`}).join('')}</ul>`}
+function abre(id,def){return abiertos.has(id)?abiertos.get(id):def}
+function clipCard(c,abierto){const hoy=hoyMX();const id=idClip(c);const e=edoClip(c);
+ const cuando=c.fecha?`<span class="when">${c.fecha===hoy?'Hoy':esc(diaLargo(c.fecha))}</span>`:'<span class="when">Reserva</span>';
+ return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta">${cuando}${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p>
+ ${accionesClip(c,e)}
+ <details data-k="${esc(id)}"${abre(id,abierto)?' open':''}><summary><span class="a">Ver qué grabar, paso a paso</span><span class="b">Cerrar</span></summary>
  <div class="cb">${c.fecha?avance(c.fecha):''}<a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Texto en pantalla, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
  <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
  <div class="lbl red">No mostrar</div><p>${esc(c.nomostrar)}</p>
  ${c.voz?`<div class="lbl">Voz (30 a 40 segundos)</div><p class="voz">${esc(c.voz)}</p>`:''}
- <div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details>`}
+ <div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details></article>`}
 function clipHoy(){const hoy=hoyMX();const c=CLIPS.find(x=>x.fecha===hoy)||CLIPS.find(x=>x.fecha>hoy);if(!c)return'';
  return`<a class="today" href="#clips"><div class="lbl">${c.fecha===hoy?'Clip de hoy':'Próximo clip · '+esc(diaLargo(c.fecha))}</div><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}. Toca para ver qué grabar.</span></a>`}
 function vistaPlan(){const hoy=hoyMX();
- const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?estadoClip(d.fecha):null;const st=(d.fecha===hoy?'<span class="when">Hoy</span>':d.fecha<hoy?'<span class="when">Ya pasó</span>':'')+(ec?pill(ec,ECLIP[ec]):'');
+ const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?edoClip(c):null;const st=(d.fecha===hoy?'<span class="when">Hoy</span>':d.fecha<hoy?'<span class="when">Ya pasó</span>':'')+(ec?pillsClip(ec):'');
   return`<li class="${d.fecha===hoy?'now':''}${d.fecha<hoy?' past':''}"><div class="dd"><b>${esc(DIASL[new Date(d.fecha+'T12:00:00').getDay()])}</b><span>${new Date(d.fecha+'T12:00:00').getDate()} dic</span></div><div class="dc">${st}${c?`<a href="#clips"><span class="lbl">Clip</span><b>${esc(c.titulo)}</b></a><p class="loc"><b>Dónde:</b> ${esc(c.donde.split('.')[0])}.</p>${d.extra?`<p class="loc">${esc(d.extra)}</p>`:''}`:`<b>${esc(d.que)}</b>${d.sub?`<p class="loc">${esc(d.sub)}</p>`:''}`}</div></li>`}).join('');
  return`${head('GTA 6 · '+PLAN.semana+' · '+PLAN.fechas,'El plan de la semana','Un clip vertical al día de jueves a sábado y un video largo el domingo. Aquí ves qué sale cada día y en qué lugar del juego se graba.')}
  ${whoBox()}${clipHoy()}
@@ -578,13 +613,19 @@ function vistaPlan(){const hoy=hoyMX();
   <div><em>Mañana</em><b>Quien reparte</b><span>Abre "Clips", le pasa la toma 1 a uno y la toma 2 a otro. Quien hace la voz la graba con el guion del clip.</span></div>
   <div><em>4 p.m.</em><b>Quienes graban</b><span>Suben su toma a Drive, a "1 Clips grabados".</span></div>
   <div><em>7 p.m.</em><b>Quien edita</b><span>Deja el clip vertical en "2 Clips verticales listos".</span></div>
-  <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube a TikTok, Reels, Shorts y Facebook.</span></div></div>
+  <div><em>8 p.m.</em><b>Quien publica</b><span>Lo sube a TikTok, Reels, Shorts y Facebook, y en la tarjeta del clip toca "Ya se subió".</span></div></div>
+ <h2>Dónde se publica y en qué idioma</h2><p class="note" style="margin:-4px 0 12px">${esc(REDES.base)}</p>
+ <div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p><p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>
+ <p class="note">${esc(REDES.regla)}</p>
  <div class="goal" style="margin-top:22px"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p></div>
  ${summary()}`}
-function cortoCard(c){return`<details class="clip corto"><summary><div class="meta">${pill('libre',c.tipo)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p></summary>
- <div class="cb"><div class="lbl">Texto en pantalla</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué grabar (10 a 30 segundos)</div>${lista(c.que)}<div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details>`}
-let abiertos=new Set();
-document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.clip[data-f]')){d.open?abiertos.add(d.dataset.f):abiertos.delete(d.dataset.f)}},true);
+function cortoCard(c){const e=edoClip(c);
+ return`<article class="clip corto s-${EC[e.st][0]}"><div class="meta"><span class="when">${esc(c.tipo)}</span>${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>
+ ${accionesClip(c,e)}
+ <details data-k="${esc(c.id)}"${abre(c.id,false)?' open':''}><summary><span class="a">Ver cómo grabarlo</span><span class="b">Cerrar</span></summary>
+ <div class="cb"><div class="lbl">Texto en pantalla</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué grabar (10 a 30 segundos)</div>${lista(c.que)}<div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details></article>`}
+const abiertos=new Map();
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-k]'))abiertos.set(d.dataset.k,d.open)},true);
 let cvista=store.get('hex-cvista')||'semana';
 function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includes(cvista))cvista='semana';
  const CV=[['semana','Esta semana',CLIPS.length+' clips'],['cortos','Cortos',CORTOS.length+' ideas'],['reserva','Reserva',RESERVA.length+' clips']];
@@ -650,7 +691,7 @@ const VIEWS={
    <div><b>Martes</b><span>Llega el plan</span></div><div><b>Miércoles</b><span>Clip</span></div><div><b>Jueves</b><span>Clip y junta</span></div><div><b>Viernes</b><span>Clip y guion del video largo</span></div><div><b>Sábado</b><span>Clip y video largo</span></div><div><b>Domingo</b><span>Video largo en YouTube</span></div><div class="off"><b>Lunes</b><span>Descanso</span></div>
   </div>
   <h2>Los otros idiomas</h2>
-  <p class="d">No se graba nada extra. Instagram traduce cada Reel con la misma voz del canal y YouTube dobla el video largo solo. Los dos lo marcan como traducido con IA.</p>
+  <p class="d">No se graba nada extra. Instagram traduce cada Reel con la misma voz del canal (Facebook, desde 1,000 seguidores) y YouTube dobla solo los Shorts y el video largo. TikTok va en español. Las plataformas lo marcan como traducido con IA. El detalle está en Plan, "Dónde se publica y en qué idioma".</p>
   ${nextLink('equipo')}`,
  cuentas:()=>`${head('Quien tome las cuentas','Cuentas y voz','Mismo nombre, mismo usuario (@), misma foto y mismo correo en todas las redes.','Aprox. 2 horas, una vez')}
   ${whoDoes('cuentas')}${steps('f1',STEPS.fernando1)}
@@ -722,6 +763,7 @@ function renderBoard(){const b=$('board');if(!b)return;
   <p class="note" style="margin:0 0 12px">Un trabajo fijo se repite. Quien lo toma recibe sus tareas cada día hasta que lo suelta.</p><div class="list">${ps.map(roleCard).join('')}</div></details>`;
  h+=`<details class="fold"><summary><span><b>Lo que tiene el equipo</b><small>${otras.length?otras.length+(otras.length===1?' tarea abierta':' tareas abiertas')+' de los demás':'Los demás no tienen nada abierto'}</small></span></summary>
   <div class="list">${otras.length?otras.map(t=>taskCard(t,'equipo')).join(''):''}</div></details>`;
+ h+=`<a class="fold lnk" href="#historial"><span><b>Lo terminado</b><small>${D.totalHechas?D.totalHechas+(D.totalHechas===1?' tarea':' tareas')+' en el historial. ':''}Nada se borra: todo queda ahí.</small></span></a>`;
  b.innerHTML=h}
 
 function renderHist(){const box=$('hist');if(!box)return;if(!hist){box.innerHTML='<p class="status">Cargando el historial…</p>';return}
@@ -777,6 +819,7 @@ async function load(){lastLoad=Date.now();
  const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||id==='clips'||['cuentas','grabar','clip','video','junta'].includes(id)){const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y)}}
 async function loadHist(){const c=CH;try{const{j}=await api('/api/tareas?historial=1&canal='+c);if(c!==CH)return;if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist();renderReg()}
 async function loadReg(){const c=CH;try{const{r,j}=await api('/api/registro?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.entradas))REG=j.entradas;else if(r.status===503)REG=[]}catch(e){}renderReg()}
+const MSGC={grabado:'Marcado como grabado.',subido:'Marcado como subido.',pendiente:'Regresó a "Por grabar".'};
 const MSG={ptomar:'Listo. Cada día te llegan las tareas de este papel.',psoltar:'Soltaste el papel. Tus tareas abiertas siguen contigo.',tomar:'Listo, la tarea es tuya.',soltar:'La soltaste. Queda en "Por tomar".',crear:'Tarea guardada.',
  terminada:'Terminada. Pasó al historial.',en_proceso:'Marcada en proceso.',pendiente:'Regresó a pendiente.',no_aplica:'Marcada como "no aplica". Queda en el historial.'};
 async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.');picking=true;render();return false}
@@ -784,7 +827,7 @@ async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.
  try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor,canal:CH,...extra})});
   if(j&&Array.isArray(j.tareas)&&j.canal===CH)D=j;
   if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash('No se guardó. Inténtalo otra vez.');
-  else{ok=true;flash(MSG[accion==='estado'?valor:accion]||'Listo.')}
+  else{ok=true;flash((accion==='clip'?MSGC[valor]:MSG[accion==='estado'?valor:accion])||'Listo.')}
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
  finally{busy.delete(id);if(current()==='historial')await loadHist();chrome();renderBoard();renderHist();if(['clips','inicio'].includes(current())){const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}}
  return ok}
@@ -794,6 +837,9 @@ document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
+ const cl=e.target.closest('[data-clip]');if(cl){const v=cl.dataset.val;
+  if(cl.dataset.dia&&(v==='grabado'||v==='subido')&&!confirm(v==='subido'?'¿Ya se subió a las redes? Las tareas de ese clip que sigan abiertas se dan por terminadas.':'¿Ya se grabaron las tomas? Las tomas de ese día que sigan abiertas se dan por terminadas.'))return;
+  act('clip',cl.dataset.clip,v);return}
  const cv=e.target.closest('[data-cvista]');if(cv){cvista=cv.dataset.cvista;store.set('hex-cvista',cvista);render();return}
  const v=e.target.closest('[data-vista]');if(v){vista=v.dataset.vista;store.set('hex-vista',vista);renderBoard();return}
  const hb=e.target.closest('[data-hist]');if(hb){histWho=hb.dataset.hist;renderHist();return}

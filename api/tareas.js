@@ -6,9 +6,11 @@
 // POST /api/tareas  { accion, id, quien, valor }
 //   accion: ptomar | psoltar (papeles), tomar | soltar | estado (tareas), crear { titulo, libre }
 //   valor (solo con "estado"): pendiente | en_proceso | terminada | no_aplica
+//   accion "clip" { id, valor: pendiente | grabado | subido }: marca un clip. Si el id es d-AAAA-MM-DD (clip de ese día),
+//   "grabado" da por terminadas las tomas abiertas de ese día y "subido" todos sus pasos abiertos (voz, tomas, edición, publicar).
 
 import { sesionValida } from './_auth.js';
-import { leerRegistros, escribirRegistro, calcular, ESTADOS, NOMBRES } from './_motor.js';
+import { leerRegistros, escribirRegistro, calcular, ESTADOS, ESTADOS_CLIP, NOMBRES } from './_motor.js';
 import { canal, CANALES } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
@@ -23,9 +25,9 @@ function respuesta(c, conHistorial) {
   const cerradas = c.tareas.filter((t) => CERRADAS.includes(t.estado));
   const hechas = {};
   for (const n of NOMBRES) hechas[n] = cerradas.filter((t) => t.estado === 'terminada' && (t.marco === n || t.dueno === n)).length;
-  const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length };
+  const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length, clips: c.clips };
   // Pasos de cada clip (voz, tomas, edición y publicación), abiertos y cerrados: con ellos la página calcula el estado del clip.
-  out.pasos = c.tareas.filter((t) => PASOS_CLIP.includes(t.papel)).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, atrasada: t.atrasada }));
+  out.pasos = c.tareas.filter((t) => PASOS_CLIP.includes(t.papel)).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada }));
   if (conHistorial) out.historial = cerradas.sort((a, b) => (b.cuando || 0) - (a.cuando || 0)).map(campos);
   return out;
 }
@@ -61,6 +63,18 @@ export default async function handler(req, res) {
       if (titulo.length < 3) return res.status(400).json({ error: 'datos' });
       const nuevo = 'n-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       await escribirRegistro(k, 'crear', nuevo, quien, (b.libre ? 'L' : 'M') + '.' + Buffer.from(titulo, 'utf8').toString('base64url'));
+    } else if (accion === 'clip') {
+      const cid = String(id || '');
+      if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(cid) || !ESTADOS_CLIP.includes(valor)) return res.status(400).json({ error: 'datos' });
+      const actual = c.clips[cid] ? c.clips[cid].estado : 'pendiente';
+      if (actual !== valor) await escribirRegistro(k, 'clip', cid, quien, valor);
+      const dia = cid.match(/^d-(\d{4}-\d{2}-\d{2})$/);
+      if (dia && (valor === 'grabado' || valor === 'subido')) {
+        const cierra = valor === 'grabado' ? ['grabar'] : PASOS_CLIP;
+        for (const t of c.tareas) {
+          if (t.fecha === dia[1] && cierra.includes(t.papel) && !CERRADAS.includes(t.estado)) await escribirRegistro(k, 'estado', t.id, quien, 'terminada');
+        }
+      }
     } else if (accion === 'ptomar' || accion === 'psoltar') {
       const p = c.papeles.find((x) => x.id === id);
       if (!p) return res.status(400).json({ error: 'datos' });
