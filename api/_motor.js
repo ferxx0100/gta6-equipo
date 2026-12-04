@@ -118,7 +118,8 @@ function generar(c, registros, ahora) {
   const papeles = registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar');
   const tareas = [];
   for (const u of UNICAS) {
-    if (u.fecha <= hoy) tareas.push({ id: u.id, titulo: u.titulo, desc: u.desc, tipo: u.tipo, seccion: u.seccion, fecha: u.fecha, hora: u.hora, orden: u.orden, papel: '', dueno: null });
+    // vence (opcional): el último día de su plazo; antes no sale atrasada. hasta (opcional): si su fecha es posterior, no sale.
+    if (u.fecha <= hoy && !(u.hasta && u.fecha > u.hasta)) tareas.push({ id: u.id, titulo: u.titulo, desc: u.desc, tipo: u.tipo, seccion: u.seccion, fecha: u.fecha, vence: u.vence, hora: u.hora, orden: u.orden, papel: '', dueno: null });
   }
   // Tareas que escribió alguien del equipo ("Nueva tarea"). valor = M|L + '.' + título en base64url.
   for (const r of registros) {
@@ -168,18 +169,23 @@ export function calcular(c, registros, ahora = Date.now()) {
     if (r.tipo === 'soltar' && t.dueno === r.quien) t.dueno = null;
     if (r.tipo === 'estado' && ESTADOS.includes(r.valor)) { t.estado = r.valor; t.marco = r.quien; t.cuando = r.ts; }
   }
-  for (const t of tareas) t.atrasada = t.fecha < hoy && (t.estado === 'pendiente' || t.estado === 'en_proceso');
+  for (const t of tareas) t.atrasada = (t.vence || t.fecha) < hoy && (t.estado === 'pendiente' || t.estado === 'en_proceso');
   const duenos = duenosEn(PAPELES, registros.filter((r) => r.tipo === 'ptomar' || r.tipo === 'psoltar'), ahora);
   // Los días de cada papel son los de sus tareas de cada semana; las de fechas exactas (la guía, los directos) no cuentan,
-  // salvo en un papel que solo tiene de esas.
+  // salvo en un papel que solo tiene de esas. Esas van aparte, en "extras", con las fechas que faltan.
   const diasDe = (p) => {
     const fijas = p.tareas.filter((t) => !t.fechas);
     return [...new Set((fijas.length ? fijas : p.tareas).flatMap((t) => t.dias))];
   };
+  const extrasDe = (p) => p.tareas.filter((t) => t.fechas).map((t) => ({
+    titulo: t.titulo,
+    fechas: t.fechas.filter((f) => f >= hoy && (!t.desde || f >= t.desde) && (!t.hasta || f <= t.hasta)).sort(),
+  })).filter((x) => x.fechas.length);
   const papeles = PAPELES.map((p) => ({
     id: p.id, nombre: p.nombre, tipo: p.tipo, seccion: p.seccion, lugares: p.lugares, resumen: p.resumen,
     duenos: duenos[p.id],
     dias: diasDe(p),
+    extras: extrasDe(p),
   }));
   const clips = {};
   for (const r of registros) {

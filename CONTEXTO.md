@@ -11,7 +11,7 @@ Un canal en redes sobre GTA 6 (salió el 19 de noviembre de 2026 en PS5 y Xbox S
 ## Equipo y papeles
 
 - **Emiliano, Fernando y Hugo (todo a escoger).** Desde el 2 de diciembre de 2026 nadie tiene tareas fijas. Cada semana escogen en la pestaña "Tareas": abrir y manejar las cuentas, repartir las tomas, grabar la voz, publicar, llevar los números, grabar tomas, editar el clip vertical, escoger tomas, armar el video largo, hacer la portada o traer ideas. Las contraseñas las tiene solo quien maneja las cuentas.
-- **Claude (fijo).** Lista y hoja del día (7 a.m.), guion del video largo (viernes) y plan de la semana (martes). Desde el 4 de diciembre de 2026 también: temas por lo que se busca en México y EE. UU., textos del video largo en inglés y portugués, el guion de la guía cada 15 días desde enero, los textos de la prueba de TikTok en inglés y la cuenta de la competencia por idioma (ver "Estrategia global", al final).
+- **Claude (fijo).** Lista y hoja del día (7 a.m.), guion del video largo (viernes) y plan de la semana (martes). Desde el 4 de diciembre de 2026 también: temas por lo que se busca en México y EE. UU., textos del video largo en inglés y portugués, 3 cortos nuevos por semana en el banco, el guion de la guía cada 15 días desde enero, los textos de la prueba de TikTok en inglés y la cuenta de la competencia por idioma (ver "Estrategia global", al final).
 - Una junta a la semana, los **jueves**. Archivos en Google Drive; avisos en el grupo de WhatsApp "Canal GTA 6".
 
 ## Ritmo
@@ -40,6 +40,8 @@ No se usa ElevenLabs por ahora. Todo se graba en español y las plataformas trad
 
 ElevenLabs solo vuelve si los números muestran que un idioma vale una cuenta aparte que ninguna plataforma cubre. Fernando ya tiene ahí su voz profesional ("Fernando Ramírez Rey de la IA"); no se clona de nuevo.
 
+*Corrección del 4 de diciembre de 2026:* ElevenLabs también vuelve, sin cuenta aparte, para una pista propia en inglés con la voz de Fernando en el mismo video. Aplica con las reglas de "Estrategia global" (al final): 25% o más de las horas por el doblaje al inglés, 4 semanas seguidas; k de 1.15 o más el 25 de febrero; o al entrar al Programa de Socios. Se usa un plan con uso comercial y se declara como contenido sintético.
+
 Antes de esta decisión el plan generaba voces en portugués e inglés con ElevenLabs y exportaba pistas de audio para YouTube; se quitó porque sumaba tres tareas y gastaba créditos.
 
 ## Estrategia (investigación del 29 de noviembre de 2026)
@@ -48,7 +50,7 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - Datos que guiaron la estrategia: GTA 6 hizo 3,790 millones de dólares el primer día, 32.5 millones de copias antes de salir y 7.91 millones de espectadores simultáneos en streams. El inglés domina los clips; el ruso y el portugués pesan mucho en vivo.
 - Mercados: India no tiene TikTok (ahí van Reels y Shorts; YouTube tiene 518 millones de usuarios). El mercado más grande de TikTok es Indonesia (180.1 millones). En Rusia YouTube está bloqueado (ahí está VK Video). El pago por mil vistas en India (alrededor de 0.46 dólares) es mucho menor que en Estados Unidos en gaming (1.50 a 4 dólares).
 - Spotify y YouTube Music solo servirían para un podcast semanal de voz, más adelante.
-- Detalle completo: `docs/investigacion-gta6-mapa-global.html` y su PDF. Superada en parte el 4 de diciembre de 2026 por `docs/estrategia-redes-paises-idiomas.md`: el pago alto del Golfo está en disputa y en 2027 no se abren cuentas ni canales por idioma. El PDF es la versión vieja.
+- Detalle completo: `docs/investigacion-gta6-mapa-global.html` y su PDF. Superada en parte el 4 de diciembre de 2026 por `docs/estrategia-redes-paises-idiomas.md`: el pago alto del Golfo está en disputa y en 2027 no se abren cuentas ni canales por idioma, salvo la prueba de TikTok en inglés de enero (se decide el 4 de febrero; ver "Estrategia global", al final). El PDF es la versión vieja.
 
 ## Reglas
 
@@ -250,7 +252,7 @@ Fernando pidió leer bien la estrategia (a dónde subir qué y en qué idiomas) 
 **Lo que se confirmó:**
 - YouTube cambia su programa de socios el 1 de febrero de 2027: un canal nuevo necesitará 1,000 suscriptores y 8,000 horas de video largo en 12 meses, o 20 millones de vistas de Shorts en 90 días (página de ayuda "Changes to the YouTube Partner Program"). No vamos a llegar antes de febrero: la meta real son 8,000 horas, unas 670 al mes.
 - Las vistas de Shorts no cuentan como horas. Para un canal chico, Shorts casi no paga; sirve para atraer gente.
-- El inglés paga varias veces más por cada mil vistas que el español de Latinoamérica (estudios de terceros, sin dato oficial). El doblaje automático de YouTube está abierto a todos, en 27 idiomas; español, inglés y portugués tienen voz expresiva.
+- El inglés paga varias veces más por cada mil vistas que el español de Latinoamérica (estudios de terceros, sin dato oficial). El doblaje automático de YouTube está abierto a todos, en 27 idiomas; español, inglés y portugués tienen voz expresiva. *Corrección del 4 de diciembre de 2026:* no está confirmado para este canal. Si lo tiene, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre; desde un video en español, lo documentado es que solo dobla al inglés (ver "Idiomas" y las dudas 1 y 2 de `docs/estrategia-redes-paises-idiomas.md`).
 - TikTok México paga desde octubre de 2025, pero solo videos originales de más de 1 minuto, con 10,000 seguidores y 100,000 vistas en 30 días.
 - Facebook: monetización solo por invitación; México parece incluido, sin lista oficial que lo confirme.
 
@@ -270,7 +272,7 @@ Fernando preguntó qué conviene más de redes, países, idiomas y VPN, en todo 
 
 **La respuesta:**
 - Conviene el volumen, pero hispano. Antes de cobrar, YouTube cuenta horas sin mirar el país, y nuestro volumen más barato es el español: somos nativos, México es el 5.º mercado de YouTube y el 4.º de TikTok, y ahí TikTok paga.
-- Ya cobrando, una vista de EE. UU. vale de 5 a 10 veces una de México (estimado de terceros). Ese inglés se recoge dentro del mismo video: doblaje automático, textos en inglés y, con escala, una pista con la voz de Fernando. Un canal aparte en inglés empieza de cero: hoy no conviene.
+- Ya cobrando, una vista de EE. UU. vale de 5 a 10 veces una de México (estimado de terceros). Ese inglés se recoge dentro del mismo video: doblaje automático, textos en inglés y, con escala, una pista con la voz de Fernando en ElevenLabs. Un canal aparte en inglés empieza de cero: hoy no conviene.
 - El volumen de Asia no sirve: India e Indonesia pagan la mitad que el español y piden otra voz.
 - VPN, no. El pago lo pone el país de quien ve, no la IP de quien sube. Fingir otro país arriesga la cuenta y los pagos. México ya es elegible en YouTube, TikTok y Meta.
 - Lo que más mueve el dinero son las vistas y la retención del video largo, no el idioma: el idioma cambia el pago por vista de 0.5 a 2.7 veces; las vistas, 10 veces o más.
@@ -291,9 +293,9 @@ Fernando preguntó qué conviene más de redes, países, idiomas y VPN, en todo 
 - Horarios (hora de México): clip a las 8 p.m.; video largo el domingo a la 1 p.m.; cortos a las 2 p.m.; versión de TikTok del largo el domingo a las 8 p.m.; guía el miércoles a la 1 p.m.
 - Desde la semana 2: el clip sin texto en español quemado (solo "GTA 6", el lugar y números), el gancho hablado en los primeros 2 segundos y la portada sin palabras en español.
 - Motor: `fechas` (tareas en días exactos) y `esPasoClip` (solo las plantillas voz, toma, clip y publica cambian el estado del clip). Antes, la narración del sábado contaba como paso del clip: salía dos veces en "Pendiente" y se cerraba sola al marcar el clip.
-- `GUIAS` (vacío por ahora): las guías de búsqueda, con id `v-AAAA-MM-DD` y la misma ruta que el video largo.
+- `GUIAS` (vacío por ahora): las guías de búsqueda, con id `v-AAAA-MM-DD` y su propia ruta, `guia`: grabado, Drive y YouTube (no van a TikTok ni a Facebook).
 
-**Claude (fijo), nuevo:** martes, temas por lo que se busca en México y EE. UU.; viernes, título, descripción y capítulos en inglés y portugués; del 12 de diciembre al 2 de enero, guion de 60 a 70 segundos el jueves y el sábado; desde enero, el guion de cada guía (en `GUIAS`) y los textos en inglés de la prueba de TikTok; k con los datos del equipo. Detalle en `docs/automatizacion-claude.md`.
+**Claude (fijo), nuevo:** martes, temas por lo que se busca en México y EE. UU., y 3 cortos nuevos en `CORTOS` (el banco de 15 se acaba el 8 de enero); viernes, título, descripción y capítulos en inglés y portugués; del 12 de diciembre al 2 de enero, guion de 60 a 70 segundos el jueves y el sábado; desde enero, el guion de cada guía (en `GUIAS`, el martes de la semana anterior) y los textos en inglés de la prueba de TikTok; k con los datos del equipo (lo anota en Registro quien llevó los datos: Claude no escribe en Registro). Detalle en `docs/automatizacion-claude.md`.
 
 **Reglas de decisión (las más cercanas; la lista completa está en la página y en el informe):**
 - Jueves 10 de diciembre: si el canal tiene doblaje y a qué idiomas; qué da Meta AI desde el español.
@@ -309,5 +311,16 @@ Fernando preguntó qué conviene más de redes, países, idiomas y VPN, en todo 
 - Hoy (quien maneje las cuentas): activar los directos (tardan 24 horas), verificar el canal y dar permisos a Emiliano y Hugo sin contraseñas.
 - Junta del jueves 10: quién cobra; aprobar la regla nueva del inglés (reemplaza la decisión 5 de la sección anterior), los 3 cortos por semana, la prueba de 61 a 75 segundos y los directos. Carga estimada: de 34 a 36 horas por semana, 11 o 12 por persona. Si dos semanas seguidas más de 20% de las tareas quedan sin dueño o atrasadas, se recorta en este orden: prueba en inglés, directos, guía y cortos. El clip diario y el video del domingo no se tocan.
 - Leer la política de Rockstar sobre videos con anuncios antes de cobrar: no abrió desde la sesión de Claude.
+- Fiestas: el informe propone grabar antes lo del 24, 25 y 31 de diciembre y del 1 de enero, y pasar las juntas del 24 y el 31 al miércoles. El plan todavía no lo hace: si la junta lo aprueba, el plan del martes 22 lo ajusta.
 - Lo de antes sigue: `CLAUDE_CLAVE` en Vercel y aprobar que las tareas programadas lean el estado y marquen "En Drive".
 - Límite de la investigación: las páginas de ayuda de YouTube, TikTok y Meta no abrieron desde la sesión de Claude, y se agotó el cupo de búsquedas. Lo que viene de ellas se leyó en resultados de búsqueda que las citan.
+
+**Ajustes después de una revisión independiente (el mismo día):** cuatro revisores y 21 verificadores revisaron el cambio. Confirmaron 19 hallazgos, unos 13 distintos, y se arreglaron todos:
+- Las tareas de una vez con plazo de varios días llevan `vence` (último día) y ya no salen "Atrasada" antes. `hasta` también sirve en las tareas de una vez, pero solo antes de que salgan.
+- La guía tiene su propia ruta (`guia`: grabado, Drive y YouTube). Con la ruta del video largo se habría quedado "Atrasada" para siempre, esperando TikTok y Facebook.
+- El guion de la guía va en Clips el martes de la semana anterior (las tareas decían viernes).
+- TikTok no tiene permisos: las tareas de publicar, programar los cortos y la versión del domingo dicen que TikTok lo sube el dueño de la cuenta.
+- La tarea de subir el video largo ahora dice que también va a Facebook (su ruta lo pedía y ninguna tarea lo decía).
+- k lo anota en Registro quien llevó los datos. Claude suma 3 cortos por semana al banco.
+- Las tarjetas de los papeles muestran las fechas exactas que vienen (guía, directos y prueba en inglés).
+- Textos corregidos: la regla del jueves 10, el lunes en semanas de guía, los subtítulos y estas notas de CONTEXTO.

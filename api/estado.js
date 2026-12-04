@@ -16,7 +16,7 @@ const CERRADAS = ['terminada', 'no_aplica'];
 
 function resumen(c) {
   const abiertas = c.tareas.filter((t) => !CERRADAS.includes(t.estado))
-    .map((t) => ({ id: t.id, titulo: t.titulo, fecha: t.fecha, papel: t.papel || null, dueno: t.dueno || null, estado: t.estado, atrasada: !!t.atrasada }));
+    .map((t) => ({ id: t.id, titulo: t.titulo, fecha: t.fecha, vence: t.vence || null, papel: t.papel || null, dueno: t.dueno || null, estado: t.estado, atrasada: !!t.atrasada }));
   const clips = {};
   for (const [id, v] of Object.entries(c.clips)) {
     clips[id] = Object.fromEntries(Object.entries(v.etapas).map(([e, x]) => [e, { hecho: x.hecho, quien: x.quien, cuando: new Date(x.ts).toISOString() }]));
@@ -38,7 +38,7 @@ function texto(r) {
   l.push('', 'TAREAS ABIERTAS');
   if (!r.tareas.length) l.push('- Ninguna.');
   for (const t of r.tareas.sort((a, b) => (a.fecha < b.fecha ? -1 : 1))) {
-    l.push(`- ${t.fecha} · ${t.titulo} · ${t.dueno || 'sin dueño'} · ${t.estado}${t.atrasada ? ' · ATRASADA' : ''}`);
+    l.push(`- ${t.fecha}${t.vence ? ' (vence ' + t.vence + ')' : ''} · ${t.titulo} · ${t.dueno || 'sin dueño'} · ${t.estado}${t.atrasada ? ' · ATRASADA' : ''}`);
   }
   l.push('', 'TRABAJOS FIJOS');
   for (const p of r.papeles) l.push(`- ${p.nombre}: ${p.duenos.length ? p.duenos.join(', ') : 'nadie'}`);

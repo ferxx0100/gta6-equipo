@@ -17,7 +17,7 @@ import { canal, CANALES } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
 const campos = (t) => ({
-  id: t.id, titulo: t.titulo, desc: t.desc, tipo: t.tipo, seccion: t.seccion, fecha: t.fecha, hora: t.hora,
+  id: t.id, titulo: t.titulo, desc: t.desc, tipo: t.tipo, seccion: t.seccion, fecha: t.fecha, vence: t.vence, hora: t.hora,
   orden: t.orden, papel: t.papel, dueno: t.dueno, estado: t.estado, atrasada: t.atrasada, marco: t.marco, cuando: t.cuando,
 });
 

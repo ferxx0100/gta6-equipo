@@ -484,7 +484,7 @@ const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Sec
  capitulos:['0:00 Entrada','0:20 El perro que te rescata en el mar','1:20 El huevo de pascua de la torre','2:30 El Skunk Ape','4:00 ¿Cuál buscas primero?'],
  comprobar:'Si un clip no se grabó, quita su parte y cambia en la entrada "tres secretos" por los que sí hay. Si no hay OVNI, quita el extra y los capítulos se recorren. Los tiempos se ajustan a las tomas reales antes de pegar los capítulos en la descripción. Si en las tomas cambió algo (otra torre, otra zona del pantano), dilo como salió en el juego.'};
 /* GUÍAS DE BÚSQUEDA: cada 15 días desde el miércoles 13 de enero de 2027, un segundo video largo ("dónde está…", "cómo conseguir…").
-   Mismo formato que VIDEO_LARGO, con id 'v-AAAA-MM-DD' (la fecha en que sale) y ruta 'largo'. Salen en Clips y en "Dónde está cada clip". */
+   Mismo formato que VIDEO_LARGO, con id 'v-AAAA-MM-DD' (la fecha del miércoles en que sale) y ruta 'guia' (solo YouTube). Salen en Clips y en "Dónde está cada clip". */
 const GUIAS=[];
 /* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
 const CORTOS=[
@@ -654,7 +654,7 @@ const REDES={
   ['Marcas con aviso','Cada colaboración pagada se marca como promoción pagada en YouTube y como contenido de marca en TikTok. Nada de apuestas, generadores ni monedas.']
  ],
  decision:[
-  'Jueves 10 de diciembre: se revisa a qué idiomas dobló YouTube el video del 6. Si hay más que el inglés, se corrige esta guía. Si el canal no tiene doblaje, el inglés de YouTube queda en textos hasta cobrar.',
+  'Jueves 10 de diciembre: se revisa a qué idiomas dobló YouTube el video del 6 y qué idiomas da Meta AI desde el español. Si alguno da más que el inglés, se corrigen en esta guía el portugués, Brasil e Instagram. Si el canal no tiene doblaje, el inglés de YouTube queda en textos hasta cobrar.',
   'Cada jueves: el ritmo para cobrar es de 154 horas de video largo por semana y 667 al mes (unas 12,000 vistas al mes con 3.3 minutos vistos).',
   'Domingo 3 de enero: si el contador de horas de "Ganar dinero" no subió con los dos primeros directos, se acaba la prueba.',
   'Jueves 7 de enero: la ventana del 31 de enero (4,000 horas) solo se persigue con 2,000 horas y 500 suscriptores; entonces, directo diario y un segundo video largo hasta el 31. Si no, se ignora.',
@@ -703,6 +703,11 @@ const RUTAS={
   {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Lo que más paga. A la 1 p.m. En "Idiomas", pega el título y la descripción en inglés y portugués; los capítulos van en la descripción. Revisa qué doblajes salieron.'},
   {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 60 a 90 segundos, con dos secretos, a las 8 p.m. TikTok solo paga videos de más de 1 minuto.'},
   {e:'facebook',red:1,n:'Facebook, video',boton:'Ya está en Facebook',nota:'El mismo video horizontal. Paga si Facebook invita al canal.'}
+ ],
+ guia:[
+  {e:'grabado',n:'Narración y video armados',boton:'Ya está armada',nota:'Con la voz de Fernando: YouTube pide aporte propio.'},
+  {e:'drive',n:'Video y portada en Drive',boton:'Ya está en Drive',nota:'En "3 Video largo y portada", con "guía" en el nombre.'},
+  {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Solo va a YouTube. El miércoles a la 1 p.m. En "Idiomas", pega el título y la descripción en inglés y portugués; los capítulos van en la descripción. Revisa qué doblajes salieron.'}
  ]
 };
 /* ===== FIN DEL CONTENIDO ===== */
@@ -767,7 +772,11 @@ function nextLink(id){const g=guia();const i=g.findIndex(s=>s.id===id);const n=g
 function whoBox(){if(me&&!picking)return'';return`<div class="who"><div class="lbl">¿Quién eres?</div><div class="row">${NAMES.map(n=>`<button class="pick p-${n}" type="button" data-name="${n}" aria-pressed="${n===me}">${n}</button>`).join('')}</div><p class="note">Se guarda en este celular. Lo cambias arriba, junto a "Salir".</p></div>`}
 const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIASL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+/* "dom 20 dic, dom 27 dic y dom 3 ene" */
+const fechasCortas=fs=>{const l=fs.map(f=>{const d=new Date(f+'T12:00:00');return DIAS[d.getDay()].toLowerCase()+' '+d.getDate()+' '+MESES[d.getMonth()]});return l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l.join('')};
 function dia(f){if(!D||!f)return f||'';if(f===D.hoy)return'Hoy';const d=new Date(f+'T12:00:00'),h=new Date(D.hoy+'T12:00:00');if(Math.round((h-d)/864e5)===1)return'Ayer';return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()]}
+/* Tareas con plazo de varios días (vence): dicen hasta cuándo, no el día en que salieron. */
+function plazo(t){if(!D||!t.vence||t.vence<=t.fecha)return dia(t.fecha);const v=dia(t.vence).toLowerCase();return t.vence===D.hoy?'Vence hoy':t.vence<D.hoy?'Venció '+v:'Hasta el '+v}
 function cuando(ms){if(!ms)return'';return new Date(ms).toLocaleString('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
 const byOrder=(a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.orden-b.orden;
 const urgent=(a,b)=>(b.atrasada-a.atrasada)||((b.estado==='en_proceso')-(a.estado==='en_proceso'))||byOrder(a,b);
@@ -801,7 +810,9 @@ function pasosDe(f){return D&&D.pasos?D.pasos.filter(x=>x.fecha===f).sort((a,b)=
    En los clips de la semana también cuentan sus tareas del día: tomas terminadas = grabado, edición = en Drive, publicar = todas sus redes. */
 const idClip=c=>c.id||('d-'+c.fecha);
 const rutaDe=c=>c.ruta||(c.tipo&&!c.fecha?'corto':'vertical');
-function etapasClip(c){const id=idClip(c);const m=D&&D.clips&&D.clips[id]?D.clips[id].etapas:{};const ps=c.fecha&&rutaDe(c)!=='largo'?pasosDe(c.fecha):[];
+/* El video largo y las guías no usan las tareas del clip del día, aunque tengan fecha. */
+const esLargo=c=>['largo','guia'].includes(rutaDe(c));
+function etapasClip(c){const id=idClip(c);const m=D&&D.clips&&D.clips[id]?D.clips[id].etapas:{};const ps=c.fecha&&!esLargo(c)?pasosDe(c.fecha):[];
  const hecho=x=>x.estado==='terminada'||x.estado==='no_aplica';const tomas=ps.filter(x=>x.papel==='grabar');const ed=ps.find(x=>x.papel==='clip');const pub=ps.find(x=>x.papel==='publica');
  const por={grabado:tomas.length&&tomas.every(hecho)?tomas[tomas.length-1]:null,drive:ed&&ed.estado==='terminada'?ed:null};
  return RUTAS[rutaDe(c)].map(r=>{const mk=m[r.e];const t=por[r.e]||(r.red&&pub&&pub.estado==='terminada'?pub:null);
@@ -814,7 +825,7 @@ function edoClip(c){const et=etapasClip(c);const redes=et.filter(x=>x.red);const
 const EC={pendiente:['pendiente','Por grabar'],grabado:['en_proceso','Grabado'],drive:['en_proceso','En Drive'],subiendo:['en_proceso','Subiendo'],subido:['terminada','Publicado']};
 function pillsClip(e){return pill(EC[e.st][0],e.st==='subiendo'?`En ${e.subidas} de ${e.total} redes`:EC[e.st][1])+(e.late?pill('late','Atrasado'):'')}
 const fcorta=ts=>{const d=new Date(ts);return d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]+', '+d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',timeZone:'America/Mexico_City'})};
-function accionesClip(c,e){const id=idClip(c);const dia=c.fecha&&rutaDe(c)!=='largo'?' data-dia="1"':'';
+function accionesClip(c,e){const id=idClip(c);const dia=c.fecha&&!esLargo(c)?' data-dia="1"':'';
  const btn=e.sig?`<button class="btn wide primary ${e.sig.red?'go-terminada':'go-en_proceso'}" type="button" data-clip="${esc(id)}" data-val="${e.sig.e}-si"${dia}${dis(id)}>${esc(e.sig.boton)}</button>`:'<p class="hecho">Publicado en todas sus redes.</p>';
  const filas=e.et.map(x=>{const det=x.ok?`${x.quien?`<span class="p-${esc(x.quien)}">${esc(x.quien)}</span>`:''}${x.ts?' · '+esc(fcorta(x.ts)):''}${x.porTarea?' · por su tarea':''}${x.implicito?'Se da por hecho: ya va más adelante.':''}`:esc(x.nota||'');
   const link=x.ok?(x.marca?`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-no"${dis(id)}>Deshacer</button>`:''):(e.sig&&e.sig.e===x.e?'':`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-si"${dia}${dis(id)}>Marcar</button>`);
@@ -855,7 +866,7 @@ function misHoy(){if(!ready||!me)return'';const hoy=hoyMX();
  const xs=D.tareas.filter(t=>t.dueno===me&&t.fecha<=hoy).sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.orden||0)-(b.orden||0));
  if(!xs.length)return`<h2>Lo tuyo hoy</h2><div class="box2" style="margin-bottom:16px"><p class="note" style="margin:0">No tienes nada pendiente para hoy.</p><a class="btn wide" href="#tareas" style="margin-top:12px">Escoger tareas</a></div>`;
  return`<h2>Lo tuyo hoy</h2><ul class="pasos ruta mio">${xs.map(t=>{const st=t.atrasada?'late':t.estado;const sig=t.estado==='en_proceso'?['terminada','Terminar']:['en_proceso','Empezar'];
-  return`<li class="s-${st}"><i></i><span><b>${esc(t.titulo)}</b><small>${t.atrasada?'Atrasada · ':''}${esc(dia(t.fecha))} · ${esc(t.hora||'')}</small></span><button class="btn small go-${sig[0]}" type="button" data-act="estado" data-val="${sig[0]}" data-id="${esc(t.id)}"${dis(t.id)}>${sig[1]}</button></li>`}).join('')}</ul>
+  return`<li class="s-${st}"><i></i><span><b>${esc(t.titulo)}</b><small>${t.atrasada?'Atrasada · ':''}${esc(plazo(t))} · ${esc(t.hora||'')}</small></span><button class="btn small go-${sig[0]}" type="button" data-act="estado" data-val="${sig[0]}" data-id="${esc(t.id)}"${dis(t.id)}>${sig[1]}</button></li>`}).join('')}</ul>
  <a class="lk-row" href="#tareas">Ver todas tus tareas</a>`}
 function redesCorto(){return`<h2>Dónde se sube</h2><dl class="defs">${REDES.lista.map(x=>`<div><dt>${esc(x.red)}</dt><dd>${esc(x.corto)}</dd></div>`).join('')}</dl>
  <p class="note">${esc(REDES.resumen)}</p><a class="lk-row" href="#estrategia">Ver la estrategia completa: qué paga cada red, países, idiomas y VPN</a>`}
@@ -884,7 +895,7 @@ function seguimiento(){const hoy=hoyMX();const marc=x=>D&&D.clips&&D.clips[idCli
  const filas=[...CLIPS,VIDEO_LARGO,...GUIAS,...CORTOS.filter(marc),...RESERVA.filter(marc)];
  const cols=Object.keys(ABREV);
  const tr=filas.map(c=>{const e=edoClip(c);const by=Object.fromEntries(e.et.map(x=>[x.e,x]));
-  return`<tr><th scope="row"><b>${esc(c.titulo)}</b><small>${c.fecha?esc(c.fecha===hoy?'Hoy':['dom','lun','mar','mié','jue','vie','sáb'][new Date(c.fecha+'T12:00:00').getDay()]+' '+new Date(c.fecha+'T12:00:00').getDate()+(rutaDe(c)==='largo'?' · video largo':'')):esc(c.tipo||'Reserva')}</small></th>${cols.map(k=>{const x=by[k];
+  return`<tr><th scope="row"><b>${esc(c.titulo)}</b><small>${c.fecha?esc(c.fecha===hoy?'Hoy':['dom','lun','mar','mié','jue','vie','sáb'][new Date(c.fecha+'T12:00:00').getDay()]+' '+new Date(c.fecha+'T12:00:00').getDate()+(rutaDe(c)==='guia'?' · guía':rutaDe(c)==='largo'?' · video largo':'')):esc(c.tipo||'Reserva')}</small></th>${cols.map(k=>{const x=by[k];
    if(!x)return'<td class="na" title="No va aquí">–</td>';const cl=x.ok?(x.red?'terminada':'en_proceso'):(e.late&&x.red?'late':'pendiente');
    return`<td class="s-${cl}" title="${esc(x.n)}: ${x.ok?'listo':'falta'}"><i></i></td>`}).join('')}</tr>`}).join('');
  return`<div class="seguir"><table><thead><tr><th scope="col">Clip</th>${cols.map(k=>`<th scope="col">${esc(ABREV[k]||k)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div>
@@ -960,7 +971,7 @@ const VIEWS={
   <p class="note">Cada hora es el límite: antes está bien. Si una no le acomoda a alguien, se cambia en la junta.</p>
   <h2>La semana</h2>
   <div class="wk">
-   <div><b>Martes</b><span>Llega el plan</span></div><div><b>Miércoles</b><span>Clip</span></div><div><b>Jueves</b><span>Clip y junta</span></div><div><b>Viernes</b><span>Clip y guion del video largo</span></div><div><b>Sábado</b><span>Clip y video largo</span></div><div><b>Domingo</b><span>Video largo en YouTube</span></div><div class="off"><b>Lunes</b><span>Descanso</span></div>
+   <div><b>Martes</b><span>Llega el plan</span></div><div><b>Miércoles</b><span>Clip</span></div><div><b>Jueves</b><span>Clip y junta</span></div><div><b>Viernes</b><span>Clip, guion del video largo y cortos</span></div><div><b>Sábado</b><span>Clip y video largo</span></div><div><b>Domingo</b><span>Video largo en YouTube, 1 p.m.</span></div><div class="off"><b>Lunes</b><span>Descanso; cada 15 días desde enero, tomas de la guía</span></div>
   </div>
   <h2>Los otros idiomas</h2>
   <p class="d">No se graba nada extra. Instagram traduce cada Reel con la misma voz del canal (Facebook, desde 1,000 seguidores) y YouTube dobla solo los Shorts y el video largo. TikTok va en español. Las plataformas lo marcan como traducido con IA. El detalle está en Plan, "Dónde se publica y en qué idioma".</p>
@@ -994,7 +1005,7 @@ const VIEWS={
   ${REDES.vpn?`<h2>¿Y la VPN?</h2><div class="metab"><p style="margin:0">${esc(REDES.vpn)}</p></div>`:''}
   <div class="folds">
   ${fold('e-metas','Lo que hay que juntar para cobrar','YouTube, Shorts, TikTok, Instagram, marcas y papeles',defs(REDES.metas))}
-  ${fold('e-redes','Cada red, en orden',n(REDES.lista,'red','redes')+': qué se sube, cuándo, qué paga y en qué idioma',`<div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>`)}
+  ${fold('e-redes','Cada red, en orden',n(REDES.lista.filter(x=>!/^Fuera/.test(x.red)),'red','redes')+': qué se sube, cuándo, qué paga y en qué idioma',`<div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>`)}
   ${fold('e-idiomas','Idiomas','Español de base; el inglés, en el mismo video',defs(REDES.idiomas))}
   ${(REDES.mercados||[]).length?fold('e-paises','Países',n(REDES.mercados,'mercado','mercados')+', con su prioridad y cómo llegamos',`<dl class="defs">${REDES.mercados.map(m=>`<div><dt>${esc(m.mercado)} · ${esc(m.idioma)}</dt><dd><b>Prioridad ${esc(m.prioridad)}.</b> ${esc(m.por_que)}</dd><dd><b>Cómo llegamos:</b> ${esc(m.como)}</dd></div>`).join('')}</dl>`):''}
   ${(REDES.vpnUsos||[]).length?fold('e-vpn','La VPN, caso por caso','Cuándo sí y cuándo no',defs(REDES.vpnUsos)):''}
@@ -1023,7 +1034,7 @@ function clipDe(t){if(CH!=='gta6'||!['grabar','clip'].includes(t.seccion))return
 function taskCard(t,modo){
  const st=t.atrasada?'late':modo==='libre'?'libre':t.estado;
  const pills=(t.atrasada?pill('late','Atrasada'):'')+(modo==='libre'?pill('libre','Sin dueño'):(t.atrasada&&t.estado==='pendiente'?'':pill(t.estado,ESTN[t.estado])));
- const top=`<div class="meta">${pills}<span class="kind"><i class="dot k-${esc(t.tipo)}"></i>${esc(KNAME[t.tipo]||'')}</span><span class="when">${esc(dia(t.fecha))} · ${esc(t.hora)}</span></div>
+ const top=`<div class="meta">${pills}<span class="kind"><i class="dot k-${esc(t.tipo)}"></i>${esc(KNAME[t.tipo]||'')}</span><span class="when">${esc(plazo(t))} · ${esc(t.hora)}</span></div>
   <h3>${esc(t.titulo)}</h3>${t.desc?`<p class="d">${esc(t.desc)}${howLink(t)}</p>`:''}${clipDe(t)}`;
  if(modo==='mia'){const sig=t.estado==='en_proceso'?['terminada','Terminar']:['en_proceso','Empezar'];
   return`<article class="task s-${st}">${top}
@@ -1039,7 +1050,7 @@ function roleCard(p){const mine=me&&p.duenos.includes(me);const lleno=p.duenos.l
  const slots=p.duenos.map(n=>`<span class="slot p-${esc(n)}">${esc(n)}</span>`).join('')+Array.from({length:p.lugares-p.duenos.length},()=>'<span class="slot free">Lugar libre</span>').join('');
  const dias=[...p.dias].sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>DIASL[d]).join(', ');
  const btn=mine?`<button class="btn" type="button" data-act="psoltar" data-id="${p.id}"${dis(p.id)}>Lo suelto</button>`:lleno?'':`<button class="btn primary" type="button" data-act="ptomar" data-id="${p.id}"${dis(p.id)}>Lo tomo</button>`;
- return`<article class="role${mine?' mine':''}"><div class="meta"><span class="kind"><i class="dot k-${esc(p.tipo)}"></i>${esc(KNAME[p.tipo]||'')}</span><span class="when">${esc(dias)}</span></div><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p><div class="foot"><div class="slots">${slots}</div>${btn}</div></article>`}
+ return`<article class="role${mine?' mine':''}"><div class="meta"><span class="kind"><i class="dot k-${esc(p.tipo)}"></i>${esc(KNAME[p.tipo]||'')}</span><span class="when">${esc(dias)}</span></div><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>${(p.extras||[]).map(x=>`<p class="loc"><b>${esc(x.titulo)}:</b> ${esc(fechasCortas(x.fechas))}</p>`).join('')}<div class="foot"><div class="slots">${slots}</div>${btn}</div></article>`}
 function renderBoard(){const b=$('board');if(!b)return;
  if(!ready){b.innerHTML='';return}
  const mias=me?mineOf(me):[],libres=D.tareas.filter(t=>!t.dueno).sort((a,b)=>(b.atrasada-a.atrasada)||((a.fecha===D.hoy?0:1)-(b.fecha===D.hoy?0:1))||byOrder(a,b));

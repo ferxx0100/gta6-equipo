@@ -31,11 +31,11 @@ Si las tareas programadas corren en otro lado (la app de escritorio o claude.ai)
 
 La estrategia completa está en `docs/estrategia-redes-paises-idiomas.md`. A Claude le toca:
 
-- **Martes (plan de la semana):** escoger los temas por lo que se busca en México y en EE. UU. (Google Trends por país, sin la sesión del canal y sin VPN). Del 12 de diciembre al 2 de enero, el guion del jueves y el del sábado trae dos frases más (60 a 70 segundos) para la versión de TikTok de más de 1 minuto.
+- **Martes (plan de la semana):** escoger los temas por lo que se busca en México y en EE. UU. (Google Trends por país, sin la sesión del canal y sin VPN). Agregar 3 cortos nuevos a `CORTOS` (el banco de 15 se acaba el 8 de enero). Del 12 de diciembre al 2 de enero, el guion del jueves y el del sábado trae dos frases más (60 a 70 segundos) para la versión de TikTok de más de 1 minuto.
 - **Viernes (guion del video largo):** de 8 a 10 minutos, con capítulos. En `VIDEO_LARGO.traducciones`: título, descripción y capítulos en inglés y portugués. La portada va sin palabras en español.
-- **Guía de búsqueda, cada 15 días desde enero:** el guion va en `GUIAS` (id `v-AAAA-MM-DD`, con la fecha del miércoles en que se sube) en el plan del martes de la semana anterior: 5 y 19 de enero, 2 y 16 de febrero. La narración se graba el sábado siguiente.
+- **Guía de búsqueda, cada 15 días desde enero:** el guion va en `GUIAS` (id `v-AAAA-MM-DD`, con la fecha del miércoles en que se sube, y ruta `guia`) en el plan del martes de la semana anterior: 5 y 19 de enero, 2 y 16 de febrero. La narración se graba el sábado siguiente.
 - **Enero, prueba de TikTok en inglés:** los textos en inglés de 5 cortos por semana, antes del domingo en que se programan (10, 17 y 24 de enero).
-- **Competencia por idioma (k):** cuando el equipo pase sus datos (semana del 14 de diciembre y semana del 22 de febrero), sacar k: la mediana de vistas por día de los canales chicos en inglés entre la de los canales chicos en español. Se anota en Registro como decisión.
+- **Competencia por idioma (k):** cuando el equipo pase sus datos (semana del 14 de diciembre y semana del 22 de febrero), sacar k: la mediana de vistas por día de los canales chicos en inglés entre la de los canales chicos en español. Claude se lo da a quien llevó los datos, y esa persona lo anota en Registro como Decisión (Claude no puede escribir en Registro). Claude también lo agrega al historial de `CONTEXTO.md`.
 - **Nunca:** abrir o manejar cuentas con VPN, ni sugerir comprar cuentas, vistas o seguidores.
 
 ## Lo que puede y no puede hacer Claude

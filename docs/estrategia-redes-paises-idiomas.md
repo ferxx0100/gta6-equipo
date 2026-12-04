@@ -177,7 +177,7 @@ Los jueces la escogieron porque es casi el plan de hoy, no gasta dinero hasta qu
 - **Hoy:** activar los directos en YouTube (tarda 24 horas) y verificar el canal por teléfono. Dar permisos en YouTube Studio y Meta Business Suite a Emiliano y Hugo, sin compartir contraseñas.
 - **Domingo 6:** al subir el video largo, ver en "Idiomas" qué doblajes salen.
 - **Antes del jueves 10:** en Instagram, ver qué idiomas ofrece Meta AI desde el español. Revisar que el país del canal y de cada cuenta sea México y que TikTok sea cuenta personal. Traducir al inglés el nombre y la descripción del canal.
-- **Jueves 10, junta:** decidir quién cobra, aprobar la regla nueva del inglés y corregir la página.
+- **Jueves 10, junta:** decidir quién cobra, ver a qué idiomas dobló YouTube el video del 6 (si da más que el inglés, corregir la página) y aprobar la regla nueva del inglés.
 - **Viernes 11 y sábado 12:** se graban los primeros 3 cortos (salen desde el domingo 13) y empieza la prueba de duración en TikTok.
 - **Semana del 14:** medir la competencia por idioma (k).
 
@@ -185,12 +185,12 @@ Los jueces la escogieron porque es casi el plan de hoy, no gasta dinero hasta qu
 
 | Día | Qué pasa |
 |---|---|
-| Lunes | Descanso. Salen programados el corto de las 2 p.m. y, en enero, el de TikTok en inglés. |
+| Lunes | Descanso, salvo en semanas de guía (11 y 25 de enero, 8 y 22 de febrero): quienes tienen "Grabar tomas" graban las tomas de la guía antes del armado del martes. Salen programados el corto de las 2 p.m. y, en enero, el de TikTok en inglés. |
 | Martes | Claude manda el plan, con temas por lo que se busca en México, EE. UU. y España. Corto a las 2 p.m. En semanas de guía, se arma la guía. |
 | Miércoles a sábado | Clip diario: voz antes de las 10 a.m., tomas antes de las 4 p.m., edición antes de las 7 p.m. y publicación a las 8 p.m. Hasta el 2 de enero, el clip del jueves y el del sábado salen en TikTok en versión de 61 a 75 segundos. Cada 15 días, la guía sale el miércoles a la 1 p.m. |
 | Jueves | Junta de 1 hora: números, carga y reglas. |
-| Viernes | Claude manda el guion del largo con título, descripción, capítulos y subtítulos en inglés, y título y descripción en portugués. Se graban y editan los 3 cortos. |
-| Sábado | Narración antes de mediodía. Se arman el largo y la portada sin palabras en español. Se programan los 3 cortos (domingo, lunes y martes a las 2 p.m.). |
+| Viernes | Claude manda el guion del largo con título, descripción y capítulos en inglés y portugués (en `VIDEO_LARGO.traducciones`). Se graban y editan los 3 cortos. |
+| Sábado | Narración antes de mediodía (en semanas de guía, también la de la guía). Se arman el largo y la portada sin palabras en español. Se programan los 3 cortos (domingo, lunes y martes a las 2 p.m.). |
 | Domingo | Largo a la 1 p.m., corto a las 2 p.m. y versión de TikTok de más de 1 minuto a las 8 p.m. Directo de prueba de 7 a 9 p.m. (20 y 27 de diciembre, 3 y 10 de enero). |
 
 - Fiestas: lo del 24, 25 y 31 de diciembre y del 1 de enero se graba antes y se programa. Las juntas del 24 y el 31 se pasan al miércoles. Es temporada alta de juego: no se para.
@@ -216,7 +216,7 @@ Valen hasta el 13 de marzo de 2027. México ya no cambia de horario; EE. UU. sí
 
 | Cuándo | Qué se mira | Qué se hace |
 |---|---|---|
-| Jueves 10 de diciembre | Si el canal tiene doblaje automático, a qué idiomas dobló el video del 6 y qué idiomas da Meta AI desde el español | Si solo hay inglés o nada, se corrige la página. Sin doblaje, el inglés de YouTube queda en textos hasta cobrar. |
+| Jueves 10 de diciembre | Si el canal tiene doblaje automático, a qué idiomas dobló el video del 6 y qué idiomas da Meta AI desde el español | Si YouTube o Meta AI dan más que el inglés, se corrigen en la página el portugués, Brasil e Instagram (`REDES`). Sin doblaje, el inglés de YouTube queda en textos hasta cobrar. |
 | Cada jueves | Horas de video largo | Ritmo para cobrar: 154 horas por semana y 667 al mes, unas 12,000 vistas al mes con 3.3 minutos vistos. |
 | Domingo 3 de enero | Si el contador de horas de "Ganar dinero" subió con los dos primeros directos | Si no subió, se acaba la prueba. |
 | Jueves 7 de enero | Horas y suscriptores | Con 2,000 horas y 500 suscriptores, se persigue la ventana del 31 de enero (4,000 horas): directo diario y un segundo largo. Si no, se ignora. |
@@ -269,9 +269,11 @@ Hechas el 4 de diciembre de 2026, con este informe. Lo que dice "se confirma" si
 - `REDES.metas`: las membresías con 500 suscriptores también piden 3 videos públicos en 90 días y 3,000 horas en 12 meses, o 3 millones de vistas de Shorts en 90 días (de memoria, por confirmar).
 - La regla del canal en inglés (decisión 5 del 4 de diciembre) se reemplaza: primero va la pista propia, en el mismo video.
 - `REDES.mercados`, `REDES.vpn`, `REDES.horarios` y `REDES.decision` se llenan con este informe.
-- `api/_plan.js`: papeles nuevos para los cortos, el directo de prueba y la prueba de TikTok en inglés. La tarea de subir el video largo suma capítulos y subtítulos en inglés, y "Llevar los números" suma países, pistas de audio y carga.
+- `api/_plan.js`: papeles nuevos para los cortos, el directo de prueba y la prueba de TikTok en inglés. La tarea de subir el video largo suma capítulos y subtítulos en inglés (los agrega quien sube, si Studio los ofrece), y "Llevar los números" suma países, pistas de audio y carga.
 - `CONTEXTO.md`, Idiomas: "27 idiomas para todos los canales" y "Meta AI traduce a inglés, portugués e hindi" se corrigen igual.
 - `docs/investigacion-gta6-mapa-global.html`: el CPM de 8 a 18 dólares del Golfo queda marcado como en disputa.
+- `CONTEXTO.md`, Idiomas: "ElevenLabs solo vuelve con una cuenta aparte" se corrige: también vuelve para la pista propia en inglés, en el mismo video.
+- Las guías de búsqueda tienen su propia ruta, `guia`, con solo YouTube (no van a TikTok ni a Facebook).
 
 ## Lo que no sabemos todavía
 
