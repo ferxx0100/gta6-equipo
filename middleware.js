@@ -2,7 +2,8 @@
 // Sin sesión: las páginas muestran la pantalla de entrada y /api responde 401.
 
 // /api/estado se protege solo: acepta la sesión del equipo o la clave de Claude (ver api/estado.js).
-export const config = { matcher: ['/((?!api/entrar|api/estado).*)'] };
+// /api/version es pública: solo dice el commit publicado (ver api/version.js).
+export const config = { matcher: ['/((?!api/entrar|api/estado|api/version).*)'] };
 
 async function huella(clave) {
   const datos = new TextEncoder().encode('gta6-equipo:' + String(clave).trim());

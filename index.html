@@ -62,6 +62,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .intro{color:var(--muted);margin:0 0 22px;max-width:60ch;font-size:16.5px}
 .lbl{font:600 11.5px/1.3 var(--f);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
 .note,.hint{font-size:14px;color:var(--muted);margin:10px 0 0}
+.ver{margin:30px 0 0;font-size:13.5px}.ver b{color:var(--ink);font-weight:600}
 .empty{color:var(--muted);font-size:15px;margin:0;padding:22px 16px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r)}
 .status{min-height:0;margin:10px 0;font-size:15px;color:var(--muted)}
 .status:empty{display:none}
@@ -956,7 +957,7 @@ const VIEWS={
   <datalist id="runidad">${['minutos de voz','caracteres','mensajes','horas','vistas','seguidores','pesos'].map(x=>`<option value="${x}">`).join('')}</datalist>
   <div id="reg"><p class="status">Cargando el registro…</p></div>`,
  clips:()=>vistaClips(),
- mas:()=>`${head(chInfo().n,'Más','Lo terminado y las guías de cómo se hace cada parte del trabajo.')}<div class="glist"><a href="#historial"><div><b>Historial</b><span>Lo que ya se terminó, con quién lo hizo y cuándo.</span></div></a></div><h2>Guías</h2><div class="glist">${guia().map(g=>`<a href="#${g.id}"><div><b>${esc(g.nav)}</b><span>${esc(g.d)}</span></div></a>`).join('')}</div>`,
+ mas:()=>`${head(chInfo().n,'Más','Lo terminado y las guías de cómo se hace cada parte del trabajo.')}<div class="glist"><a href="#historial"><div><b>Historial</b><span>Lo que ya se terminó, con quién lo hizo y cuándo.</span></div></a></div><h2>Guías</h2><div class="glist">${guia().map(g=>`<a href="#${g.id}"><div><b>${esc(g.nav)}</b><span>${esc(g.d)}</span></div></a>`).join('')}</div>${verTxt()}`,
  equipo:()=>`${head('El equipo','Quién hace qué','Los archivos van a Drive, a la carpeta "Canal GTA 6". Los avisos van al grupo de WhatsApp "Canal GTA 6". Nada más.')}
   <div class="cards">
    <div class="card p-Fernando"><div class="lbl">Emiliano, Fernando y Hugo</div><p class="t">Todo se escoge</p><p>Las cuentas, la voz, grabar, el clip vertical, el video largo y publicar. Cada quien toma lo suyo en "Tareas".</p></div>
@@ -1100,6 +1101,9 @@ function renderReg(){const box=$('reg');if(!box)return;if(!REG){box.innerHTML='<
  if(borradas.length)h+=`<button class="more" type="button" data-more="regx">${more.regx?'Esconder eliminadas':'Ver eliminadas ('+borradas.length+')'}</button>${more.regx?`<p class="note">No cuentan en los totales. Se pueden recuperar.</p><ul class="hlist" style="margin-top:10px">${borradas.map(e=>item(e,true)).join('')}</ul>`:''}`;
  box.innerHTML=h}
 
+/* Versión publicada: el commit que sirve Vercel (sale de /api/tareas). Si no es el último de main, el dominio no se actualizó. */
+function verTxt(){const v=D&&D.version;return v&&v.commit?`<p class="note ver"><span class="lbl">Versión publicada</span> <b>${esc(v.commit)}</b>${v.mensaje?' · '+esc(v.mensaje):''}</p>`:''}
+
 /* ---------- navegación ---------- */
 function valid(id){return tabs().some(t=>t.id===id)||guia().some(g=>g.id===id)||id==='historial'}
 function current(){let h=location.hash.slice(1);if(h==='fernando')h='cuentas';if(h==='guia')h='mas';return valid(h)?h:'inicio'}
@@ -1121,7 +1125,7 @@ async function api(url,opt){const r=await fetch(url,{cache:'no-store',...opt});i
 async function load(){lastLoad=Date.now();
  const c=CH;try{const{r,j}=await api('/api/tareas?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.tareas)){D=j;ready=true}offline=r.status===503}catch(e){if(!ready)offline=true}
  const st=$('status');if(st&&ready&&!offline){st.textContent='';st.className='status'}
- const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||id==='clips'||['cuentas','grabar','clip','video','junta'].includes(id)){const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y)}}
+ const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||id==='clips'||id==='mas'||['cuentas','grabar','clip','video','junta'].includes(id)){const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y)}}
 async function loadHist(){const c=CH;try{const{j}=await api('/api/tareas?historial=1&canal='+c);if(c!==CH)return;if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist();renderReg()}
 async function loadReg(){const c=CH;try{const{r,j}=await api('/api/registro?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.entradas))REG=j.entradas;else if(r.status===503)REG=[]}catch(e){}renderReg()}
 const MSGC=v=>/-no$/.test(v)?'Se deshizo la marca.':'Marcado: '+((Object.values(RUTAS).flat().find(r=>r.e+'-si'===v)||{}).n||'listo')+'.';
