@@ -23,6 +23,7 @@ Se guarda al lado de SALIDA un .json con todo lo que se hizo (cortes, color, tie
 """
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -112,40 +113,67 @@ def calcular_cortes(ruta, dur, tiene_audio, pausa, margen, umbral_db):
 
 # ---------- 2. Color ----------
 
-def medir_color(ruta, dur):
-    # Muestra un cuadro cada ~2 s y saca percentiles de luz y la saturación media.
-    paso = max(dur / 40, 0.5)
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", ruta, "-an", "-vf",
-                        f"fps=1/{paso:.3f},scale=480:-2,signalstats,metadata=print",
-                        "-f", "null", "-"], capture_output=True, text=True)
-    def vals(clave):
-        return [float(x) for x in re.findall(rf"lavfi\.signalstats\.{clave}=([\d.]+)", r.stderr)]
-    ylow, yhigh, yavg, sat = vals("YLOW"), vals("YHIGH"), vals("YAVG"), vals("SATAVG")
-    if not ylow:
+def medir_color(ruta, dur, conservar=None, muestras=48):
+    """Toma ~48 cuadros repartidos (solo de lo que se queda) y mide el histograma real.
+
+    Devuelve, en escala 0-255 (RGB completo): negro (percentil 0.5 de luz), blanco
+    (percentil 99.7), luz media (mediana) y saturación media (0 a 1).
+    """
+    import numpy as np
+    tramos = conservar or [[0.0, dur]]
+    total = sum(b - a for a, b in tramos)
+    tiempos = []
+    for k in range(muestras):
+        t = total * (k + 0.5) / muestras
+        for a, b in tramos:
+            if t <= b - a:
+                tiempos.append(a + t)
+                break
+            t -= b - a
+    W, H = 320, 180
+    pix = []
+    for t in tiempos:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", f"{t:.3f}", "-i", ruta,
+                            "-frames:v", "1", "-vf", f"scale={W}:{H}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                           capture_output=True)
+        if len(r.stdout) == W * H * 3:
+            pix.append(np.frombuffer(r.stdout, np.uint8).reshape(-1, 3))
+    if not pix:
         return None
-    med = lambda xs: sorted(xs)[len(xs) // 2]
-    return {"negro": med(ylow), "blanco": med(yhigh), "luz": med(yavg), "sat": med(sat)}
+    px = np.concatenate(pix).astype(np.float32)
+    luz = px @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    mx, mn = px.max(1), px.min(1)
+    sat = np.where(mx > 8, (mx - mn) / np.maximum(mx, 1), 0)
+    return {"negro": float(np.percentile(luz, 0.5)), "blanco": float(np.percentile(luz, 99.7)),
+            "luz": float(np.median(luz)), "sat": float(sat.mean()), "cuadros": len(pix)}
 
 
 def filtro_color(m):
-    """Arma la corrección según la medición. Valores en escala 0-255 (rango de video 16-235)."""
+    """Arma la corrección según la medición, sin cambiar el estilo del juego.
+
+    - Niveles: el negro real del clip pasa a negro y el blanco real a blanco.
+      Se recorta como máximo el 0.5 % más oscuro y el 0.3 % más claro (nada se quema).
+    - Gamma: acerca la luz media a un punto cómodo, solo a medias, para respetar
+      atardeceres y noches.
+    - Saturación: sube solo si el clip viene lavado.
+    """
     if not m:
-        return "eq=saturation=1.1", {}
-    negro = max(0.0, min(m["negro"], 60))
-    blanco = min(255.0, max(m["blanco"], 190))
-    # Estira niveles: lo que vino como negro pasa a 16, lo que vino como blanco a 235.
-    imin = max(0.0, (negro - 16) / 255 * 0.9)
-    imax = min(1.0, (blanco + (235 - blanco) * 0.1) / 235)
-    niveles = f"colorlevels=rimin={imin:.3f}:gimin={imin:.3f}:bimin={imin:.3f}:rimax={imax:.3f}:gimax={imax:.3f}:bimax={imax:.3f}"
-    # Imagen oscura: se levanta un poco el gamma; muy clara: se baja.
-    luz = m["luz"]
-    gamma = 1.0 + max(-0.12, min(0.18, (110 - luz) / 300))
-    # Saturación: si viene lavada se sube más; si ya es fuerte, casi nada.
-    sat = 1.0 + max(0.03, min(0.25, (45 - m["sat"]) / 80))
-    ajuste = f"eq=gamma={gamma:.3f}:saturation={sat:.3f}:contrast=1.04"
-    nitidez = "unsharp=5:5:0.45:3:3:0"
-    return ",".join([niveles, ajuste, nitidez]), {"entrada_negro": imin, "entrada_blanco": imax,
-                                                    "gamma": gamma, "saturacion": sat}
+        return "eq=saturation=1.08", {}
+    lo = max(0.0, min(m["negro"] - 2, 40.0))
+    hi = min(255.0, max(m["blanco"] + 2, 200.0))
+    imin, imax = lo / 255, hi / 255
+    niveles = (f"colorlevels=rimin={imin:.4f}:gimin={imin:.4f}:bimin={imin:.4f}"
+               f":rimax={imax:.4f}:gimax={imax:.4f}:bimax={imax:.4f}")
+    medio = min(max((m["luz"] - lo) / (hi - lo), 0.05), 0.95)
+    objetivo = 0.42
+    g = math.log(medio) / math.log(objetivo)  # eq: gamma > 1 aclara
+    g = 1 + (g - 1) * 0.5
+    g = max(0.88, min(1.22, g))
+    sat = max(1.0, min(1.22, 1 + (0.36 - m["sat"]) * 1.1))
+    ajuste = f"eq=gamma={g:.3f}:saturation={sat:.3f}:contrast=1.03"
+    nitidez = "unsharp=5:5:0.40:3:3:0"
+    return ",".join([niveles, ajuste, nitidez]), {"negro_a_0": round(lo, 1), "blanco_a_255": round(hi, 1),
+                                                    "gamma": round(g, 3), "saturacion": round(sat, 3)}
 
 
 # ---------- 3. Subtítulos ----------
@@ -267,7 +295,7 @@ def main():
     rep["segundos_quitados"] = round(sum(b - x for x, b in quitar), 2)
     rep["duracion_final"] = round(sum(b - x for x, b in conservar), 2)
 
-    medida = None if a.sin_color else medir_color(a.entrada, i["dur"])
+    medida = None if a.sin_color else medir_color(a.entrada, i["dur"], conservar)
     fcolor, ajustes = ("null", {}) if a.sin_color else filtro_color(medida)
     rep["color_medido"], rep["color_aplicado"] = medida, ajustes
 
@@ -277,17 +305,13 @@ def main():
 
     W, H = (1080, 1920) if a.formato == "vertical" else (1920, 1080)
 
-    # Corte: trim por tramo y concat (video y audio juntos, así no se desfasan).
-    partes, n = [], len(conservar)
-    for k, (x, y) in enumerate(conservar):
-        partes.append(f"[0:v]trim={x}:{y},setpts=PTS-STARTPTS[v{k}]")
-        if i["audio"]:
-            partes.append(f"[0:a]atrim={x}:{y},asetpts=PTS-STARTPTS[a{k}]")
+    # Corte en una sola pasada: se dejan solo los cuadros y muestras de los tramos que
+    # se conservan y se renumeran los tiempos. Usa poca memoria (no guarda cuadros).
+    fps_out = 60 if i["fps"] >= 45 else 30
+    cond = "+".join(f"between(t,{x},{y})" for x, y in conservar)
+    partes = [f"[0:v]fps={fps_out},select='{cond}',setpts=N/({fps_out}*TB)[vc]"]
     if i["audio"]:
-        entradas = "".join(f"[v{k}][a{k}]" for k in range(n))
-        partes.append(f"{entradas}concat=n={n}:v=1:a=1[vc][ac]")
-    else:
-        partes.append("".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[vc]")
+        partes.append(f"[0:a]aselect='{cond}',asetpts=N/SR/TB[ac]")
 
     partes.append(f"[vc]{fcolor},format=yuv420p[vg]")
     if a.formato == "vertical":
@@ -321,7 +345,7 @@ def main():
            "-filter_complex", ";".join(partes), "-map", f"[{ultimo}]"]
     if i["audio"]:
         cmd += ["-map", "[ao]", "-c:a", "aac", "-b:a", "192k"]
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(a.crf), "-r", "30" if i["fps"] < 45 else "60",
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(a.crf), "-r", str(fps_out),
             "-movflags", "+faststart", a.salida]
     correr(cmd)
     rep["salida"] = os.path.basename(a.salida)
