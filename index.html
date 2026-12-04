@@ -137,6 +137,7 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .fold summary small{font-size:14px;color:var(--soft)}
 .fold summary::after{content:"Ver";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .fold[open] summary::after{content:"Cerrar"}
+.folds{margin-top:28px;border-bottom:1px solid var(--line)}.folds .fold{margin-top:0}.folds .fold[open]{padding-bottom:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tclip{display:grid;gap:2px;margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--aqua);border-radius:8px;color:var(--ink);text-decoration:none}
 .tclip b{font-weight:600}
@@ -333,8 +334,8 @@ h2 .n{color:var(--ink);letter-spacing:0}
 /* ===== CONTENIDO DE LA SEMANA (lo único que cambia cada martes) ===== */
 const PLAN={
  semana:'Semana 1',fechas:'1 al 7 de diciembre de 2026',
- meta:'Para el domingo 6: las cuentas abiertas, 3 clips publicados y el primer video largo en YouTube. Todo en español: YouTube e Instagram lo doblan solos a otros idiomas.',
- siguiente:{plan:'martes 8',junta:'jueves 10',texto:'En la junta del jueves 10 vemos las horas del video largo y cuántas llegan por el audio doblado. Desde la semana 2, el video largo dura de 8 a 10 minutos y cada domingo sale una versión de más de 1 minuto para TikTok.'}
+ meta:'Para el domingo 6: las cuentas abiertas, 3 clips publicados y el primer video largo en YouTube. Todo en español: YouTube e Instagram lo pueden doblar solos al inglés.',
+ siguiente:{plan:'martes 8',junta:'jueves 10',texto:'Jueves 10, junta: decidir quién cobra, ver a qué idiomas dobló YouTube el video del 6 y aprobar la estrategia nueva (3 cortos por semana, clips de 61 a 75 segundos en TikTok y directos de prueba). Desde la semana 2, el video largo dura de 8 a 10 minutos y cada domingo sale una versión de más de 1 minuto para TikTok.'}
 };
 const STEPS={
  fernando1:[
@@ -348,12 +349,12 @@ const STEPS={
  fernando2:[
   ['Antes de las 10 a.m.','Reparte las tomas en el grupo','Escoge 2 de la lista de Claude, una para cada quien tomó "Grabar". Manda la hoja sin spoilers y di qué toma le toca a cada uno.'],
   ['Antes de las 10 a.m.','Graba tu voz y súbela a Drive','El guion del clip del día, recortado a 30 o 40 segundos. Va a "4 Voces e idiomas", con la fecha en el nombre.'],
-  ['8 p.m.','Publica el clip en las cuatro redes','Bájalo de "2 Clips verticales listos". El orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, antes de publicar, enciende la opción de traducir tu voz con Meta AI. Después de cada red, márcala en la tarjeta del clip.']
+  ['8 p.m.','Publica el clip en las cuatro redes','Bájalo de "2 Clips verticales listos". El orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, antes de publicar, enciende la opción de traducir tu voz con Meta AI. Del 12 de diciembre al 2 de enero, jueves y sábado, en TikTok va la versión de 61 a 75 segundos. Después de cada red, márcala en la tarjeta del clip.']
  ],
  fernando3:[
   ['Viernes','Pídele a Claude el guion del video largo','Claude revisa las tomas que hay en Drive y te da el guion, el título y la descripción.'],
   ['Sábado antes de mediodía','Graba la narración y súbela','A "4 Voces e idiomas". Quien arma el video la necesita ese día.'],
-  ['Domingo','Sube el video largo a YouTube','En YouTube Studio, "Idiomas", pega el título y la descripción en inglés y portugués que vienen en Clips, en el video largo. Revisa que el doblaje automático esté encendido.']
+  ['Domingo 1 p.m.','Sube el video largo a YouTube','En YouTube Studio, "Idiomas", pega el título y la descripción en inglés y portugués que vienen en Clips, en el video largo; los capítulos van en la descripción. Después revisa a qué idiomas lo dobló YouTube y anótalo en Registro.']
  ],
  grabar:[
   ['Una sola vez','Baja a cero la música y la radio','En los ajustes de audio del juego. Con música, las redes bajan o silencian los videos.'],
@@ -364,14 +365,14 @@ const STEPS={
  ],
  clip:[
   ['Paso 1','Baja la toma del día y la voz de Fernando','La toma está en "1 Clips grabados" y la voz en "4 Voces e idiomas" desde las 10 de la mañana.'],
-  ['Paso 2','Edita en vertical','El gancho en los primeros 2 segundos, subtítulos grandes y menos de 40 segundos en total.'],
+  ['Paso 2','Edita en vertical','El gancho en los primeros 2 segundos y menos de 40 segundos en total. Desde la semana 2, sin texto en español quemado: en pantalla solo "GTA 6", el lugar y números; los subtítulos son los automáticos de cada red.'],
   ['Paso 3','Exporta un archivo limpio','Sin marca de agua de ninguna app. Ese mismo archivo va a las cuatro redes.'],
   ['Antes de las 7 p.m.','Déjalo en Drive','En "2 Clips verticales listos", con la fecha en el nombre. Se publica a las 8.']
  ],
  video:[
   ['Miércoles a viernes','Escoge las mejores tomas','Revisa "1 Clips grabados" y aparta las que van en el video del domingo.'],
-  ['Sábado','Arma el video horizontal de 3 a 5 minutos','Con la narración que se sube a "4 Voces e idiomas" el sábado antes de mediodía.'],
-  ['Sábado','Haz la portada','Letras grandes y pocas palabras, por ejemplo "Secretos de GTA 6 que casi nadie conoce".'],
+  ['Sábado','Arma el video horizontal, con capítulos','De 8 a 10 minutos desde la semana 2. Con la narración que se sube a "4 Voces e idiomas" el sábado antes de mediodía.'],
+  ['Sábado','Haz la portada','Sin palabras en español: solo lugares (en el juego ya están en inglés), números y flechas, para que sirva también a quien ve en inglés.'],
   ['Sábado en la noche','Deja el video y la portada en Drive','En "3 Video largo y portada". Se sube a YouTube el domingo.']
  ],
  junta:[
@@ -385,12 +386,16 @@ const STEPS={
   ['Nada de generadores de dinero, monedas o APKs','Son estafas.'],
   ['Nada de spoilers sin avisar al inicio',''],
   ['Nada sin comprobar','Si no hay video o prueba en el juego, no se publica.'],
-  ['Nadie comparte contraseñas','Solo las tiene quien maneja las cuentas; el trabajo se pasa por Drive.']
+  ['Nadie comparte contraseñas','Solo las tiene quien maneja las cuentas; el trabajo se pasa por Drive. Para subir, cada quien entra con su propia cuenta con permiso en el canal.'],
+  ['Nada de violencia gráfica ni groserías fuertes en los primeros 15 segundos','Con violencia gráfica en los primeros 7 segundos, el video no lleva anuncios. Nunca videos centrados en matar civiles.'],
+  ['Nadie entra a las cuentas del canal con VPN','Todas se abren y se manejan desde México, con verificación en dos pasos. La VPN no sube el pago y arriesga la cuenta.'],
+  ['Nada de cuentas compradas ni vistas falsas','Tampoco ver nuestros videos con VPN o proxies para inflar vistas: YouTube quita las vistas, los pagos o el canal.'],
+  ['Nada de relleno para pasar del minuto','En TikTok, lo extra es otro secreto o más explicación.']
  ]
 };
 /* PLAN DE CLIPS DE LA SEMANA. Sin spoilers: nada de la historia, solo lugares, horas y cómo grabar.
    Todo sale de guías publicadas después del lanzamiento; quien graba lo comprueba en el juego antes de publicar.
-   Cada clip: fecha (AAAA-MM-DD), gancho (texto de los primeros 2 segundos), dónde, cuándo en el juego,
+   Cada clip: fecha (AAAA-MM-DD), gancho (los primeros 2 segundos; desde la semana 2 lo dice la voz y en pantalla solo va "GTA 6", el lugar y números), dónde, cuándo en el juego,
    requisito, toma1 (lo principal), toma2 (contexto), no mostrar, guion de voz (30 a 40 segundos) y qué comprobar. */
 const CLIPS=[
  {fecha:'2026-12-03',titulo:'El perro que te rescata en el mar',gancho:'Este perro te rescata en GTA 6',
@@ -426,9 +431,9 @@ const SEMANA=[
  {fecha:'2026-12-01',que:'Llega el plan de la semana',sub:'Cada quien escoge sus papeles en "Tareas".'},
  {fecha:'2026-12-02',que:'Arranque: abrir las cuentas',sub:'Sin clip este día.'},
  {fecha:'2026-12-03',clip:0,extra:'Junta del equipo.'},
- {fecha:'2026-12-04',clip:1,extra:'Listo el guion del video largo: está en Clips.'},
+ {fecha:'2026-12-04',clip:1,extra:'Listo el guion del video largo: está en Clips. Hoy, una vez: activar los directos y verificar el canal (en Tareas).'},
  {fecha:'2026-12-05',clip:2,extra:'Se graba la narración y se arma el video largo.'},
- {fecha:'2026-12-06',que:'Video largo en YouTube',sub:'"Secretos de GTA 6 que casi nadie ha visto", con todo lo grabado de la semana.'},
+ {fecha:'2026-12-06',que:'Video largo en YouTube, 1 p.m.',sub:'"Secretos de GTA 6 que casi nadie ha visto", con todo lo grabado de la semana. Al subirlo, revisa en "Idiomas" a qué idiomas lo dobló YouTube.'},
  {fecha:'2026-12-07',que:'Descanso',sub:''}
 ];
 /* Clips de reserva: se graban si uno de la semana falla, o para la semana 2. */
@@ -467,15 +472,20 @@ const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Sec
   {parte:'Cierre',tiempo:'4:00 a 4:20',ve:['Las tres escenas en pantalla dividida, o la mejor toma de la semana en cámara lenta.','Al final, la pantalla de "Suscríbete" de YouTube.'],
    voz:'¿Cuál vas a buscar primero? Dímelo en los comentarios, y si encontraste un secreto que no salió aquí, cuéntanos: lo probamos y te damos crédito. Cada semana subimos más secretos de GTA 6, sin spoilers. Suscríbete para no perderte el siguiente.'}
  ],
- portada:'Letras grandes: "SECRETOS ESCONDIDOS". De fondo, el Skunk Ape entre los árboles o el perro en su moto acuática. Nada de la historia ni de personajes de misiones.',
+ portada:'Sin palabras en español, para que sirva también a quien ve en inglés. De fondo, el Skunk Ape entre los árboles o el perro en su moto acuática, con una flecha o un círculo. Si lleva texto, que sea un nombre del juego (LEONIDA) o un número. Nada de la historia ni de personajes de misiones.',
  descripcion:'Tres secretos de GTA 6 que casi nadie ha visto, sin spoilers de la historia: el perro que te rescata en el mar, el huevo de pascua de la torre de Vice-Dale y el Skunk Ape de los pantanos. Te decimos dónde está cada uno y cómo encontrarlo.',
  traducciones:[
-  {idioma:'Inglés',titulo:'GTA 6 secrets almost nobody has seen',descripcion:'Three GTA 6 secrets almost nobody has seen, with no story spoilers: the dog that rescues you at sea, the Easter egg at the top of the Vice-Dale radio tower and the Skunk Ape in the swamps. We show you where each one is and how to find it.'},
-  {idioma:'Portugués',titulo:'Segredos de GTA 6 que quase ninguém viu',descripcion:'Três segredos de GTA 6 que quase ninguém viu, sem spoilers da história: o cachorro que te resgata no mar, o ovo de Páscoa no alto da torre de rádio de Vice-Dale e o Skunk Ape nos pântanos. Mostramos onde fica cada um e como encontrar.'}
+  {idioma:'Inglés',titulo:'GTA 6 secrets almost nobody has seen',descripcion:'Three GTA 6 secrets almost nobody has seen, with no story spoilers: the dog that rescues you at sea, the Easter egg at the top of the Vice-Dale radio tower and the Skunk Ape in the swamps. We show you where each one is and how to find it.',
+   capitulos:['0:00 Intro','0:20 The dog that rescues you at sea','1:20 The radio tower Easter egg','2:30 The Skunk Ape','4:00 Which one will you look for first?']},
+  {idioma:'Portugués',titulo:'Segredos de GTA 6 que quase ninguém viu',descripcion:'Três segredos de GTA 6 que quase ninguém viu, sem spoilers da história: o cachorro que te resgata no mar, o ovo de Páscoa no alto da torre de rádio de Vice-Dale e o Skunk Ape nos pântanos. Mostramos onde fica cada um e como encontrar.',
+   capitulos:['0:00 Abertura','0:20 O cachorro que te resgata no mar','1:20 O ovo de Páscoa da torre','2:30 O Skunk Ape','4:00 Qual você vai procurar primeiro?']}
  ],
  siguiente:'Desde la semana 2, el video largo dura de 8 a 10 minutos: se suman los clips de la semana, dos o tres cortos y lo que no cupo. Así junta más horas, que es lo que pide YouTube para pagar.',
  capitulos:['0:00 Entrada','0:20 El perro que te rescata en el mar','1:20 El huevo de pascua de la torre','2:30 El Skunk Ape','4:00 ¿Cuál buscas primero?'],
  comprobar:'Si un clip no se grabó, quita su parte y cambia en la entrada "tres secretos" por los que sí hay. Si no hay OVNI, quita el extra y los capítulos se recorren. Los tiempos se ajustan a las tomas reales antes de pegar los capítulos en la descripción. Si en las tomas cambió algo (otra torre, otra zona del pantano), dilo como salió en el juego.'};
+/* GUÍAS DE BÚSQUEDA: cada 15 días desde el miércoles 13 de enero de 2027, un segundo video largo ("dónde está…", "cómo conseguir…").
+   Mismo formato que VIDEO_LARGO, con id 'v-AAAA-MM-DD' (la fecha del miércoles en que sale) y ruta 'guia' (solo YouTube). Salen en Clips y en "Dónde está cada clip". */
+const GUIAS=[];
 /* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
 const CORTOS=[
  {tipo:'Truco',id:'k-voltear',titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
@@ -509,46 +519,164 @@ const CORTOS=[
  {tipo:'Lugar',id:'k-crucero',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
   que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado.'}
 ];
-/* Dónde se publica, en qué idioma y qué paga (estrategia revisada el 4 de diciembre de 2026 con las páginas de ayuda de YouTube y las noticias de TikTok México).
+/* Dónde se publica, en qué idioma, para qué países y qué paga (análisis global del 4 de diciembre de 2026:
+   siete investigaciones con verificador, un modelo de ingresos, tres estrategias y tres jueces; informe completo en docs/estrategia-redes-paises-idiomas.md).
    La meta es ganar dinero. Todo lo que sale aquí se refleja en RUTAS (la ruta de cada clip) y en las tareas de api/_plan.js. */
 const REDES={
- base:'La meta es ganar dinero, y lo que más paga es YouTube con videos largos. Desde el 1 de febrero de 2027, un canal nuevo necesita 1,000 suscriptores y 8,000 horas vistas en 12 meses para cobrar anuncios. Eso es unas 670 horas al mes, y solo se juntan con videos largos. Los clips cortos sirven para que la gente llegue al canal.',
- resumen:'Todo se graba en español. YouTube lo dobla solo al inglés, que paga varias veces más, y nosotros traducimos el título y la descripción del video largo al inglés y al portugués.',
+ respuesta:'Volumen, pero en español. Antes de cobrar, YouTube cuenta las horas sin mirar de qué país son, y nuestro volumen más barato es el hispano: somos nativos, nada se graba dos veces, y México es el 5.º mercado de YouTube y el 4.º de TikTok, donde TikTok sí paga. El inglés paga de 5 a 10 veces más por vista (estimado de terceros), pero se recoge en el mismo video, con doblaje y textos en inglés: un canal aparte empezaría de cero. Las vistas masivas de India o Indonesia pagan la mitad que el español y piden otra voz. VPN, no. Lo que más mueve el dinero no es el idioma, sino las vistas y la retención del video largo.',
+ base:'La meta es ganar dinero, y lo que más paga es el video largo de YouTube. Desde el 1 de febrero de 2027, un canal nuevo necesita 1,000 suscriptores y 8,000 horas en 12 meses para cobrar anuncios. Las horas cuentan igual vengan de donde vengan; ya cobrando, cada vista paga según el país de quien ve.',
+ resumen:'Todo se graba en español, con la voz de Fernando. El inglés entra en el mismo video: doblaje automático si el canal lo tiene, y título, descripción y capítulos en inglés. Ni canal aparte en inglés ni VPN.',
+ valor:[
+  ['México','De 0.35 a 1 dólar por cada mil vistas de video largo. Shorts, unos 4 centavos.'],
+  ['Hispanos en EE. UU., en español','De 1 a 3 dólares. Poca confianza: hay poco dinero de anuncios en español.'],
+  ['EE. UU., en inglés','De 1.50 a 6 dólares. Shorts, unos 33 centavos.'],
+  ['España','De 0.80 a 2.50 dólares. TikTok no paga Recompensas allá.'],
+  ['Resto de Latinoamérica','De 0.25 a 0.90 dólares.'],
+  ['Brasil','De 0.30 a 0.90 dólares.'],
+  ['India e Indonesia','De 0.10 a 0.50 dólares. India no tiene TikTok.'],
+  ['Rusia','Nada: YouTube no pone anuncios allá desde 2022.']
+ ],
+ valorNota:'Lo que le queda al canal por cada mil vistas, antes de impuestos. Son estimados de terceros: YouTube y TikTok no publican tarifas. Con nuestra mezcla de público, un millón de vistas de video largo dejaría unos 700 dólares (de 400 a 1,300); un canal típico en inglés, unos 1,900; uno de India e Indonesia, unos 370.',
+ etapas:[
+  ['Comprobar · 4 al 13 de diciembre','Activar los directos, verificar el canal, revisar el doblaje, Meta AI y la región de las cuentas, traducir el canal al inglés y decidir quién cobra.'],
+  ['Juntar en español · diciembre a febrero','Un video largo y 4 clips por semana, 3 cortos, la versión de TikTok de más de 1 minuto y el inglés gratis. Pruebas: 4 directos, clips de 61 a 75 segundos en TikTok y una cuenta de TikTok en inglés en enero. Desde el 13 de enero, una guía de búsqueda cada 15 días.'],
+  ['Acelerar · desde marzo, solo si la regla lo pide','La guía pasa a cada semana y los clips bajan de 4 a 3. En TikTok, todo de más de 1 minuto desde 7,000 seguidores.'],
+  ['Cobrar y cosechar el inglés · cuando YouTube acepte el canal','W-8BEN ese día, anuncios a mitad del video y, con escala, una pista en inglés con la voz de Fernando. Mayo de 2027 si va bien; septiembre si va normal.'],
+  ['Expandir con datos · 2028','Canal en inglés o pista en portugués, solo si las reglas lo piden.']
+ ],
  metas:[
-  ['Para cobrar en YouTube','1,000 suscriptores y 8,000 horas de video largo en 12 meses (unas 670 al mes).'],
-  ['Con 500 suscriptores','Membresías y Super Thanks: dinero de fans, aunque todavía no haya anuncios.'],
-  ['Para cobrar en TikTok','10,000 seguidores, 100,000 vistas en 30 días y videos de más de 1 minuto.']
+  ['Para cobrar en YouTube','1,000 suscriptores y 8,000 horas públicas de video largo en 12 meses (desde el 1 de febrero de 2027), o 20 millones de vistas de Shorts en 90 días. Son unas 154 horas por semana: unas 12,000 vistas de video largo al mes.'],
+  ['La ventana del 31 de enero','Hasta esa fecha bastan 4,000 horas. Con el plan no se llega: solo se persigue si el 7 de enero hay 2,000 horas y 500 suscriptores.'],
+  ['Para cobrar los Shorts','Desde febrero de 2027, 10 millones de vistas en 90 días (por confirmar). Antes de eso, los Shorts no pagan: atraen gente.'],
+  ['Para cobrar en TikTok','Cuenta personal, 18 años, vivir en México, 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto. Probablemente solo pagan las vistas de 8 países, entre ellos México y EE. UU. (por confirmar).'],
+  ['Dinero de fans en YouTube','Membresías y Super Thanks: 500 suscriptores, 3 videos públicos en 90 días y 3,000 horas en 12 meses, o 3 millones de vistas de Shorts en 90 días (por confirmar).'],
+  ['TikTok LIVE','Regalos con unos 1,000 seguidores y 18 años.'],
+  ['Instagram y Facebook','No pagan por vista. Regalos de Instagram desde unos 500 seguidores (por confirmar). Facebook solo paga si Meta invita al canal.'],
+  ['Marcas','Con 5,000 suscriptores, Claude arma un kit de medios, en inglés si EE. UU. pasa de 25% del público. Nada de apuestas, generadores ni monedas.'],
+  ['Antes de cobrar','Un solo titular: mayor de 18 años, con RFC, e.firma y banco a su nombre. El W-8BEN con RFC se manda el día que el canal entre; sin él, Google puede retener hasta 24% de todo.']
  ],
  lista:[
-  {red:'YouTube (video largo)',corto:'El video del domingo. Es lo que más paga.',que:'Video horizontal de cada semana, de 8 a 10 minutos desde la semana 2',cuando:'Domingo',
-   paga:'Sí: es la puerta a los anuncios. Las horas de video largo son las que cuentan; las de Shorts no. Gaming paga unos 1 a 4 dólares por cada mil vistas, y más con público de Estados Unidos.',
-   idioma:'Voz en español con doblaje automático (inglés, portugués y otros). Título y descripción traducidos a mano al inglés y al portugués.',
-   como:'Prioridad uno. Al subirlo, en YouTube Studio, "Idiomas", pega el título y la descripción en inglés y portugués que vienen con el guion. Pon los capítulos y revisa que salga el doblaje. Nada de violencia fuerte en los primeros segundos: quita anuncios.'},
-  {red:'YouTube Shorts',corto:'El clip diario, primero. Lleva gente al video largo.',que:'Clip vertical de cada día',cuando:'Cada día con clip, 8 p.m.',
-   paga:'Muy poco para un canal chico: sus vistas no cuentan como horas, y en 2027 un canal nuevo necesitará 20 millones de vistas en 90 días.',
-   idioma:'Español, con doblaje automático cuando YouTube lo active.',
-   como:'Se sube primero. Al subirlo, en "Video relacionado", liga el video largo más reciente: así los Shorts llevan gente a lo que sí paga.'},
-  {red:'TikTok',corto:'El clip diario para crecer, y cada domingo una versión de más de 1 minuto: solo esa puede cobrar.',que:'Clip diario y versión de 60 a 90 segundos del video largo',cuando:'Cada día con clip, 8 p.m.; la versión larga el domingo',
-   paga:'Sí en México desde octubre de 2025, pero solo videos originales de más de 1 minuto, con 10,000 seguidores y 100,000 vistas en 30 días.',
-   idioma:'Solo español: TikTok no dobla videos normales. Subtítulos automáticos encendidos.',
-   como:'El clip de 35 segundos es para crecer. La versión de más de 1 minuto, con dos secretos juntos, es la que cobra cuando lleguemos a 10,000 seguidores.'},
-  {red:'Instagram Reels',corto:'El clip diario. Para crecer y para marcas.',que:'El mismo clip',cuando:'Cada día con clip, 8 p.m.',
-   paga:'Casi nada en México: regalos desde 5,000 seguidores. Sirve para crecer y para que nos encuentren las marcas.',
-   idioma:'Español, y Meta lo traduce con la misma voz a inglés, portugués y otros.',
-   como:'Antes de publicar, enciende "Traducir tu voz con Meta AI".'},
-  {red:'Facebook',corto:'El clip y el video largo, al final.',que:'El mismo clip y el video largo',cuando:'Con el clip y el domingo',
-   paga:'Solo si Meta invita al canal a su monetización. México parece incluido, pero Meta no lo confirma en una lista pública.',
-   idioma:'Español. La traducción de Meta se abre con 1,000 seguidores.',
-   como:'Se sube porque no cuesta nada, pero es lo último de la lista.'}
+  {red:'YouTube (video largo)',corto:'El video del domingo. Es lo que más paga y lo único que suma horas.',que:'Video horizontal de 8 a 10 minutos, armado como guía ("dónde está", "cómo conseguir"), con capítulos. Desde el 13 de enero, además, una guía de búsqueda cada 15 días.',cuando:'Domingo 1 p.m.; la guía, miércoles 1 p.m.',
+   paga:'Sí, cuando el canal entre al Programa de Socios: 1,000 suscriptores y 8,000 horas en 12 meses. Paga según el país de quien ve: una vista de EE. UU. vale de 5 a 10 veces una de México (estimado de terceros). Las horas cuentan igual vengan de donde vengan.',
+   idioma:'Español con la voz de Fernando. Doblaje automático al inglés si el canal lo tiene (desde el español, probablemente solo al inglés). Título, descripción y capítulos en inglés; título y descripción en portugués.',
+   como:'Prioridad uno. En "Idiomas", pega los textos en inglés y portugués que vienen con el guion. Revisa qué doblajes salieron. Nada gráfico ni groserías fuertes en los primeros 15 segundos. Ya cobrando, anuncios a mitad del video, en los cortes de capítulo.'},
+  {red:'YouTube Shorts',corto:'El clip diario, primero. Trae suscriptores y lleva gente al video largo.',que:'El clip de cada día y hasta 3 cortos de solo texto por semana.',cuando:'Clips, 8 p.m. (miércoles a sábado); cortos, 2 p.m. (domingo, lunes y martes)',
+   paga:'No a un canal nuevo. Sus vistas no cuentan como horas, y desde febrero de 2027 los Shorts solo pagan con 10 millones de vistas en 90 días (por confirmar).',
+   idioma:'Español. Desde la semana 2, en los clips con voz, en pantalla solo "GTA 6", el lugar y números: nada de texto en español quemado.',
+   como:'Se sube primero. En "Video relacionado", liga el video largo más reciente. Cada corto lleva su propia toma y su propio texto.'},
+  {red:'TikTok',corto:'El clip para crecer y las versiones de más de 1 minuto, que son las que cobran.',que:'El clip diario, la versión de 60 a 90 segundos del video largo y los cortos. Del 12 de diciembre al 2 de enero, el clip del jueves y el del sábado salen en versión de 61 a 75 segundos, para medir.',cuando:'Clips, 8 p.m.; versión del video largo, domingo 8 p.m.; cortos, 2 p.m.',
+   paga:'Sí, en México desde octubre de 2025: 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto. Probablemente solo pagan las vistas de 8 países, entre ellos México y EE. UU. (por confirmar en TikTok Studio). Es el primer dinero probable del año.',
+   idioma:'Solo español: TikTok no dobla videos normales. Subtítulos automáticos, con "GTA 6" y el nombre del lugar en el texto.',
+   como:'Cuenta personal del titular del cobro, abierta en México y sin VPN. Al llegar a 10,000 seguidores y 100,000 vistas, inscríbete ese mismo día. Lo que pasa del minuto es contenido: otro secreto o más explicación, nunca relleno.'},
+  {red:'Instagram Reels',corto:'El clip diario. Alcance gratis y vitrina para marcas.',que:'El mismo clip y los cortos.',cuando:'Clips, 8 p.m.; cortos, 2 p.m.',
+   paga:'No paga por vista. Regalos desde unos 500 seguidores (por confirmar), suscripciones con 10,000 y marcas.',
+   idioma:'Español con "Traducir tu voz con Meta AI". Desde el español solo está documentado el inglés: revisa qué idiomas ofrece la app.',
+   como:'Cuenta profesional de creador. Enciende la traducción antes de publicar. Las "vistas por idioma" dicen, gratis, cuánto jala el inglés.'},
+  {red:'Facebook',corto:'El clip y el video largo, al final de la lista.',que:'El mismo clip y el video largo.',cuando:'Con el clip y el domingo',
+   paga:'Solo si Meta invita al canal. México parece estar en la lista, sin confirmación oficial.',
+   idioma:'Español. Meta AI traduce desde 1,000 seguidores.',
+   como:'Se sube porque cuesta minutos. Si llega la invitación, se acepta ese día.'},
+  {red:'YouTube en vivo (prueba)',corto:'Cuatro directos de prueba para juntar horas.',que:'Directo de 2 horas desde la consola: exploración y caza de secretos, sin misiones de la historia. La repetición queda pública.',cuando:'Domingos 20 y 27 de diciembre, 3 y 10 de enero, de 7 a 9 p.m.',
+   paga:'No directo. Sirve si sus horas cuentan para las 8,000 (por confirmar en Studio).',
+   idioma:'Español.',
+   como:'Primero hay que activar los directos (tardan 24 horas) y verificar el canal con el teléfono. Radio en cero y sin matar civiles. Quien no sea Fernando entra con su propia cuenta de Google con permiso en el canal, nunca con su contraseña.'},
+  {red:'TikTok en inglés (prueba)',corto:'Tres semanas para saber si una cuenta de México llega a EE. UU.',que:'De 12 a 15 cortos del banco, con el texto en inglés.',cuando:'Del 11 al 31 de enero, 8 p.m. (9 p.m. en Nueva York). Se decide el jueves 4 de febrero.',
+   paga:'No. Solo mide de qué país llegan las vistas.',
+   idioma:'Inglés: app, textos, descripción y hashtags.',
+   como:'Cuenta personal nueva, con SIM e internet de México y sin VPN. Apaga "Sugerir tu cuenta a otros" y no la promuevas desde la cuenta en español. A las 72 horas de cada video, anota en Registro las vistas, el porcentaje de "Para ti" y el de cada país.'},
+  {red:'Fuera del plan en 2027',corto:'Twitch, Kick, VK Video, Kwai y canales aparte en otros idiomas: no se abren.',que:'Twitch, Kick, VK Video, Kwai y canales aparte en otros idiomas.',cuando:'No en 2027',
+   paga:'Empiezan de cero y parten las horas que necesita YouTube. YouTube no paga anuncios por espectadores en Rusia desde 2022. No hay dato de que Kwai pague a una cuenta de México.',
+   idioma:'No aplica.',
+   como:'Si los directos funcionan, se hacen en YouTube. Un canal aparte en inglés, solo con su regla.'}
  ],
  idiomas:[
-  ['Español de México','Es el idioma base: la voz de Fernando en todo. Nada se graba dos veces.'],
-  ['Inglés','Es el que más paga. Lo cubren el doblaje automático de YouTube, la traducción de Meta en Instagram y el título y la descripción traducidos del video largo.'],
-  ['Portugués','Brasil ve mucho GTA en YouTube, aunque paga menos. Lo cubren el doblaje y el título y la descripción traducidos.'],
-  ['¿Canal en inglés aparte?','Todavía no. Se decide con datos: si en 4 semanas más de una cuarta parte de las horas del video largo llegan por el audio doblado, se piensa un canal en inglés con la voz de Fernando en ElevenLabs.']
+  ['Español de México','Es la base: la voz de Fernando en todo y nada se graba dos veces. Español claro, sin modismos muy locales, para que sirva en Latinoamérica, EE. UU. y España. Los lugares van con su nombre del juego (Vice City, Leonida), que también se buscan en inglés. En Studio, el idioma del video es español.'],
+  ['Inglés','Hoy, solo lo gratis: doblaje automático (si el canal lo tiene), título, descripción y capítulos en inglés, nombre y descripción del canal traducidos, y Meta AI en los Reels. Cuando haya escala, una pista propia con la voz clonada de Fernando en el mismo video, marcada como contenido sintético.'],
+  ['Portugués','Título y descripción del video largo, gratis. Desde un video en español, el doblaje de YouTube probablemente solo va al inglés, y Meta AI al portugués no está confirmado. Pista propia solo si Brasil da 5% o más de las vistas del largo.'],
+  ['Hindi, indonesio, árabe y ruso','No en 2027. Pagan poco o nada, o el dato está en disputa, y piden otra voz. Lo que llegue por el doblaje al inglés, bienvenido.'],
+  ['Alemán, francés y japonés','No en 2027. Pagan más, pero GTA pesa poco en esos idiomas. Se revisan si la pista en inglés pasa de 20% de las horas.'],
+  ['¿Canal en inglés aparte?','No en 2027 (esta regla reemplaza la del 25% del 4 de diciembre). Primero va la pista propia en el mismo video. Canal aparte solo si la pista da 30% o más de las horas 8 semanas seguidas, el canal en español cobra desde hace 3 meses y el pago por vista medido de EE. UU. es 2 veces o más el de México.'],
+  ['¿Inglés como idioma original?','No por ahora. Solo se prueba con doblaje automático activo, ElevenLabs ya pagado y pistas que no son español con 15% o más de las horas.']
  ],
- regla:'Sin la música ni el radio del juego, sin cinemáticas completas ni spoilers (Rockstar los baja) y siempre con voz o texto propio, para que YouTube no lo tome como contenido reutilizado. Cada jueves, en la junta, se revisan las horas de YouTube y las vistas por idioma.',
- fuente:'Revisado el 4 de diciembre de 2026 con la ayuda de YouTube (cambios al Programa de Socios de 2027 y doblaje automático), las noticias de TikTok México y la página de monetización de Meta. Lo que paga cada mil vistas sale de estudios de terceros: se confirma con nuestros números en YouTube Studio.'
+ mercados:[
+  {mercado:'México',idioma:'Español',prioridad:'alta',por_que:'Es la base: somos nativos y nada se graba dos veces. Es el 5.º mercado de YouTube (unos 84 millones) y el 4.º de TikTok (de 78 a 99 millones), y ahí TikTok sí paga. La vista paga poco (de 0.35 a 1 dólar por cada mil en video largo de gaming, estimado), pero da las horas para cobrar.',
+   como:'La voz de Fernando, temas que se buscan, el clip a las 8 p.m. y el video largo el domingo a la 1 p.m.'},
+  {mercado:'Hispanos en EE. UU.',idioma:'Español',prioridad:'alta',por_que:'Ven en español y entran a la subasta de EE. UU.: pagan más que México (de 1 a 3 dólares por cada mil, estimado de baja confianza, porque hay poco dinero de anuncios en español). El 57% de los adultos hispanos usa TikTok, y sus vistas cuentan para Recompensas (por confirmar). Los jóvenes ven más en inglés.',
+   como:'Los mismos videos, con temas que se buscan en los dos países. El clip de las 8 p.m. son las 8 p.m. en Texas y las 9 p.m. en Nueva York. Se mide el 25 de febrero.'},
+  {mercado:'Resto de Latinoamérica',idioma:'Español',prioridad:'alta',por_que:'Da volumen para las horas y los seguidores, que cuentan igual para cobrar en YouTube. Paga poco (de 0.25 a 0.90 dólares por cada mil, estimado) y en TikTok probablemente no paga Recompensas (por confirmar).',
+   como:'Español claro, sin modismos muy locales. Facebook pesa mucho en Centroamérica, Colombia y Perú.'},
+  {mercado:'España',idioma:'Español',prioridad:'media',por_que:'Paga de 2 a 3 veces lo de México (estimado). El mayor directo de GTA 6 fuera de EE. UU. que se encontró fue en español: IlloJuan, con 562,000 a la vez. TikTok no paga Recompensas allá.',
+   como:'Llega sola con el español. El video del domingo a la 1 p.m. son las 8 p.m. en Madrid, y los cortos de las 2 p.m., las 9 p.m.'},
+  {mercado:'EE. UU., Reino Unido, Canadá y Australia',idioma:'Inglés',prioridad:'media (alta al cobrar)',por_que:'Es lo que más paga: una vista de EE. UU. vale de 5 a 10 veces una de México (estimado). Pero un canal aparte empieza de cero, con voz clonada contra creadores nativos.',
+   como:'En el mismo video: doblaje automático, título, descripción y capítulos en inglés, y Meta AI en Reels. Pista propia con la voz de Fernando cuando haya escala. Prueba de TikTok en inglés en enero.'},
+  {mercado:'Brasil',idioma:'Portugués',prioridad:'baja',por_que:'Es el 3.er mercado de YouTube, TikTok e Instagram, y TikTok paga ahí. Pero paga como México o un poco menos, desde el español no llegan seguros ni el doblaje de YouTube ni Meta AI, y el "hueco" de clips en portugués no está probado.',
+   como:'Solo título y descripción del video largo en portugués. Se quitan si Brasil ve menos de 1 minuto en promedio. Pista propia solo si Brasil da 5% o más de las vistas.'},
+  {mercado:'India, Indonesia, Filipinas y Pakistán',idioma:'Hindi, indonesio e inglés',prioridad:'baja',por_que:'Mucho público, pero pagan la mitad que el español o menos (India, de 0.10 a 0.50 dólares por cada mil, estimado). India no tiene TikTok, Indonesia no paga Recompensas, ya hay gigantes de GTA y se juega más en celular.',
+   como:'No se produce para ellos. Si llegan por el doblaje al inglés, son horas gratis.'},
+  {mercado:'Alemania, Francia y Japón',idioma:'Alemán, francés y japonés',prioridad:'baja',por_que:'Pagan más que México, pero GTA pesa poco en esos idiomas (4%, 3% y 1% de los clips de Twitch) y solo se llega con pista propia.',
+   como:'No en 2027. Se revisan si la pista en inglés pasa de 20% de las horas.'},
+  {mercado:'Mundo árabe',idioma:'Árabe',prioridad:'baja',por_que:'Que el Golfo paga mucho está en disputa (de 1 a 3 dólares por cada mil contra 8 a 18, según la fuente). Egipto, el país árabe más grande, paga unos 0.11. Haría falta otra voz.',
+   como:'No en 2027.'},
+  {mercado:'Rusia, China e Irán',idioma:'Ruso, chino y persa',prioridad:'baja',por_que:'YouTube no da anuncios por espectadores en Rusia desde 2022 y está frenado o bloqueado allá. A China e Irán no se llega. Dan vistas, no dinero.',
+   como:'No se busca.'}
+ ],
+ vpn:'No. Una VPN no sube el pago: YouTube cobra cada anuncio según el país de quien ve, no según nuestra IP, y una vista desde EE. UU. ya se paga como de EE. UU. aunque el canal sea de México. Tampoco abre programas de otro país: para cobrar piden domicilio, banco e impuestos reales. Y sí arriesga la cuenta, las Recompensas de TikTok y los pagos. México ya es elegible en YouTube, TikTok y Meta: no hay nada que ganar. Usar una VPN es legal; lo que rompe las reglas son los datos falsos.',
+ vpnUsos:[
+  ['Abrir o manejar las cuentas del canal','No. TikTok fija la región de la cuenta al crearla, con la SIM y la IP: con una VPN de EE. UU. puede quedar como de EE. UU. y perder las Recompensas de México. Entrar desde otros países también dispara verificaciones.'],
+  ['Fingir otro país para cobrar','No. AdSense verifica el domicilio con un PIN por correo y pide banco a tu nombre. Cobrar como de EE. UU. pide un W-9, que se firma bajo pena de perjurio. TikTok y Meta piden vivir en el país.'],
+  ['Subir "desde EE. UU." para llegar allá','No sirve. YouTube paga por el país de quien ve, y no hay prueba de que la IP de quien sube cambie el alcance.'],
+  ['Ver nuestros videos con VPN o proxies','No. Es interacción falsa y tráfico no válido: quitan las vistas, los pagos o el canal.'],
+  ['Comprar o rentar cuentas "de EE. UU."','No. Meta prohíbe comprar o transferir cuentas y TikTok pide datos verdaderos: es justo lo que se castiga.'],
+  ['Conectarse en wifi pública','Sí, con servidor en México.'],
+  ['Ver qué se busca en otro país','Sí, pero mejor sin VPN y sin la sesión del canal: Google Trends por país, el Centro Creativo de TikTok y la opción "Ubicación" de YouTube.']
+ ],
+ horarios:[
+  {red:'Clip diario (Shorts, TikTok, Reels y Facebook)',hora:'8 p.m., miércoles a sábado',por_que:'Noche de México y Centroamérica. Son las 9 p.m. en Bogotá y Nueva York, las 8 p.m. en Texas y las 6 p.m. en Los Ángeles. Del 14 de marzo al 7 de noviembre de 2027 se prueba a las 7 p.m., que siguen siendo las 9 p.m. en Nueva York. A las 4 semanas se ajusta con "Cuándo están tus espectadores".'},
+  {red:'YouTube, video largo',hora:'Domingo, 1 p.m.',por_que:'Junta horas toda la tarde del domingo en México. Son las 2 p.m. en Nueva York, las 11 a.m. en Los Ángeles, las 7 p.m. en Londres y las 8 p.m. en Madrid.'},
+  {red:'TikTok, versión de más de 1 minuto',hora:'Domingo, 8 p.m.',por_que:'La misma hora del clip: 9 p.m. en Nueva York y Bogotá.'},
+  {red:'Cortos de solo texto (Shorts, TikTok, Reels y Facebook)',hora:'2 p.m., domingo, lunes y martes',por_que:'Días sin clip. En México es la hora de la comida; son las 3 p.m. en Nueva York y las 9 p.m. en Madrid. Se programan el sábado.'},
+  {red:'YouTube en vivo (prueba)',hora:'Domingo, 7 a 9 p.m. (20 y 27 de diciembre, 3 y 10 de enero)',por_que:'Noche de domingo en México; 8 p.m. en Nueva York y Bogotá. El sábado ya es el día más cargado.'},
+  {red:'Guía de búsqueda (cada 15 días)',hora:'Miércoles, 1 p.m. (13 y 27 de enero, 10 y 24 de febrero)',por_que:'Vive de la búsqueda: sale temprano para juntar horas desde el primer día y lejos del video del domingo. Son las 8 p.m. en Madrid.'},
+  {red:'TikTok en inglés (prueba)',hora:'8 p.m., del 11 al 31 de enero',por_que:'Son las 9 p.m. en Nueva York y las 6 p.m. en Los Ángeles.'}
+ ],
+ reglas:[
+  ['Una cuenta por red, desde México','Todas las cuentas se abren y se manejan desde México, sin VPN y con verificación en dos pasos. El país del canal y de AdSense es México, y TikTok es cuenta personal del titular. Antes de pedir Recompensas o AdSense, revisa que ninguna cuenta salga con otra región. La única excepción es la prueba de TikTok en inglés de enero.'],
+  ['Los primeros 15 segundos, limpios','Nada de violencia gráfica ni groserías fuertes: con violencia gráfica en los primeros 7 segundos, el video no lleva anuncios. Nunca videos centrados en matar civiles. Respuestas honestas en la autocertificación de anuncios.'],
+  ['Sin texto en español quemado','Desde la semana 2, en los clips con voz y en las portadas, solo nombres de lugares (en el juego ya están en inglés), números y flechas. Así el doblaje, Meta AI y el público en inglés aprovechan el mismo archivo. Los cortos de solo texto sí llevan su texto en español.'],
+  ['Lo que pasa del minuto es contenido','En TikTok, el tiempo extra es otro secreto o más explicación. Nunca relleno, cámara lenta, bucles ni cortos pegados.'],
+  ['Cortos con toma y texto propios','Máximo 3 por semana en YouTube, para no parecer contenido en serie antes de la revisión del Programa de Socios. Nunca se sube el mismo archivo con otro texto.'],
+  ['Directos limpios','Solo exploración y secretos: sin misiones de la historia, con la radio en cero y sin matar civiles. Quien transmita entra con su propia cuenta de Google con permiso en el canal, nunca con la contraseña de Fernando.'],
+  ['La voz clonada se declara','Cuando entre la pista con la voz clonada de Fernando, se marca como contenido alterado o sintético en YouTube y como hecho con IA en TikTok. Se usa un plan de ElevenLabs con uso comercial.'],
+  ['Calidad antes que cantidad','Si la duración media del video largo baja de 2.5 minutos dos semanas seguidas, o los clips sacan 30% menos vistas que las 3 semanas anteriores, se quita volumen, no calidad. Primero se arreglan la entrada, la portada y el tema.'],
+  ['Orden de recortes','Si dos semanas seguidas más de 20% de las tareas quedan sin dueño o atrasadas, se recorta en este orden: prueba de TikTok en inglés, directos, guía de cada 15 días y cortos. El clip diario y el video del domingo no se tocan.'],
+  ['Temas que se buscan en los dos países','El tema del video largo sale de lo que se busca a la vez en México y en EE. UU. "Vice City contra Miami real", solo con imágenes propias o con permiso.'],
+  ['Un solo titular para cobrar','Mayor de 18 años, con RFC, e.firma y banco a su nombre; es el titular de AdSense y de la cuenta de TikTok. W-8BEN con RFC el día que entre el canal. Acuerdo escrito de cómo se reparte entre los tres. Consultar a un contador por el IVA antes del primer pago.'],
+  ['Marcas con aviso','Cada colaboración pagada se marca como promoción pagada en YouTube y como contenido de marca en TikTok. Nada de apuestas, generadores ni monedas.']
+ ],
+ decision:[
+  'Jueves 10 de diciembre: se revisa a qué idiomas dobló YouTube el video del 6 y qué idiomas da Meta AI desde el español. Si alguno da más que el inglés, se corrigen en esta guía el portugués, Brasil e Instagram. Si el canal no tiene doblaje, el inglés de YouTube queda en textos hasta cobrar.',
+  'Cada jueves: el ritmo para cobrar es de 154 horas de video largo por semana y 667 al mes (unas 12,000 vistas al mes con 3.3 minutos vistos).',
+  'Domingo 3 de enero: si el contador de horas de "Ganar dinero" no subió con los dos primeros directos, se acaba la prueba.',
+  'Jueves 7 de enero: la ventana del 31 de enero (4,000 horas) solo se persigue con 2,000 horas y 500 suscriptores; entonces, directo diario y un segundo video largo hasta el 31. Si no, se ignora.',
+  'Jueves 7 de enero: si en TikTok los clips de 61 a 75 segundos sacan en mediana 60% o más de las vistas de los de 35, desde 7,000 seguidores todo TikTok va de 61 a 75 segundos. Si no, solo 2 o 3 por semana.',
+  'Jueves 7 de enero: si la duración media desde Brasil es menor a 1 minuto, se quitan el título y la descripción en portugués.',
+  'Jueves 14 de enero: cada directo se queda si suma 15 horas o más (en vivo y repetición a 7 días). De 8 a 15, cada 15 días. Con menos de 8, se acaban.',
+  'Jueves 4 de febrero, TikTok en inglés (videos con 300 vistas o más, mediana de al menos 8): con 33% o más de vistas de EE. UU. y vistas iguales o mayores que la cuenta en español, se evalúa inglés con voz clonada en TikTok. De 15% a 33%, 3 semanas más. Con menos de 15%, o mediana menor a 300 vistas, se cierra y queda una cuenta por red.',
+  'Jueves 25 de febrero: la guía pasa a cada semana y los clips bajan de 4 a 3 si los largos promedian 1,500 vistas o más a 28 días, retienen 35% o más y el equipo cumplió las horas límite 4 semanas seguidas. Si no da el tiempo, una recopilación al mes de 20 a 30 minutos con narración nueva. Con menos de 800 vistas o menos de 30% de retención, no se agrega nada: se arregla el formato.',
+  'Jueves 25 de febrero: si las guías sacan menos de 40% de las vistas del video del domingo a 7 días, siguen cada 15 días.',
+  'Jueves 25 de febrero: la meta es 10% de las horas en español desde EE. UU. y 15% de las vistas de TikTok. Con menos de 5%, ya no se escogen temas por los hispanos de EE. UU.',
+  'Jueves 25 de febrero, competencia por idioma (k: vistas por día de canales chicos en inglés entre las de canales chicos en español): con k menor a 0.42 en las dos mediciones, se descarta el canal en inglés; con 1.15 o más, entra la pista propia en inglés antes de cobrar.',
+  'Siempre: si el doblaje al inglés da 25% o más de las horas 4 semanas seguidas, entra la pista propia aunque el canal no cobre.',
+  'Siempre: si a las 4 semanas menos de 2% de las vistas del largo llegan desde Shorts, se revisan "Video relacionado" y el comentario fijado. Si sigue igual 4 semanas más, Shorts baja a 3 por semana.',
+  'Al llegar a 10,000 seguidores y 100,000 vistas en TikTok: inscribirse a Recompensas ese día. Si México y EE. UU. dan menos de 60% de las vistas, revisar ganchos y hora.',
+  'Jueves 27 de mayo: con menos de 2,000 horas y menos de 3,000 seguidores en TikTok, no se suma nada: se rehace el formato. Con 6,000 horas o más, se preparan los papeles del cobro.',
+  'Al entrar al Programa de Socios: W-8BEN con RFC ese día y anuncios a mitad del video. Pista propia en inglés si el canal pasa de 100,000 vistas de largo al mes (40,000 si ElevenLabs ya se paga para otro canal) o si el doblaje deja más de 22 dólares al mes. Se quita si en 8 semanas da menos de 10% de las vistas o deja menos de lo que cuesta.',
+  'Canal aparte en inglés: solo si la pista propia da 30% o más de las horas 8 semanas seguidas, el canal en español cobra desde hace 3 meses y el pago por vista medido de EE. UU. es 2 veces o más el de México.',
+  'Hora: a las 4 semanas, se publica en la hora pico de "Cuándo están tus espectadores". Del 14 de marzo al 7 de noviembre de 2027 se prueba el clip a las 7 p.m. y se queda la hora que gane.',
+  'Con 5,000 suscriptores: kit de medios para marcas, en inglés si EE. UU. pasa de 25% del público.'
+ ],
+ regla:'Sin la música ni el radio del juego, sin cinemáticas completas ni spoilers y siempre con voz o texto propio, para que YouTube no lo tome como contenido reutilizado. La política de Rockstar sobre videos con anuncios está por confirmar: se lee antes de cobrar. Cada jueves, en la junta, se revisan las horas de YouTube, los países y las vistas por idioma.',
+ fuente:'Análisis global del 4 de diciembre de 2026: siete investigaciones con verificador, un modelo de ingresos, tres estrategias y tres jueces. Fuentes principales: ayuda de YouTube (ingresos por país, Programa de Socios 2027, doblaje automático, contenido apto para anuncios), Academia de Creadores de TikTok, Meta, estudios de terceros de pago por país (AIR, ITCM, RevenueLab), Pew, Nielsen, DataReportal y Streams Charts. Lo que paga cada país se confirma con nuestros números en YouTube Studio. Informe completo con enlaces: docs/estrategia-redes-paises-idiomas.md, en el repositorio.'
 };
 /* RUTA DE CADA CLIP: por dónde pasa y en qué redes se sube, en orden de prioridad (estrategia del 4 de diciembre de 2026, en REDES).
    e: etapa (no se cambia: así se guarda). red: 1 si es una plataforma. boton: el botón principal cuando es la siguiente. nota: qué cuidar. */
@@ -557,24 +685,29 @@ const RUTAS={
   {e:'grabado',n:'Grabado',boton:'Ya se grabó',nota:'Las dos tomas en "1 Clips grabados".'},
   {e:'drive',n:'En Drive',boton:'Ya está en Drive',nota:'El clip vertical, limpio, en "2 Clips verticales listos".'},
   {e:'shorts',red:1,n:'YouTube Shorts',boton:'Ya está en YouTube Shorts',nota:'Primero aquí. En "Video relacionado", liga el video largo más reciente.'},
-  {e:'tiktok',red:1,n:'TikTok',boton:'Ya está en TikTok',nota:'Para crecer: un clip de 35 segundos no cobra. Subtítulos automáticos.'},
+  {e:'tiktok',red:1,n:'TikTok',boton:'Ya está en TikTok',nota:'Para crecer: un clip de 35 segundos no cobra. Del 12 de diciembre al 2 de enero, jueves y sábado, va la versión de 61 a 75 segundos. Subtítulos automáticos. Lo sube y lo marca el dueño de la cuenta: TikTok no tiene permisos.'},
   {e:'reels',red:1,n:'Instagram Reels',boton:'Ya está en Instagram',nota:'Con "Traducir tu voz con Meta AI". Sirve para crecer y para marcas.'},
   {e:'facebook',red:1,n:'Facebook Reels',boton:'Ya está en Facebook',nota:'Solo paga por invitación; subirlo no cuesta nada.'}
  ],
  corto:[
   {e:'grabado',n:'Grabado',boton:'Ya se grabó'},
   {e:'drive',n:'En Drive',boton:'Ya está en Drive',nota:'En "2 Clips verticales listos".'},
-  {e:'shorts',red:1,n:'YouTube Shorts',boton:'Ya está en YouTube Shorts',nota:'Con texto propio en pantalla, para que YouTube no lo tome como contenido reutilizado. Liga el video largo en "Video relacionado".'},
-  {e:'tiktok',red:1,n:'TikTok',boton:'Ya está en TikTok',nota:'Para crecer.'},
+  {e:'shorts',red:1,n:'YouTube Shorts',boton:'Ya está en YouTube Shorts',nota:'A las 2 p.m. Con su propia toma y su propio texto, máximo 3 por semana, para que YouTube no lo tome como contenido en serie. Liga el video largo en "Video relacionado".'},
+  {e:'tiktok',red:1,n:'TikTok',boton:'Ya está en TikTok',nota:'Para crecer. A las 2 p.m. Lo programa y lo marca el dueño de la cuenta.'},
   {e:'reels',red:1,n:'Instagram Reels',boton:'Ya está en Instagram'},
   {e:'facebook',red:1,n:'Facebook Reels',boton:'Ya está en Facebook'}
  ],
  largo:[
   {e:'grabado',n:'Narración y video armados',boton:'Ya está armado',nota:'Con la voz de Fernando: YouTube pide aporte propio.'},
   {e:'drive',n:'Video y portada en Drive',boton:'Ya está en Drive',nota:'En "3 Video largo y portada".'},
-  {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Lo que más paga. En "Idiomas", pega el título y la descripción en inglés y portugués, y revisa el doblaje.'},
-  {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 60 a 90 segundos, con dos secretos. TikTok solo paga videos de más de 1 minuto.'},
+  {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Lo que más paga. A la 1 p.m. En "Idiomas", pega el título y la descripción en inglés y portugués; los capítulos van en la descripción. Revisa qué doblajes salieron.'},
+  {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 60 a 90 segundos, con dos secretos, a las 8 p.m. TikTok solo paga videos de más de 1 minuto. La sube y la marca el dueño de la cuenta.'},
   {e:'facebook',red:1,n:'Facebook, video',boton:'Ya está en Facebook',nota:'El mismo video horizontal. Paga si Facebook invita al canal.'}
+ ],
+ guia:[
+  {e:'grabado',n:'Narración y video armados',boton:'Ya está armada',nota:'Con la voz de Fernando: YouTube pide aporte propio.'},
+  {e:'drive',n:'Video y portada en Drive',boton:'Ya está en Drive',nota:'En "3 Video largo y portada", con "guía" en el nombre.'},
+  {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Solo va a YouTube. El miércoles a la 1 p.m. En "Idiomas", pega el título y la descripción en inglés y portugués; los capítulos van en la descripción. Revisa qué doblajes salieron.'}
  ]
 };
 /* ===== FIN DEL CONTENIDO ===== */
@@ -596,7 +729,7 @@ const CHS=[
 ];
 CHS[0].corto='GTA 6';CHS[1].corto='IA';CHS[2].corto='Finanzas';
 const GUIA_GTA=[
-  {id:'estrategia',nav:'Dónde se sube y qué paga',d:'La estrategia para ganar dinero: redes, orden e idiomas.'},
+  {id:'estrategia',nav:'Dónde se sube y qué paga',d:'La estrategia para ganar dinero: redes, países, idiomas, VPN y horarios.'},
   {id:'equipo',nav:'El equipo',d:'Quién hace qué, un día con clip y la semana.'},
  {id:'cuentas',nav:'Cuentas y voz',d:'Abrir las cuentas, la voz diaria y publicar.'},
  {id:'grabar',nav:'Cómo grabar',d:'La toma del día con la hoja sin spoilers.'},
@@ -639,7 +772,11 @@ function nextLink(id){const g=guia();const i=g.findIndex(s=>s.id===id);const n=g
 function whoBox(){if(me&&!picking)return'';return`<div class="who"><div class="lbl">¿Quién eres?</div><div class="row">${NAMES.map(n=>`<button class="pick p-${n}" type="button" data-name="${n}" aria-pressed="${n===me}">${n}</button>`).join('')}</div><p class="note">Se guarda en este celular. Lo cambias arriba, junto a "Salir".</p></div>`}
 const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIASL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+/* "dom 20 dic, dom 27 dic y dom 3 ene" */
+const fechasCortas=fs=>{const l=fs.map(f=>{const d=new Date(f+'T12:00:00');return DIAS[d.getDay()].toLowerCase()+' '+d.getDate()+' '+MESES[d.getMonth()]});return l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l.join('')};
 function dia(f){if(!D||!f)return f||'';if(f===D.hoy)return'Hoy';const d=new Date(f+'T12:00:00'),h=new Date(D.hoy+'T12:00:00');if(Math.round((h-d)/864e5)===1)return'Ayer';return DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()]}
+/* Tareas con plazo de varios días (vence): dicen hasta cuándo, no el día en que salieron. */
+function plazo(t){if(!D||!t.vence||t.vence<=t.fecha)return dia(t.fecha);const v=dia(t.vence).toLowerCase();return t.vence===D.hoy?'Vence hoy':t.vence<D.hoy?'Venció '+v:'Hasta el '+v}
 function cuando(ms){if(!ms)return'';return new Date(ms).toLocaleString('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
 const byOrder=(a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.orden-b.orden;
 const urgent=(a,b)=>(b.atrasada-a.atrasada)||((b.estado==='en_proceso')-(a.estado==='en_proceso'))||byOrder(a,b);
@@ -670,13 +807,17 @@ const MAPA='https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
 const PASO_N={voz:'Voz',grabar:'Toma',clip:'Edición',publica:'Publicar'};
 function pasosDe(f){return D&&D.pasos?D.pasos.filter(x=>x.fecha===f).sort((a,b)=>Object.keys(PASO_N).indexOf(a.papel)-Object.keys(PASO_N).indexOf(b.papel)||(a.id<b.id?-1:1)):[]}
 /* Ruta de cada clip (RUTAS, en el bloque de contenido): grabado, en Drive y cada plataforma. Cada etapa se marca sola y nada se borra.
-   En los clips de la semana también cuentan sus tareas del día: tomas terminadas = grabado, edición = en Drive, publicar = todas sus redes. */
+   En los clips de la semana también cuentan sus tareas del día: tomas terminadas = grabado, edición = en Drive, publicar = todas sus redes.
+   Desde el 5 de diciembre de 2026, publicar ya no cuenta como TikTok: TikTok no tiene permisos y lo marca el dueño de la cuenta al subirlo. */
+const TIKTOK_PROPIO='2026-12-05';
 const idClip=c=>c.id||('d-'+c.fecha);
 const rutaDe=c=>c.ruta||(c.tipo&&!c.fecha?'corto':'vertical');
-function etapasClip(c){const id=idClip(c);const m=D&&D.clips&&D.clips[id]?D.clips[id].etapas:{};const ps=c.fecha&&rutaDe(c)!=='largo'?pasosDe(c.fecha):[];
+/* El video largo y las guías no usan las tareas del clip del día, aunque tengan fecha. */
+const esLargo=c=>['largo','guia'].includes(rutaDe(c));
+function etapasClip(c){const id=idClip(c);const m=D&&D.clips&&D.clips[id]?D.clips[id].etapas:{};const ps=c.fecha&&!esLargo(c)?pasosDe(c.fecha):[];
  const hecho=x=>x.estado==='terminada'||x.estado==='no_aplica';const tomas=ps.filter(x=>x.papel==='grabar');const ed=ps.find(x=>x.papel==='clip');const pub=ps.find(x=>x.papel==='publica');
  const por={grabado:tomas.length&&tomas.every(hecho)?tomas[tomas.length-1]:null,drive:ed&&ed.estado==='terminada'?ed:null};
- return RUTAS[rutaDe(c)].map(r=>{const mk=m[r.e];const t=por[r.e]||(r.red&&pub&&pub.estado==='terminada'?pub:null);
+ return RUTAS[rutaDe(c)].map(r=>{const mk=m[r.e];const t=por[r.e]||(r.red&&pub&&pub.estado==='terminada'&&!(r.e==='tiktok'&&c.fecha>=TIKTOK_PROPIO)?pub:null);
   const ok=mk?mk.hecho:!!t;return{...r,ok,quien:ok?(mk?mk.quien:t.marco):null,ts:ok&&mk?mk.ts:null,marca:!!mk&&mk.hecho,porTarea:ok&&!mk}})
   .map((x,i,a)=>!x.red&&!x.ok&&a.slice(i+1).some(y=>y.ok)?{...x,ok:true,porTarea:false,implicito:true}:x)}
 function edoClip(c){const et=etapasClip(c);const redes=et.filter(x=>x.red);const subidas=redes.filter(x=>x.ok).length;
@@ -686,12 +827,12 @@ function edoClip(c){const et=etapasClip(c);const redes=et.filter(x=>x.red);const
 const EC={pendiente:['pendiente','Por grabar'],grabado:['en_proceso','Grabado'],drive:['en_proceso','En Drive'],subiendo:['en_proceso','Subiendo'],subido:['terminada','Publicado']};
 function pillsClip(e){return pill(EC[e.st][0],e.st==='subiendo'?`En ${e.subidas} de ${e.total} redes`:EC[e.st][1])+(e.late?pill('late','Atrasado'):'')}
 const fcorta=ts=>{const d=new Date(ts);return d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]+', '+d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',timeZone:'America/Mexico_City'})};
-function accionesClip(c,e){const id=idClip(c);const dia=c.fecha&&rutaDe(c)!=='largo'?' data-dia="1"':'';
+function accionesClip(c,e){const id=idClip(c);const dia=c.fecha&&!esLargo(c)?' data-dia="1"':'';
  const btn=e.sig?`<button class="btn wide primary ${e.sig.red?'go-terminada':'go-en_proceso'}" type="button" data-clip="${esc(id)}" data-val="${e.sig.e}-si"${dia}${dis(id)}>${esc(e.sig.boton)}</button>`:'<p class="hecho">Publicado en todas sus redes.</p>';
  const filas=e.et.map(x=>{const det=x.ok?`${x.quien?`<span class="p-${esc(x.quien)}">${esc(x.quien)}</span>`:''}${x.ts?' · '+esc(fcorta(x.ts)):''}${x.porTarea?' · por su tarea':''}${x.implicito?'Se da por hecho: ya va más adelante.':''}`:esc(x.nota||'');
   const link=x.ok?(x.marca?`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-no"${dis(id)}>Deshacer</button>`:''):(e.sig&&e.sig.e===x.e?'':`<button type="button" class="lk" data-clip="${esc(id)}" data-val="${x.e}-si"${dia}${dis(id)}>Marcar</button>`);
   return`<li class="s-${x.ok?(x.red?'terminada':'en_proceso'):(e.late&&x.red?'late':'pendiente')}"><i></i><span><b>${esc(x.n)}</b>${det?`<small>${det}</small>`:''}</span>${link}</li>`}).join('');
- const k='ruta-'+id;return`<div class="cact">${btn}</div><details class="rutad" data-k="${esc(k)}"${abre(k,false)?' open':''}><summary><span class="a">Ver la ruta · ${e.subidas} de ${e.total} redes</span><span class="b">Cerrar la ruta</span></summary><ul class="pasos ruta">${filas}</ul></details>`}
+ const k='ruta-'+id;return`<div class="cact">${btn}</div><details class="rutad" data-k="${esc(k)}"${abre(k,false)?' open':''}><summary><span class="a">Ver la ruta · ${e.subidas} de ${e.total} ${e.total===1?'red':'redes'}</span><span class="b">Cerrar la ruta</span></summary><ul class="pasos ruta">${filas}</ul></details>`}
 /* Quién tiene cada paso abierto del clip del día. Las tareas se toman y se terminan en Tareas. */
 function quienLinea(f){const ps=pasosDe(f).filter(x=>!['terminada','no_aplica'].includes(x.estado));if(!ps.length)return'';let k=0;
  const sinD=ps.some(x=>!x.dueno);
@@ -702,7 +843,7 @@ function clipCard(c,abierto){const hoy=hoyMX();const id=idClip(c);const e=edoCli
  return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta">${cuando}${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p>
  ${c.fecha?quienLinea(c.fecha):''}${accionesClip(c,e)}
  <details data-k="${esc(id)}"${abre(id,abierto)?' open':''}><summary><span class="a">Ver qué grabar, paso a paso</span><span class="b">Cerrar</span></summary>
- <div class="cb"><a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Texto en pantalla, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
+ <div class="cb"><a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Gancho, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
  <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
  <div class="lbl red">No mostrar</div><p>${esc(c.nomostrar)}</p>
  ${c.voz?`<div class="lbl">Voz (30 a 40 segundos)</div><p class="voz">${esc(c.voz)}</p>`:''}
@@ -711,10 +852,10 @@ function clipHoy(){const hoy=hoyMX();const c=CLIPS.find(x=>x.fecha===hoy)||CLIPS
  return`<a class="today" href="#clips"><div class="lbl">${c.fecha===hoy?'Clip de hoy':'Próximo clip · '+esc(diaLargo(c.fecha))}</div><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}. Toca para ver qué grabar.</span></a>`}
 /* Lo que falta hoy: cada clip cuyo día ya llegó y no está en todas sus redes, con lo que le falta. */
 function falta(){if(!ready)return'';const hoy=hoyMX();
- const xs=[...CLIPS,VIDEO_LARGO].filter(c=>c.fecha<=hoy).map(c=>({c,e:edoClip(c)})).filter(x=>x.e.st!=='subido');
+ const xs=[...CLIPS,VIDEO_LARGO,...GUIAS].filter(c=>c.fecha<=hoy).map(c=>({c,e:edoClip(c)})).filter(x=>x.e.st!=='subido');
  const sd=D.tareas.filter(t=>!t.dueno).length;
  if(!xs.length&&!sd)return`<div class="box2" style="margin-bottom:16px"><div class="lbl">Lo que falta hoy</div><p class="note">Nada: todos los clips que tocaban ya están en sus redes.</p></div>`;
- return`<h2 style="margin-top:0">Lo que falta hoy</h2><ul class="pasos ruta">${xs.map(({c,e})=>{const fr=e.total-e.subidas;const sig=e.sig.red?(fr===1?'Falta: '+e.sig.n:'Faltan '+fr+' redes: '+e.et.filter(x=>x.red&&!x.ok).map(x=>x.n).join(', ')):'Sigue: '+e.sig.n+' · luego '+fr+' redes';
+ return`<h2 style="margin-top:0">Lo que falta hoy</h2><ul class="pasos ruta">${xs.map(({c,e})=>{const fr=e.total-e.subidas;const sig=e.sig.red?(fr===1?'Falta: '+e.sig.n:'Faltan '+fr+' redes: '+e.et.filter(x=>x.red&&!x.ok).map(x=>x.n).join(', ')):'Sigue: '+e.sig.n+' · luego '+(fr===1?'1 red':fr+' redes');
   return`<li class="s-${e.late?'late':EC[e.st][0]}"><i></i><span><b>${esc(c.titulo)}</b><small>${e.late?'Atrasado · ':''}${esc(sig)}</small></span><a class="lk" href="#clips">Marcar</a></li>`}).join('')}
   ${sd?`<li class="s-pendiente"><i></i><span><b>${sd===1?'1 tarea sin dueño':sd+' tareas sin dueño'}</b><small>Escógelas en Tareas.</small></span><a class="lk" href="#tareas">Ver</a></li>`:''}</ul>`}
 /* El Plan es "Hoy": la meta con su avance, lo tuyo, el clip del día, lo que falta y la semana. Lo de consulta va en Más. */
@@ -727,10 +868,10 @@ function misHoy(){if(!ready||!me)return'';const hoy=hoyMX();
  const xs=D.tareas.filter(t=>t.dueno===me&&t.fecha<=hoy).sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.orden||0)-(b.orden||0));
  if(!xs.length)return`<h2>Lo tuyo hoy</h2><div class="box2" style="margin-bottom:16px"><p class="note" style="margin:0">No tienes nada pendiente para hoy.</p><a class="btn wide" href="#tareas" style="margin-top:12px">Escoger tareas</a></div>`;
  return`<h2>Lo tuyo hoy</h2><ul class="pasos ruta mio">${xs.map(t=>{const st=t.atrasada?'late':t.estado;const sig=t.estado==='en_proceso'?['terminada','Terminar']:['en_proceso','Empezar'];
-  return`<li class="s-${st}"><i></i><span><b>${esc(t.titulo)}</b><small>${t.atrasada?'Atrasada · ':''}${esc(dia(t.fecha))} · ${esc(t.hora||'')}</small></span><button class="btn small go-${sig[0]}" type="button" data-act="estado" data-val="${sig[0]}" data-id="${esc(t.id)}"${dis(t.id)}>${sig[1]}</button></li>`}).join('')}</ul>
+  return`<li class="s-${st}"><i></i><span><b>${esc(t.titulo)}</b><small>${t.atrasada?'Atrasada · ':''}${esc(plazo(t))} · ${esc(t.hora||'')}</small></span><button class="btn small go-${sig[0]}" type="button" data-act="estado" data-val="${sig[0]}" data-id="${esc(t.id)}"${dis(t.id)}>${sig[1]}</button></li>`}).join('')}</ul>
  <a class="lk-row" href="#tareas">Ver todas tus tareas</a>`}
 function redesCorto(){return`<h2>Dónde se sube</h2><dl class="defs">${REDES.lista.map(x=>`<div><dt>${esc(x.red)}</dt><dd>${esc(x.corto)}</dd></div>`).join('')}</dl>
- <p class="note">${esc(REDES.resumen)}</p><a class="lk-row" href="#estrategia">Ver la estrategia completa: qué paga cada red y en qué idioma</a>`}
+ <p class="note">${esc(REDES.resumen)}</p><a class="lk-row" href="#estrategia">Ver la estrategia completa: qué paga cada red, países, idiomas y VPN</a>`}
 function vistaPlan(){const hoy=hoyMX();
  const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?edoClip(c):null;const pasado=d.fecha<hoy;
   const st=(d.fecha===hoy?'<span class="when">Hoy</span>':'')+(ec?pillsClip(ec):'');const dd=new Date(d.fecha+'T12:00:00');
@@ -742,21 +883,21 @@ function vistaPlan(){const hoy=hoyMX();
  <h2>La semana</h2><ul class="week">${dias}</ul>
  ${redesCorto()}`}
 /* Video largo: el plan y, cuando ya está, el guion de la narración por partes. */
-function largoCard(){const v=VIDEO_LARGO;const g=v.guion||[];const e=edoClip(v);
+function largoCard(v=VIDEO_LARGO){const g=v.guion||[];const e=edoClip(v);const k=v===VIDEO_LARGO?'largo':'largo-'+v.id;
  return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta"><span class="when">${esc(diaLargo(v.fecha))}</span>${pillsClip(e)}${g.length?'<span class="when">Guion listo</span>':''}</div><h3>${esc(v.titulo)}</h3><p class="loc">${esc(v.plan)}</p>${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}${v.siguiente?`<p class="loc"><b>Desde la semana 2:</b> ${esc(v.siguiente.replace(/^Desde la semana 2, /,''))}</p>`:''}
  ${accionesClip(v,e)}
- ${g.length?`<details data-k="largo"${abre('largo',false)?' open':''}><summary><span class="a">Ver el guion, la portada y las traducciones</span><span class="b">Cerrar</span></summary>
+ ${g.length?`<details data-k="${esc(k)}"${abre(k,false)?' open':''}><summary><span class="a">Ver el guion, la portada y las traducciones</span><span class="b">Cerrar</span></summary>
  <div class="cb">${g.map(x=>`<div class="lbl">${esc(x.parte)} · ${esc(x.tiempo)}</div>${lista(x.ve)}<p class="voz">${esc(x.voz)}</p>`).join('')}
  ${v.portada?`<div class="lbl">Portada</div><p>${esc(v.portada)}</p>`:''}${v.descripcion?`<div class="lbl">Descripción para YouTube</div><p>${esc(v.descripcion)}</p>`:''}${v.capitulos?`<div class="lbl">Capítulos</div>${lista(v.capitulos)}`:''}
- ${(v.traducciones||[]).map(t=>`<div class="lbl">${esc(t.idioma)}: título y descripción para YouTube Studio, "Idiomas"</div><p><b>${esc(t.titulo)}</b></p><p>${esc(t.descripcion)}</p>`).join('')}
+ ${(v.traducciones||[]).map(t=>`<div class="lbl">${esc(t.idioma)}: título y descripción para YouTube Studio, "Idiomas"</div><p><b>${esc(t.titulo)}</b></p><p>${esc(t.descripcion)}</p>${t.capitulos?lista(t.capitulos):''}`).join('')}
  ${v.comprobar?`<div class="lbl">Comprobar antes de subir</div><p>${esc(v.comprobar)}</p>`:''}</div></details>`:''}</article>`}
 /* Seguimiento: cada clip con sus etapas. Salen los de la semana, el video largo y los cortos o de reserva que ya tengan alguna marca. */
 const ABREV={grabado:'Grab',drive:'Drive',youtube:'YT',shorts:'Shorts',tiktok:'TikTok',reels:'IG',facebook:'FB'};
 function seguimiento(){const hoy=hoyMX();const marc=x=>D&&D.clips&&D.clips[idClip(x)];
- const filas=[...CLIPS,VIDEO_LARGO,...CORTOS.filter(marc),...RESERVA.filter(marc)];
+ const filas=[...CLIPS,VIDEO_LARGO,...GUIAS,...CORTOS.filter(marc),...RESERVA.filter(marc)];
  const cols=Object.keys(ABREV);
  const tr=filas.map(c=>{const e=edoClip(c);const by=Object.fromEntries(e.et.map(x=>[x.e,x]));
-  return`<tr><th scope="row"><b>${esc(c.titulo)}</b><small>${c.fecha?esc(c.fecha===hoy?'Hoy':['dom','lun','mar','mié','jue','vie','sáb'][new Date(c.fecha+'T12:00:00').getDay()]+' '+new Date(c.fecha+'T12:00:00').getDate()+(rutaDe(c)==='largo'?' · video largo':'')):esc(c.tipo||'Reserva')}</small></th>${cols.map(k=>{const x=by[k];
+  return`<tr><th scope="row"><b>${esc(c.titulo)}</b><small>${c.fecha?esc(c.fecha===hoy?'Hoy':['dom','lun','mar','mié','jue','vie','sáb'][new Date(c.fecha+'T12:00:00').getDay()]+' '+new Date(c.fecha+'T12:00:00').getDate()+(rutaDe(c)==='guia'?' · guía':rutaDe(c)==='largo'?' · video largo':'')):esc(c.tipo||'Reserva')}</small></th>${cols.map(k=>{const x=by[k];
    if(!x)return'<td class="na" title="No va aquí">–</td>';const cl=x.ok?(x.red?'terminada':'en_proceso'):(e.late&&x.red?'late':'pendiente');
    return`<td class="s-${cl}" title="${esc(x.n)}: ${x.ok?'listo':'falta'}"><i></i></td>`}).join('')}</tr>`}).join('');
  return`<div class="seguir"><table><thead><tr><th scope="col">Clip</th>${cols.map(k=>`<th scope="col">${esc(ABREV[k]||k)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div>
@@ -778,6 +919,7 @@ function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includ
 ${seg}
  ${cvista==='semana'?`<div class="list">${[...CLIPS].sort((x,y)=>((x.fecha<hoy)-(y.fecha<hoy))||(x.fecha<y.fecha?-1:1)).map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
  <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2>${largoCard()}
+ ${GUIAS.map(g=>`<h2>Guía de búsqueda · ${esc(diaLargo(g.fecha))}</h2>${largoCard(g)}`).join('')}
 `:cvista==='cortos'?`<p class="note" style="margin-top:0">Ideas de 10 a 30 segundos que cualquiera graba cuando tenga un rato. No llevan voz larga: solo el texto en pantalla. Al terminar, súbelo a Drive en "2 Clips verticales listos".</p><div class="list">${CORTOS.map(cortoCard).join('')}</div>
  `:`<p class="note" style="margin-top:0">Se graban si un clip de la semana falla, o para la semana que sigue.</p><div class="list">${RESERVA.map(c=>clipCard(c,false)).join('')}</div>
 `}
@@ -831,7 +973,7 @@ const VIEWS={
   <p class="note">Cada hora es el límite: antes está bien. Si una no le acomoda a alguien, se cambia en la junta.</p>
   <h2>La semana</h2>
   <div class="wk">
-   <div><b>Martes</b><span>Llega el plan</span></div><div><b>Miércoles</b><span>Clip</span></div><div><b>Jueves</b><span>Clip y junta</span></div><div><b>Viernes</b><span>Clip y guion del video largo</span></div><div><b>Sábado</b><span>Clip y video largo</span></div><div><b>Domingo</b><span>Video largo en YouTube</span></div><div class="off"><b>Lunes</b><span>Descanso</span></div>
+   <div><b>Martes</b><span>Llega el plan</span></div><div><b>Miércoles</b><span>Clip</span></div><div><b>Jueves</b><span>Clip y junta</span></div><div><b>Viernes</b><span>Clip, guion del video largo y cortos</span></div><div><b>Sábado</b><span>Clip y video largo</span></div><div><b>Domingo</b><span>Video largo en YouTube, 1 p.m.</span></div><div class="off"><b>Lunes</b><span>Descanso; cada 15 días desde enero, tomas de la guía</span></div>
   </div>
   <h2>Los otros idiomas</h2>
   <p class="d">No se graba nada extra. Instagram traduce cada Reel con la misma voz del canal (Facebook, desde 1,000 seguidores) y YouTube dobla solo los Shorts y el video largo. TikTok va en español. Las plataformas lo marcan como traducido con IA. El detalle está en Plan, "Dónde se publica y en qué idioma".</p>
@@ -854,15 +996,26 @@ const VIEWS={
   ${['Miércoles 2','Jueves 3','Viernes 4','Sábado 5'].map(d=>`<div class="r">${d}</div><div></div><div></div><div></div><div></div>`).join('')}</div>
   <p class="note">Lo llena quien lleva los números, con lo que marca cada app.</p>
   ${nextLink('junta')}`,
- estrategia:()=>`${head('GTA 6 · Estrategia','Dónde se sube y qué paga',REDES.base)}
-  <h2>Lo que hay que juntar para cobrar</h2><dl class="defs">${REDES.metas.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-  <h2>Idiomas</h2><dl class="defs">${REDES.idiomas.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-  ${(REDES.mercados||[]).length?`<h2>Países e idiomas a los que apuntamos</h2><dl class="defs">${REDES.mercados.map(m=>`<div><dt>${esc(m.mercado)} · ${esc(m.idioma)}</dt><dd><b>Prioridad ${esc(m.prioridad)}.</b> ${esc(m.por_que)}</dd><dd><b>Cómo llegamos:</b> ${esc(m.como)}</dd></div>`).join('')}</dl>`:''}
-  ${REDES.vpn?`<h2>VPN</h2><div class="box2"><p style="margin:0">${esc(REDES.vpn)}</p></div>`:''}
-  ${(REDES.horarios||[]).length?`<h2>Horarios de publicación (hora de México)</h2><dl class="defs">${REDES.horarios.map(h=>`<div><dt>${esc(h.red)} · ${esc(h.hora)}</dt><dd>${esc(h.por_que)}</dd></div>`).join('')}</dl>`:''}
-  ${(REDES.decision||[]).length?`<h2>Cuándo cambiamos de plan</h2><div class="box2">${lista(REDES.decision)}</div>`:''}
-  <h2>Cada red, en orden</h2><div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>
-  <p class="note">${esc(REDES.regla)}</p><p class="note">${esc(REDES.fuente)}</p>`,
+ estrategia:()=>{const defs=l=>`<dl class="defs">${l.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+  /* Arriba, la respuesta y el porqué; lo de consulta va plegado para que en el celular no sea una lista eterna. */
+  const fold=(k,t,sub,body)=>body?`<details class="fold" data-k="${k}"${abre(k,false)?' open':''}><summary><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></summary>${body}</details>`:'';
+  const n=(l,a,b)=>(l||[]).length+' '+((l||[]).length===1?a:b);
+  return`${head('GTA 6 · Estrategia','Dónde se sube y qué paga',REDES.base)}
+  ${REDES.respuesta?`<div class="metab"><div class="lbl">¿Vistas masivas que pagan poco, o el mercado caro?</div><p>${esc(REDES.respuesta)}</p></div>`:''}
+  ${(REDES.valor||[]).length?`<h2>Lo que vale una vista</h2>${defs(REDES.valor)}${REDES.valorNota?`<p class="note">${esc(REDES.valorNota)}</p>`:''}`:''}
+  ${(REDES.etapas||[]).length?`<h2>El plan, por etapas</h2>${defs(REDES.etapas)}`:''}
+  ${REDES.vpn?`<h2>¿Y la VPN?</h2><div class="metab"><p style="margin:0">${esc(REDES.vpn)}</p></div>`:''}
+  <div class="folds">
+  ${fold('e-metas','Lo que hay que juntar para cobrar','YouTube, Shorts, TikTok, Instagram, marcas y papeles',defs(REDES.metas))}
+  ${fold('e-redes','Cada red, en orden',n(REDES.lista.filter(x=>!/^Fuera/.test(x.red)),'red','redes')+': qué se sube, cuándo, qué paga y en qué idioma',`<div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>`)}
+  ${fold('e-idiomas','Idiomas','Español de base; el inglés, en el mismo video',defs(REDES.idiomas))}
+  ${(REDES.mercados||[]).length?fold('e-paises','Países',n(REDES.mercados,'mercado','mercados')+', con su prioridad y cómo llegamos',`<dl class="defs">${REDES.mercados.map(m=>`<div><dt>${esc(m.mercado)} · ${esc(m.idioma)}</dt><dd><b>Prioridad ${esc(m.prioridad)}.</b> ${esc(m.por_que)}</dd><dd><b>Cómo llegamos:</b> ${esc(m.como)}</dd></div>`).join('')}</dl>`):''}
+  ${(REDES.vpnUsos||[]).length?fold('e-vpn','La VPN, caso por caso','Cuándo sí y cuándo no',defs(REDES.vpnUsos)):''}
+  ${(REDES.horarios||[]).length?fold('e-horas','Horarios de publicación','En hora de México, con la de otros países',`<dl class="defs">${REDES.horarios.map(h=>`<div><dt>${esc(h.red)} · ${esc(h.hora)}</dt><dd>${esc(h.por_que)}</dd></div>`).join('')}</dl>`):''}
+  ${(REDES.reglas||[]).length?fold('e-reglas','Reglas para cobrar sin riesgo',n(REDES.reglas,'regla','reglas'),defs(REDES.reglas)):''}
+  ${(REDES.decision||[]).length?fold('e-decision','Cuándo cambiamos de plan',n(REDES.decision,'regla','reglas')+' con su fecha y su número',`<div class="box2">${lista(REDES.decision)}</div>`):''}
+  </div>
+  <p class="note">${esc(REDES.regla)}</p><p class="note">${esc(REDES.fuente)}</p>`},
  reglas:()=>`${head('Siempre','Las reglas','Para que no nos bajen videos ni perdamos confianza.','',true)}
   ${rules(STEPS.reglas)}
   <div class="goal" style="border-color:var(--blue);margin-top:28px"><div class="lbl">Lo que sigue</div><p>El plan de la semana 2 llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>
@@ -883,7 +1036,7 @@ function clipDe(t){if(CH!=='gta6'||!['grabar','clip'].includes(t.seccion))return
 function taskCard(t,modo){
  const st=t.atrasada?'late':modo==='libre'?'libre':t.estado;
  const pills=(t.atrasada?pill('late','Atrasada'):'')+(modo==='libre'?pill('libre','Sin dueño'):(t.atrasada&&t.estado==='pendiente'?'':pill(t.estado,ESTN[t.estado])));
- const top=`<div class="meta">${pills}<span class="kind"><i class="dot k-${esc(t.tipo)}"></i>${esc(KNAME[t.tipo]||'')}</span><span class="when">${esc(dia(t.fecha))} · ${esc(t.hora)}</span></div>
+ const top=`<div class="meta">${pills}<span class="kind"><i class="dot k-${esc(t.tipo)}"></i>${esc(KNAME[t.tipo]||'')}</span><span class="when">${esc(plazo(t))} · ${esc(t.hora)}</span></div>
   <h3>${esc(t.titulo)}</h3>${t.desc?`<p class="d">${esc(t.desc)}${howLink(t)}</p>`:''}${clipDe(t)}`;
  if(modo==='mia'){const sig=t.estado==='en_proceso'?['terminada','Terminar']:['en_proceso','Empezar'];
   return`<article class="task s-${st}">${top}
@@ -899,7 +1052,7 @@ function roleCard(p){const mine=me&&p.duenos.includes(me);const lleno=p.duenos.l
  const slots=p.duenos.map(n=>`<span class="slot p-${esc(n)}">${esc(n)}</span>`).join('')+Array.from({length:p.lugares-p.duenos.length},()=>'<span class="slot free">Lugar libre</span>').join('');
  const dias=[...p.dias].sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>DIASL[d]).join(', ');
  const btn=mine?`<button class="btn" type="button" data-act="psoltar" data-id="${p.id}"${dis(p.id)}>Lo suelto</button>`:lleno?'':`<button class="btn primary" type="button" data-act="ptomar" data-id="${p.id}"${dis(p.id)}>Lo tomo</button>`;
- return`<article class="role${mine?' mine':''}"><div class="meta"><span class="kind"><i class="dot k-${esc(p.tipo)}"></i>${esc(KNAME[p.tipo]||'')}</span><span class="when">${esc(dias)}</span></div><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p><div class="foot"><div class="slots">${slots}</div>${btn}</div></article>`}
+ return`<article class="role${mine?' mine':''}"><div class="meta"><span class="kind"><i class="dot k-${esc(p.tipo)}"></i>${esc(KNAME[p.tipo]||'')}</span><span class="when">${esc(dias)}</span></div><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>${(p.extras||[]).map(x=>`<p class="loc"><b>${esc(x.titulo)}:</b> ${esc(fechasCortas(x.fechas))}</p>`).join('')}<div class="foot"><div class="slots">${slots}</div>${btn}</div></article>`}
 function renderBoard(){const b=$('board');if(!b)return;
  if(!ready){b.innerHTML='';return}
  const mias=me?mineOf(me):[],libres=D.tareas.filter(t=>!t.dueno).sort((a,b)=>(b.atrasada-a.atrasada)||((a.fecha===D.hoy?0:1)-(b.fecha===D.hoy?0:1))||byOrder(a,b));
@@ -990,7 +1143,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
  const cl=e.target.closest('[data-clip]');if(cl&&!cl.disabled){const v=cl.dataset.val,id=cl.dataset.clip;let extra;
-  if(/-si$/.test(v)){const c=[...CLIPS,...CORTOS,...RESERVA,VIDEO_LARGO].find(x=>idClip(x)===id);
+  if(/-si$/.test(v)){const c=[...CLIPS,...CORTOS,...RESERVA,VIDEO_LARGO,...GUIAS].find(x=>idClip(x)===id);
    if(c){const e=edoClip(c);const r=e.et.find(x=>x.e+'-si'===v);if(r&&r.red&&e.et.filter(x=>x.red&&!x.ok).length===1)extra={completo:true};
     const cierra=cl.dataset.dia&&pasosDe(c.fecha).some(x=>!['terminada','no_aplica'].includes(x.estado)&&(v==='grabado-si'?x.papel==='grabar':v==='drive-si'?['grabar','clip'].includes(x.papel):(extra?true:x.papel!=='publica')));
     if(cierra&&!confirm('¿Seguro? Las tareas de ese día que ya quedaron atrás se dan por terminadas.'))return}}

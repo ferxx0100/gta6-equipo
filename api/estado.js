@@ -9,20 +9,20 @@
 //   Etapas: ETAPAS_CLIP en _motor.js. Los clips y sus rutas están en index.html (CLIPS, CORTOS, RESERVA, VIDEO_LARGO y RUTAS).
 
 import { sesionValida, claudeValido } from './_auth.js';
-import { leerRegistros, calcular, marcarClip, ETAPAS_CLIP } from './_motor.js';
+import { leerRegistros, calcular, marcarClip, esPasoClip, ETAPAS_CLIP } from './_motor.js';
 import { canal } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
 
 function resumen(c) {
   const abiertas = c.tareas.filter((t) => !CERRADAS.includes(t.estado))
-    .map((t) => ({ id: t.id, titulo: t.titulo, fecha: t.fecha, papel: t.papel || null, dueno: t.dueno || null, estado: t.estado, atrasada: !!t.atrasada }));
+    .map((t) => ({ id: t.id, titulo: t.titulo, fecha: t.fecha, vence: t.vence || null, papel: t.papel || null, dueno: t.dueno || null, estado: t.estado, atrasada: !!t.atrasada }));
   const clips = {};
   for (const [id, v] of Object.entries(c.clips)) {
     clips[id] = Object.fromEntries(Object.entries(v.etapas).map(([e, x]) => [e, { hecho: x.hecho, quien: x.quien, cuando: new Date(x.ts).toISOString() }]));
   }
   // Pasos de los clips de la semana (voz, tomas, edición, publicar), abiertos y cerrados.
-  const pasos = c.tareas.filter((t) => ['voz', 'grabar', 'clip', 'publica'].includes(t.papel))
+  const pasos = c.tareas.filter(esPasoClip)
     .map((t) => ({ fecha: t.fecha, papel: t.papel, estado: t.estado, dueno: t.dueno || null, marco: t.marco || null }));
   return { hoy: c.hoy, etapas: ETAPAS_CLIP, clips, pasos, tareas: abiertas, papeles: c.papeles.map((p) => ({ id: p.id, nombre: p.nombre, duenos: p.duenos })) };
 }
@@ -38,7 +38,7 @@ function texto(r) {
   l.push('', 'TAREAS ABIERTAS');
   if (!r.tareas.length) l.push('- Ninguna.');
   for (const t of r.tareas.sort((a, b) => (a.fecha < b.fecha ? -1 : 1))) {
-    l.push(`- ${t.fecha} · ${t.titulo} · ${t.dueno || 'sin dueño'} · ${t.estado}${t.atrasada ? ' · ATRASADA' : ''}`);
+    l.push(`- ${t.fecha}${t.vence ? ' (vence ' + t.vence + ')' : ''} · ${t.titulo} · ${t.dueno || 'sin dueño'} · ${t.estado}${t.atrasada ? ' · ATRASADA' : ''}`);
   }
   l.push('', 'TRABAJOS FIJOS');
   for (const p of r.papeles) l.push(`- ${p.nombre}: ${p.duenos.length ? p.duenos.join(', ') : 'nadie'}`);
