@@ -60,14 +60,14 @@ PASO = 0.1  # el análisis va en ventanas de 0.1 s
 
 
 def medir_movimiento(ruta):
-    """Cuánto cambia la imagen en cada ventana (0-255, promedio de 160x90 en gris)."""
+    """Por ventana: cuánto cambia la imagen y su luz media (0-255, 160x90 en gris)."""
     import numpy as np
     W, H = 160, 90
     v = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", ruta, "-an", "-vf",
                         f"fps={1 / PASO:g},scale={W}:{H},format=gray", "-f", "rawvideo", "-"],
                        capture_output=True).stdout
     f = np.frombuffer(v, np.uint8).reshape(-1, H, W).astype(np.float32)
-    return np.r_[0.0, np.abs(np.diff(f, axis=0)).mean((1, 2))]
+    return np.r_[0.0, np.abs(np.diff(f, axis=0)).mean((1, 2))], f.mean((1, 2))
 
 
 def medir_audio(ruta, filtro):
@@ -104,52 +104,82 @@ def calcular_cortes(ruta, dur, tiene_audio, pausa, margen, umbral_db, umbral_mov
     si la hay. Así nunca se corta a media frase aunque la cámara esté quieta.
     """
     import numpy as np
-    mov = medir_movimiento(ruta)
+    mov, luz = medir_movimiento(ruta)
     n = len(mov)
     if tiene_audio:
         full = medir_audio(ruta, "anull")
         voz_db = medir_audio(ruta, "highpass=f=300,lowpass=f=3400")
         n = min(n, len(full), len(voz_db))
         full, voz_db = full[:n], voz_db[:n]
-    mov = mov[:n]
+    mov, luz = mov[:n], luz[:n]
     # Movimiento suavizado con mediana de 1 s, para que un brinco suelto no cuente.
     suave = np.array([np.median(mov[max(0, k - 5):k + 5]) for k in range(n)])
     quieto = suave < umbral_mov
     if tiene_audio:
         silencio = full < umbral_db
+        mudo = full < -60  # silencio digital (menú de pausa, carga): nunca tiene voz
+    else:
+        silencio = mudo = np.zeros(n, bool)
+    if palabras is not None:
+        # Con transcripción, la voz es exactamente donde hay palabras. Así el ruido
+        # de fondo (fuego, motor, lluvia) no se confunde con voz.
+        voz = np.zeros(n, bool)
+        for p in palabras:
+            voz[max(0, int((p[1] - 0.25) / PASO)):int((p[2] + 0.25) / PASO) + 1] = True
+    elif tiene_audio:
         prom = np.convolve(voz_db, np.ones(3) / 3, mode="same")
         voz = prom > np.percentile(voz_db, 20) + 7
     else:
-        silencio = np.zeros(n, bool)
         voz = np.zeros(n, bool)
-    for p in palabras or []:
-        voz[max(0, int((p[1] - 0.25) / PASO)):int((p[2] + 0.25) / PASO) + 1] = True
     # La voz protege medio segundo antes y después.
-    proteg = np.convolve(voz.astype(float), np.ones(11), mode="same") > 0
-    muerto = (quieto | silencio) & ~proteg
+    proteg = (np.convolve(voz.astype(float), np.ones(11), mode="same") > 0) & ~mudo
+    muerto = ((quieto | silencio) & ~proteg) | mudo
+    brinco = max(8.0, 5 * float(np.median(mov)))
 
     quitar = []
     for a, b in tramos(muerto):
-        if (b - a) * PASO < pausa:
+        if (b - a) * PASO < pausa and not mudo[a:b].all():
             continue
+        ma, mb = margen, margen
         # Si justo antes hay un cambio brusco de imagen (se abre el mapa o un menú),
         # el corte empieza ahí, para que no quede un destello.
         ventana = mov[max(1, a - 15):a + 1]
-        if len(ventana) and ventana.max() > max(8.0, 5 * np.median(mov)):
+        if len(ventana) and ventana.max() > brinco:
             a = max(1, a - 15) + int(ventana.argmax())
-        t0 = a * PASO + margen if a > 0 else 0.0
-        t1 = b * PASO - margen if b < n else dur
+            ma = 0.0
+        # Igual al final: si se cierra un menú justo después, el corte llega hasta ahí.
+        ventana = mov[b:min(n, b + 4)]
+        if len(ventana) and ventana.max() > brinco:
+            b = b + int(ventana.argmax())
+            mb = 0.0
+        # Fundidos a negro: si la imagen se oscurece justo antes o se aclara justo
+        # después, el corte se extiende hasta que la luz regresa a lo normal (máx. 2 s).
+        ref = luz[max(0, a - 25):max(1, a - 20)].mean() if a > 20 else luz[a]
+        k = a
+        while k > max(0, a - 20) and luz[k - 1] < 0.6 * ref:
+            k -= 1
+        if k < a:
+            a, ma = k, 0.0
+        ref = luz[min(n - 1, b + 20):min(n, b + 25)].mean() if b + 20 < n else luz[min(b, n - 1)]
+        k = b
+        while k < min(n - 1, b + 20) and luz[k] < 0.6 * ref:
+            k += 1
+        if k > b:
+            b, mb = k, 0.0
+        t0 = a * PASO + ma if a > 0 else 0.0
+        t1 = b * PASO - mb if b < n else dur
         if t1 - t0 >= 0.3:
             quitar.append([round(t0, 3), round(t1, 3)])
-    # Si entre dos cortes queda un pedazo corto (menos de 2 s) sin voz, se ve como
-    # tirón: se unen en un solo corte.
+    # Si entre dos cortes queda un pedazo sin voz que es corto (menos de 2 s) o casi
+    # quieto, se ve como tirón: se unen en un solo corte.
     unidos = []
     for a, b in quitar:
         if unidos:
             pa, pb = unidos[-1]
             k0, k1 = int(pb / PASO), int(a / PASO) + 1
-            if a - pb < 2.0 and not proteg[k0:k1].any():
-                unidos[-1][1] = b
+            casi_quieto = float(np.mean(suave[k0:k1])) < 1.5 * umbral_mov if k1 > k0 else True
+            if not proteg[k0:k1].any() and (a - pb < 2.0 or casi_quieto):
+                unidos[-1][1] = max(pb, b)
                 continue
         unidos.append([a, b])
     quitar = unidos
@@ -157,7 +187,7 @@ def calcular_cortes(ruta, dur, tiene_audio, pausa, margen, umbral_db, umbral_mov
     for a, b in quitar:
         if a > t:
             conservar.append([round(t, 3), round(a, 3)])
-        t = b
+        t = max(t, b)
     if t < dur:
         conservar.append([round(t, 3), round(dur, 3)])
     conservar = [c for c in conservar if c[1] - c[0] >= 0.4 or c[0] == 0.0]
@@ -174,7 +204,7 @@ def calcular_cortes(ruta, dur, tiene_audio, pausa, margen, umbral_db, umbral_mov
 
 # ---------- 2. Color ----------
 
-def medir_color(ruta, dur, conservar=None, muestras=48):
+def medir_color(ruta, dur, conservar=None, muestras=96):
     """Toma ~48 cuadros repartidos (solo de lo que se queda) y mide el histograma real.
 
     Devuelve, en escala 0-255 (RGB completo): negro (percentil 0.5 de luz), blanco
@@ -439,7 +469,7 @@ def main():
                             + f"concat=n={len(conservar)}:v=0:a=1[ac]")
         partes += cadena_audio
 
-    partes.append(f"[vc]{fcolor},format=yuv420p[vg]")
+    partes.append(f"[vc]{fcolor},format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv[vg]")
     if a.formato == "vertical":
         partes.append("[vg]split[fa][fb]")
         partes.append(f"[fa]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.08[fondo]")
@@ -471,9 +501,12 @@ def main():
                               ";".join(cadena_audio) + ";[ac]loudnorm=I=-14:TP=-1.5:LRA=20:print_format=json[m]",
                               "-map", "[m]", "-f", "null", "-"], capture_output=True, text=True).stderr
         m = json.loads(med[med.rfind("{"):med.rfind("}") + 1])
-        partes.append(f"[ac]loudnorm=I=-14:TP=-1.5:LRA=20:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
-                      f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}"
-                      f":offset={m['target_offset']}:linear=true,aresample=48000[ao]")
+        # Ganancia fija (no cambia la mezcla entre ambiente y voces) y un limitador
+        # que deja los picos en -2 dB, con margen para lo que suba al codificar en AAC.
+        ganancia = -14.0 - float(m["input_i"])
+        partes.append(f"[ac]volume={ganancia:.2f}dB,aresample=192000,"
+                      f"alimiter=limit=0.794:attack=1:release=60:level=false,aresample=48000[ao]")
+        rep["ganancia_db"] = round(ganancia, 2)
         rep["volumen_medido_lufs"] = float(m["input_i"])
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", a.entrada,
@@ -481,6 +514,7 @@ def main():
     if i["audio"]:
         cmd += ["-map", "[ao]", "-c:a", "aac", "-b:a", "192k"]
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(a.crf), "-r", str(fps_out),
+            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
             "-movflags", "+faststart", a.salida]
     correr(cmd)
     rep["salida"] = os.path.basename(a.salida)

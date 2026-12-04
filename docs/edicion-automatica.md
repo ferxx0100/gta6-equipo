@@ -50,7 +50,8 @@ Opciones:
 ## Lo que salió en la prueba (4 de diciembre de 2026)
 
 - Tres clips crudos de 2.5 a 3 minutos: casa y auto, choque con auto en llamas y gimnasio.
-- Una revisión independiente (un agente por clip y otro que verifica cada problema) encontró en la primera versión: cortes a media frase en el diálogo, 26 s de personaje parado sin cortar, el mapa como destello, altas luces quemadas, audio que se adelantaba y volumen bajo. Todo se corrigió en el script.
+- Dos revisiones independientes (un agente por clip y otro que verifica cada problema). La primera encontró: cortes a media frase en el diálogo, 26 s de personaje parado sin cortar, el mapa como destello, altas luces quemadas, audio que se adelantaba y volumen bajo. La segunda confirmó la sincronía (0 ms) y el diálogo completo, y encontró: picos arriba de -1 dBTP, el menú de pausa del juego, el mapa con su fundido y pausas que el detector por sonido no ve porque el fuego o el motor suenan como voz. Se corrigió: ganancia fija con limitador, el silencio digital siempre se corta, los cortes incluyen los fundidos, y con transcripción la voz se toma de las palabras y no del nivel del audio.
+- **Por eso conviene correr siempre con transcripción (`--subs`):** sin ella, el ruido de fondo protege pausas que deberían irse.
 - **El clip del gimnasio trae la radio del juego con una canción en inglés.** Scribe transcribió la letra. Rompe la regla de música en cero y puede traer reclamos de Content ID. El script ya no subtitula transcripciones que no estén en español y avisa. Ese clip hay que volver a grabarlo con la radio apagada.
 - El conector de Drive solo sube archivos de hasta 10 MB. Un clip vertical de 2.5 minutos pesa unos 80 MB. Falta decidir cómo regresan a Drive (ver pendientes).
 
