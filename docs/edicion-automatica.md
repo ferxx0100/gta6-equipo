@@ -2,17 +2,36 @@
 
 Última actualización: 4 de diciembre de 2026. Este archivo no se publica (`docs/` está en `.vercelignore`).
 
+## Cómo encaja con la estrategia (leer primero)
+
+La estrategia del canal (`REDES` en `index.html` y `CONTEXTO.md`) manda sobre esta guía:
+
+- **ElevenLabs no está aprobado para GTA 6** (Fernando, 1 de diciembre). Scribe solo se probó. No se usa en la ruta diaria hasta que Fernando lo apruebe.
+- **Los clips diarios no llevan texto en español quemado** desde la semana 2 (desde el clip del miércoles 9). Solo "GTA 6", el lugar y números. Por eso `--subs` **no** es para los clips: los subtítulos grandes solo sirven para cortos de texto o para revisar.
+- **El clip diario dura menos de 40 s y lleva la voz de Fernando.** `editar_clip.py` limpia pausas, color y volumen del material crudo (tomas del clip y del video largo). No escoge momentos ni hace el clip final.
+- **Cortos de solo texto** (10 a 30 s, máximo 3 por semana, pendiente de aprobar en la junta del jueves 10): se arman con `armar_corto.py` a partir de una ficha con tramos y textos, sin audio del juego.
+
+## Cortos de texto: `armar_corto.py`
+
+```bash
+python3 herramientas/armar_corto.py ficha.json crudo.mp4 corto.mp4
+```
+
+La ficha dice qué tramos del crudo usar y el texto de cada uno (ver el encabezado del script). Hace el mismo color que `editar_clip.py`, vertical 1080x1920 con fondo desenfocado, texto grande arriba y una pista de audio en silencio (quien publica pone un sonido de la biblioteca de la red). Avisa si dura fuera de 10 a 30 s y recorta los tramos que pasen del final del crudo.
+
+Primera prueba (4 de diciembre): "El gym de GTA 6 te da un tatuaje", 23.5 s, con el clip del gimnasio. Todos los datos se ven en pantalla en el crudo: 10 repeticiones de press de banca, 12 dominadas, 5 de peso muerto, "Fuerza", "Rutina completada, nivel 4/4" y el aviso del tatuaje nuevo en los estudios. Es borrador: no se marca nada en el tablero.
+
 ## Qué hace
 
 Un clip crudo que se sube a Drive sale listo para redes, sin abrir un editor:
 
 1. **Quita las pausas.** Mide cada décima de segundo cuánto se mueve la imagen y cuánta voz hay. Corta los tramos donde casi nada se mueve (personaje parado, menús, mapa) o hay silencio, **siempre que nadie esté hablando**: la voz se protege medio segundo antes y después, así nunca corta a media frase aunque la cámara esté quieta. Si entre dos cortes queda un pedazo de menos de 2 s, los une para que no se vea como tirón. Si justo antes de una pausa se abre el mapa o un menú, el corte empieza ahí para que no quede un destello. Los cortes caen en la rejilla de cuadros, y el audio se corta exacto a la muestra para que no se adelante.
-2. **Corrige el color.** Mide 48 cuadros de cada clip (histograma real) y ajusta:
+2. **Corrige el color.** Mide 96 cuadros de cada clip (histograma real) y ajusta:
    - el negro real pasa a negro; el blanco solo se estira si viene apagado (el juego casi siempre ya llega al blanco);
    - levanta los tonos medios si el clip viene oscuro, solo a medias, para respetar atardeceres y noches;
    - sube la saturación solo si viene lavada, y agrega un poco de nitidez;
    - antes de aplicar, simula la corrección en los cuadros medidos y la suaviza hasta que ningún cuadro queme más del 1 % de la imagen.
-3. **Subtítulos grandes.** ElevenLabs (Scribe) transcribe el diálogo con el tiempo de cada palabra. El script arma frases cortas en mayúsculas, con contorno negro, como 5 veces más altas que las del juego. En vertical van debajo de la imagen del juego.
+3. **Subtítulos grandes (solo si se aprueba ElevenLabs, y no para clips).** ElevenLabs (Scribe) transcribe el diálogo con el tiempo de cada palabra. El script arma frases cortas en mayúsculas, con contorno negro, como 5 veces más altas que las del juego. En vertical van debajo de la imagen del juego.
 4. **Formato.** Vertical 1080x1920 (el juego al centro, el mismo cuadro desenfocado de fondo) u horizontal 1920x1080. Audio a -14 LUFS (el volumen que piden YouTube y TikTok), medido en dos pasadas para que la ganancia sea fija y el ambiente no suba más que las voces.
 
 La herramienta es `herramientas/editar_clip.py` (Python 3 y ffmpeg). Escribe junto al video un `.json` con lo que cortó y cómo corrigió el color, para revisarlo.
@@ -59,7 +78,7 @@ Opciones:
 
 - Cómo sube Claude los clips listos a Drive: con una clave de la API de Drive guardada de forma segura en el ambiente, o subiendo solo los clips cortos (30 a 40 s, que caben en 10 MB con buena calidad).
 - Que la carpeta de los audios para ElevenLabs tenga enlace de lector (lo comparte alguien del equipo).
-- Plan de ElevenLabs: el gratis dijo "ocupado" durante unos 20 minutos.
+- Aprobación de ElevenLabs para GTA 6 (hoy no está aprobado). Si se aprueba, el plan gratis dijo "ocupado" durante unos 20 minutos.
 - Recortar a 45-60 s para vertical (escoger los mejores momentos) es decisión editorial: el script quita pausas, no escoge momentos.
 
 ## Reglas
