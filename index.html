@@ -857,6 +857,10 @@ const VIEWS={
  estrategia:()=>`${head('GTA 6 · Estrategia','Dónde se sube y qué paga',REDES.base)}
   <h2>Lo que hay que juntar para cobrar</h2><dl class="defs">${REDES.metas.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   <h2>Idiomas</h2><dl class="defs">${REDES.idiomas.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+  ${(REDES.mercados||[]).length?`<h2>Países e idiomas a los que apuntamos</h2><dl class="defs">${REDES.mercados.map(m=>`<div><dt>${esc(m.mercado)} · ${esc(m.idioma)}</dt><dd><b>Prioridad ${esc(m.prioridad)}.</b> ${esc(m.por_que)}</dd><dd><b>Cómo llegamos:</b> ${esc(m.como)}</dd></div>`).join('')}</dl>`:''}
+  ${REDES.vpn?`<h2>VPN</h2><div class="box2"><p style="margin:0">${esc(REDES.vpn)}</p></div>`:''}
+  ${(REDES.horarios||[]).length?`<h2>Horarios de publicación (hora de México)</h2><dl class="defs">${REDES.horarios.map(h=>`<div><dt>${esc(h.red)} · ${esc(h.hora)}</dt><dd>${esc(h.por_que)}</dd></div>`).join('')}</dl>`:''}
+  ${(REDES.decision||[]).length?`<h2>Cuándo cambiamos de plan</h2><div class="box2">${lista(REDES.decision)}</div>`:''}
   <h2>Cada red, en orden</h2><div class="list">${REDES.lista.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.cuando)}</span></div><b>${esc(x.red)}</b><p class="loc">${esc(x.que)}</p>${x.paga?`<p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p>`:''}<p class="loc"><b>Idioma:</b> ${esc(x.idioma)}</p><p class="loc"><b>Cómo:</b> ${esc(x.como)}</p></div>`).join('')}</div>
   <p class="note">${esc(REDES.regla)}</p><p class="note">${esc(REDES.fuente)}</p>`,
  reglas:()=>`${head('Siempre','Las reglas','Para que no nos bajen videos ni perdamos confianza.','',true)}
