@@ -40,6 +40,7 @@ button{font-family:var(--f)}
 .me a{color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.12em}
 .chans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
 .chans button{height:38px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.chans[hidden]{display:none}
 .chans button[aria-pressed=true]{border-color:var(--aqua);color:var(--aqua);background:var(--aqua-dim)}
 
 /* pestañas de abajo */
@@ -221,6 +222,15 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .loc{margin:0;font-size:15px;color:var(--muted)}.loc b{color:var(--ink);font-weight:600}
 .clip summary::after{content:"Ver qué grabar, paso a paso";font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .clip[open] summary::after{content:"Cerrar"}
+.clip.s-en_proceso{border-left-color:var(--s-proc)}.clip.s-terminada{border-left-color:var(--s-done)}.clip.s-late{border-left-color:var(--s-late)}.clip.s-pendiente{border-left-color:var(--s-pend)}
+.pasos{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:8px}
+.pasos li{--sc:var(--s-pend);display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}
+.pasos li:first-child{border-top:0}
+.pasos li>i{width:10px;height:10px;border-radius:50%;background:var(--sc);flex:none}
+.pasos li>span{display:grid;gap:1px;flex:1;min-width:0}
+.pasos li b{font-weight:600}
+.pasos li small{color:var(--muted);font-size:13.5px}
+.pasos li.s-en_proceso{--sc:var(--s-proc)}.pasos li.s-terminada{--sc:var(--s-done)}.pasos li.s-late{--sc:var(--s-late)}.pasos li.s-no_aplica{--sc:var(--line2)}
 .clip.corto{border-left-color:var(--line)}
 .clip.corto summary::after{content:"Ver cómo grabarlo"}
 .clip.corto[open] summary::after{content:"Cerrar"}
@@ -486,7 +496,9 @@ const ICON={
 const TABS_GTA=[{id:'inicio',nav:'Plan'},{id:'clips',nav:'Clips'},{id:'tareas',nav:'Tareas'},{id:'registro',nav:'Registro'},{id:'mas',nav:'Más'}];
 const TABS_OTRO=[{id:'inicio',nav:'Plan'},{id:'tareas',nav:'Tareas'},{id:'registro',nav:'Registro'},{id:'mas',nav:'Más'}];
 const tabs=()=>CH==='gta6'?TABS_GTA:TABS_OTRO;
-let CH=store.get('hex-canal');if(!CHS.some(c=>c.id===CH))CH='gta6';
+/* Por ahora solo se muestra GTA 6 (decisión del 4 de diciembre de 2026). Los otros canales siguen guardados; para regresarlos, agrégalos aquí. */
+const VISIBLES=['gta6'];
+let CH=store.get('hex-canal');if(!VISIBLES.includes(CH))CH='gta6';
 const chInfo=()=>CHS.find(c=>c.id===CH);
 const guia=()=>CH==='gta6'?GUIA_GTA:[{id:'reglas',nav:'Las reglas',d:'Lo que nunca se publica en este canal.'}];
 
@@ -531,9 +543,24 @@ const hoyMX=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}
 function diaLargo(f){const d=new Date(f+'T12:00:00');return DIASL[d.getDay()]+' '+d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}
 function lista(l){return`<ul class="tl">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
 const MAPA='https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
-function clipCard(c,abierto){const hoy=hoyMX();const tag=c.fecha?(c.fecha===hoy?pill('en_proceso','Hoy'):c.fecha<hoy?pill('pendiente','Ya pasó'):pill('libre',diaLargo(c.fecha))):pill('libre','Reserva');
- return`<details class="clip"${abierto?' open':''}><summary><div class="meta">${tag}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p></summary>
- <div class="cb"><a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Texto en pantalla, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
+/* El estado de un clip sale de sus tareas del día: voz, las 2 tomas, la edición y la publicación.
+   Pendiente: nadie ha empezado. En proceso: algún paso empezó o terminó. Terminado: ya se publicó. Atrasado: pasó el día y no se publicó. */
+const PASO_N={voz:'Voz',grabar:'Toma',clip:'Edición',publica:'Publicar'};
+function pasosDe(f){return D&&D.pasos?D.pasos.filter(x=>x.fecha===f).sort((a,b)=>Object.keys(PASO_N).indexOf(a.papel)-Object.keys(PASO_N).indexOf(b.papel)||(a.id<b.id?-1:1)):[]}
+function estadoClip(f){const ps=pasosDe(f);if(!ps.length)return null;const hecho=x=>x.estado==='terminada'||x.estado==='no_aplica';
+ const pub=ps.find(x=>x.papel==='publica');if(pub&&pub.estado==='terminada')return'terminada';
+ if(f<hoyMX())return'late';return ps.some(x=>x.estado==='en_proceso'||hecho(x))?'en_proceso':'pendiente'}
+const ECLIP={pendiente:'Pendiente',en_proceso:'En proceso',terminada:'Publicado',late:'Atrasado'};
+function avance(f){const ps=pasosDe(f);if(!ps.length)return'';let k=0;
+ return`<div class="lbl">Avance del clip</div><ul class="pasos">${ps.map(x=>{const n=x.papel==='grabar'?'Toma '+(++k):PASO_N[x.papel];const st=x.atrasada?'late':x.estado;
+  const mio=me&&x.dueno===me&&!['terminada','no_aplica'].includes(x.estado);
+  const acc=mio?(x.estado==='en_proceso'?`<button class="btn small go-terminada" type="button" data-act="estado" data-val="terminada" data-id="${esc(x.id)}"${dis(x.id)}>Terminar</button>`:`<button class="btn small go-en_proceso" type="button" data-act="estado" data-val="en_proceso" data-id="${esc(x.id)}"${dis(x.id)}>Empezar</button>`)
+   :!x.dueno&&!['terminada','no_aplica'].includes(x.estado)?`<button class="btn small" type="button" data-act="tomar" data-id="${esc(x.id)}"${dis(x.id)}>La tomo</button>`:'';
+  return`<li class="s-${st}"><i></i><span><b>${esc(n)}</b><small>${x.dueno?`<span class="p-${esc(x.dueno)}">${esc(x.dueno)}</span>`:'Sin dueño'} · ${esc(x.atrasada?'Atrasada':ESTN[x.estado])}</small></span>${acc}</li>`}).join('')}</ul>`}
+function clipCard(c,abierto){const hoy=hoyMX();const ec=c.fecha?estadoClip(c.fecha):null;if(c.fecha&&abiertos.has(c.fecha))abierto=true;
+ const tag=c.fecha?`<span class="when">${c.fecha===hoy?'Hoy':esc(diaLargo(c.fecha))}</span>${ec?pill(ec,ECLIP[ec]):''}`:pill('libre','Reserva');
+ return`<details class="clip${ec?' s-'+ec:''}"${c.fecha?` data-f="${c.fecha}"`:''}${abierto?' open':''}><summary><div class="meta">${tag}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p></summary>
+ <div class="cb">${c.fecha?avance(c.fecha):''}<a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Texto en pantalla, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
  <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
  <div class="lbl red">No mostrar</div><p>${esc(c.nomostrar)}</p>
  ${c.voz?`<div class="lbl">Voz (30 a 40 segundos)</div><p class="voz">${esc(c.voz)}</p>`:''}
@@ -541,7 +568,7 @@ function clipCard(c,abierto){const hoy=hoyMX();const tag=c.fecha?(c.fecha===hoy?
 function clipHoy(){const hoy=hoyMX();const c=CLIPS.find(x=>x.fecha===hoy)||CLIPS.find(x=>x.fecha>hoy);if(!c)return'';
  return`<a class="today" href="#clips"><div class="lbl">${c.fecha===hoy?'Clip de hoy':'Próximo clip · '+esc(diaLargo(c.fecha))}</div><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}. Toca para ver qué grabar.</span></a>`}
 function vistaPlan(){const hoy=hoyMX();
- const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const st=d.fecha===hoy?pill('en_proceso','Hoy'):d.fecha<hoy?'<span class="when">Ya pasó</span>':'';
+ const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?estadoClip(d.fecha):null;const st=(d.fecha===hoy?'<span class="when">Hoy</span>':d.fecha<hoy?'<span class="when">Ya pasó</span>':'')+(ec?pill(ec,ECLIP[ec]):'');
   return`<li class="${d.fecha===hoy?'now':''}${d.fecha<hoy?' past':''}"><div class="dd"><b>${esc(DIASL[new Date(d.fecha+'T12:00:00').getDay()])}</b><span>${new Date(d.fecha+'T12:00:00').getDate()} dic</span></div><div class="dc">${st}${c?`<a href="#clips"><span class="lbl">Clip</span><b>${esc(c.titulo)}</b></a><p class="loc"><b>Dónde:</b> ${esc(c.donde.split('.')[0])}.</p>${d.extra?`<p class="loc">${esc(d.extra)}</p>`:''}`:`<b>${esc(d.que)}</b>${d.sub?`<p class="loc">${esc(d.sub)}</p>`:''}`}</div></li>`}).join('');
  return`${head('GTA 6 · '+PLAN.semana+' · '+PLAN.fechas,'El plan de la semana','Un clip vertical al día de jueves a sábado y un video largo el domingo. Aquí ves qué sale cada día y en qué lugar del juego se graba.')}
  ${whoBox()}${clipHoy()}
@@ -556,6 +583,8 @@ function vistaPlan(){const hoy=hoyMX();
  ${summary()}`}
 function cortoCard(c){return`<details class="clip corto"><summary><div class="meta">${pill('libre',c.tipo)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p></summary>
  <div class="cb"><div class="lbl">Texto en pantalla</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué grabar (10 a 30 segundos)</div>${lista(c.que)}<div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details>`}
+let abiertos=new Set();
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.clip[data-f]')){d.open?abiertos.add(d.dataset.f):abiertos.delete(d.dataset.f)}},true);
 let cvista=store.get('hex-cvista')||'semana';
 function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includes(cvista))cvista='semana';
  const CV=[['semana','Esta semana',CLIPS.length+' clips'],['cortos','Cortos',CORTOS.length+' ideas'],['reserva','Reserva',RESERVA.length+' clips']];
@@ -729,14 +758,14 @@ function valid(id){return tabs().some(t=>t.id===id)||guia().some(g=>g.id===id)||
 function current(){let h=location.hash.slice(1);if(h==='fernando')h='cuentas';if(h==='guia')h='mas';return valid(h)?h:'inicio'}
 function tabOf(id){return tabs().some(t=>t.id===id)?id:'mas'}
 function chrome(){
- $('chans').innerHTML=CHS.map(c=>`<button type="button" data-ch="${c.id}" aria-pressed="${c.id===CH}" title="${esc(c.n)}">${esc(c.corto)}</button>`).join('');
+ $('chans').hidden=VISIBLES.length<2;$('chans').innerHTML=CHS.filter(c=>VISIBLES.includes(c.id)).map(c=>`<button type="button" data-ch="${c.id}" aria-pressed="${c.id===CH}" title="${esc(c.n)}">${esc(c.corto)}</button>`).join('');
  $('me').innerHTML=`${me?`<button type="button" data-cambiar class="p-${me}">Eres <b>${esc(me)}</b></button>`:''}<a href="/api/salir">Salir</a>`;
  const id=tabOf(current());const at=ready&&me?mineOf(me).filter(t=>t.atrasada).length:0;
  $('tabs').innerHTML=tabs().map(t=>`<a href="#${t.id}"${t.id===id?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t.id]}</svg>${esc(t.nav)}${t.id==='tareas'&&at?`<span class="n">${at}</span>`:''}</a>`).join('')}
 function render(){const id=current();chrome();
  $('main').innerHTML=VIEWS[id]();renderBoard();renderHist();
  if(id==='historial'||id==='registro')loadHist();if(id==='registro')loadReg();renderReg()}
-function setCh(c){if(c===CH)return;CH=c;store.set('hex-canal',c);D=null;ready=false;offline=false;hist=null;REG=null;more={};nueva=false;
+function setCh(c){if(c===CH||!VISIBLES.includes(c))return;CH=c;store.set('hex-canal',c);D=null;ready=false;offline=false;hist=null;REG=null;more={};nueva=false;
  if(!valid(location.hash.slice(1)))history.replaceState(null,'','#inicio');render();load();scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 
@@ -745,7 +774,7 @@ async function api(url,opt){const r=await fetch(url,{cache:'no-store',...opt});i
 async function load(){lastLoad=Date.now();
  const c=CH;try{const{r,j}=await api('/api/tareas?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.tareas)){D=j;ready=true}offline=r.status===503}catch(e){if(!ready)offline=true}
  const st=$('status');if(st&&ready&&!offline){st.textContent='';st.className='status'}
- const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||['cuentas','grabar','clip','video','junta'].includes(id)){const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y)}}
+ const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||id==='clips'||['cuentas','grabar','clip','video','junta'].includes(id)){const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y)}}
 async function loadHist(){const c=CH;try{const{j}=await api('/api/tareas?historial=1&canal='+c);if(c!==CH)return;if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist();renderReg()}
 async function loadReg(){const c=CH;try{const{r,j}=await api('/api/registro?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.entradas))REG=j.entradas;else if(r.status===503)REG=[]}catch(e){}renderReg()}
 const MSG={ptomar:'Listo. Cada día te llegan las tareas de este papel.',psoltar:'Soltaste el papel. Tus tareas abiertas siguen contigo.',tomar:'Listo, la tarea es tuya.',soltar:'La soltaste. Queda en "Por tomar".',crear:'Tarea guardada.',
@@ -757,7 +786,7 @@ async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.
   if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash('No se guardó. Inténtalo otra vez.');
   else{ok=true;flash(MSG[accion==='estado'?valor:accion]||'Listo.')}
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
- finally{busy.delete(id);if(current()==='historial')await loadHist();chrome();renderBoard();renderHist()}
+ finally{busy.delete(id);if(current()==='historial')await loadHist();chrome();renderBoard();renderHist();if(['clips','inicio'].includes(current())){const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}}
  return ok}
 
 /* ---------- eventos ---------- */

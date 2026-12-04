@@ -167,3 +167,9 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - Ahora cada canal tiene una sola lista: "Tuyas" arriba, "Sin dueño" abajo (tarjetas cortas), y plegados "Trabajos fijos" (papeles) y "Lo que tiene el equipo".
 - Cada tarea tuya tiene un solo botón con el siguiente paso: "Empezar" (ámbar) y luego "Terminar" (aqua). "Ya está hecha", "Soltar" y "No aplica" van como enlaces.
 - La lógica no cambió: papeles, tareas acumulativas e historial siguen igual.
+
+## Solo GTA 6 y estado de los clips (4 de diciembre de 2026)
+
+- Fernando pidió dejar por ahora solo GTA 6 en Hex Records. IA y Finanzas no se borraron: se esconden con `VISIBLES` en `index.html`.
+- Cada clip tiene estado, calculado con sus tareas del día para no marcar dos veces lo mismo: pendiente, en proceso, publicado o atrasado. En la tarjeta del clip sale "Avance del clip" con voz, toma 1, toma 2, edición y publicar, cada uno con su dueño, su color y un solo botón (La tomo, Empezar o Terminar).
+- Los cortos y los de reserva no tienen estado: son ideas sin fecha. Cuando se publique uno, se anota en Registro.
