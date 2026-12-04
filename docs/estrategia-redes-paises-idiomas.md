@@ -190,7 +190,7 @@ Los jueces la escogieron porque es casi el plan de hoy, no gasta dinero hasta qu
 | Miércoles a sábado | Clip diario: voz antes de las 10 a.m., tomas antes de las 4 p.m., edición antes de las 7 p.m. y publicación a las 8 p.m. Hasta el 2 de enero, el clip del jueves y el del sábado salen en TikTok en versión de 61 a 75 segundos. Cada 15 días, la guía sale el miércoles a la 1 p.m. |
 | Jueves | Junta de 1 hora: números, carga y reglas. |
 | Viernes | Claude manda el guion del largo con título, descripción y capítulos en inglés y portugués (en `VIDEO_LARGO.traducciones`). Se graban y editan los 3 cortos. |
-| Sábado | Narración antes de mediodía (en semanas de guía, también la de la guía). Se arman el largo y la portada sin palabras en español. Se programan los 3 cortos (domingo, lunes y martes a las 2 p.m.). |
+| Sábado | Narración antes de mediodía. El sábado antes de cada guía (9 y 23 de enero, 6 y 20 de febrero), también la de la guía. Se arman el largo y la portada sin palabras en español. Se programan los 3 cortos (domingo, lunes y martes a las 2 p.m.). |
 | Domingo | Largo a la 1 p.m., corto a las 2 p.m. y versión de TikTok de más de 1 minuto a las 8 p.m. Directo de prueba de 7 a 9 p.m. (20 y 27 de diciembre, 3 y 10 de enero). |
 
 - Fiestas: lo del 24, 25 y 31 de diciembre y del 1 de enero se graba antes y se programa. Las juntas del 24 y el 31 se pasan al miércoles. Es temporada alta de juego: no se para.

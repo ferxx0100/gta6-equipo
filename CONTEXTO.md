@@ -40,7 +40,7 @@ No se usa ElevenLabs por ahora. Todo se graba en español y las plataformas trad
 
 ElevenLabs solo vuelve si los números muestran que un idioma vale una cuenta aparte que ninguna plataforma cubre. Fernando ya tiene ahí su voz profesional ("Fernando Ramírez Rey de la IA"); no se clona de nuevo.
 
-*Corrección del 4 de diciembre de 2026:* ElevenLabs también vuelve, sin cuenta aparte, para una pista propia en inglés con la voz de Fernando en el mismo video. Aplica con las reglas de "Estrategia global" (al final): 25% o más de las horas por el doblaje al inglés, 4 semanas seguidas; k de 1.15 o más el 25 de febrero; o al entrar al Programa de Socios. Se usa un plan con uso comercial y se declara como contenido sintético.
+*Corrección del 4 de diciembre de 2026:* ElevenLabs también vuelve, sin cuenta aparte, para una pista propia en inglés con la voz de Fernando en el mismo video. Aplica con las reglas de "Estrategia global" (al final): 25% o más de las horas por el doblaje al inglés, 4 semanas seguidas; k de 1.15 o más el 25 de febrero; o, al entrar al Programa de Socios, si el canal pasa de 100,000 vistas de largo al mes (40,000 si ElevenLabs ya se paga para otro canal) o si el doblaje deja más de 22 dólares al mes. Se quita si en 8 semanas da menos de 10% de las vistas o deja menos de lo que cuesta. Se usa un plan con uso comercial y se declara como contenido sintético.
 
 Antes de esta decisión el plan generaba voces en portugués e inglés con ElevenLabs y exportaba pistas de audio para YouTube; se quitó porque sumaba tres tareas y gastaba créditos.
 
@@ -324,3 +324,4 @@ Fernando preguntó qué conviene más de redes, países, idiomas y VPN, en todo 
 - k lo anota en Registro quien llevó los datos. Claude suma 3 cortos por semana al banco.
 - Las tarjetas de los papeles muestran las fechas exactas que vienen (guía, directos y prueba en inglés).
 - Textos corregidos: la regla del jueves 10, el lunes en semanas de guía, los subtítulos y estas notas de CONTEXTO.
+- Segunda revisión (seis hallazgos más, todos arreglados): desde el 5 de diciembre, terminar "Publicar" ya no cuenta como TikTok, porque lo sube el dueño de la cuenta y él lo marca; los cortos y la versión del domingo piden avisarle; los plazos de `u-k2` y `u-tiktok-en` dicen lo mismo que su hora; "1 red" en singular; y las condiciones de ElevenLabs al entrar al programa.

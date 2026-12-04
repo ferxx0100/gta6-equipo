@@ -36,6 +36,7 @@ La estrategia completa está en `docs/estrategia-redes-paises-idiomas.md`. A Cla
 - **Guía de búsqueda, cada 15 días desde enero:** el guion va en `GUIAS` (id `v-AAAA-MM-DD`, con la fecha del miércoles en que se sube, y ruta `guia`) en el plan del martes de la semana anterior: 5 y 19 de enero, 2 y 16 de febrero. La narración se graba el sábado siguiente.
 - **Enero, prueba de TikTok en inglés:** los textos en inglés de 5 cortos por semana, antes del domingo en que se programan (10, 17 y 24 de enero).
 - **Competencia por idioma (k):** cuando el equipo pase sus datos (semana del 14 de diciembre y semana del 22 de febrero), sacar k: la mediana de vistas por día de los canales chicos en inglés entre la de los canales chicos en español. Claude se lo da a quien llevó los datos, y esa persona lo anota en Registro como Decisión (Claude no puede escribir en Registro). Claude también lo agrega al historial de `CONTEXTO.md`.
+- **Al leer el estado:** desde el 5 de diciembre de 2026, que "Publicar" esté terminada no quiere decir que el clip esté en TikTok. TikTok no tiene permisos: lo sube el dueño de la cuenta y solo cuenta con su propia marca.
 - **Nunca:** abrir o manejar cuentas con VPN, ni sugerir comprar cuentas, vistas o seguidores.
 
 ## Lo que puede y no puede hacer Claude
