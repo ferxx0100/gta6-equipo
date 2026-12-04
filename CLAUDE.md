@@ -29,4 +29,4 @@
   4. Guarda el PDF del plan en `docs/`.
   5. Agrega las decisiones nuevas al historial de `CONTEXTO.md`.
   6. Commit y push a `main`; Vercel publica solo.
-- Después de publicar, prueba la página en celular. Sin sesión, `/api/tareas` debe responder 401 y `/api/version` debe dar el commit corto de `main` (también sale abajo en Más, "Versión publicada"). Si da otro commit, el dominio no se actualizó: en Vercel, en Deployments, promueve a producción el despliegue de ese commit.
+- Después de publicar, prueba la página en celular. Sin sesión, `/api/tareas` debe responder 401 y `/api/version` debe dar el commit corto de `main` (también sale abajo en Más, "Versión publicada"; si una pantalla abierta es de antes, arriba sale "Hay una versión nueva del sitio" con Recargar). Si da otro commit, el dominio no se actualizó: en Vercel, en Deployments, promueve a producción el despliegue de ese commit.

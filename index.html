@@ -62,7 +62,8 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .intro{color:var(--muted);margin:0 0 22px;max-width:60ch;font-size:16.5px}
 .lbl{font:600 11.5px/1.3 var(--f);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
 .note,.hint{font-size:14px;color:var(--muted);margin:10px 0 0}
-.ver{margin:30px 0 0;font-size:13.5px}.ver b{color:var(--ink);font-weight:600}
+.ver{margin:30px 0 0;font-size:13.5px}.ver b{color:var(--ink);font-weight:600}.ver+.ver{margin-top:6px}
+.nver{background:var(--surface);border-top:1px solid var(--line2)}.nver[hidden]{display:none}.nver .in{max-width:780px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}.nver button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:var(--screen);font:600 13px var(--f);text-transform:uppercase;letter-spacing:.12em;cursor:pointer;flex:none}@media(min-width:700px){.nver .in{padding-left:24px;padding-right:24px}}
 .empty{color:var(--muted);font-size:15px;margin:0;padding:22px 16px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r)}
 .status{min-height:0;margin:10px 0;font-size:15px;color:var(--muted)}
 .status:empty{display:none}
@@ -326,7 +327,7 @@ h2 .n{color:var(--ink);letter-spacing:0}
 <header class="bar"><div class="in">
 <div class="top"><span class="brand">Hex Records</span><div class="me" id="me"></div></div>
 <div class="chans" id="chans" role="group" aria-label="Canal"></div>
-</div></header>
+</div><div class="nver" id="nver" role="status" hidden><div class="in"><span>Hay una versión nueva del sitio.</span><button type="button" data-recargar>Recargar</button></div></div></header>
 <main class="wrap" id="main"></main>
 <nav class="tabs" aria-label="Secciones"><div class="in" id="tabs"></div></nav>
 <div class="toast" id="toast" role="alert"></div>
@@ -1101,14 +1102,18 @@ function renderReg(){const box=$('reg');if(!box)return;if(!REG){box.innerHTML='<
  if(borradas.length)h+=`<button class="more" type="button" data-more="regx">${more.regx?'Esconder eliminadas':'Ver eliminadas ('+borradas.length+')'}</button>${more.regx?`<p class="note">No cuentan en los totales. Se pueden recuperar.</p><ul class="hlist" style="margin-top:10px">${borradas.map(e=>item(e,true)).join('')}</ul>`:''}`;
  box.innerHTML=h}
 
-/* Versión publicada: el commit que sirve Vercel (sale de /api/tareas). Si no es el último de main, el dominio no se actualizó. */
-function verTxt(){const v=D&&D.version;return v&&v.commit?`<p class="note ver"><span class="lbl">Versión publicada</span> <b>${esc(v.commit)}</b>${v.mensaje?' · '+esc(v.mensaje):''}</p>`:''}
+/* Versión publicada: el commit que sirve Vercel (sale de /api/tareas). Si no es el último de main, el dominio no se actualizó.
+   verPagina es el commit con el que se abrió esta pantalla: si el dominio ya sirve otro, se avisa arriba que hay que recargar. */
+let verPagina=null;
+function fijarVer(){const c=D&&D.version&&D.version.commit;if(!c)return;if(!verPagina)verPagina=c;const n=$('nver');if(n)n.hidden=c===verPagina}
+function verTxt(){const v=D&&D.version;if(!v||!v.commit)return'';const vieja=verPagina&&verPagina!==v.commit;
+ return `<p class="note ver"><span class="lbl">Versión publicada</span> <b>${esc(v.commit)}</b>${v.mensaje?' · '+esc(v.mensaje):''}</p>${vieja?`<p class="note ver">Esta pantalla es de la versión <b>${esc(verPagina)}</b>: recarga la página para ver lo nuevo.</p>`:''}`}
 
 /* ---------- navegación ---------- */
 function valid(id){return tabs().some(t=>t.id===id)||guia().some(g=>g.id===id)||id==='historial'}
 function current(){let h=location.hash.slice(1);if(h==='fernando')h='cuentas';if(h==='guia')h='mas';return valid(h)?h:'inicio'}
 function tabOf(id){return tabs().some(t=>t.id===id)?id:'mas'}
-function chrome(){
+function chrome(){fijarVer();
  $('chans').hidden=VISIBLES.length<2;$('chans').innerHTML=CHS.filter(c=>VISIBLES.includes(c.id)).map(c=>`<button type="button" data-ch="${c.id}" aria-pressed="${c.id===CH}" title="${esc(c.n)}">${esc(c.corto)}</button>`).join('');
  $('me').innerHTML=`${me?`<button type="button" data-cambiar class="p-${me}">Eres <b>${esc(me)}</b></button>`:''}<a href="/api/salir">Salir</a>`;
  const id=tabOf(current());const at=ready&&me?mineOf(me).filter(t=>t.atrasada).length:0;
@@ -1144,6 +1149,7 @@ async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
+ if(e.target.closest('[data-recargar]')){location.reload();return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
  const cl=e.target.closest('[data-clip]');if(cl&&!cl.disabled){const v=cl.dataset.val,id=cl.dataset.clip;let extra;
