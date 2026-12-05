@@ -1,0 +1,205 @@
+{
+  "titulo": "Lo rescatas del fuego... y quiere demandar a Sahara",
+  "look": "vivo",
+  "recorte": [
+    400,
+    0,
+    1520,
+    880
+  ],
+  "pausa": 0.1,
+  "pad": 0.05,
+  "etiqueta": "GTA 6",
+  "gancho": {
+    "desde": 49.5,
+    "hasta": 52.75
+  },
+  "tramos": [
+    {
+      "desde": 29.3,
+      "hasta": 31.3
+    },
+    {
+      "desde": 36.8,
+      "hasta": 40.5,
+      "accion": true
+    },
+    {
+      "desde": 40.5,
+      "hasta": 49.3
+    },
+    {
+      "desde": 52.75,
+      "hasta": 66.0
+    },
+    {
+      "desde": 69.8,
+      "hasta": 79.8
+    },
+    {
+      "desde": 82.6,
+      "hasta": 91.6
+    },
+    {
+      "desde": 93.9,
+      "hasta": 96.5
+    },
+    {
+      "desde": 102.4,
+      "hasta": 120.6
+    },
+    {
+      "desde": 135.0,
+      "hasta": 146.6
+    }
+  ],
+  "lineas": [
+    {
+      "t": 49.6,
+      "fin": 52.8,
+      "texto": "¿Tienes idea de cuánta *lana* tiene *Sahara*?"
+    },
+    {
+      "t": 29.4,
+      "fin": 31.2,
+      "texto": "No hay con qué darle."
+    },
+    {
+      "t": 40.6,
+      "texto": "No mames, casi me muero. Me salvaste la vida."
+    },
+    {
+      "t": 45.8,
+      "texto": "Espera. ¿Es un camión de *Sahara*? ¡A huevo!"
+    },
+    {
+      "t": 47.6,
+      "fin": 49.2,
+      "texto": "Estuvo cerca."
+    },
+    {
+      "t": 52.8,
+      "texto": "Ay, ¡mi abogado se va a venir en los pantalones cuando se lo cuente!"
+    },
+    {
+      "t": 57.6,
+      "texto": "¡Podría ganar hasta *siete cifras*!"
+    },
+    {
+      "t": 59.4,
+      "texto": "Y, si lo piensas bien, ¡podría haber conseguido más con quemaduras más graves!"
+    },
+    {
+      "t": 64.4,
+      "fin": 65.9,
+      "texto": "Espera, ¡estoy a tiempo!"
+    },
+    {
+      "t": 70.0,
+      "texto": "Uf, puedo hacerlo."
+    },
+    {
+      "t": 71.8,
+      "texto": "Solo tengo que entrar, quemarme un poco los huevos, salir y *que me paguen*."
+    },
+    {
+      "t": 77.0,
+      "texto": "No mames."
+    },
+    {
+      "t": 78.4,
+      "fin": 79.8,
+      "texto": "Güey, ¿hablas en serio?"
+    },
+    {
+      "t": 83.2,
+      "texto": "¡Ay, Dios mío!"
+    },
+    {
+      "t": 85.6,
+      "texto": "¿En serio? Debes estar muy desesperado."
+    },
+    {
+      "t": 88.6,
+      "fin": 91.5,
+      "texto": "¡Carajo, cómo duele! Me duele mucho."
+    },
+    {
+      "t": 94.2,
+      "fin": 96.4,
+      "texto": "Los voy a ahogar en *demandas*."
+    },
+    {
+      "t": 102.6,
+      "texto": "¡Oye, espera! Cuando vayamos a juicio, necesitaré *testigos*. ¡Tú viste lo que pasó!"
+    },
+    {
+      "t": 108.2,
+      "texto": "¡Estoy traumatizado!"
+    },
+    {
+      "t": 110.4,
+      "texto": "No es fraude, ¿OK? Es *financiamiento creativo*."
+    },
+    {
+      "t": 113.2,
+      "texto": "A ver, tú solo tienes que darme la razón, y cuando demande a los cabrones de Sahara,"
+    },
+    {
+      "t": 118.4,
+      "fin": 120.5,
+      "texto": "mi abogado te enviará *parte del pago*."
+    },
+    {
+      "t": 135.2,
+      "texto": "¡Robbie, bebé! ¿Cómo está tu familia? Cuéntame luego, que no me importa."
+    },
+    {
+      "t": 139.4,
+      "texto": "¡Lo que sí me importa es la *montaña de lana* que vamos a ganar!"
+    },
+    {
+      "t": 144.9,
+      "fin": 146.6,
+      "texto": "Escúchame bien. Me atropelló un *conductor de Sahara*."
+    }
+  ],
+  "graficos": [
+    {
+      "tipo": "aro",
+      "t": 49.8,
+      "dur": 1.6,
+      "x": 950,
+      "y": 560,
+      "r": 120
+    },
+    {
+      "tipo": "numero",
+      "t": 58.2,
+      "dur": 1.2,
+      "texto": "$1,000,000"
+    },
+    {
+      "tipo": "aro",
+      "t": 145.0,
+      "dur": 1.6,
+      "x": 1010,
+      "y": 700,
+      "r": 120
+    }
+  ],
+  "punch": [
+    [
+      57.6,
+      59.3
+    ],
+    [
+      110.4,
+      113.1
+    ],
+    [
+      144.9,
+      146.6
+    ]
+  ]
+}
