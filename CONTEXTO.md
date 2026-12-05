@@ -354,3 +354,17 @@ Fernando pidió que en el dominio ya se viera todo lo arreglado. Lo arreglado ya
 - Al grabar: Ajustes > IU > Subtítulos en "Todos" y Tamaño "Grande".
 - Para lo ya grabado: `herramientas/subs_juego.py` lee con OCR los subtítulos del juego y `editar_clip.py --subs` los escribe grandes. Es el diálogo del juego, no texto propio: la regla de "sin texto en español quemado" sigue aplicando al texto del canal (solo "GTA 6", el lugar y números).
 - El evento del choque ("Burned Man") se confirmó con los subtítulos del propio clip: "Robbie" es el abogado al que llama el señor quemado.
+
+## Plan de la semana 2 (5 de diciembre de 2026)
+
+Fernando pidió que el plan continuara después del domingo 6. Se escribió el sábado 5 (antes del martes) con investigación, un agente que escribe y tres revisores (reglas, datos y código); se aplicaron 30 de 32 hallazgos.
+
+- Clips: mié 9 Pennywise en el elevador del Haymarket; jue 10 el bloque de Mario y las gorras J y L; vie 11 las Tortugas Ninja en la alcantarilla; sáb 12 el hotel Marbelle y la niebla de Silent Hill (voz de 60 a 70 s, con `vozCorta` de 35 a 40 s para las demás redes y `seg` para la etiqueta).
+- Video largo del domingo 13 (`v-2026-12-13`): "Pennywise, Mario y las Tortugas Ninja: secretos de GTA 6", unos 8:30 a 9:00, con traducciones en inglés y portugués.
+- El video del domingo 6 se conserva como `LARGO_S1` dentro de `GUIAS` (mismo id `v-2026-12-06`), para que siga a la vista hasta que esté en todas sus redes. La página ahora titula "Video largo" o "Guía de búsqueda" según la ruta.
+- `PLAN.inicio` ('2026-12-07'): antes de esa fecha la meta mide la semana 1; "La semana" solo muestra desde el inicio.
+- Reservas nuevas: `r-estamina` y `r-scarface`. Cortos nuevos: `k-flamencos`, `k-radios` (sin audio de radio: solo el menú en pantalla) y `k-dinero`.
+- La versión de TikTok de más de 1 minuto pasa de "60 a 90" a "61 a 90" segundos (REDES, RUTAS y `tiktok1m` en `api/_plan.js`).
+- Al grabar: subtítulos del juego prendidos y en Tamaño Grande.
+- Por comprobar en el juego antes de grabar: que el bloque de Mario pida usar la pipa, el lugar de las Tortugas, la entrada del Marbelle, la hora de Pennywise, el límite inicial de 15,000 de BuckMe y cuánto se pierde al morir.
+- Al publicar, cambia `PLAN.semana` y se reinician las palomitas locales de las guías en Más.

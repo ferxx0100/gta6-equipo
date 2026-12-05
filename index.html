@@ -335,9 +335,9 @@ h2 .n{color:var(--ink);letter-spacing:0}
 {
 /* ===== CONTENIDO DE LA SEMANA (lo único que cambia cada martes) ===== */
 const PLAN={
- semana:'Semana 1',fechas:'1 al 7 de diciembre de 2026',
- meta:'Para el domingo 6: las cuentas abiertas, 3 clips publicados y el primer video largo en YouTube. Todo en español: YouTube e Instagram lo pueden doblar solos al inglés.',
- siguiente:{plan:'martes 8',junta:'jueves 10',texto:'Jueves 10, junta: decidir quién cobra, ver a qué idiomas dobló YouTube el video del 6 y aprobar la estrategia nueva (3 cortos por semana, clips de 61 a 75 segundos en TikTok y directos de prueba). Desde la semana 2, el video largo dura de 8 a 10 minutos y cada domingo sale una versión de más de 1 minuto para TikTok.'}
+ semana:'Semana 2',fechas:'7 al 13 de diciembre de 2026',inicio:'2026-12-07',
+ meta:'Para el domingo 13: 4 clips en todas sus redes (miércoles a sábado), el primer video de 8 a 10 minutos en YouTube, con título, descripción y capítulos en inglés y portugués, y su versión de más de 1 minuto en TikTok. Primero, lo que quedó de la semana 1: el clip del sábado 5 y el video largo del domingo 6, a la 1 p.m. Todo se graba con los subtítulos del juego en Grande.',
+ siguiente:{plan:'martes 15',junta:'jueves 10',texto:'Jueves 10, junta: decidir quién cobra, ver a qué idiomas dobló YouTube el video del 6 y qué da Meta AI desde el español, y aprobar los 3 cortos por semana, la versión de 61 a 75 segundos en TikTok, los directos de prueba y la música. Lo que se decida ahí entra en el plan del martes 15. Jueves 17, junta: cómo le fue al primer video de 8 a 10 minutos, a la versión de TikTok de más de 1 minuto y a los primeros cortos.'}
 };
 const STEPS={
  fernando1:[
@@ -350,7 +350,7 @@ const STEPS={
  ],
  fernando2:[
   ['Antes de las 10 a.m.','Reparte las tomas en el grupo','Escoge 2 de la lista de Claude, una para cada quien tomó "Grabar". Manda la hoja sin spoilers y di qué toma le toca a cada uno.'],
-  ['Antes de las 10 a.m.','Graba tu voz y súbela a Drive','El guion del clip del día, recortado a 30 o 40 segundos. Va a "4 Voces e idiomas", con la fecha en el nombre.'],
+  ['Antes de las 10 a.m.','Graba tu voz y súbela a Drive','El guion del clip del día, de 30 a 40 segundos. Del 12 de diciembre al 2 de enero, jueves y sábado, completo, de 60 a 70 segundos: de ahí sale la versión de TikTok de 61 a 75 y el corte de 35 a 40 (la tarjeta trae la voz corta). El guion va de acuerdo con el clip: si la toma salió distinta (otro lugar, otra hora, otro premio), dilo como salió. Va a "4 Voces e idiomas", con la fecha en el nombre.'],
   ['8 p.m.','Publica el clip en las cuatro redes','Bájalo de "2 Clips verticales listos". El orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, antes de publicar, enciende la opción de traducir tu voz con Meta AI. Del 12 de diciembre al 2 de enero, jueves y sábado, en TikTok va la versión de 61 a 75 segundos. Después de cada red, márcala en la tarjeta del clip.']
  ],
  fernando3:[
@@ -360,6 +360,7 @@ const STEPS={
  ],
  grabar:[
   ['Una sola vez','Baja a cero la música y la radio','En los ajustes de audio del juego. Con música, las redes bajan o silencian los videos.'],
+  ['Una sola vez','Pon los subtítulos en Grande','En Ajustes > IU > "Subtítulos y subtítulos ocultos": prende los subtítulos (vienen apagados) y pon Tamaño en Grande. No es lo mismo que "Tamaño del texto de la IU". Los de fábrica salen muy chicos y en el celular no se leen. Si sale una opción de qué subtítulos mostrar, escoge "Todos".'],
   ['Al grabar','Pantalla horizontal y en la máxima calidad','En PS5, con el botón Create. En Xbox, con el botón Compartir.'],
   ['Al grabar','Empieza 3 segundos antes y termina 3 segundos después','La hoja dice dónde empezar y dónde parar, sin contar nada de la historia.'],
   ['Antes de las 4 p.m.','Sube el video a Drive','A "1 Clips grabados", en la carpeta de la semana. Nómbralo con la fecha, la toma y tu nombre, por ejemplo: 2 dic toma 3 Hugo.'],
@@ -367,7 +368,7 @@ const STEPS={
  ],
  clip:[
   ['Paso 1','Baja la toma del día y la voz de Fernando','La toma está en "1 Clips grabados" y la voz en "4 Voces e idiomas" desde las 10 de la mañana.'],
-  ['Paso 2','Edita en vertical','El gancho en los primeros 2 segundos y menos de 40 segundos en total. Desde la semana 2, sin texto en español quemado: en pantalla solo "GTA 6", el lugar y números; los subtítulos son los automáticos de cada red.'],
+  ['Paso 2','Edita en vertical','El gancho, dicho con la voz, en los primeros 2 segundos y menos de 40 segundos en total (del 12 de diciembre al 2 de enero, jueves y sábado, también la versión de TikTok de 61 a 75). Lo único que se arregla del juego son sus subtítulos: si la toma se grabó con los chicos, herramientas/subs_juego.py los lee y editar_clip.py --subs los escribe grandes. Es el diálogo del juego, no texto nuestro: el texto propio sigue siendo solo "GTA 6", el lugar y números, y los subtítulos de la voz son los automáticos de cada red.'],
   ['Paso 3','Exporta un archivo limpio','Sin marca de agua de ninguna app. Ese mismo archivo va a las cuatro redes.'],
   ['Antes de las 7 p.m.','Déjalo en Drive','En "2 Clips verticales listos", con la fecha en el nombre. Se publica a las 8.']
  ],
@@ -398,7 +399,8 @@ const STEPS={
 /* PLAN DE CLIPS DE LA SEMANA. Sin spoilers: nada de la historia, solo lugares, horas y cómo grabar.
    Todo sale de guías publicadas después del lanzamiento; quien graba lo comprueba en el juego antes de publicar.
    Cada clip: fecha (AAAA-MM-DD), gancho (los primeros 2 segundos; desde la semana 2 lo dice la voz y en pantalla solo va "GTA 6", el lugar y números), dónde, cuándo en el juego,
-   requisito, toma1 (lo principal), toma2 (contexto), no mostrar, guion de voz (30 a 40 segundos) y qué comprobar. */
+   requisito, toma1 (lo principal), toma2 (contexto), no mostrar, guion de voz (30 a 40 segundos; del 12 de diciembre al 2 de enero, jueves y sábado, de 60 a 70) y qué comprobar.
+   Se conservan los clips de semanas pasadas: SEMANA los llama por su número y sus marcas siguen contando. Los nuevos van al final. */
 const CLIPS=[
  {fecha:'2026-12-03',titulo:'El perro que te rescata en el mar',gancho:'Este perro te rescata en GTA 6',
   donde:'Mar abierto en Gambit Bay, al noroeste de Key Lento. Algunas guías dicen que también sale en Partridge Bay.',
@@ -426,7 +428,46 @@ const CLIPS=[
   toma2:['El aerodeslizador cruzando el pantano, 10 segundos, desde atrás.','Uno de los volantes del Skunk Ape pegados en Key Lento o Hamlet, de cerca.'],
   nomostrar:'El mapa con misiones marcadas. La misión de búsqueda se menciona, pero no se graba completa.',
   voz:'En los pantanos de GTA 6 vive el Skunk Ape, el pie grande de Leonida. Ve a Grassrivers, al sur de Hamlet, cerca del lago Cottonmouth, y consigue un aerodeslizador, porque es puro pantano. Escucha bien: si oyes gruñidos, síguelos. Va a salir corriendo entre los árboles, así que no gastes balas. Y si quieres ir más lejos, busca sus volantes en Key Lento y Hamlet: hay toda una búsqueda para encontrarlo. Síguenos para más secretos de Leonida.',
-  comprobar:'El lugar exacto: las guías dan dos zonas. Anota en el grupo dónde salió para el video largo.'}
+  comprobar:'El lugar exacto: las guías dan dos zonas. Anota en el grupo dónde salió para el video largo.'},
+ /* Semana 2 (9 al 12 de diciembre). El gancho lo dice la voz en los primeros 2 segundos; en pantalla solo "GTA 6", el lugar y números.
+    Se graba con los subtítulos del juego en Grande. Temas por lo que se busca en México y EE. UU.: referencias a películas y juegos famosos, sin nada de la historia. */
+ {fecha:'2026-12-09',titulo:'Pennywise en el elevador del Haymarket',gancho:'Pennywise está en GTA 6',
+  donde:'El edificio Haymarket, en West Ocean Beach (Vice Beach), frente a Starfish Island. Del vestíbulo, a la izquierda, hacia los elevadores.',
+  cuando:'De noche. Lo más seguro: entre las 12 y las 2 a.m. del juego.',
+  requisito:'Ninguno conocido.',
+  toma1:['Entra al vestíbulo y ve a la izquierda. Uno de los elevadores tiene un letrero de "fuera de servicio".','Abre el elevador de junto: adentro hay globos flotando. Empieza a grabar antes de entrar.','Sube hasta arriba (la azotea) y graba todo, sin cortar, desde que se cierran las puertas. Si se apagan las luces, sigue grabando.'],
+  toma2:['La fachada del Haymarket de noche, 5 segundos, con la cámara baja.','Lo que quede tirado afuera del elevador, de cerca (las guías dicen un boleto).'],
+  nomostrar:'El mapa con misiones marcadas. Nada de sangre ni sustos violentos en los primeros 15 segundos: el gancho son los globos en el elevador. Si se apagan las luces y aparece o ataca, ese momento va después del segundo 15 o se corta.',
+  voz:'Pennywise está en GTA 6. Te espera en un elevador. Ve de noche al edificio Haymarket, en Vice Beach, frente a Starfish Island. Entra, ve a la izquierda y busca el elevador que dice fuera de servicio. Abre el de junto: si adentro hay globos flotando, vas bien. Sube hasta arriba y no le quites la vista a las puertas. Al salir, mira lo que quedó tirado en el piso. Si no sale a la primera, vuelve otra noche. Guarda este video y síguenos para más secretos de Leonida.',
+  comprobar:'La hora: unas guías dicen de 10 p.m. a 2 a.m. y otra, después de medianoche. Cuál elevador: una guía dice el de la derecha y otra, el que está junto al letrero. Si la primera noche no sale, intenta otra antes de pasar a la reserva. No da premio: no lo prometas. Si se puede desde el prólogo (una sola guía lo dice). Qué objeto queda afuera (boleto de feria o un boleto rosa) y si el piso se escoge o el elevador sube solo. Si algo salió distinto, la voz lo dice como salió.'},
+ {fecha:'2026-12-10',titulo:'El bloque de Mario y las gorras J y L',gancho:'El bloque de Mario en GTA 6',
+  donde:'Las ruinas de un molino a la orilla de un río, en Moreau, condado de Lummox. Casi todas las guías lo llaman Lawton Co. Paper Mill, al norte del parque Mount Kalaga; guías en francés, Water Wheel Meditation (parece el mismo lugar).',
+  cuando:'De día o nublado. Contra un cielo muy claro el bloque casi no se ve.',
+  requisito:'Antes de grabar, usa la pipa que está sobre la lona en la parte baja de las ruinas, junto a la pared con grafiti. Sin eso no sale el bloque (una guía dice que si trepas sin usarla, no aparece). Esa parte no se graba.',
+  toma1:['Empieza a grabar con el bloque ya flotando sobre las ruinas, de cerca. Lo de la pipa no sale.','Sube por las ruinas, párate justo debajo, salta y pégale desde abajo, como en Mario.','Graba cómo caen las dos gorras: una con J y otra con L.','Recoge las dos y ponte una; graba al personaje con la gorra puesta.'],
+  toma2:['El molino con la rueda y el río, de 5 a 10 segundos, con la cámara baja.','Si está cerca, escanea con la app WAiNK el punto del lugar.'],
+  nomostrar:'La pipa ni al personaje usándola: se hace antes de grabar o se corta, para no perder anuncios. Si se ve en cuadro, que sea de lejos y sin acercarse. Si no se puede grabar sin mostrarla, se graba uno de reserva. Tampoco el mapa con misiones marcadas.',
+  voz:'El bloque de Mario en GTA 6. Lo encuentras en unas ruinas de un molino, junto a un río, en Moreau, en el condado de Lummox. Pero no sale solo con llegar: algo en la parte baja de las ruinas lo hace aparecer. Cuando flote, sube, párate abajo, salta y pégale con la cabeza, igualito que en Mario. Caen dos gorras: una con la J y otra con la L. J de Jason y L de Lucia. ¿Te suena? Recoge las dos antes de irte. Síguenos para más secretos de Leonida.',
+  comprobar:'La zona: si es el norte o el sur de Moreau (casi todas las guías: al norte del Mount Kalaga). Confírmalo en el mapa de Dexerto antes de salir. Si de verdad hace falta la pipa, y si al bloque se le pega desde el piso o hay que trepar. Una guía dice que cerca hay una caja con 400 dólares: solo se dice si sale. No se dice que es una colaboración con Nintendo: nadie lo ha confirmado; se dice que se parece. Si las gorras salen distintas, la voz dice lo que se ve.'},
+ {fecha:'2026-12-11',titulo:'Las Tortugas Ninja en la alcantarilla',gancho:'Las Tortugas Ninja viven en GTA 6',
+  donde:'Dos lugares con el mismo peso: un desagüe de concreto junto a la presa del lago Tallaloko, al norte de Millport, o las alcantarillas del este de Lummox, al sur del lago, debajo de un cultivo de hierba (M7 Weed Grow). Otra guía dice una planta de tratamiento de agua en el condado de Leonard.',
+  cuando:'De noche. Una guía recomienda después de las 10 p.m. del juego.',
+  requisito:'Ninguno.',
+  toma1:['Entra al desagüe con la linterna prendida y sigue el agua verde que brilla.','Graba a las cuatro tortuguitas, la baba verde, las dos cajas de pizza y la rata.','Escanea la baba con la app WAiNK y graba el nombre con que sale. Es el cierre del clip.'],
+  toma2:['La presa o la entrada del desagüe, de noche, desde afuera, de 5 a 10 segundos.'],
+  nomostrar:'El mapa con misiones marcadas. Si arriba hay una operación de hierba, déjala fuera de cuadro.',
+  voz:'Las Tortugas Ninja viven en GTA 6. Bueno, unas tortuguitas. Ve de noche a la presa del lago Tallaloko, al norte de Millport, y busca un desagüe de concreto. Prende la linterna y sigue el agua verde que brilla. Al fondo están: cuatro tortugas, una rata y dos cajas de pizza. ¿Te suena? Saca el teléfono del juego y escanea la baba verde con la app WAiNK. Comenta cuál es tu tortuga favorita y síguenos para más secretos de Leonida.',
+  comprobar:'El lugar: hay tres versiones. Busca primero junto a la presa y anota en el grupo dónde salió; la voz dice el lugar donde de verdad salió. La hora de las 10 p.m. la da una sola guía; que sea de noche coincide en todas. El nombre del registro al escanear: Mysterious Ooze o Intriguing Substance.'},
+ {fecha:'2026-12-12',titulo:'El hotel Marbelle: la niebla de Silent Hill',gancho:'Silent Hill está en GTA 6',seg:'60 a 70',
+  donde:'El hotel Marbelle, en el sur de Crosstown, Vice City, en la calle NW 8th, cerca del club Nine1Nine y a una cuadra al este de Pawn & Gun. Una guía dice que junto a la pizzería Pizza Pete. Tiene las ventanas tapiadas y un letrero de "For Sale".',
+  cuando:'Ninguna guía pide hora. Mejor de noche, para que se vea la niebla.',
+  requisito:'Ninguno. No pide misión.',
+  toma1:['La puerta del frente está cerrada: rodea el edificio y entra por la de atrás.','Sube por las escaleras entre los maniquíes. Graba sin cortar cuando entra la niebla y aparecen los símbolos en las paredes.','Busca el código y grábalo de cerca: unas guías dicen que está pintado en la pared y otras, en una libreta.'],
+  toma2:['Baja a la planta baja, abre la caja fuerte con el código y graba cómo se va la niebla y lo que hay adentro.','La fachada tapiada desde la calle, 5 segundos.'],
+  nomostrar:'El mapa con misiones marcadas. Nada gráfico en los primeros 15 segundos: ni la niña fantasma ni ningún susto. No nombres el logro que da.',
+  voz:'Silent Hill está en GTA 6. Es el hotel Marbelle, en el sur de Crosstown, en Vice City, en la calle Northwest 8th, cerca del club Nine1Nine. Tiene las ventanas tapiadas y un letrero de For Sale. La puerta de enfrente está cerrada, así que rodéalo y entra por atrás. Adentro está oscuro y hay maniquíes por todas partes. Sube las escaleras despacio. De pronto entra una niebla espesa y en las paredes aparecen símbolos raros. No te asustes: busca un número de seis cifras. Es el código de una caja fuerte. Baja hasta la planta baja: ahí está la caja, y su teclado solo acepta ese código. El código es este: nueve, cinco, cinco, dos, uno, cuatro. Ábrela y mira cómo se va la niebla. Adentro hay un premio. Y no pide ninguna misión: puedes ir desde ya. No hace falta una hora especial, pero de noche la niebla se ve mejor. Síguenos para más secretos de Leonida.',
+  vozCorta:'Silent Hill está en GTA 6. Es el hotel Marbelle, en el sur de Crosstown, en Vice City. La puerta de enfrente está cerrada: entra por atrás. Sube las escaleras y, de pronto, entra una niebla espesa y en las paredes aparecen símbolos raros. Busca un número de seis cifras: es el código de una caja fuerte. Baja a la planta baja. El código es este: nueve, cinco, cinco, dos, uno, cuatro. Ábrela y mira cómo se va la niebla. Síguenos para más secretos de Leonida.',
+  comprobar:'Es la primera versión de TikTok de más de 1 minuto: el guion dura de 60 a 70 segundos. Para Shorts, Instagram y Facebook va el corte de 35 a 40 segundos: se graba la voz corta (abajo de la voz larga). El código: todas las guías dicen 955214; pruébalo antes de decirlo. Si en la toma el código es otro, la voz dice el de la toma; si no se grabó el código, quita esa frase. Dónde está escrito (pared o libreta, o una nota en la azotea), hasta dónde se sube (último piso o azotea) y por qué lado se entra (callejón izquierdo o lado este). Qué hay en la caja: una guía dice dinero, un reloj y una carta; la voz dice solo lo que sale en la toma.'}
 ];
 /* LA SEMANA DÍA POR DÍA (sale en "Plan"). clip: número de CLIPS (desde 0) o nada. */
 const SEMANA=[
@@ -436,7 +477,13 @@ const SEMANA=[
  {fecha:'2026-12-04',clip:1,extra:'Listo el guion del video largo: está en Clips. Hoy, una vez: activar los directos y verificar el canal (en Tareas).'},
  {fecha:'2026-12-05',clip:2,extra:'Se graba la narración y se arma el video largo.'},
  {fecha:'2026-12-06',que:'Video largo en YouTube, 1 p.m.',sub:'"Secretos de GTA 6 que casi nadie ha visto", con todo lo grabado de la semana. Al subirlo, revisa en "Idiomas" a qué idiomas lo dobló YouTube.'},
- {fecha:'2026-12-07',que:'Descanso',sub:''}
+ {fecha:'2026-12-07',que:'Descanso',sub:''},
+ {fecha:'2026-12-08',que:'Llega el plan de la semana 2',sub:'Cada quien revisa sus papeles en "Tareas". Desde esta semana se graba con los subtítulos del juego en Grande.'},
+ {fecha:'2026-12-09',clip:3,extra:'Desde hoy, el gancho lo dice la voz en los primeros 2 segundos.'},
+ {fecha:'2026-12-10',clip:4,extra:'Junta del equipo: quién cobra, el doblaje y la estrategia nueva.'},
+ {fecha:'2026-12-11',clip:5,extra:'Listo el guion del video largo: está en Clips. Se preparan los 3 cortos de solo texto.'},
+ {fecha:'2026-12-12',clip:6,extra:'En TikTok va la versión de más de 1 minuto. Se graba la narración y se arma el video largo.'},
+ {fecha:'2026-12-13',que:'Video largo en YouTube, 1 p.m.',sub:'"Pennywise, Mario y las Tortugas Ninja: secretos de GTA 6", de 8 a 10 minutos. A las 8 p.m., su versión de más de 1 minuto en TikTok.'}
 ];
 /* Clips de reserva: se graban si uno de la semana falla, o para la semana 2. */
 const RESERVA=[
@@ -453,9 +500,27 @@ const RESERVA=[
   cuando:'De día.',requisito:'Ninguno.',
   toma1:['La fachada del edificio y la entrada.'],toma2:['La calle y el letrero de la tienda de drones como referencia.'],
   nomostrar:'El mapa con misiones marcadas.',
-  comprobar:'La ubicación: las guías no coinciden. Si no lo encuentras en 15 minutos, déjalo y avisa.'}
+  comprobar:'La ubicación: las guías no coinciden. Si no lo encuentras en 15 minutos, déjalo y avisa.'},
+ {id:'r-estamina',titulo:'El cartel del baño que te da más estamina',gancho:'Este cartel del baño te da más estamina en GTA 6',
+  donde:'Un baño público de Corsair Key (la mayoría de las guías dice el de hombres), una franja de tierra al noreste de Key Lento (condado de Mariana). El cartel tiene un código QR y dice "No Flushers". Hay iguales en otros baños públicos; con uno basta.',
+  cuando:'Cualquier hora.',
+  requisito:'Una guía dice que se puede desde el capítulo 1. Se hace con Jason o con Lucia, no con los dos. Es una misión secundaria: no toca la historia principal.',
+  toma1:['Entra al baño y escanea el cartel con la app WAiNK del teléfono del juego.','Graba el mensaje que llega y contesta "TRUTH". Para el clip vertical, corta aquí.'],
+  toma2:['El final de la misión, como salga (botón o panel de control).','La barra de estamina antes y después.','El paso por Frank\'s Waffles, en Tequesta, va acelerado o solo en el video largo.'],
+  nomostrar:'El mapa con misiones marcadas y los diálogos largos del Dr. Merle. Nunca digas que se escanee con un celular real: abre una página de broma.',
+  comprobar:'El capítulo mínimo. Que la barra de estamina suba y se note en pantalla. Si es el baño de hombres o el de mujeres. Cómo termina: unas guías dicen un botón rojo en una cámara cilíndrica y otra, un panel de control con código 00-00-02. Las respuestas: TRUTH y luego, quizá, OKAY.'},
+ {id:'r-scarface',titulo:'El cuarto de Scarface en el motel Sunlite',gancho:'El cuarto de Scarface está en GTA 6',
+  donde:'El motel Sunlite, en Ocean Beach, Vice City. Una guía dice Shore Drive, junto al Cortez Hotel. Sube por la escalera junto al letrero al segundo piso: primera puerta a la derecha, departamento 3C.',
+  cuando:'Entre las 12 y la 1 p.m. del juego. Llega a las 12 en punto.',
+  requisito:'Ninguno, según las guías.',
+  toma1:['El reloj del juego marcando las 12, la escalera y la puerta.','Camina contra la puerta aunque no abra: eso la activa, según varias guías.','Graba cuando se abre la puerta y cuando recoges el arma del piso (la SMG Little Friend W-10).'],
+  toma2:['La fachada del motel de día, con el letrero, de 5 a 10 segundos.'],
+  nomostrar:'La escena de la motosierra de cerca ni la sangre del baño: corta antes o usa una toma lejana, para no perder anuncios. Tampoco el mapa con misiones.',
+  comprobar:'La puerta: las guías no coinciden (el 3C, una puerta junto a un toldo rojo cerca del Atlantis Hotel o la entrada principal). La hora: de 12 a 1 (casi todas) o hasta las 3 (una guía). Una guía dice que hay que ir solo y como Jason. El carro del muelle de Waxman Island sale en una sola guía: solo se graba si aparece.'}
 ];
-const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
+/* Video largo de la semana 1 (domingo 6). Se conserva tal cual, con su id, para que se pueda subir y marcar aunque ya esté el plan de la semana 2.
+   Va en GUIAS (abajo) porque la página solo tiene un VIDEO_LARGO; su ruta sigue siendo 'largo'. */
+const LARGO_S1={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
  plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. La narración se graba el sábado antes de mediodía con el guion de abajo.',
  /* Guion de la narración (viernes 4 de diciembre). Unos 4 minutos. Sin spoilers: solo lugares y cómo llegar.
     Cada parte: nombre, tiempo aproximado, qué se ve (tomas) y la voz. La narración se graba el sábado antes de mediodía. */
@@ -485,9 +550,47 @@ const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Sec
  siguiente:'Desde la semana 2, el video largo dura de 8 a 10 minutos: se suman los clips de la semana, dos o tres cortos y lo que no cupo. Así junta más horas, que es lo que pide YouTube para pagar.',
  capitulos:['0:00 Entrada','0:20 El perro que te rescata en el mar','1:20 El huevo de pascua de la torre','2:30 El Skunk Ape','4:00 ¿Cuál buscas primero?'],
  comprobar:'Si un clip no se grabó, quita su parte y cambia en la entrada "tres secretos" por los que sí hay. Si no hay OVNI, quita el extra y los capítulos se recorren. Los tiempos se ajustan a las tomas reales antes de pegar los capítulos en la descripción. Si en las tomas cambió algo (otra torre, otra zona del pantano), dilo como salió en el juego.'};
+/* Video largo de la semana 2: domingo 13 de diciembre, 1 p.m. Guion escrito el sábado 5 de diciembre. De 8 a 10 minutos. Sin spoilers: solo lugares, horas y cómo llegar.
+   Cada parte: nombre, tiempo aproximado, qué se ve (tomas) y la voz. La narración se graba el sábado 12 antes de mediodía. */
+const VIDEO_LARGO={id:'v-2026-12-13',ruta:'largo',fecha:'2026-12-13',titulo:'Pennywise, Mario y las Tortugas Ninja: secretos de GTA 6',
+ plan:'Se arma en horizontal con los cuatro clips de la semana (miércoles a sábado) y lo que no cupo en los verticales (el elevador completo, la subida del Marbelle entera), más las tomas de los 3 cortos nuevos: flamencos, música secreta y dinero. Si alguien grabó el cartel del baño (reserva), entra como extra. La narración se graba el sábado antes de mediodía con el guion de abajo. Versión de TikTok, domingo a las 8 p.m.: vertical, de 61 a 90 segundos, con dos secretos (Pennywise y las Tortugas Ninja) y la voz de esas dos partes.',
+ duracion:'De 8 a 10 minutos, en horizontal. La voz sin el extra son unas 1,180 palabras: unos 8 minutos hablados, y de 8:30 a 9:00 con las pausas de las tomas. Con el extra, unos 9:30.',
+ guion:[
+  {parte:'Entrada',tiempo:'0:00 a 0:40',ve:['Cortes rápidos: los globos en el elevador, el bloque soltando las gorras, las tortugas en el desagüe y la niebla del Marbelle.','Termina en el título; en pantalla solo "GTA 6".'],
+   voz:'Un payaso en un elevador, un bloque como el de Mario, las Tortugas Ninja en una alcantarilla y un hotel que parece de Silent Hill. GTA 6 está lleno de guiños a películas y juegos, y casi nadie los encuentra. Hoy te enseño siete secretos: dónde está cada uno, a qué hora ir y qué hacer, sin spoilers de la historia. Y al final, uno que te sirve para no perder tu dinero. Quédate, porque el cuarto es el que más miedo da.'},
+  {parte:'1. Pennywise en el elevador',tiempo:'0:40 a 2:00',ve:['La fachada del Haymarket de noche.','El vestíbulo y los elevadores; el letrero de "fuera de servicio".','Los globos dentro del elevador y la subida completa, sin cortes.','Lo que quedó tirado en el piso, de cerca.'],
+   voz:'Empezamos con el más raro. Ve de noche al edificio Haymarket, en West Ocean Beach, frente a Starfish Island. Las guías no se ponen de acuerdo en la hora: unas dicen desde las diez de la noche y otras, después de medianoche. Lo más seguro es ir entre las doce y las dos de la mañana del juego. Entra al vestíbulo y ve a la izquierda, hacia los elevadores. Uno tiene un letrero de fuera de servicio. Abre el de junto: si adentro hay globos flotando, vas bien. Entra, sube hasta arriba y no le quites la vista a las puertas. Fíjate bien en lo que pasa con las luces. Cuando se abran, mira el piso: quedó algo tirado. Sí, es un guiño a Eso, la película del payaso. El error más común es ir de día: a esa hora es un elevador normal y no pasa nada. Tampoco da premio, así que no esperes dinero; vale la pena por lo raro que es. Y si no sale a la primera, no te rindas: vuelve otra noche.'},
+  {parte:'2. El bloque de Mario',tiempo:'2:00 a 3:15',ve:['El molino con la rueda y el río, con la cámara baja.','La parte baja de las ruinas de lejos, sin la pipa en cuadro.','El bloque flotando sobre las ruinas.','La subida, el golpe y las dos gorras cayendo.','El personaje con la gorra puesta.'],
+   voz:'El segundo es para los fans de Nintendo. Ve a Moreau, en el condado de Lummox, al norte del parque Mount Kalaga. Ahí, junto a un río, están las ruinas de un molino de papel viejo, con su rueda de agua. Las guías lo llaman Lawton Co. Paper Mill. Ojo, porque aquí se equivoca mucha gente: el bloque no sale solo con llegar. Algo en la parte baja de las ruinas lo hace aparecer, así que revísala bien antes de trepar. Cuando aparezca, mira hacia arriba: hay un bloque flotando, como los de Mario. Contra un cielo muy claro casi no se ve; nublado se distingue mejor. Sube por las ruinas, párate justo debajo, salta y pégale con la cabeza, igualito que en Mario. Caen dos gorras: una con la J y otra con la L. J de Jason y L de Lucia, como Mario y Luigi. Recógelas antes de irte, porque te las puedes poner. Nadie ha dicho que sea oficial, pero el parecido es clarísimo.'},
+  {parte:'3. Las Tortugas Ninja',tiempo:'3:15 a 4:25',ve:['La presa del lago Tallaloko (o la entrada a las alcantarillas) de noche, desde afuera.','La entrada al desagüe con la linterna y el agua verde que brilla.','Las cuatro tortuguitas, la rata y las cajas de pizza.','El escaneo de la baba con WAiNK.'],
+   voz:'El tercero solo se ve de noche, y aquí las guías no se ponen de acuerdo en el lugar. Hay dos opciones con el mismo peso. La primera: la presa del lago Tallaloko, al norte de Millport, donde hay un desagüe de concreto. La segunda: las alcantarillas del este de Lummox, al sur del mismo lago. Si no está en una, ve a la otra. Cuando encuentres la entrada, prende la linterna y sigue el agua verde que brilla. Avanza despacio: el túnel está oscuro y es fácil pasarse. Al fondo te esperan cuatro tortuguitas, una rata y dos cajas de pizza. Sí: las Tortugas Ninja, con su maestro y todo. Saca el teléfono del juego y escanea la baba verde con la app WAiNK, para que quede en tu registro. Y si no las ves a la primera, revisa bien el fondo del túnel antes de cambiar de lugar.'},
+  {parte:'4. El hotel Marbelle y su caja fuerte',tiempo:'4:25 a 5:35',ve:['La fachada tapiada con el letrero de "For Sale".','La entrada por atrás y la subida entre los maniquíes.','La niebla y los símbolos en las paredes, sin cortes.','El código escrito, de cerca, y la caja fuerte abriéndose en la planta baja.'],
+   voz:'El cuarto es el que más miedo da. Está en Vice City, en el sur de Crosstown, en la calle Northwest 8th: el hotel Marbelle. Como referencia, queda cerca del club Nine1Nine y a una cuadra de la tienda Pawn and Gun. Lo reconoces por las ventanas tapiadas y el letrero de For Sale. No pide ninguna misión. La puerta de enfrente está cerrada, así que rodéalo y busca la entrada de atrás. Adentro está oscuro y hay maniquíes por todas partes. Sube por las escaleras despacio. De pronto entra una niebla espesa y en las paredes aparecen símbolos raros. Es un guiño a Silent Hill. No te asustes: busca un número de seis cifras escrito en el lugar. Es el código de la caja fuerte. Baja hasta la planta baja, escríbelo en el teclado y mira cómo se va la niebla. El código es este: nueve, cinco, cinco, dos, uno, cuatro. Adentro hay un premio para ti.'},
+  {parte:'5. Los 125 flamencos secretos',tiempo:'5:35 a 6:40',ve:['Belpoint: los muelles, las casas y la playa.','Un flamenco falso junto a uno bueno, de cerca, para comparar el pico.','El bueno rompiéndose, sin acercarse a lo que suelta.','El menú de Progreso con el contador.'],
+   voz:'Ahora, el coleccionable más grande del juego. En Leonida hay ciento veinticinco flamencos escondidos, como los paquetes ocultos del Vice City original. Para empezar, ve a Belpoint: entre los muelles, las casas y la playa de al lado hay varios juntos, y es buen lugar para practicar. Pero cuidado, hay flamencos falsos. Fíjate en el pico: el bueno lo tiene negro con blanco; el falso, negro con amarillo, y no se rompe por más que le pegues. Ese es el error más común: perder el tiempo con los de pico amarillo. Ve de día, porque de noche no se distingue el color. Rompe el bueno y suelta algo. Para llevar la cuenta, abre el menú de Progreso: la sección aparece hasta que rompes el primero. Y para el cien por ciento no tienes que encontrarlos todos: te bastan cien.'},
+  {parte:'6. La radio y la lista secretas',tiempo:'6:40 a 7:45',ve:['La entrada al club The Vault.','El póster de la máscara de gas y el escaneo con WAiNK, con el aviso en pantalla.','El menú de radio con la estación nueva en pantalla, sin audio de la radio (la música en cero).','Si se grabó: el póster de Twa Ponya y la sección On Demand con la lista.'],
+   voz:'¿Sabías que GTA 6 tiene música escondida? Hay una radio y una lista secretas, y las dos se desbloquean escaneando pósters con la app WAiNK. La primera está en el club The Vault, en Vice City. Entra, busca el póster de la máscara de gas y escanéalo. Te sale un aviso en pantalla, y desde ahí la estación aparece en tu menú de radio, junto a las demás. La segunda no es una radio: es una lista. Se llama The Sniper of La Perle y sale en la sección On Demand. Para abrirla, escanea cuatro pósters en La Perle y Crosstown. Uno está en el estudio de tatuajes Twa Ponya. Uno de los cuatro sale más adelante, así que no te desesperes si no lo encuentras luego luego. Y un dato: las dos cuentan para el cien por ciento.'},
+  {parte:'7. No pierdas tu dinero',tiempo:'7:45 a 8:40',ve:['El personaje con mucho efectivo en pantalla.','El teléfono con ATM Finder marcando el cajero (solo esa parte del mapa).','El depósito en el cajero, con el saldo de BuckMe.'],
+   voz:'Y el último te va a ahorrar muchos corajes. En GTA 6 el efectivo tiene tope: cada personaje carga hasta veinte mil dólares. Y si te matan, pierdes dinero, porque BuckMe te cobra una comisión. Lo que está en la cuenta de BuckMe y en el escondite de tu casa está más seguro. Así que deposita seguido, sobre todo antes de meterte en problemas. No hace falta buscar el cajero a ciegas: en la app BuckMe del teléfono, la opción ATM Finder te marca el más cercano en el mapa. Un dato más: la cuenta empieza con un límite de quince mil dólares, y ese límite sube conforme avanzas. Si llegas al tope, lo demás guárdalo en el escondite de tu casa.'},
+  {parte:'Extra, solo si se grabó: más estamina',tiempo:'8:40 a 9:10',ve:['El baño público de Corsair Key y el cartel "No Flushers".','El escaneo con WAiNK y la respuesta "TRUTH".','La barra de estamina antes y después.'],
+   voz:'Uno más, de regalo. En el baño público de Corsair Key, al noreste de Key Lento, hay un cartel que dice No Flushers, con un código QR. Escanéalo con la app WAiNK del teléfono del juego y contesta TRUTH al mensaje. Empieza una misión secundaria muy rara, y al final te da más estamina para siempre. Eso sí: escanéalo en el juego, no con tu celular de verdad.'},
+  {parte:'Cierre',tiempo:'9:10 a 9:30',ve:['Los globos del elevador en cámara lenta, o las siete escenas en cuadritos.','Al final, la pantalla de "Suscríbete" de YouTube.'],
+   voz:'¿Cuál vas a buscar primero? Dímelo en los comentarios. Y si encontraste un secreto que no salió aquí, cuéntanos: lo probamos y te damos crédito. Cada semana subimos más secretos de GTA 6, sin spoilers. Suscríbete para no perderte el siguiente.'}
+ ],
+ portada:'Sin palabras en español, para que sirva también a quien ve en inglés. De fondo, el elevador abierto con los globos rojos, o el bloque flotando sobre el molino, con una flecha o un círculo. Si lleva texto, solo "GTA 6" o un número (7). Nada de la historia, de sangre ni de sustos violentos.',
+ descripcion:'Siete secretos de GTA 6 sin spoilers de la historia: Pennywise en el elevador del Haymarket, el bloque de Mario y las gorras J y L, las Tortugas Ninja en la alcantarilla, la niebla de Silent Hill en el hotel Marbelle y el código de su caja fuerte, los 125 flamencos secretos, la radio y la lista secretas, y cómo no perder tu dinero. Te decimos dónde está cada uno, a qué hora ir y qué hacer.',
+ traducciones:[
+  {idioma:'Inglés',titulo:'Pennywise, Mario and the Ninja Turtles: GTA 6 secrets',descripcion:'Seven GTA 6 secrets with no story spoilers: Pennywise in the Haymarket elevator, the Mario block and the J and L caps, the Ninja Turtles in the storm drain, the Silent Hill fog at the Marbelle Hotel and its safe code, the 125 secret flamingos, the secret radio station and playlist, and how not to lose your cash. We show you where each one is, what time to go and what to do.',
+   capitulos:['0:00 Intro','0:40 Pennywise in the elevator','2:00 The Mario block','3:15 The Ninja Turtles','4:25 The Marbelle Hotel and its safe','5:35 The 125 secret flamingos','6:40 The secret radio station and playlist','7:45 Don\'t lose your cash','8:40 Bonus: more stamina','9:10 Which one will you look for first?']},
+  {idioma:'Portugués',titulo:'Pennywise, Mario e as Tartarugas Ninja: segredos de GTA 6',descripcion:'Sete segredos de GTA 6 sem spoilers da história: o Pennywise no elevador do Haymarket, o bloco do Mario e os bonés J e L, as Tartarugas Ninja no bueiro, a névoa de Silent Hill no Hotel Marbelle e o código do cofre, os 125 flamingos secretos, a rádio e a playlist secretas, e como não perder seu dinheiro. Mostramos onde fica cada um, a que horas ir e o que fazer.',
+   capitulos:['0:00 Abertura','0:40 Pennywise no elevador','2:00 O bloco do Mario','3:15 As Tartarugas Ninja','4:25 O Hotel Marbelle e o cofre','5:35 Os 125 flamingos secretos','6:40 A rádio e a playlist secretas','7:45 Não perca seu dinheiro','8:40 Extra: mais estamina','9:10 Qual você vai procurar primeiro?']}
+ ],
+ capitulos:['0:00 Entrada','0:40 Pennywise en el elevador','2:00 El bloque de Mario','3:15 Las Tortugas Ninja','4:25 El hotel Marbelle y su caja fuerte','5:35 Los 125 flamencos secretos','6:40 La radio y la lista secretas','7:45 No pierdas tu dinero','8:40 Extra: más estamina','9:10 ¿Cuál buscas primero?'],
+ comprobar:'Antes de exportar, mide el video: si queda abajo de 8:00, entra la parte de reserva (el extra del cartel del baño o el cuarto de Scarface, sin la motosierra). Si un clip no se grabó o no salió, quita su parte y cambia "siete secretos" en la entrada por los que sí hay. Si no hay toma del cartel del baño, quita el extra y los capítulos se recorren (sin extra, de 8:30 a 9:00). Los tiempos se ajustan a las tomas reales antes de pegar los capítulos, en los tres idiomas. El código, la hora y el lugar se dicen como salieron en el juego: si en la toma el código es otro, la voz dice el de la toma; si no se grabó, quita la frase. Del bloque de Mario, la voz no dice qué lo activa y la pipa no sale en cuadro. De las radios, nada de música: se ve el menú. Del dinero: cuánto se pierde al morir o al ser arrestado (las guías solo dicen que BuckMe cobra una comisión) y el límite inicial de 15,000 (la mayoría de guías). El nombre del registro de la baba (Mysterious Ooze o Intriguing Substance) no se dice. Dónde está el póster de Twa Ponya (una sola guía dice junto a la entrada). Nunca la palabra "cocaína" en el título, la portada ni la voz: se dice "flamencos".'};
 /* GUÍAS DE BÚSQUEDA: cada 15 días desde el miércoles 13 de enero de 2027, un segundo video largo ("dónde está…", "cómo conseguir…").
-   Mismo formato que VIDEO_LARGO, con id 'v-AAAA-MM-DD' (la fecha del miércoles en que sale) y ruta 'guia' (solo YouTube). Salen en Clips y en "Dónde está cada clip". */
-const GUIAS=[];
+   Mismo formato que VIDEO_LARGO, con id 'v-AAAA-MM-DD' (la fecha del miércoles en que sale) y ruta 'guia' (solo YouTube). Salen en Clips y en "Dónde está cada clip".
+   Por ahora lleva el video largo del domingo 6 (LARGO_S1, ruta 'largo'), para que siga a la vista hasta que esté en todas sus redes. */
+const GUIAS=[LARGO_S1];
 /* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
 const CORTOS=[
  {tipo:'Truco',id:'k-voltear',titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
@@ -519,7 +622,14 @@ const CORTOS=[
  {tipo:'Referencia',id:'k-lovefist',titulo:'La calcomanía de Love Fist',gancho:'Love Fist sigue en GTA 6',donde:'Motel Starlet, al este de Port Gellhorn.',
   que:['La fachada del motel.','Acércate a la calcomanía.'],comprobar:'En qué parte del motel está exactamente.'},
  {tipo:'Lugar',id:'k-crucero',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
-  que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado.'}
+  que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado.'},
+ /* Nuevos del sábado 5 de diciembre (plan de la semana 2). Sus tomas también entran en el video largo del 13. */
+ {tipo:'Secreto',id:'k-flamencos',titulo:'Los 125 flamencos secretos',gancho:'GTA 6 esconde 125 flamencos: el bueno tiene el pico negro con blanco',donde:'Belpoint, donde hay varios juntos entre los muelles, las casas y la playa de al lado. De día, para que se vea el pico.',
+  que:['De cerca, un flamenco falso (pico negro con amarillo, no se rompe) junto a uno bueno (pico negro con blanco).','Rompe el bueno y graba el flamenco al romperse, sin acercarte al paquete que suelta.','Termina en el menú de Progreso, con el contador.'],comprobar:'Que el de pico negro con blanco sea el bueno, y cuántos hay en Belpoint (6, según una guía). La ruta del menú: Progreso > Colecciones > Exploración o Progreso > Estadísticas; la entrada sale hasta que rompes el primero. Nunca la palabra "cocaína" en el texto, el título ni la portada: di "flamencos". No muestres la venta del paquete ni el premio de los 50 (las guías no coinciden).'},
+ {tipo:'Secreto',id:'k-radios',titulo:'La radio y la lista secretas',gancho:'GTA 6 tiene música secreta: se abre escaneando un póster',donde:'El club The Vault, en Vice City: el póster de la máscara de gas.',
+  que:['Entra al club y encuentra el póster.','Escanéalo con la app WAiNK; que se vea el aviso en pantalla.','Termina en el menú de radio con la estación nueva en pantalla, sin audio de la radio (la música en cero).'],comprobar:'Que al club se pueda entrar libremente. Sin música del juego: solo se ve el nombre de la estación. La lista The Sniper of La Perle no es radio: sale en On Demand, pide 4 pósters en La Perle y Crosstown, y uno sale más adelante en la historia: no se dice cuál.'},
+ {tipo:'Truco',id:'k-dinero',titulo:'No pierdas tu dinero',gancho:'En GTA 6 tu efectivo tiene tope: deposítalo',donde:'Cualquier cajero. En la app BuckMe del teléfono, "ATM Finder" marca el más cercano.',
+  que:['El personaje con mucho efectivo en pantalla (el tope es de 20,000 por personaje).','El teléfono con ATM Finder marcando el cajero (solo esa parte del mapa).','El depósito en el cajero, con el saldo de BuckMe.'],comprobar:'El tope de efectivo por personaje (20,000). Cuánto se pierde si te matan o te arrestan: las guías solo dicen que BuckMe cobra una comisión. Que el escondite de la casa siga a salvo y el límite inicial de la cuenta (15,000, según la mayoría de guías). No digas cuándo sube el límite: las guías lo ligan a capítulos.'}
 ];
 /* Dónde se publica, en qué idioma, para qué países y qué paga (análisis global del 4 de diciembre de 2026:
    siete investigaciones con verificador, un modelo de ingresos, tres estrategias y tres jueces; informe completo en docs/estrategia-redes-paises-idiomas.md).
@@ -566,7 +676,7 @@ const REDES={
    paga:'No a un canal nuevo. Sus vistas no cuentan como horas, y desde febrero de 2027 los Shorts solo pagan con 10 millones de vistas en 90 días (por confirmar).',
    idioma:'Español. Desde la semana 2, en los clips con voz, en pantalla solo "GTA 6", el lugar y números: nada de texto en español quemado.',
    como:'Se sube primero. En "Video relacionado", liga el video largo más reciente. Cada corto lleva su propia toma y su propio texto.'},
-  {red:'TikTok',corto:'El clip para crecer y las versiones de más de 1 minuto, que son las que cobran.',que:'El clip diario, la versión de 60 a 90 segundos del video largo y los cortos. Del 12 de diciembre al 2 de enero, el clip del jueves y el del sábado salen en versión de 61 a 75 segundos, para medir.',cuando:'Clips, 8 p.m.; versión del video largo, domingo 8 p.m.; cortos, 2 p.m.',
+  {red:'TikTok',corto:'El clip para crecer y las versiones de más de 1 minuto, que son las que cobran.',que:'El clip diario, la versión de 61 a 90 segundos del video largo y los cortos. Del 12 de diciembre al 2 de enero, el clip del jueves y el del sábado salen en versión de 61 a 75 segundos, para medir.',cuando:'Clips, 8 p.m.; versión del video largo, domingo 8 p.m.; cortos, 2 p.m.',
    paga:'Sí, en México desde octubre de 2025: 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto. Probablemente solo pagan las vistas de 8 países, entre ellos México y EE. UU. (por confirmar en TikTok Studio). Es el primer dinero probable del año.',
    idioma:'Solo español: TikTok no dobla videos normales. Subtítulos automáticos, con "GTA 6" y el nombre del lugar en el texto.',
    como:'Cuenta personal del titular del cobro, abierta en México y sin VPN. Al llegar a 10,000 seguidores y 100,000 vistas, inscríbete ese mismo día. Lo que pasa del minuto es contenido: otro secreto o más explicación, nunca relleno.'},
@@ -703,7 +813,7 @@ const RUTAS={
   {e:'grabado',n:'Narración y video armados',boton:'Ya está armado',nota:'Con la voz de Fernando: YouTube pide aporte propio.'},
   {e:'drive',n:'Video y portada en Drive',boton:'Ya está en Drive',nota:'En "3 Video largo y portada".'},
   {e:'youtube',red:1,n:'YouTube',boton:'Ya está en YouTube',nota:'Lo que más paga. A la 1 p.m. En "Idiomas", pega el título y la descripción en inglés y portugués; los capítulos van en la descripción. Revisa qué doblajes salieron.'},
-  {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 60 a 90 segundos, con dos secretos, a las 8 p.m. TikTok solo paga videos de más de 1 minuto. La sube y la marca el dueño de la cuenta.'},
+  {e:'tiktok',red:1,n:'TikTok, versión de más de 1 minuto',boton:'Ya está en TikTok',nota:'Vertical, de 61 a 90 segundos, con dos secretos, a las 8 p.m. TikTok solo paga videos de más de 1 minuto. La sube y la marca el dueño de la cuenta.'},
   {e:'facebook',red:1,n:'Facebook, video',boton:'Ya está en Facebook',nota:'El mismo video horizontal. Paga si Facebook invita al canal.'}
  ],
  guia:[
@@ -848,7 +958,7 @@ function clipCard(c,abierto){const hoy=hoyMX();const id=idClip(c);const e=edoCli
  <div class="cb"><a class="btn" href="${MAPA}" target="_blank" rel="noopener">Ver el mapa interactivo</a><div class="lbl">Gancho, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
  <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
  <div class="lbl red">No mostrar</div><p>${esc(c.nomostrar)}</p>
- ${c.voz?`<div class="lbl">Voz (30 a 40 segundos)</div><p class="voz">${esc(c.voz)}</p>`:''}
+ ${c.voz?`<div class="lbl">Voz (${esc(c.seg||'30 a 40')} segundos)</div><p class="voz">${esc(c.voz)}</p>`:''}${c.vozCorta?`<div class="lbl">Voz corta (35 a 40 segundos) · Shorts, Instagram y Facebook</div><p class="voz">${esc(c.vozCorta)}</p>`:''}
  <div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details></article>`}
 function clipHoy(){const hoy=hoyMX();const c=CLIPS.find(x=>x.fecha===hoy)||CLIPS.find(x=>x.fecha>hoy);if(!c)return'';
  return`<a class="today" href="#clips"><div class="lbl">${c.fecha===hoy?'Clip de hoy':'Próximo clip · '+esc(diaLargo(c.fecha))}</div><b>${esc(c.titulo)}</b><span>${esc(c.donde.split('.')[0])}. Toca para ver qué grabar.</span></a>`}
@@ -861,7 +971,11 @@ function falta(){if(!ready)return'';const hoy=hoyMX();
   return`<li class="s-${e.late?'late':EC[e.st][0]}"><i></i><span><b>${esc(c.titulo)}</b><small>${e.late?'Atrasado · ':''}${esc(sig)}</small></span><a class="lk" href="#clips">Marcar</a></li>`}).join('')}
   ${sd?`<li class="s-pendiente"><i></i><span><b>${sd===1?'1 tarea sin dueño':sd+' tareas sin dueño'}</b><small>Escógelas en Tareas.</small></span><a class="lk" href="#tareas">Ver</a></li>`:''}</ul>`}
 /* El Plan es "Hoy": la meta con su avance, lo tuyo, el clip del día, lo que falta y la semana. Lo de consulta va en Más. */
-function metaBox(){const n=CLIPS.length;const pub=CLIPS.filter(c=>edoClip(c).st==='subido').length;const el=edoClip(VIDEO_LARGO);
+/* Antes de PLAN.inicio, la meta mide los clips de la semana pasada y su video largo pendiente; desde PLAN.inicio, los de la semana. */
+function metaBox(){const hoy=hoyMX();const ini=PLAN.inicio||'';const antes=hoy<ini;
+ const xs=CLIPS.filter(c=>antes?c.fecha<ini:c.fecha>=ini);const n=xs.length;const pub=xs.filter(c=>edoClip(c).st==='subido').length;
+ const L=[VIDEO_LARGO,...GUIAS].filter(v=>rutaDe(v)==='largo'&&(antes?v.fecha<ini:v.fecha>=ini)).sort((a,b)=>a.fecha<b.fecha?-1:1);
+ const el=edoClip(L.find(v=>edoClip(v).st!=='subido')||L[L.length-1]||VIDEO_LARGO);
  const pct=Math.round(100*(pub+(el.st==='subido'?1:0))/(n+1));
  return`<div class="metab"><div class="lbl">Meta de la semana</div><p>${esc(PLAN.meta)}</p>
  <div class="prog" role="img" aria-label="${pct}% de la meta"><i style="width:${pct}%"></i></div>
@@ -874,8 +988,8 @@ function misHoy(){if(!ready||!me)return'';const hoy=hoyMX();
  <a class="lk-row" href="#tareas">Ver todas tus tareas</a>`}
 function redesCorto(){return`<h2>Dónde se sube</h2><dl class="defs">${REDES.lista.map(x=>`<div><dt>${esc(x.red)}</dt><dd>${esc(x.corto)}</dd></div>`).join('')}</dl>
  <p class="note">${esc(REDES.resumen)}</p><a class="lk-row" href="#estrategia">Ver la estrategia completa: qué paga cada red, países, idiomas y VPN</a>`}
-function vistaPlan(){const hoy=hoyMX();
- const dias=SEMANA.map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?edoClip(c):null;const pasado=d.fecha<hoy;
+function vistaPlan(){const hoy=hoyMX();const ini=PLAN.inicio||'';
+ const dias=SEMANA.filter(d=>!ini||hoy<ini||d.fecha>=ini).map(d=>{const c=d.clip!=null?CLIPS[d.clip]:null;const ec=c?edoClip(c):null;const pasado=d.fecha<hoy;
   const st=(d.fecha===hoy?'<span class="when">Hoy</span>':'')+(ec?pillsClip(ec):'');const dd=new Date(d.fecha+'T12:00:00');
   const cuerpo=c?`<a href="#clips"><span class="lbl">Clip</span><b>${esc(c.titulo)}</b></a>${pasado?'':`<p class="loc"><b>Dónde:</b> ${esc(c.donde.split('.')[0])}.</p>${d.extra?`<p class="loc">${esc(d.extra)}</p>`:''}`}`
    :`<b>${esc(d.que)}</b>${d.sub&&!pasado?`<p class="loc">${esc(d.sub)}</p>`:''}`;
@@ -920,8 +1034,7 @@ function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includ
 <h2 style="margin-top:0">Dónde está cada clip</h2>${seguimiento()}
 ${seg}
  ${cvista==='semana'?`<div class="list">${[...CLIPS].sort((x,y)=>((x.fecha<hoy)-(y.fecha<hoy))||(x.fecha<y.fecha?-1:1)).map(c=>clipCard(c,c.fecha===hoy)).join('')}</div>
- <h2>Video largo · ${esc(diaLargo(VIDEO_LARGO.fecha))}</h2>${largoCard()}
- ${GUIAS.map(g=>`<h2>Guía de búsqueda · ${esc(diaLargo(g.fecha))}</h2>${largoCard(g)}`).join('')}
+ ${[VIDEO_LARGO,...GUIAS].sort((a,b)=>((edoClip(a).st==='subido')-(edoClip(b).st==='subido'))||(a.fecha<b.fecha?-1:1)).map(g=>`<h2>${rutaDe(g)==='guia'?'Guía de búsqueda':'Video largo'} · ${esc(diaLargo(g.fecha))}</h2>${largoCard(g)}`).join('')}
 `:cvista==='cortos'?`<p class="note" style="margin-top:0">Ideas de 10 a 30 segundos que cualquiera graba cuando tenga un rato. No llevan voz larga: solo el texto en pantalla. Al terminar, súbelo a Drive en "2 Clips verticales listos".</p><div class="list">${CORTOS.map(cortoCard).join('')}</div>
  `:`<p class="note" style="margin-top:0">Se graban si un clip de la semana falla, o para la semana que sigue.</p><div class="list">${RESERVA.map(c=>clipCard(c,false)).join('')}</div>
 `}
@@ -991,11 +1104,11 @@ const VIEWS={
   ${whoDoes('clip')}${steps('c',STEPS.clip)}${nextLink('clip')}`,
  video:()=>`${head('Quien tome el video largo','El video largo','El video de YouTube de la semana. Pueden repartírselo: uno escoge tomas, otro arma, otro hace la portada.','Aprox. 3 horas el sábado')}
   ${whoDoes('video')}${steps('v',STEPS.video)}${nextLink('video')}`,
- junta:()=>`${head('Jueves 3 de diciembre','La junta semanal','Cada jueves. Esta primera es de arranque: ver que todo camina. Desde el jueves 10 se revisan los números.','Aprox. 20 minutos')}
+ junta:()=>`${head('Jueves 10 de diciembre','La junta semanal','Cada jueves. Desde hoy se revisan los números de cada clip.','Aprox. 20 minutos')}
   ${whoDoes('junta')}${steps('j',STEPS.junta)}
-  <h2>Para el jueves 10 · vistas por clip</h2>
+  <h2>Vistas por clip</h2>
   <div class="grid"><div class="h"></div><div class="h">TikTok</div><div class="h">Reels</div><div class="h">Shorts</div><div class="h">Facebook</div>
-  ${['Miércoles 2','Jueves 3','Viernes 4','Sábado 5'].map(d=>`<div class="r">${d}</div><div></div><div></div><div></div><div></div>`).join('')}</div>
+  ${['Jueves 3','Viernes 4','Sábado 5','Domingo 6 (video largo)','Miércoles 9'].map(d=>`<div class="r">${d}</div><div></div><div></div><div></div><div></div>`).join('')}</div>
   <p class="note">Lo llena quien lleva los números, con lo que marca cada app.</p>
   ${nextLink('junta')}`,
  estrategia:()=>{const defs=l=>`<dl class="defs">${l.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
@@ -1020,7 +1133,7 @@ const VIEWS={
   <p class="note">${esc(REDES.regla)}</p><p class="note">${esc(REDES.fuente)}</p>`},
  reglas:()=>`${head('Siempre','Las reglas','Para que no nos bajen videos ni perdamos confianza.','',true)}
   ${rules(STEPS.reglas)}
-  <div class="goal" style="border-color:var(--blue);margin-top:28px"><div class="lbl">Lo que sigue</div><p>El plan de la semana 2 llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>
+  <div class="goal" style="border-color:var(--blue);margin-top:28px"><div class="lbl">Lo que sigue</div><p>El siguiente plan llega el ${esc(PLAN.siguiente.plan)}; la junta es el ${esc(PLAN.siguiente.junta)}.</p><p>${esc(PLAN.siguiente.texto)}</p></div>
   ${nextLink('reglas')}`,
 };
 {const gtaReglas=VIEWS.reglas;VIEWS.reglas=()=>CH==='gta6'?gtaReglas():`${head('Siempre','Las reglas','Para que no nos bajen videos ni perdamos confianza.','',true)}${rules(chInfo().reglas)}<a class="back" href="#mas">Volver a Más</a>`}

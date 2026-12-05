@@ -96,7 +96,7 @@ export const PAPELES = [
       { id: 'video', titulo: 'Armar el video largo', hora: 'Sábado en la noche', orden: 51, dias: [6],
         desc: 'Déjalo en "3 Video largo y portada". Desde la semana 2, de 8 a 10 minutos: suma los clips de la semana, dos o tres cortos y lo que no cupo.' },
       { id: 'tiktok1m', titulo: 'Versión de TikTok de más de 1 minuto', hora: 'Domingo, antes de las 7 p.m.', orden: 53, dias: [0], desde: '2026-12-06',
-        desc: 'Vertical, de 60 a 90 segundos, con dos secretos del video largo. TikTok solo paga videos de más de 1 minuto. Déjala en "2 Clips verticales listos" antes de las 7 p.m. y, si no eres el dueño de la cuenta de TikTok, avísale en el grupo: él la sube a las 8 p.m. (TikTok no tiene permisos) y la marca en la tarjeta del video largo.' },
+        desc: 'Vertical, de 61 a 90 segundos, con dos secretos del video largo. TikTok solo paga videos de más de 1 minuto. Déjala en "2 Clips verticales listos" antes de las 7 p.m. y, si no eres el dueño de la cuenta de TikTok, avísale en el grupo: él la sube a las 8 p.m. (TikTok no tiene permisos) y la marca en la tarjeta del video largo.' },
       { id: 'garma', titulo: 'Armar la guía de búsqueda', hora: 'Martes', orden: 55, dias: [2],
         fechas: ['2027-01-12', '2027-01-26', '2027-02-09', '2027-02-23'],
         desc: 'De 8 a 12 minutos, horizontal y con capítulos: "dónde está…", "cómo conseguir…" o "todos los secretos de [zona]". Con la narración del sábado y las tomas del lunes. Déjala en "3 Video largo y portada" con "guía" en el nombre.' },
