@@ -258,6 +258,38 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         f.write(cab + "\n".join(filas) + "\n")
 
 
+def imagen_titulo(texto, ruta):
+    """Título en caja aqua (texto oscuro, Inter Black) con emoji a color, como PNG con
+    transparencia. Se hace con Pillow porque libass no dibuja emojis a color."""
+    from PIL import Image, ImageDraw, ImageFont
+    letra = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 84)
+    emoji = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+    partes = re.findall(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]\ufe0f?|[^\U0001F000-\U0001FAFF\u2600-\u27BF]+", texto)
+    trozos = []
+    for p in partes:
+        if re.match(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", p):
+            im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((0, 0), p, font=emoji, embedded_color=True)
+            im = im.crop(im.getbbox()).resize((92, 92), Image.LANCZOS)
+            trozos.append(im)
+        else:
+            caja = letra.getbbox(p)
+            im = Image.new("RGBA", (caja[2] + 4, 110), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((0, 8), p, font=letra, fill=(12, 16, 17, 255))
+            trozos.append(im)
+    ancho = sum(t.width for t in trozos) + 12 * (len(trozos) - 1)
+    escala = min(1.0, 940 / (ancho + 80))
+    lienzo = Image.new("RGBA", (ancho + 80, 150), (126, 232, 223, 255))
+    x = 40
+    for t in trozos:
+        lienzo.alpha_composite(t, (x, (150 - t.height) // 2 - (6 if t.height > 100 else 0)))
+        x += t.width + 12
+    if escala < 1:
+        lienzo = lienzo.resize((int(lienzo.width * escala), int(lienzo.height * escala)), Image.LANCZOS)
+    lienzo.save(ruta)
+    return lienzo.size
+
+
 def main():
     ficha_ruta, crudo, salida = sys.argv[1:4]
     rapido = "--rapido" in sys.argv
@@ -313,7 +345,19 @@ def main():
                   f"crop={W}:{alto}:(iw-{W})/2:(ih-{alto})/2[juego]")
     partes.append(f"[fondo][juego]overlay=0:{y0},setsar=1,"
                   f"drawbox=x=0:y={y0 + alto}:w='{W}*t/{dur:.3f}':h=8:color=0x7ee8df:t=fill[vb]")
-    partes.append("[vb]setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,"
+    titulo = ficha.get("titulo_en_video")
+    if titulo:
+        tw, th = imagen_titulo(titulo["texto"], base + "_titulo.png")
+        td = titulo.get("dur", 3.0)
+        entradas += ["-loop", "1", "-t", f"{td:.3f}", "-i", base + "_titulo.png"]
+        ty = titulo.get("y", max(220, y0 - 70 - 90 - th))
+        partes.append(f"[{n}:v]fps={fps},format=rgba,fade=t=in:st=0:d=0.15:alpha=1,"
+                      f"fade=t=out:st={td - 0.3:.3f}:d=0.3:alpha=1[tit]")
+        partes.append(f"[vb][tit]overlay=(W-w)/2:{ty}:eof_action=pass[vt]")
+        fuente_vb = "vt"
+    else:
+        fuente_vb = "vb"
+    partes.append(f"[{fuente_vb}]setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,"
                   f"ass='{base}.ass'" + (",scale=540:960" if rapido else "") + "[vs]")
     partes.append("[ac]loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + entradas

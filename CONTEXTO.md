@@ -388,4 +388,4 @@ Fernando aprobó la hoja de marca y pidió seguirla en cada edición. Está en `
 
 Herramienta: `herramientas/armar_reel.py` con una ficha. Ejemplo: `herramientas/fichas/reel-incendio.json`.
 
-Primer Reel: INCENDIO, de 1:12. Su título para publicar es "Los NPC están locos 💀", y va en el texto del Reel, no dentro del video. El video final se entrega por el chat, porque la conexión con Drive solo sube hasta 10 MB.
+Primer Reel: INCENDIO, de 1:12. Su título es "Los NPC están locos 💀". Fernando lo pidió encima del video en los primeros 3 s: es una excepción para los títulos que él pida. Va en caja aqua y con el emoji a color (opción `titulo_en_video` de la ficha). El video final se entrega por el chat, porque la conexión con Drive solo sube hasta 10 MB.
