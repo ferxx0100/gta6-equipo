@@ -368,3 +368,24 @@ Fernando pidió que el plan continuara después del domingo 6. Se escribió el s
 - Al grabar: subtítulos del juego prendidos y en Tamaño Grande.
 - Por comprobar en el juego antes de grabar: que el bloque de Mario pida usar la pipa, el lugar de las Tortugas, la entrada del Marbelle, la hora de Pennywise, el límite inicial de 15,000 de BuckMe y cuánto se pierde al morir.
 - Al publicar, cambia `PLAN.semana` y se reinician las palomitas locales de las guías en Más.
+
+### Hoja de marca para editar (5 de diciembre de 2026)
+
+Fernando aprobó la hoja de marca y pidió seguirla en cada edición. Está en `docs/reel-incendio-storyboard.html`, sección "Hoja de marca".
+
+- **Cuadro:** el juego va recortado al centro, sin minimapa ni avisos. Arriba y abajo va el mismo video desenfocado. Abajo del cuadro, una barra de avance aqua.
+- **Subtítulos:** Inter Black, en mayúsculas y en blanco con contorno negro. Van de 2 a 4 palabras, abajo del cuadro, con la palabra clave en aqua y una pequeña entrada con salto.
+- **Marca:** "GTA 6" chico en aqua, con letras espaciadas. Nunca el logo oficial.
+- **Gráficos:**
+  - aro aqua para señalar (no flecha roja);
+  - cifras en caja aqua;
+  - acercamiento de 12 % en cada remate.
+- **Ritmo:** el gancho primero, sin pausas largas y con la acción completa.
+- **Pausas:** entre frases no pasan de 0.1 s. Dentro de una frase solo se cortan silencios de más de 0.35 s.
+- **Color:** look "vivo".
+- **Audio:** el diálogo del juego a −14 LUFS. La música se agrega en la app, nunca dentro del video.
+- **Nunca:** letra serif o cursiva, rojo de alerta, emojis ni música dentro del video.
+
+Herramienta: `herramientas/armar_reel.py` con una ficha. Ejemplo: `herramientas/fichas/reel-incendio.json`.
+
+Primer Reel: INCENDIO, de 1:12. Su título para publicar es "Los NPC están locos 💀", y va en el texto del Reel, no dentro del video. El video final se entrega por el chat, porque la conexión con Drive solo sube hasta 10 MB.
