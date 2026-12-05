@@ -7,7 +7,7 @@ Uso:
 La ficha dice qué tramos del crudo usar y qué texto va en cada uno:
   {
     "titulo": "El gym te da un tatuaje",
-    "estilo": "clave",        # "clave" (por defecto), "caja" o "doble"
+    "estilo": "caja",         # "caja" (por defecto), "clave" o "doble"
     "look": "vivo",           # color: "natural", "vivo" (por defecto), "cine" o "punch"
     "zoom": 1.3,              # agranda el cuadro del juego (1.0 = completo, recorta los lados).
                               # Cada tramo puede llevar su propio "zoom" (1.0 si un aviso del
@@ -63,6 +63,18 @@ def marcar(texto, estilo):
     return re.sub(r"\*([^*]+)\*", lambda m: "{\\c" + AQUA + "&}" + m.group(1) + "{\\c&H00FFFFFF&}", texto)
 
 
+TAMANO = {"Clave": 104, "Caja": 92, "Doble": 118, "DobleSub": 72}
+
+
+def ajustar(texto, nombre):
+    """Achica la letra si la línea más larga no cabe en el ancho (960 px útiles).
+    En Inter Black, una mayúscula mide en promedio 0.62 veces el tamaño de la letra."""
+    visible = re.sub(r"\{[^}]*\}", "", texto).replace("*", "")
+    largo = max(len(l) for l in visible.split("\\N"))
+    tam = min(TAMANO[nombre], int(960 / (0.62 * max(largo, 1))))
+    return ("{\\fs%d}" % tam if tam < TAMANO[nombre] else "") + texto
+
+
 def ass(tramos, ruta, estilo, alto_juego):
     # El texto va centrado en la franja de arriba, entre el borde y el cuadro del juego.
     arriba = (H - alto_juego) // 2
@@ -89,13 +101,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             ini, fin = e.ass_tiempo(t), e.ass_tiempo(t + d)
             texto = tr.get("texto", "")
             if texto:
-                f.write(f"Dialogue: 0,{ini},{fin},{nombre},,0,0,0,,{POP}{marcar(limpiar(texto), estilo)}\n")
+                f.write(f"Dialogue: 0,{ini},{fin},{nombre},,0,0,0,,{POP}{ajustar(marcar(limpiar(texto), estilo), nombre)}\n")
             if estilo == "doble" and tr.get("sub"):
-                f.write(f"Dialogue: 0,{ini},{fin},DobleSub,,0,0,0,,{POP}{limpiar(tr['sub']).replace('*', '')}\n")
+                f.write(f"Dialogue: 0,{ini},{fin},DobleSub,,0,0,0,,{POP}{ajustar(limpiar(tr['sub']).replace('*', ''), 'DobleSub')}\n")
             elif tr.get("sub"):
                 # En los otros estilos, "sub" va como segunda línea del mismo texto.
                 f.write(f"Dialogue: 0,{ini},{fin},{nombre},,0,0,{mv + 240},,{POP}"
-                        f"{marcar(limpiar(tr['sub']), estilo)}\n")
+                        f"{ajustar(marcar(limpiar(tr['sub']), estilo), nombre)}\n")
             t += d
     return t
 
@@ -104,7 +116,7 @@ def main():
     ficha_ruta, crudo, salida = sys.argv[1:4]
     ficha = json.load(open(ficha_ruta, encoding="utf-8"))
     tramos = ficha["tramos"]
-    estilo = ficha.get("estilo", "clave")
+    estilo = ficha.get("estilo", "caja")
     look = ficha.get("look", e.LOOK_DEFECTO)
     zoom = max(1.0, min(1.8, float(ficha.get("zoom", 1.3))))
     con_audio = ficha.get("audio", "sin") == "juego"

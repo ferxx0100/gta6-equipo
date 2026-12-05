@@ -325,3 +325,12 @@ Fernando preguntó qué conviene más de redes, países, idiomas y VPN, en todo 
 - Las tarjetas de los papeles muestran las fechas exactas que vienen (guía, directos y prueba en inglés).
 - Textos corregidos: la regla del jueves 10, el lunes en semanas de guía, los subtítulos y estas notas de CONTEXTO.
 - Segunda revisión (seis hallazgos más, todos arreglados): desde el 5 de diciembre, terminar "Publicar" ya no cuenta como TikTok, porque lo sube el dueño de la cuenta y él lo marca; los cortos y la versión del domingo piden avisarle; los plazos de `u-k2` y `u-tiktok-en` dicen lo mismo que su hora; "1 red" en singular; y las condiciones de ElevenLabs al entrar al programa.
+
+## Edición de cortos: color, texto y música (5 de diciembre de 2026)
+
+- Herramientas en `herramientas/` (no se publican): `editar_clip.py` limpia el material crudo (pausas, color, volumen) y `armar_corto.py` arma cortos de solo texto desde una ficha. Guía: `docs/edicion-automatica.md`.
+- Color: el look "vivo" quedó aprobado ("el filtro está perfecto"). Es el de por defecto.
+- Texto de los cortos: estilo "caja" (texto oscuro en caja aqua `#7ee8df`), para que no se pierda sobre el juego. La letra se achica sola si una línea no cabe.
+- Los textos deben explicar el porqué. Ejemplo: no basta con "ve al estudio de tatuajes"; se dice que la rutina desbloquea un diseño y que se pone en un estudio.
+- Primer corto de prueba: "El gym de GTA 6 desbloquea un tatuaje" (27 s, clip del gimnasio). Es borrador: los cortos siguen pendientes de aprobar en la junta del jueves 10.
+- Música: investigación en `docs/musica-y-monetizacion.md`. Propuesta, aún sin aprobar: grabar con la música del juego en cero y "Silenciar música con licencia"; la música se agrega en cada app desde su biblioteca, nunca quemada en el archivo. Si se aprueba, cambian `REDES` y `docs/estrategia-redes-paises-idiomas.md`.

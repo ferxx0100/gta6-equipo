@@ -1,0 +1,48 @@
+{
+  "titulo": "El gym de GTA 6 desbloquea un tatuaje",
+  "audio": "sin",
+  "tramos": [
+    {
+      "desde": 146.3,
+      "hasta": 148.85,
+      "texto": "EL GYM DE GTA 6\nDESBLOQUEA UN TATUAJE",
+      "zoom": 1.0
+    },
+    {
+      "desde": 30.0,
+      "hasta": 34.5,
+      "texto": "PRESS DE BANCA",
+      "sub": "*10* REPETICIONES"
+    },
+    {
+      "desde": 62.5,
+      "hasta": 66.5,
+      "texto": "CADA EJERCICIO\nSUBE TU FUERZA"
+    },
+    {
+      "desde": 75.0,
+      "hasta": 79.0,
+      "texto": "DOMINADAS",
+      "sub": "*12* REPETICIONES"
+    },
+    {
+      "desde": 128.0,
+      "hasta": 132.0,
+      "texto": "PESO MUERTO",
+      "sub": "*5* REPETICIONES"
+    },
+    {
+      "desde": 104.0,
+      "hasta": 107.8,
+      "texto": "AL COMPLETAR LA RUTINA\nDESBLOQUEAS UN\nDISEÑO DE TATUAJE"
+    },
+    {
+      "desde": 107.8,
+      "hasta": 111.8,
+      "texto": "LUEGO VE A UN\nESTUDIO DE TATUAJES\nY PÓNTELO"
+    }
+  ],
+  "estilo": "caja",
+  "look": "vivo",
+  "zoom": 1.3
+}

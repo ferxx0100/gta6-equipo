@@ -21,7 +21,7 @@ La ficha dice qué tramos del crudo usar y el texto de cada uno (ver el encabeza
 
 Opciones de la ficha:
 
-- `estilo`: `clave` (blanco con la palabra entre `*asteriscos*` en aqua), `caja` (texto oscuro en caja aqua) o `doble` (frase grande y línea chica en aqua, con `sub`). Cada texto entra con un salto corto.
+- `estilo`: `caja` (por defecto, aprobado el 5 de diciembre: texto oscuro en caja aqua), `clave` (blanco con la palabra entre `*asteriscos*` en aqua) o `doble` (frase grande y línea chica en aqua, con `sub`). Cada texto entra con un salto corto.
 - `look`: color, igual que `--look` de `editar_clip.py`.
 - `zoom`: agranda el cuadro del juego (1.3 por defecto). Un tramo puede llevar `"zoom": 1.0` cuando un aviso del juego en la orilla es la prueba del dato.
 
@@ -34,7 +34,7 @@ Después de la corrección medida se aplica un look (`--look` en `editar_clip.py
 - `cine`: S más fuerte, sombras frías y luces cálidas.
 - `punch`: S fuerte, mucho color, un poco más cálido.
 
-Falta que el equipo escoja uno; mientras, va `vivo`.
+Aprobado el 5 de diciembre: `vivo` (por defecto).
 
 ## Música
 

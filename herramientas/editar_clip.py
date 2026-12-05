@@ -269,7 +269,7 @@ def quemado_extra(cuadros, lo, hi, g, sat, con):
 
 
 # Looks que se aplican después de la corrección medida. Se comparan en
-# docs/edicion-automatica.md; "vivo" es el de por defecto hasta que el equipo escoja.
+# docs/edicion-automatica.md; "vivo" quedó aprobado el 5 de diciembre de 2026.
 _S_SUAVE = "curves=all='0/0 0.12/0.09 0.5/0.5 0.88/0.91 1/1'"
 _S_FUERTE = "curves=all='0/0 0.10/0.06 0.30/0.26 0.5/0.5 0.75/0.79 0.92/0.95 1/1'"
 LOOKS = {
