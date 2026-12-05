@@ -403,7 +403,7 @@ def ass_tiempo(t):
 
 def escribir_ass(lineas, ancho, alto, ruta):
     vertical = alto > ancho
-    tam = int(alto * (0.050 if vertical else 0.075))  # mucho más grande que el del juego
+    tam = int(alto * (0.045 if vertical else 0.065))  # mucho más grande que el del juego
     margen_v = int(alto * (0.24 if vertical else 0.08))  # vertical: debajo del cuadro del juego
     cab = f"""[Script Info]
 ScriptType: v4.00+
@@ -414,7 +414,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Grande,{FUENTE},{tam},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,{max(4, tam // 12)},2,2,60,60,{margen_v},1
+Style: Grande,Inter Black,{tam},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,{max(5, tam // 11)},4,2,50,50,{margen_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -496,7 +496,11 @@ def main():
     ultimo = "vf"
     if a.subs:
         lineas = []
-        for texto, x, y in frases(leer_palabras(a.subs)):
+        # Un .srt (por ejemplo, los subtítulos del juego leídos con subs_juego.py) ya viene
+        # en frases: se muestran casi completas, como en el juego. Las palabras sueltas de
+        # una transcripción se agrupan en pedazos cortos.
+        largo = dict(max_pal=12, max_seg=6.0, max_chars=44) if a.subs.endswith(".srt") else {}
+        for texto, x, y in frases(leer_palabras(a.subs), **largo):
             x2, y2 = mover_tiempo(x, conservar), mover_tiempo(y, conservar)
             if x2 is None and y2 is None:
                 continue

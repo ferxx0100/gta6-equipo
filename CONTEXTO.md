@@ -347,3 +347,10 @@ Fernando pidió que en el dominio ya se viera todo lo arreglado. Lo arreglado ya
 - Los textos deben explicar el porqué. Ejemplo: no basta con "ve al estudio de tatuajes"; se dice que la rutina desbloquea un diseño y que se pone en un estudio.
 - Primer corto de prueba: "El gym de GTA 6 desbloquea un tatuaje" (27 s, clip del gimnasio). Es borrador: los cortos siguen pendientes de aprobar en la junta del jueves 10.
 - Música: investigación en `docs/musica-y-monetizacion.md`. Propuesta, aún sin aprobar: grabar con la música del juego en cero y "Silenciar música con licencia"; la música se agrega en cada app desde su biblioteca, nunca quemada en el archivo. Si se aprueba, cambian `REDES` y `docs/estrategia-redes-paises-idiomas.md`.
+
+## Subtítulos del juego más grandes (5 de diciembre de 2026)
+
+- Pedido: en los clips lo único que se edita es el tamaño de los subtítulos del juego, que salen muy chicos. Los guiones van de acuerdo con cada clip.
+- Al grabar: Ajustes > IU > Subtítulos en "Todos" y Tamaño "Grande".
+- Para lo ya grabado: `herramientas/subs_juego.py` lee con OCR los subtítulos del juego y `editar_clip.py --subs` los escribe grandes. Es el diálogo del juego, no texto propio: la regla de "sin texto en español quemado" sigue aplicando al texto del canal (solo "GTA 6", el lugar y números).
+- El evento del choque ("Burned Man") se confirmó con los subtítulos del propio clip: "Robbie" es el abogado al que llama el señor quemado.

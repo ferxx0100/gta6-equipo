@@ -11,6 +11,22 @@ La estrategia del canal (`REDES` en `index.html` y `CONTEXTO.md`) manda sobre es
 - **El clip diario dura menos de 40 s y lleva la voz de Fernando.** `editar_clip.py` limpia pausas, color y volumen del material crudo (tomas del clip y del video largo). No escoge momentos ni hace el clip final.
 - **Cortos de solo texto** (10 a 30 s, máximo 3 por semana, pendiente de aprobar en la junta del jueves 10): se arman con `armar_corto.py` a partir de una ficha con tramos y textos, sin audio del juego.
 
+## Subtítulos del juego más grandes (5 de diciembre de 2026)
+
+Lo único que se edita en los clips es el tamaño de los subtítulos: los de GTA 6 salen muy chicos, sobre todo en vertical.
+
+1. **Al grabar (lo mejor):** en el juego, Pausa > Ajustes > pestaña IU > Subtítulos: "Todos" (no "Solo misiones", para que salgan también en los eventos de la calle) y Tamaño "Grande". Las guías no coinciden en cuántos tamaños hay; se usa el más grande.
+2. **Clips ya grabados con letra chica:** `herramientas/subs_juego.py` lee los subtítulos del juego con OCR (Tesseract en español) y los guarda en `.srt`. Luego `editar_clip.py --subs` los vuelve a escribir grandes (Inter Black, blancos con contorno), debajo del cuadro del juego en vertical, con la frase completa como en el juego.
+
+```bash
+python3 herramientas/subs_juego.py crudo.mp4 juego.srt
+python3 herramientas/editar_clip.py crudo.mp4 listo.mp4 --subs juego.srt
+```
+
+Es el texto exacto del juego: no se transcribe y no usa ElevenLabs. En la prueba con el clip del choque leyó 35 subtítulos casi sin errores (uno: "lienes" por "Tienes"); conviene una revisión rápida del `.srt` antes de armar. El texto propio del canal sigue siendo solo "GTA 6", el lugar y números.
+
+Necesita Tesseract: `apt-get install -y tesseract-ocr tesseract-ocr-spa`.
+
 ## Cortos de texto: `armar_corto.py`
 
 ```bash
