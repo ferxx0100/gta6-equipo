@@ -326,6 +326,19 @@ Fernando preguntó qué conviene más de redes, países, idiomas y VPN, en todo 
 - Textos corregidos: la regla del jueves 10, el lunes en semanas de guía, los subtítulos y estas notas de CONTEXTO.
 - Segunda revisión (seis hallazgos más, todos arreglados): desde el 5 de diciembre, terminar "Publicar" ya no cuenta como TikTok, porque lo sube el dueño de la cuenta y él lo marca; los cortos y la versión del domingo piden avisarle; los plazos de `u-k2` y `u-tiktok-en` dicen lo mismo que su hora; "1 red" en singular; y las condiciones de ElevenLabs al entrar al programa.
 
+## Versión publicada a la vista (4 de diciembre de 2026)
+
+Fernando pidió que en el dominio ya se viera todo lo arreglado. Lo arreglado ya estaba en `main` y Vercel lo había construido, pero desde la sesión de Claude solo se veía la pantalla de la clave: no había forma de saber qué commit servía el dominio.
+
+**Qué se hizo:**
+- `/api/version` (pública) dice el commit corto y el entorno; nada del tablero. `middleware.js` la deja pasar.
+- En Más, hasta abajo, sale "Versión publicada" con el commit y su título. Si no es el último de `main`, el dominio no se actualizó.
+- Si alguien tiene la página abierta desde antes de una publicación (pasa mucho en el celular), arriba sale "Hay una versión nueva del sitio" con el botón Recargar. Sin recargar, esa pantalla sigue siendo la vieja aunque los datos sean nuevos.
+- Si el dominio se queda en un commit viejo (por ejemplo, después de un "Rollback" en Vercel, que detiene las publicaciones automáticas), en Vercel, Deployments, se promueve a producción el despliegue del último commit.
+
+**Pendiente:** la conexión de Vercel que tiene Claude es de otra cuenta (equipo GTAVI, sin proyectos). El proyecto vive en la cuenta que termina en "4840s-projects". Para que Claude revise o promueva despliegues, esa cuenta tiene que conectar Vercel en Claude.
+
+
 ## Edición de cortos: color, texto y música (5 de diciembre de 2026)
 
 - Herramientas en `herramientas/` (no se publican): `editar_clip.py` limpia el material crudo (pausas, color, volumen) y `armar_corto.py` arma cortos de solo texto desde una ficha. Guía: `docs/edicion-automatica.md`.

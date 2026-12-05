@@ -39,6 +39,10 @@ La estrategia completa está en `docs/estrategia-redes-paises-idiomas.md`. A Cla
 - **Al leer el estado:** desde el 5 de diciembre de 2026, que "Publicar" esté terminada no quiere decir que el clip esté en TikTok. TikTok no tiene permisos: lo sube el dueño de la cuenta y solo cuenta con su propia marca.
 - **Nunca:** abrir o manejar cuentas con VPN, ni sugerir comprar cuentas, vistas o seguidores.
 
+## Comprobar qué versión está publicada
+
+`GET /api/version` no pide sesión ni clave y responde `{ "commit": "<7 letras>", "entorno": "production" }`. Después de cada push a `main`, ese commit debe ser el mismo de `main`. Si no, el dominio sigue en un despliegue viejo: en Vercel, Deployments, se promueve a producción el del último commit.
+
 ## Lo que puede y no puede hacer Claude
 
 - Puede leer todo el estado de GTA 6.

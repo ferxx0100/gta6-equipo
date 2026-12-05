@@ -30,6 +30,9 @@ function respuesta(c, conHistorial) {
   // Pasos de cada clip (voz, tomas, edición y publicación), abiertos y cerrados: con ellos la página calcula el estado del clip.
   out.pasos = c.tareas.filter(esPasoClip).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada }));
   if (conHistorial) out.historial = cerradas.sort((a, b) => (b.cuando || 0) - (a.cuando || 0)).map(campos);
+  // Versión publicada (el commit que sirve Vercel), para verla en Más. Fuera de Vercel no hay commit.
+  const sha = String(process.env.VERCEL_GIT_COMMIT_SHA || '');
+  out.version = sha ? { commit: sha.slice(0, 7), mensaje: String(process.env.VERCEL_GIT_COMMIT_MESSAGE || '').split('\n')[0].slice(0, 100) } : null;
   return out;
 }
 
