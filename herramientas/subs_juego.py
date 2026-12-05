@@ -150,7 +150,11 @@ def main():
             continue
         # El juego apila la línea nueva debajo de la anterior: se quita lo ya dicho.
         if subs and a / FPS - subs[-1][1] < 0.5:
-            t = quitar_repetido(subs[-1][2], t)
+            # El juego deja hasta dos líneas anteriores arriba de la nueva.
+            recientes = [x[2] for x in subs[-3:] if a / FPS - x[1] < 6]
+            for _ in range(3):
+                for previo in [" ".join(recientes[-2:])] + recientes[::-1]:
+                    t = quitar_repetido(previo, t)
         if subs and subs[-1][2] == t and a / FPS - subs[-1][1] < 0.5:
             subs[-1][1] = b / FPS  # mismo texto partido en dos
             continue

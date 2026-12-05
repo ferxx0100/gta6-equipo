@@ -396,6 +396,56 @@ def frases(palabras, max_pal=5, max_seg=2.4, max_chars=26):
     return [(" ".join(x[0] for x in g), g[0][1], g[-1][2]) for g in grupos]
 
 
+def frases_juego(palabras, max_chars=54):
+    """Para subtítulos que ya vienen en frases (un .srt): cada subtítulo del juego sale
+    completo si cabe en tres renglones. Si no, se parte por oraciones, y una oración que
+    no cabe se parte en pedazos parejos, nunca a media palabra."""
+    bloques, g = [], []
+    for p in palabras:
+        if g and p[1] - g[-1][2] > 0.05:  # empieza otro subtítulo del .srt
+            bloques.append(g); g = []
+        g.append(p)
+    if g:
+        bloques.append(g)
+
+    def largo(ws):
+        return len(" ".join(x[0] for x in ws))
+
+    def parejo(ws):
+        k = math.ceil(largo(ws) / max_chars)
+        meta, out, trozo = largo(ws) / k, [], []
+        for p in ws:
+            if trozo and largo(trozo + [p]) > meta + 6 and len(out) < k - 1:
+                out.append(trozo); trozo = []
+            trozo.append(p)
+        return out + [trozo]
+
+    out = []
+    for bl in bloques:
+        if largo(bl) <= max_chars:
+            out.append(bl); continue
+        oraciones, o = [], []
+        for p in bl:
+            o.append(p)
+            if p[0][-1:] in ".?!":
+                oraciones.append(o); o = []
+        if o:
+            oraciones.append(o)
+        actual = []
+        for o in oraciones:
+            if actual and largo(actual + o) > max_chars:
+                out.append(actual); actual = []
+            if largo(o) > max_chars:
+                if actual:
+                    out.append(actual); actual = []
+                out.extend(parejo(o))
+            else:
+                actual += o
+        if actual:
+            out.append(actual)
+    return [(" ".join(x[0] for x in g), g[0][1], g[-1][2]) for g in out]
+
+
 def ass_tiempo(t):
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
@@ -499,8 +549,8 @@ def main():
         # Un .srt (por ejemplo, los subtítulos del juego leídos con subs_juego.py) ya viene
         # en frases: se muestran casi completas, como en el juego. Las palabras sueltas de
         # una transcripción se agrupan en pedazos cortos.
-        largo = dict(max_pal=12, max_seg=6.0, max_chars=44) if a.subs.endswith(".srt") else {}
-        for texto, x, y in frases(leer_palabras(a.subs), **largo):
+        armar = frases_juego if a.subs.endswith(".srt") else frases
+        for texto, x, y in armar(leer_palabras(a.subs)):
             x2, y2 = mover_tiempo(x, conservar), mover_tiempo(y, conservar)
             if x2 is None and y2 is None:
                 continue
