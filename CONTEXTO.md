@@ -338,3 +338,9 @@ Fernando pidió que en el dominio ya se viera todo lo arreglado. Lo arreglado ya
 
 **Pendiente:** la conexión de Vercel que tiene Claude es de otra cuenta (equipo GTAVI, sin proyectos). El proyecto vive en la cuenta que termina en "4840s-projects". Para que Claude revise o promueva despliegues, esa cuenta tiene que conectar Vercel en Claude.
 
+## Cómo publicar en las redes: comparación (6 de diciembre de 2026)
+
+Fernando preguntó qué conector sirve para subir los clips a las redes. No había ninguno escogido. La comparación completa, con precios, fuentes y dudas, está en `docs/publicar-en-redes.md`.
+
+**Propuesta (falta que el equipo la apruebe):** Metricool Starter (unos 20 a 25 USD al mes) para el clip diario en las cuatro redes. El dueño de TikTok conecta su cuenta personal. Antes de pagar, una semana de prueba con el plan gratis para ver que TikTok salga público y la cuenta siga personal. El video largo sigue en YouTube Studio (capítulos y traducciones) y Facebook en Business Suite. Metricool tiene conector oficial en Claude: con él, Claude podría programar los clips. Se descartan las herramientas que piden pasar TikTok a Empresa (se pierde Creator Rewards).
+
