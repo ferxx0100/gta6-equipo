@@ -17,8 +17,8 @@ const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear', 'clip'
 // valor = el enlace en base64url, o 0 para quitarlo. La última marca manda y nada se borra.
 // Solo se aceptan enlaces del mapa de GTA 6 de GTABase: el de un punto ("Copy link": …/map/#<punto>)
 // o el de un lugar sin punto ("Copy link to this spot": …/map/#spot=x,y). También el mapa en otro idioma
-// (en español: /es/gta-6/mapa/); se guarda en el idioma en que se pegó. index.html revisa lo mismo (mapaError).
-const MAPA_RUTAS = /^\/(gta-6\/map|(es|pt)\/gta-6\/mapa|de\/gta-6\/karte|fr\/gta-6\/carte|it\/gta-6\/mappa)\/?$/;
+// (en español: /es/gta-6/mapa/ o /es/gta-6/map/); se guarda en el idioma en que se pegó, siempre como https://www.gtabase.com/…. index.html revisa lo mismo (mapaError).
+const MAPA_RUTAS = /^\/((?:(?:es|pt|de|fr|it)\/)?gta-6\/map|(?:es|pt)\/gta-6\/mapa|de\/gta-6\/karte|fr\/gta-6\/carte|it\/gta-6\/mappa)\/?$/;
 export function enlaceMapa(texto) {
   const t = String(texto || '').trim();
   if (!t || t.length > 300) return null;

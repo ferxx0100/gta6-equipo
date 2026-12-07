@@ -806,9 +806,9 @@ function lista(l){return`<ul class="tl">${l.map(x=>`<li>${esc(x)}</li>`).join(''
 const MAPA='https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
 /* Ubicación exacta de cada clip (D.mapas, por id de clip). Cualquiera la pega desde la tarjeta: el enlace de GTABase de un punto
    ("Copy link") o de un lugar sin punto ("Copy link to this spot"). Se guarda como marca nueva; cambiarla o quitarla agrega otra. */
-let mapaEdit=null;const mapaTxt={};/* mapaTxt: lo que se pegó en cada formulario abierto, para no perderlo si la pantalla se redibuja. */
+let mapaEdit=null;const mapaTxt={};/* mapaTxt: lo que se pegó en el formulario abierto, para no perderlo si la pantalla se redibuja. Se descarta al abrir otro. */
 /* Lo mismo que revisa enlaceMapa (api/_motor.js): mapa de GTA 6 de GTABase, en cualquier idioma, con un punto o lugar exacto (#). */
-const MAPA_RUTAS=/^\/(gta-6\/map|(es|pt)\/gta-6\/mapa|de\/gta-6\/karte|fr\/gta-6\/carte|it\/gta-6\/mappa)\/?$/;
+const MAPA_RUTAS=/^\/((?:(?:es|pt|de|fr|it)\/)?gta-6\/map|(?:es|pt)\/gta-6\/mapa|de\/gta-6\/karte|fr\/gta-6\/carte|it\/gta-6\/mappa)\/?$/;
 function mapaError(t){let u;try{u=new URL(t)}catch(e){return'Pega el enlace completo: empieza con https://'}
  if(!/^https?:$/.test(u.protocol)||!/^(www\.)?gtabase\.com$/.test(u.hostname)||!MAPA_RUTAS.test(u.pathname)||u.port||u.username||u.password)return'Ese enlace no es del mapa de GTA 6 de GTABase.';
  if(!/^#[A-Za-z0-9=,._-]{1,200}$/.test(u.hash))return'Ese enlace es del mapa entero. Toca el punto del lugar y copia su enlace ("Copy link").';
@@ -1169,7 +1169,7 @@ document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  if(e.target.closest('[data-recargar]')){location.reload();return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
- const me1=e.target.closest('[data-mapae]');if(me1){e.preventDefault();if(!me){flash('Primero toca tu nombre.');picking=true;render();return}mapaEdit=me1.dataset.mapae;reMain();const i=document.querySelector('[data-mapaf] input');if(i)i.focus();return}
+ const me1=e.target.closest('[data-mapae]');if(me1){e.preventDefault();if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(mapaEdit!==me1.dataset.mapae)for(const k in mapaTxt)delete mapaTxt[k];mapaEdit=me1.dataset.mapae;reMain();const i=document.querySelector('[data-mapaf] input');if(i)i.focus();return}
  if(e.target.closest('[data-mapax]')){e.preventDefault();delete mapaTxt[mapaEdit];mapaEdit=null;reMain();return}
  const mq=e.target.closest('[data-mapaq]');if(mq){e.preventDefault();if(!confirm('¿Quitar el enlace del mapa de este clip?'))return;const qid=mq.dataset.mapaq;act('mapa',qid,'').then(ok=>{if(ok){delete mapaTxt[qid];if(mapaEdit===qid){mapaEdit=null;reMain()}}});return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
