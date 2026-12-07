@@ -264,7 +264,7 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .rutad summary::-webkit-details-marker{display:none}.rutad summary .b,.rutad[open] summary .a{display:none}.rutad[open] summary .b{display:inline}
 .pasos li.s-en_proceso{--sc:var(--s-proc)}.pasos li.s-terminada{--sc:var(--s-done)}.pasos li.s-late{--sc:var(--s-late)}.pasos li.s-no_aplica{--sc:var(--line2)}
 .cb{padding:4px 0 0;display:grid;gap:6px}
-.loc .lk,.mapb .lk{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.loc .lk{padding:0;font:inherit;color:var(--ink);vertical-align:baseline}.mapb .lk{padding:6px 0;font:600 15px var(--f);color:var(--muted)}.mapf .who{margin:0 0 4px}.mapf{margin:4px 0 0}.mapf .note{margin:0}.mapb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.loc .lk,.mapb .lk{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.loc .lk{padding:0;font:inherit;color:var(--ink);vertical-align:baseline}.mapb .lk{padding:6px 0;font:600 15px var(--f);color:var(--muted)}.mapf .who{grid-column:1/-1;margin:0 0 4px;padding:0;border:0;background:none}.mapf{margin:4px 0 0}.mapf .note{margin:0}.mapb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .cb .lbl{margin-top:10px}.cb .lbl.red{color:var(--s-late)}
 .cb p{margin:0;font-size:15.5px}
 .cb .voz{background:var(--screen);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;line-height:1.6}
@@ -835,7 +835,7 @@ function mapaDe(c){const id=idClip(c);const m=ready&&D.mapas?D.mapas[id]:null;
  return null}
 const zonaURL=c=>c.zona?MAPA+'#spot='+c.zona[0]+','+c.zona[1]:MAPA;
 function mapaLinea(c){const id=idClip(c);
- if(c.cualquiera)return`<p class="loc"><b>Mapa:</b> no hace falta; sirve cualquier lugar así.</p>`;
+ if(c.cualquiera&&!mapaDe(c))return`<p class="loc"><b>Mapa:</b> no hace falta; sirve cualquier lugar así.</p>`;
  const m=mapaDe(c);const coords=m&&m.punto?` · coordenadas en GTABase: ${m.punto[0]}, ${m.punto[1]}`:'';
  if(ready&&mapaEdit===id)return`<form class="form mapf" data-mapaf="${esc(id)}" autocomplete="off">${me?'':whoBox()}<label class="full">Enlace exacto de GTABase<input name="url" type="url" inputmode="url" value="${esc(mapaTxt[id]??(m?m.url:''))}" placeholder="https://www.gtabase.com/gta-6/map/#…" required></label>
   <p class="note full">En GTABase, toca el punto del lugar y luego el ícono de copiar ("Copy link"). Si no hay punto, en la computadora da clic derecho en el lugar exacto y escoge "Copy link to this spot".</p>
@@ -983,7 +983,7 @@ const VIEWS={
    <div class="full"><button class="btn primary wide" type="submit" id="newbtn">Guardar tarea</button></div></form>`:''}
   <p class="status${offline?' warn':''}" id="status" role="status">${!ready?'Cargando las tareas…':offline?'Las tareas todavía no se pueden guardar: falta conectar el almacén en Vercel.':''}</p>
   <div id="board"></div>`,
- historial:()=>`${head(chInfo().n,'Historial','Cada tarea terminada queda aquí, con quién la marcó y cuándo. Si se marcó por error, se puede regresar.')}<div id="hist"><p class="status">Cargando el historial…</p></div>`,
+ historial:()=>`${head(chInfo().n,'Historial','Cada tarea terminada queda aquí, con quién la marcó y cuándo. Si se marcó por error, se puede regresar.')}${whoBox()}<div id="hist"><p class="status">Cargando el historial…</p></div>`,
  registro:()=>`${head(chInfo().n,'Registro','Publicaciones, números, uso de herramientas, gastos, ideas y decisiones. Si algo quedó mal, elimínalo: deja de contar en los totales y se puede recuperar.')}
   ${whoBox()}
   <form class="form" id="regform" autocomplete="off"><p class="ttl">Anotar algo</p>
@@ -1178,7 +1178,11 @@ const MSGC=v=>/-no$/.test(v)?'Se deshizo la marca.':'Marcado: '+((Object.values(
 const MSG={ptomar:'Listo. Cada día te llegan las tareas de este papel.',psoltar:'Soltaste el papel. Tus tareas abiertas siguen contigo.',tomar:'Listo, la tarea es tuya.',soltar:'La soltaste. Queda en "Por tomar".',crear:'Tarea guardada.',
  terminada:'Terminada. Pasó al historial.',en_proceso:'Marcada en proceso.',pendiente:'Regresó a pendiente.',no_aplica:'Marcada como "no aplica". Queda en el historial.'};
 /* Sin nombre no se guarda nada: aparece "¿Quién eres?" y la pantalla se lleva hasta ahí (en Clips puede estar lejos). */
-function pideNombre(){flash('Primero toca tu nombre.');picking=true;render();const w=document.querySelector('[data-mapaf] .who')||document.querySelector('.who');if(w)w.scrollIntoView({block:'center'})}
+/* Pedir o escoger nombre vuelve a pintar la vista: lo escrito en "Anotar algo" y en "Nueva tarea" se conserva. */
+function conForms(fn){const g={},campos=f=>[...f.elements].filter(x=>x.name);for(const id of ['regform','newform']){const f=$(id);if(f)g[id]=campos(f).map(x=>x.type==='radio'||x.type==='checkbox'?x.checked:x.value)}
+ fn();for(const id in g){const f=$(id);if(f)campos(f).forEach((x,i)=>{if(x.type==='radio'||x.type==='checkbox')x.checked=g[id][i];else x.value=g[id][i]})}
+ const t=document.querySelector('#regform select[name=tipo]');if(t&&$('rhint'))$('rhint').textContent=RHINT[t.value]||''}
+function pideNombre(){flash('Primero toca tu nombre.');picking=true;conForms(render);const w=document.querySelector('[data-mapaf] .who')||document.querySelector('.who');if(w)w.scrollIntoView({block:'center'})}
 async function act(accion,id,valor,extra){if(!me){pideNombre();return false}
  busy.add(id);renderBoard();renderHist();let ok=false;
  try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor,canal:CH,...extra})});
@@ -1207,7 +1211,7 @@ document.addEventListener('click',e=>{
  const cv=e.target.closest('[data-cvista]');if(cv){cvista=cv.dataset.cvista;store.set('hex-cvista',cvista);render();return}
  const v=e.target.closest('[data-vista]');if(v){vista=v.dataset.vista;store.set('hex-vista',vista);renderBoard();return}
  const hb=e.target.closest('[data-hist]');if(hb){histWho=hb.dataset.hist;renderHist();return}
- const p=e.target.closest('.pick[data-name]');if(p){me=p.dataset.name;store.set('gta6-quien',me);picking=false;render();return}
+ const p=e.target.closest('.pick[data-name]');if(p){me=p.dataset.name;store.set('gta6-quien',me);picking=false;conForms(render);return}
  const rg=e.target.closest('[data-reg]');if(rg&&!rg.disabled){regMarca(rg.dataset.reg,rg.dataset.ref);return}
  const m=e.target.closest('[data-more]');if(m){more[m.dataset.more]=!more[m.dataset.more];renderBoard();renderHist();renderReg();return}
  const b=e.target.closest('[data-act]');if(b&&!b.disabled){
@@ -1225,6 +1229,7 @@ document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest
 document.addEventListener('submit',async e=>{
  const mf=e.target.closest('[data-mapaf]');
  if(mf){e.preventDefault();const fid=mf.dataset.mapaf;const url=mf.url.value.trim();mapaTxt[fid]=url;const err=mapaError(url);if(err){flash(err);return}
+  const zc=[...CLIPS,...CORTOS,...RESERVA].find(x=>idClip(x)===fid),zp=coordsDe(url);if(zc&&zc.zona&&zp&&zp[0]===zc.zona[0]&&zp[1]===zc.zona[1]){flash('Ese es el enlace de la zona, no del lugar exacto. Toca el punto y copia su enlace.');return}
   const b=mf.querySelector('button');if(b)b.disabled=true;const ok=await act('mapa',fid,url);if(ok){delete mapaTxt[fid];if(mapaEdit===fid){mapaEdit=null;reMain()}}else if(b)b.disabled=false;return}
  const nf=e.target.closest('#newform');
  if(nf){e.preventDefault();const titulo=nf.titulo.value.trim();if(titulo.length<3){flash('Escribe qué hay que hacer.');return}

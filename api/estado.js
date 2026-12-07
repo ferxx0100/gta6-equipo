@@ -3,7 +3,8 @@
 //
 // Entrar: con la sesión del equipo (cookie) o con la clave de Claude (Authorization: Bearer <CLAUDE_CLAVE>).
 // GET  /api/estado               → JSON: marcas de cada clip (etapa, hecho, quién, cuándo), el enlace exacto de GTABase
-//                                   de cada clip que lo tiene (mapas), tareas abiertas y papeles.
+//                                   que pegó el equipo en cada clip (mapas; los que vienen en los datos de index.html,
+//                                   "mapa" en CLIPS, RESERVA o CORTOS, no salen aquí), tareas abiertas y papeles.
 // GET  /api/estado?formato=texto → el mismo resumen en texto, en español.
 // POST /api/estado { accion: "clip", id, valor: "<etapa>-si" | "<etapa>-no", completo }  (solo con la clave de Claude)
 //   Marca una etapa de un clip a nombre de "Claude", por ejemplo "drive-si" cuando el archivo ya está en Drive.
@@ -36,9 +37,9 @@ function texto(r) {
     const et = Object.entries(r.clips[id]);
     l.push(`- ${id}: ` + et.map(([e, x]) => `${e} ${x.hecho ? 'sí' : 'no'} (${x.quien}, ${x.cuando.slice(0, 16).replace('T', ' ')} UTC)`).join('; '));
   }
-  l.push('', 'UBICACIÓN EXACTA EN GTABASE (los clips que no salen aquí todavía no la tienen)');
+  l.push('', 'UBICACIÓN EXACTA QUE PEGÓ EL EQUIPO (un clip que no sale aquí puede traerla en sus datos de la página: "mapa" en CLIPS, RESERVA o CORTOS de index.html)');
   const conMapa = Object.keys(r.mapas || {}).sort();
-  if (!conMapa.length) l.push('- Ningún clip la tiene todavía.');
+  if (!conMapa.length) l.push('- El equipo no ha pegado ninguna todavía.');
   for (const id of conMapa) l.push(`- ${id}: ${r.mapas[id]}`);
   l.push('', 'TAREAS ABIERTAS');
   if (!r.tareas.length) l.push('- Ninguna.');

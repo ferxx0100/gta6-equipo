@@ -359,7 +359,7 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 
 **Por qué no vienen puestos:** GTABase protege los datos de sus puntos. No se copian ni se descifran; el equipo pega el enlace desde los botones de la misma página. Toma un minuto por clip y queda para siempre.
 
-## Ubicación exacta: enlaces y coordenadas en los datos (8 de diciembre de 2026)
+## Ubicación exacta: enlaces y coordenadas en los datos (7 de diciembre de 2026)
 
 Fernando reportó que la línea "Mapa" no llevaba al punto exacto: "Buscarla en GTABase" abría el mapa general y "Pegar el enlace" no hacía nada.
 
