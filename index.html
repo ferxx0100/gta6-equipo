@@ -264,7 +264,7 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .rutad summary::-webkit-details-marker{display:none}.rutad summary .b,.rutad[open] summary .a{display:none}.rutad[open] summary .b{display:inline}
 .pasos li.s-en_proceso{--sc:var(--s-proc)}.pasos li.s-terminada{--sc:var(--s-done)}.pasos li.s-late{--sc:var(--s-late)}.pasos li.s-no_aplica{--sc:var(--line2)}
 .cb{padding:4px 0 0;display:grid;gap:6px}
-.mapf{margin:4px 0 0}.mapf .note{margin:0}.mapb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.mapb a{color:var(--muted);font-weight:600}
+.loc .lk,.mapb .lk{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.loc .lk{padding:0;font:inherit;color:var(--ink);vertical-align:baseline}.mapb .lk{padding:6px 0;font:600 15px var(--f);color:var(--muted)}.mapf .who{margin:0 0 4px}.mapf{margin:4px 0 0}.mapf .note{margin:0}.mapb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .cb .lbl{margin-top:10px}.cb .lbl.red{color:var(--s-late)}
 .cb p{margin:0;font-size:15.5px}
 .cb .voz{background:var(--screen);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;line-height:1.6}
@@ -399,7 +399,14 @@ const STEPS={
 /* PLAN DE CLIPS DE LA SEMANA. Sin spoilers: nada de la historia, solo lugares, horas y cómo grabar.
    Todo sale de guías publicadas después del lanzamiento; quien graba lo comprueba en el juego antes de publicar.
    Cada clip: fecha (AAAA-MM-DD), gancho (los primeros 2 segundos; desde la semana 2 lo dice la voz y en pantalla solo va "GTA 6", el lugar y números), dónde, cuándo en el juego,
-   requisito, toma1 (lo principal), toma2 (contexto), no mostrar, guion de voz (30 a 40 segundos) y qué comprobar. */
+   requisito, toma1 (lo principal), toma2 (contexto), no mostrar, guion de voz (30 a 40 segundos) y qué comprobar.
+   Ubicación en el mapa de GTABase (también en RESERVA y CORTOS), si se sabe:
+   - mapa: enlace directo al punto, https://www.gtabase.com/gta-6/map/#<punto>. El <punto> es el de "Show on the map" en la
+     lista pública de GTABase (por ejemplo https://www.gtabase.com/gta-6/map/?feature=easter-eggs), revisado contra la misión.
+   - punto: [x, y], las coordenadas de ese punto en el mapa de GTABase (las mismas de "Copy link to this spot").
+   - zona: [x, y], coordenadas aproximadas para buscarlo cuando todavía no hay enlace exacto.
+   - cualquiera: true, si sirve cualquier lugar (no lleva mapa).
+   Lo que pegue el equipo en la tarjeta manda sobre "mapa". */
 const CLIPS=[
  {fecha:'2026-12-03',titulo:'El perro que te rescata en el mar',gancho:'Este perro te rescata en GTA 6',
   donde:'Mar abierto en Gambit Bay, al noroeste de Key Lento. Algunas guías dicen que también sale en Partridge Bay.',
@@ -411,6 +418,7 @@ const CLIPS=[
   voz:'En GTA 6 hay un perro que te rescata en el mar. Y no, no es broma. Aléjate nadando de la costa, lejos de cualquier barco, y espera. Primero escuchas ladridos; luego llega él, en su propia moto acuática. Si te subes y no te bajas, te lleva a una isla llena de perros y ahí desentierra una cartera con dinero para ti. Sale al azar, así que ten paciencia. Guarda este video para cuando lo busques, y síguenos para más secretos de Leonida.',
   comprobar:'La cantidad de dinero: unas guías dicen 1,200 y otras 1,218 dólares. En la voz se dice la que salga en la toma.'},
  {fecha:'2026-12-04',titulo:'El huevo de pascua más literal de GTA 6',gancho:'Un huevo de pascua de verdad',
+  mapa:'https://www.gtabase.com/gta-6/map/#hidden-package-076',punto:[-2550,-2338],
   donde:'La torre de radio más alta, en el sur del condado de Vice-Dale, al norte de Hamlet. En pantalla debe decir "South Vice-Dale County".',
   cuando:'De día, para que se vea la altura.',
   requisito:'Ninguno.',
@@ -418,7 +426,7 @@ const CLIPS=[
   toma2:['La torre desde abajo, de cuerpo entero, 5 segundos.','La subida completa (tarda de 5 a 8 minutos). Se acelera en la edición. Ojo: la primera plataforma no es la de arriba; sigue subiendo.'],
   nomostrar:'El mapa con misiones marcadas.',
   voz:'El huevo de pascua más literal de GTA 6 está hasta arriba de una torre. Ve al sur del condado de Vice-Dale, al norte de Hamlet, y sube la torre de radio más alta. Son varios minutos, y no te confíes con la primera plataforma: todavía falta. Arriba hay un nido con huevos pintados. Toma uno, carga el lanzamiento al máximo y aviéntalo al vacío. Mira lo que pasa. Síguenos para más secretos de Leonida.',
-  comprobar:'Que sea la torre correcta: las guías no coinciden en cuál es. Si no hay nido arriba, avisa en el grupo y se graba el clip de reserva.'},
+  comprobar:'Que sea la torre correcta: las guías no coinciden en cuál es. GTABase la marca como el mástil de Bluegrass (botón Mapa). Si no hay nido arriba, avisa en el grupo y se graba el clip de reserva.'},
  {fecha:'2026-12-05',titulo:'El Skunk Ape: el pie grande de Leonida',gancho:'Encontré al pie grande de GTA 6',
   donde:'Los pantanos de Grassrivers, al sureste del lago Cottonmouth y al sur de Hamlet. Si no aparece, busca alrededor de Watson Bay.',
   cuando:'Cualquier hora. Con la música del juego en cero se oyen mejor los gruñidos.',
@@ -491,19 +499,19 @@ const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Sec
 const GUIAS=[];
 /* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
 const CORTOS=[
- {tipo:'Truco',id:'k-voltear',titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
+ {tipo:'Truco',id:'k-voltear',cualquiera:true,titulo:'Voltear tu carro volcado',gancho:'GTA 6 no te dice que puedes voltear tu carro',donde:'Cualquier calle. Vuelca un carro en una rampa o banqueta.',
   que:['Muestra el carro de cabeza.','Párate al lado, presiona L3 y mantén Cuadrado.','Termina con el carro de pie y arrancando.'],comprobar:'Los botones son de PlayStation; en Xbox cambian.'},
  {tipo:'Truco',id:'k-direccionales',titulo:'Las direccionales sí sirven',gancho:'En GTA 6 los NPC respetan tus direccionales',donde:'Una avenida con tráfico en Vice City.',
   que:['Prende la direccional con las flechas de la cruceta.','Graba cómo el carro de atrás te deja pasar al cambiar de carril.'],comprobar:'Que se vea claro el foco parpadeando y la reacción del otro carro.'},
- {tipo:'Truco',id:'k-gasolina',titulo:'Sin gasolina: empuja el carro',gancho:'Te quedaste sin gasolina en GTA 6. Esto puedes hacer',donde:'Cerca de una gasolinera, con un carro que se haya secado.',
+ {tipo:'Truco',id:'k-gasolina',cualquiera:true,titulo:'Sin gasolina: empuja el carro',gancho:'Te quedaste sin gasolina en GTA 6. Esto puedes hacer',donde:'Cerca de una gasolinera, con un carro que se haya secado.',
   que:['Bájate y empuja el carro.','Llega hasta la bomba y carga.'],comprobar:'Que el carro de verdad esté sin gasolina, no descompuesto.'},
- {tipo:'Truco',id:'k-puerta',titulo:'Abrir la puerta manejando',gancho:'Abre la puerta en movimiento en GTA 6',donde:'Una banqueta con botes, conos o mesas.',
+ {tipo:'Truco',id:'k-puerta',cualquiera:true,titulo:'Abrir la puerta manejando',gancho:'Abre la puerta en movimiento en GTA 6',donde:'Una banqueta con botes, conos o mesas.',
   que:['Maneja despacio pegado a la banqueta.','Abre la puerta y tumba lo que haya.'],comprobar:'No atropellar gente: queremos que YouTube lo deje para todo público.'},
- {tipo:'Truco',id:'k-tablero',titulo:'Esconderte detrás del tablero',gancho:'Escóndete dentro del carro en GTA 6',donde:'Dentro de cualquier carro estacionado.',
+ {tipo:'Truco',id:'k-tablero',cualquiera:true,titulo:'Esconderte detrás del tablero',gancho:'Escóndete dentro del carro en GTA 6',donde:'Dentro de cualquier carro estacionado.',
   que:['Mantén agacharse dentro del carro.','Toma desde afuera: el carro parece vacío.'],comprobar:'Que se note el cambio de cámara.'},
- {tipo:'Detalle',id:'k-agua',titulo:'El agua de GTA 6',gancho:'Mira cómo se mueve el agua en GTA 6',donde:'Cualquier playa o canal, en moto acuática o lancha. Mejor de día.',
+ {tipo:'Detalle',id:'k-agua',cualquiera:true,titulo:'El agua de GTA 6',gancho:'Mira cómo se mueve el agua en GTA 6',donde:'Cualquier playa o canal, en moto acuática o lancha. Mejor de día.',
   que:['Cámara baja junto al agua.','Pasa en la moto acuática y deja que se vean las ondas y la estela.'],comprobar:'Sin interfaz en pantalla (modo foto o cámara libre si se puede).'},
- {tipo:'Detalle',id:'k-gritar',titulo:'Gritarle a la gente',gancho:'En GTA 6 le puedes gritar a la gente',donde:'Una calle con peatones.',
+ {tipo:'Detalle',id:'k-gritar',cualquiera:true,titulo:'Gritarle a la gente',gancho:'En GTA 6 le puedes gritar a la gente',donde:'Una calle con peatones.',
   que:['Acércate a un peatón y presiona R3.','Graba su reacción.'],comprobar:'Que la reacción no tenga groserías fuertes.'},
  {tipo:'Secreto',id:'k-cangrejo',titulo:'El cangrejo gigante',gancho:'Un cangrejo gigante me atrapó en GTA 6',donde:'Un puesto de investigación abandonado en el pantano al suroeste de Pelican Valley (algunas guías dicen Gullet Marsh). Se llega en lancha.',
   que:['Llega en lancha al muelle.','Entra a la computadora, escribe CLEAVES y lee el diario.','Al salir, graba al cangrejo que cae del techo.'],comprobar:'La contraseña y los códigos salen de una sola guía. Pruébalo antes de prometerlo en el título.'},
@@ -804,8 +812,12 @@ const hoyMX=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}
 function diaLargo(f){const d=new Date(f+'T12:00:00');return DIASL[d.getDay()]+' '+d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}
 function lista(l){return`<ul class="tl">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
 const MAPA='https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
-/* Ubicación exacta de cada clip (D.mapas, por id de clip). Cualquiera la pega desde la tarjeta: el enlace de GTABase de un punto
-   ("Copy link") o de un lugar sin punto ("Copy link to this spot"). Se guarda como marca nueva; cambiarla o quitarla agrega otra. */
+/* Ubicación exacta de cada clip. Sale de dos lados:
+   - El equipo la pega desde la tarjeta (D.mapas, por id de clip): el enlace de GTABase de un punto ("Copy link") o de un
+     lugar sin punto ("Copy link to this spot"). Se guarda como marca nueva; cambiarla o quitarla agrega otra. Esta manda.
+   - Los datos del clip (CLIPS, RESERVA, CORTOS): mapa (enlace al punto, tomado de la lista pública de GTABase), punto
+     (sus coordenadas en el mapa de GTABase), zona (coordenadas aproximadas para buscarlo) o cualquiera (sirve cualquier lugar).
+   GTABase abre un enlace …/map/#<punto> en ese punto con su ficha, y …/map/#spot=x,y en esas coordenadas con un pin. */
 let mapaEdit=null;const mapaTxt={};/* mapaTxt: lo que se pegó en el formulario abierto, para no perderlo si la pantalla se redibuja. Se descarta al abrir otro. */
 /* Lo mismo que revisa enlaceMapa (api/_motor.js): mapa de GTA 6 de GTABase, en cualquier idioma, con un punto o lugar exacto (#). */
 const MAPA_RUTAS=/^\/((?:(?:es|pt|de|fr|it)\/)?gta-6\/map|(?:es|pt)\/gta-6\/mapa|de\/gta-6\/karte|fr\/gta-6\/carte|it\/gta-6\/mappa)\/?$/;
@@ -813,13 +825,22 @@ function mapaError(t){let u;try{u=new URL(t)}catch(e){return'Pega el enlace comp
  if(!/^https?:$/.test(u.protocol)||!/^(www\.)?gtabase\.com$/.test(u.hostname)||!MAPA_RUTAS.test(u.pathname)||u.port||u.username||u.password)return'Ese enlace no es del mapa de GTA 6 de GTABase.';
  if(!/^#[A-Za-z0-9=,._-]{1,200}$/.test(u.hash))return'Ese enlace es del mapa entero. Toca el punto del lugar y copia su enlace ("Copy link").';
  return t.length>300?'Ese enlace es demasiado largo.':''}
-function mapaLinea(c){const id=idClip(c);const m=ready&&D.mapas?D.mapas[id]:null;
- if(!ready)return`<p class="loc"><b>Mapa:</b> <a href="${MAPA}" target="_blank" rel="noopener">Mapa de GTABase</a></p>`;
- if(mapaEdit===id)return`<form class="form mapf" data-mapaf="${esc(id)}" autocomplete="off"><label class="full">Enlace exacto de GTABase<input name="url" type="url" inputmode="url" value="${esc(mapaTxt[id]??(m?m.url:''))}" placeholder="https://www.gtabase.com/gta-6/map/#…" required></label>
+const coordsDe=u=>{const m=/#spot=(-?\d{1,6}),(-?\d{1,6})$/.exec(u||'');return m?[+m[1],+m[2]]:null};
+/* La ubicación que vale para un clip: la del equipo, o si no hay, la de sus datos. */
+function mapaDe(c){const id=idClip(c);const m=ready&&D.mapas?D.mapas[id]:null;
+ if(m)return{url:m.url,quien:m.quien,equipo:true,punto:coordsDe(m.url)||(c.mapa&&m.url.split('#')[1]===c.mapa.split('#')[1]?c.punto:null)||null};
+ if(c.mapa)return{url:c.mapa,equipo:false,punto:c.punto||coordsDe(c.mapa)};
+ return null}
+const zonaURL=c=>c.zona?MAPA+'#spot='+c.zona[0]+','+c.zona[1]:MAPA;
+function mapaLinea(c){const id=idClip(c);
+ if(c.cualquiera)return`<p class="loc"><b>Mapa:</b> no hace falta; sirve cualquier lugar así.</p>`;
+ const m=mapaDe(c);const coords=m&&m.punto?` · coordenadas en GTABase: ${m.punto[0]}, ${m.punto[1]}`:'';
+ if(ready&&mapaEdit===id)return`<form class="form mapf" data-mapaf="${esc(id)}" autocomplete="off">${me?'':whoBox()}<label class="full">Enlace exacto de GTABase<input name="url" type="url" inputmode="url" value="${esc(mapaTxt[id]??(m?m.url:''))}" placeholder="https://www.gtabase.com/gta-6/map/#…" required></label>
   <p class="note full">En GTABase, toca el punto del lugar y luego el ícono de copiar ("Copy link"). Si no hay punto, en la computadora da clic derecho en el lugar exacto y escoge "Copy link to this spot".</p>
-  <div class="full mapb"><button class="btn" type="submit">Guardar</button><a href="#" data-mapax>Cancelar</a>${m?`<a href="#" data-mapaq="${esc(id)}">Quitar el enlace</a>`:''}</div></form>`;
- return m?`<p class="loc"><b>Mapa:</b> <a href="${esc(m.url)}" target="_blank" rel="noopener">Ver la ubicación exacta</a> · la puso <span class="p-${esc(m.quien)}">${esc(m.quien)}</span> · <a href="#" data-mapae="${esc(id)}">Cambiar</a></p>`
- :`<p class="loc"><b>Mapa:</b> falta la ubicación exacta. <a href="${MAPA}" target="_blank" rel="noopener">Buscarla en GTABase</a> · <a href="#" data-mapae="${esc(id)}">Pegar el enlace</a></p>`}
+  <div class="full mapb"><button class="btn" type="submit">Guardar</button><button type="button" class="lk" data-mapax>Cancelar</button>${m&&m.equipo?`<button type="button" class="lk" data-mapaq="${esc(id)}">Quitar el enlace</button>`:''}</div></form>`;
+ const pegar=t=>ready?` · <button type="button" class="lk" data-mapae="${esc(id)}">${t}</button>`:'';
+ if(m)return`<p class="loc"><b>Mapa:</b> <a href="${esc(m.url)}" target="_blank" rel="noopener">Abrir ubicación exacta</a>${coords}${m.equipo?` · la puso <span class="p-${esc(m.quien)}">${esc(m.quien)}</span>`:' · de la lista de GTABase'}${pegar('Cambiar')}</p>`;
+ return`<p class="loc"><b>Mapa:</b> falta la ubicación exacta. <a href="${esc(zonaURL(c))}" target="_blank" rel="noopener">Buscarla en GTABase${c.zona?' (abre en la zona)':''}</a>${pegar('Pegar el enlace')}</p>`}
 function reMain(){if(current()!=='clips')return;const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}
 /* Estado de cada clip: Por grabar, En proceso, Grabado o Subido. Nada se borra: cada marca es un registro nuevo.
    Clips de la semana: manda lo que vaya más adelante entre sus tareas del día (voz, 2 tomas, edición, publicar) y la marca de la tarjeta.
@@ -933,7 +954,7 @@ let cvista=store.get('hex-cvista')||'semana';
 function vistaClips(){const hoy=hoyMX();if(!['semana','cortos','reserva'].includes(cvista))cvista='semana';
  const CV=[['semana','Esta semana',CLIPS.length+' clips'],['cortos','Cortos',CORTOS.length+' ideas'],['reserva','Reserva',RESERVA.length+' clips']];
  const seg=`<div class="seg three" role="group" aria-label="Ver">${CV.map(([k,v,c])=>`<button type="button" data-cvista="${k}" aria-pressed="${cvista===k}">${v}<span class="c">${c}</span></button>`).join('')}</div>`;
- return`${head('GTA 6 · '+PLAN.semana,'Clips','Qué clip sale cada día, en qué lugar del juego se graba y qué dice la voz. No hace falta jugar la historia: nada de esto la cuenta.')}
+ return`${head('GTA 6 · '+PLAN.semana,'Clips','Qué clip sale cada día, en qué lugar del juego se graba y qué dice la voz. No hace falta jugar la historia: nada de esto la cuenta.')}${whoBox()}
  <p class="note" style="margin:-6px 0 18px">Todo sale de guías publicadas después del lanzamiento. Si algo no aparece como dice aquí, avisa en el grupo y se graba uno de reserva.</p>
 <h2 style="margin-top:0">Dónde está cada clip</h2>${seguimiento()}
 ${seg}
@@ -1154,7 +1175,9 @@ async function loadReg(){const c=CH;try{const{r,j}=await api('/api/registro?cana
 const MSGC=v=>/-no$/.test(v)?'Se deshizo la marca.':'Marcado: '+((Object.values(RUTAS).flat().find(r=>r.e+'-si'===v)||{}).n||'listo')+'.';
 const MSG={ptomar:'Listo. Cada día te llegan las tareas de este papel.',psoltar:'Soltaste el papel. Tus tareas abiertas siguen contigo.',tomar:'Listo, la tarea es tuya.',soltar:'La soltaste. Queda en "Por tomar".',crear:'Tarea guardada.',
  terminada:'Terminada. Pasó al historial.',en_proceso:'Marcada en proceso.',pendiente:'Regresó a pendiente.',no_aplica:'Marcada como "no aplica". Queda en el historial.'};
-async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.');picking=true;render();return false}
+/* Sin nombre no se guarda nada: aparece "¿Quién eres?" y la pantalla se lleva hasta ahí (en Clips puede estar lejos). */
+function pideNombre(){flash('Primero toca tu nombre.');picking=true;render();const w=document.querySelector('[data-mapaf] .who')||document.querySelector('.who');if(w)w.scrollIntoView({block:'center'})}
+async function act(accion,id,valor,extra){if(!me){pideNombre();return false}
  busy.add(id);renderBoard();renderHist();let ok=false;
  try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor,canal:CH,...extra})});
   if(j&&Array.isArray(j.tareas)&&j.canal===CH)D=j;
@@ -1169,7 +1192,7 @@ document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  if(e.target.closest('[data-recargar]')){location.reload();return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
- const me1=e.target.closest('[data-mapae]');if(me1){e.preventDefault();if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(mapaEdit!==me1.dataset.mapae)for(const k in mapaTxt)delete mapaTxt[k];mapaEdit=me1.dataset.mapae;reMain();const i=document.querySelector('[data-mapaf] input');if(i)i.focus();return}
+ const me1=e.target.closest('[data-mapae]');if(me1){e.preventDefault();if(mapaEdit!==me1.dataset.mapae)for(const k in mapaTxt)delete mapaTxt[k];mapaEdit=me1.dataset.mapae;reMain();const i=document.querySelector('[data-mapaf] input');if(i)i.focus();return}
  if(e.target.closest('[data-mapax]')){e.preventDefault();delete mapaTxt[mapaEdit];mapaEdit=null;reMain();return}
  const mq=e.target.closest('[data-mapaq]');if(mq){e.preventDefault();if(!confirm('¿Quitar el enlace del mapa de este clip?'))return;const qid=mq.dataset.mapaq;act('mapa',qid,'').then(ok=>{if(ok){delete mapaTxt[qid];if(mapaEdit===qid){mapaEdit=null;reMain()}}});return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
@@ -1189,7 +1212,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.regresar&&!confirm('¿Regresar esta tarea a pendiente? Vuelve a la lista de quien la tiene.'))return;
   if(b.dataset.val==='no_aplica'&&!confirm('¿Marcar como "no aplica"? Sale de la lista y queda en el historial.'))return;
   act(b.dataset.act,b.dataset.id,b.dataset.val)}});
-async function regMarca(accion,ref){if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(regBusy)return;
+async function regMarca(accion,ref){if(!me){pideNombre();return}if(regBusy)return;
  if(accion==='anular'&&!confirm('¿Eliminar esta entrada? Deja de contar en los totales. Queda en "Ver eliminadas" por si hay que recuperarla.'))return;
  regBusy=true;renderReg();const c=CH;
  try{const{r,j}=await api('/api/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,ref,quien:me,canal:c})});
@@ -1207,7 +1230,7 @@ document.addEventListener('submit',async e=>{
   const ok=await act('crear','nueva','',{titulo,libre});
   if(ok){nueva=false;render()}else if(btn)btn.disabled=false;return}
  const f=e.target.closest('#regform');if(!f)return;e.preventDefault();
- if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(regBusy)return;
+ if(!me){pideNombre();return}if(regBusy)return;
  const d=Object.fromEntries(new FormData(f));if(!d.texto.trim()&&d.cantidad===''){flash('Escribe qué pasó o una cantidad.');return}
  regBusy=true;$('regbtn').disabled=true;const c=CH;
  try{const{r,j}=await api('/api/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,quien:me,canal:c})});

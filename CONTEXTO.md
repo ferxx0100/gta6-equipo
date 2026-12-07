@@ -358,3 +358,19 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Claude ve los enlaces en `/api/estado` (`mapas`, y en el texto, "Ubicación exacta en GTABase"). No los puede escribir.
 
 **Por qué no vienen puestos:** GTABase protege los datos de sus puntos. No se copian ni se descifran; el equipo pega el enlace desde los botones de la misma página. Toma un minuto por clip y queda para siempre.
+
+## Ubicación exacta: enlaces y coordenadas en los datos (8 de diciembre de 2026)
+
+Fernando reportó que la línea "Mapa" no llevaba al punto exacto: "Buscarla en GTABase" abría el mapa general y "Pegar el enlace" no hacía nada.
+
+**Por qué "Pegar el enlace" no hacía nada:** en un celular o navegador sin nombre escogido, la pestaña Clips no mostraba "¿Quién eres?". El botón solo sacaba un aviso corto y no abría el formulario. Lo mismo pasaba con los botones de etapa en Clips.
+
+**Qué se hizo:**
+- "Pegar el enlace", "Cambiar", "Cancelar" y "Quitar el enlace" son botones de verdad (ya no apuntan a `#`). El formulario se abre aunque falte el nombre, y lo pide adentro antes de guardar. Clips también muestra "¿Quién eres?" cuando hace falta.
+- GTABase sí tiene enlaces directos: `https://www.gtabase.com/gta-6/map/#<punto>` abre el mapa en ese punto con su ficha, y `#spot=x,y` abre en esas coordenadas con un pin. Se comprobó en el navegador.
+- Cada clip puede traer en sus datos `mapa` (enlace directo), `punto` (coordenadas en el mapa de GTABase), `zona` (coordenadas aproximadas para buscarlo) o `cualquiera` (sirve cualquier lugar). Lo que pegue el equipo manda.
+- Con enlace, la tarjeta dice "Abrir ubicación exacta", las coordenadas si se saben, y de dónde salió (la lista de GTABase o quién lo puso). Sin enlace, "Buscarla en GTABase" abre en la zona si se sabe; si no, en el mapa de easter eggs.
+- "El huevo de pascua más literal" (4 de diciembre) ya tiene su punto: "Easter Egg: Bird Nest on the Mast", en Bluegrass, al norte de Hamlet (`#hidden-package-076`, coordenadas -2550, -2338). Coincide con la misión: se sube el mástil, hay un nido con un huevo y al aventarlo cae sobre un carro. Hay que comprobarlo en el juego.
+- Los cortos que se graban en cualquier lugar dicen "no hace falta" en vez de "falta la ubicación exacta".
+
+**De dónde salen los enlaces:** de la lista pública de easter eggs de GTABase (cada punto tiene "Show on the map" con su id). Cada uno se revisó contra la misión. Los datos protegidos de los puntos (`markers.js`) no se descifran ni se copian.
