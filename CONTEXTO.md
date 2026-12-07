@@ -344,3 +344,16 @@ Fernando preguntó qué conector sirve para subir los clips a las redes. No hab�
 
 **Propuesta (falta que el equipo la apruebe):** Metricool Starter (unos 20 a 25 USD al mes) para el clip diario en las cuatro redes. El dueño de TikTok conecta su cuenta personal. Antes de pagar, una semana de prueba con el plan gratis para ver que TikTok salga público y la cuenta siga personal. El video largo sigue en YouTube Studio (capítulos y traducciones) y Facebook en Business Suite. Metricool tiene conector oficial en Claude: con él, Claude podría programar los clips. Se descartan las herramientas que piden pasar TikTok a Empresa (se pierde Creator Rewards).
 
+## Ubicación exacta de cada clip en GTABase (7 de diciembre de 2026)
+
+Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, no al mapa entero de easter eggs.
+
+**Qué se hizo:**
+- Cada tarjeta de Clips tiene la línea "Mapa". Si el clip ya tiene su enlace, dice "Ver la ubicación exacta", quién lo puso y "Cambiar". Si no, dice "falta la ubicación exacta", con "Buscarla en GTABase" y "Pegar el enlace".
+- Para sacar el enlace: en GTABase se toca el punto y su ícono de copiar ("Copy link"). Si el lugar no tiene punto, en la computadora se da clic derecho en el lugar exacto y "Copy link to this spot".
+- El enlace se guarda para todo el equipo como un registro más (`mapa`). Nada se borra; "Quitar el enlace" agrega otra marca.
+- Solo se aceptan enlaces del mapa de GTA 6 de GTABase que apunten a un punto o lugar (llevan `#`). Uno de categoría o del mapa entero se rechaza.
+- Se quitó el botón "Ver el mapa interactivo", que mandaba siempre al mapa general.
+- Claude ve los enlaces en `/api/estado` (`mapas`, y en el texto, "Ubicación exacta en GTABase"). No los puede escribir.
+
+**Por qué no vienen puestos:** GTABase protege los datos de sus puntos. No se copian ni se descifran; el equipo pega el enlace desde los botones de la misma página. Toma un minuto por clip y queda para siempre.

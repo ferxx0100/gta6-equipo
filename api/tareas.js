@@ -10,9 +10,10 @@
 //   Si el id es d-AAAA-MM-DD (clip de ese día), cierra las tareas abiertas de ese día que ya quedaron atrás:
 //   grabado → tomas; drive → tomas y edición; una plataforma → voz, tomas y edición; con completo (todas sus redes) → también publicar.
 //   Se siguen aceptando las marcas viejas: pendiente | grabado | subido.
+//   accion "mapa" { id, valor: enlace del mapa de GTABase o vacío }: guarda la ubicación exacta de un clip (ver enlaceMapa en _motor.js).
 
 import { sesionValida } from './_auth.js';
-import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcarClip, esPasoClip, NOMBRES } from './_motor.js';
+import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcarClip, esPasoClip, enlaceMapa, NOMBRES } from './_motor.js';
 import { canal, CANALES } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
@@ -26,7 +27,7 @@ function respuesta(c, conHistorial) {
   const cerradas = c.tareas.filter((t) => CERRADAS.includes(t.estado));
   const hechas = {};
   for (const n of NOMBRES) hechas[n] = cerradas.filter((t) => t.estado === 'terminada' && (t.marco === n || t.dueno === n)).length;
-  const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length, clips: c.clips };
+  const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length, clips: c.clips, mapas: c.mapas };
   // Pasos de cada clip (voz, tomas, edición y publicación), abiertos y cerrados: con ellos la página calcula el estado del clip.
   out.pasos = c.tareas.filter(esPasoClip).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada }));
   if (conHistorial) out.historial = cerradas.sort((a, b) => (b.cuando || 0) - (a.cuando || 0)).map(campos);
@@ -69,6 +70,15 @@ export default async function handler(req, res) {
       await escribirRegistro(k, 'crear', nuevo, quien, (b.libre ? 'L' : 'M') + '.' + Buffer.from(titulo, 'utf8').toString('base64url'));
     } else if (accion === 'clip') {
       if (!(await marcarClip(k, c, String(id || ''), valor, quien, b.completo))) return res.status(400).json({ error: 'datos' });
+    } else if (accion === 'mapa') {
+      // Ubicación exacta de un clip en GTABase. valor vacío la quita (se guarda como otra marca; nada se borra).
+      const cid = String(id || '');
+      if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(cid)) return res.status(400).json({ error: 'datos' });
+      const vacio = !String(valor || '').trim();
+      const url = vacio ? null : enlaceMapa(valor);
+      if (!vacio && !url) return res.status(400).json({ error: 'mapa' });
+      const antes = c.mapas[cid] ? c.mapas[cid].url : null;
+      if ((url || null) !== antes) await escribirRegistro(k, 'mapa', cid, quien, url ? Buffer.from(url, 'utf8').toString('base64url') : '0');
     } else if (accion === 'ptomar' || accion === 'psoltar') {
       const p = c.papeles.find((x) => x.id === id);
       if (!p) return res.status(400).json({ error: 'datos' });

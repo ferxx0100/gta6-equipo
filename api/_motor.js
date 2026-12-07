@@ -12,7 +12,23 @@ import { NOMBRES, canal as elegir } from './_canales.js';
 const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
 const ZONA = 'America/Mexico_City';
 export const ESTADOS = ['pendiente', 'en_proceso', 'terminada', 'no_aplica'];
-const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear', 'clip'];
+const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear', 'clip', 'mapa'];
+// Ubicación exacta de cada clip en el mapa de GTABase (desde el 7 de diciembre de 2026). obj = id del clip;
+// valor = el enlace en base64url, o 0 para quitarlo. La última marca manda y nada se borra.
+// Solo se aceptan enlaces del mapa de GTA 6 de GTABase: el de un punto ("Copy link": …/map/#<punto>)
+// o el de un lugar sin punto ("Copy link to this spot": …/map/#spot=x,y).
+export function enlaceMapa(texto) {
+  const t = String(texto || '').trim();
+  if (!t || t.length > 300) return null;
+  let u;
+  try { u = new URL(t); } catch { return null; }
+  if (!['https:', 'http:'].includes(u.protocol) || !['www.gtabase.com', 'gtabase.com'].includes(u.hostname)) return null;
+  if (!/^\/gta-6\/map\/?$/.test(u.pathname) || u.username || u.password || u.port) return null;
+  // Sin # no es un lugar exacto (sería el mapa entero o una categoría).
+  if (!/^#[A-Za-z0-9=,._-]{1,200}$/.test(u.hash)) return null;
+  const q = /^\?feature=[a-z0-9-]{1,80}$/.test(u.search) ? u.search : '';
+  return 'https://www.gtabase.com/gta-6/map/' + q + u.hash;
+}
 // Marcas de los clips (GTA 6). obj = id del clip.
 // Desde el 4 de diciembre de 2026 cada etapa se marca sola: valor = <etapa>-si | <etapa>-no. La última marca de cada etapa manda.
 // Etapas: grabado, drive (el archivo final en Drive) y una por plataforma (shorts, tiktok, reels, facebook, youtube).
@@ -198,7 +214,15 @@ export function calcular(c, registros, ahora = Date.now()) {
     else if (m.vieja === 'pendiente') for (const e of Object.keys(c.etapas)) pon(e, false);
     else for (const e of VIEJAS[m.vieja]) pon(e, true);
   }
-  return { hoy, tareas, papeles, clips };
+  const mapas = {};
+  for (const r of registros) {
+    if (r.tipo !== 'mapa') continue;
+    if (r.valor === '0') { delete mapas[r.obj]; continue; }
+    let url = null;
+    try { url = enlaceMapa(Buffer.from(r.valor, 'base64url').toString('utf8')); } catch { url = null; }
+    if (url) mapas[r.obj] = { url, quien: r.quien, ts: r.ts };
+  }
+  return { hoy, tareas, papeles, clips, mapas };
 }
 
 export { NOMBRES };
