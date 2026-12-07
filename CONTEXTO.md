@@ -372,5 +372,7 @@ Fernando reportó que la línea "Mapa" no llevaba al punto exacto: "Buscarla en 
 - Con enlace, la tarjeta dice "Abrir ubicación exacta", las coordenadas si se saben, y de dónde salió (la lista de GTABase o quién lo puso). Sin enlace, "Buscarla en GTABase" abre en la zona si se sabe; si no, en el mapa de easter eggs.
 - "El huevo de pascua más literal" (4 de diciembre) ya tiene su punto: "Easter Egg: Bird Nest on the Mast", en Bluegrass, al norte de Hamlet (`#hidden-package-076`, coordenadas -2550, -2338). Coincide con la misión: se sube el mástil, hay un nido con un huevo y al aventarlo cae sobre un carro. Hay que comprobarlo en el juego.
 - Los cortos que se graban en cualquier lugar dicen "no hace falta" en vez de "falta la ubicación exacta".
+- Otras cinco misiones ya tienen su punto, revisado contra la lista de GTABase: el perro de la moto acuática (`#easter-egg-072`, donde empieza, al noroeste de Key Lento), el departamento de Dexter (`#easter-egg-003`), el cangrejo gigante (`#hidden-package-128`), los fantasmas del faro (`#easter-egg-073`) y el búnker de Frampton Islands (`#easter-egg-064`).
+- Con zona aproximada (sin punto en la lista): Skunk Ape (Grassrivers), OVNI, sombrero y Love Fist (Port Gellhorn), casa rodante (Balsero) y mansión Vercetti (Starfish Island). El crucero no tiene ni punto ni zona.
 
 **De dónde salen los enlaces:** de la lista pública de easter eggs de GTABase (cada punto tiene "Show on the map" con su id). Cada uno se revisó contra la misión. Los datos protegidos de los puntos (`markers.js`) no se descifran ni se copian.
