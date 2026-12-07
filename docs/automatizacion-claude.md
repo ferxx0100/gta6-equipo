@@ -47,6 +47,6 @@ La estrategia completa está en `docs/estrategia-redes-paises-idiomas.md`. A Cla
 
 - Puede leer todo el estado de GTA 6.
 - Puede marcar etapas de clips (`<etapa>-si` o `<etapa>-no`). Etapas: grabado, drive, shorts, tiktok, reels, facebook, youtube.
-- Ve el enlace exacto de GTABase de cada clip que ya lo tiene (`mapas` en el JSON; "Ubicación exacta en GTABase" en el texto). No lo puede poner ni cambiar: lo pega el equipo en la tarjeta del clip. En la lista diaria puede decir qué clips de los próximos días todavía no lo tienen.
+- Ve el enlace exacto de GTABase de cada clip que ya lo tiene (`mapas` en el JSON; "Ubicación exacta en GTABase" en el texto). No lo puede poner ni cambiar: lo pega el equipo en la tarjeta del clip. El estado no trae la lista de clips del plan (esa está en la página), así que solo puede revisar los que sabe por su id: el clip del día es `d-AAAA-MM-DD`; si no sale en `mapas`, todavía no tiene su enlace.
 - No puede tomar ni soltar tareas de personas, ni cambiar el Registro.
 - Si la clave se filtra, se cambia en Vercel y deja de servir al instante.

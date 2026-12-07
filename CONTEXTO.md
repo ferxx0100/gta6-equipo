@@ -349,10 +349,11 @@ Fernando preguntó qué conector sirve para subir los clips a las redes. No hab�
 Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, no al mapa entero de easter eggs.
 
 **Qué se hizo:**
-- Cada tarjeta de Clips tiene la línea "Mapa". Si el clip ya tiene su enlace, dice "Ver la ubicación exacta", quién lo puso y "Cambiar". Si no, dice "falta la ubicación exacta", con "Buscarla en GTABase" y "Pegar el enlace".
+- Las tarjetas de los clips de la semana, de reserva y de los cortos tienen la línea "Mapa". El video largo y las guías no, porque juntan varios lugares. Si el clip ya tiene su enlace, dice "Ver la ubicación exacta", quién lo puso y "Cambiar". Si no, dice "falta la ubicación exacta", con "Buscarla en GTABase" y "Pegar el enlace".
 - Para sacar el enlace: en GTABase se toca el punto y su ícono de copiar ("Copy link"). Si el lugar no tiene punto, en la computadora se da clic derecho en el lugar exacto y "Copy link to this spot".
 - El enlace se guarda para todo el equipo como un registro más (`mapa`). Nada se borra; "Quitar el enlace" agrega otra marca.
-- Solo se aceptan enlaces del mapa de GTA 6 de GTABase que apunten a un punto o lugar (llevan `#`). Uno de categoría o del mapa entero se rechaza.
+- Solo se aceptan enlaces del mapa de GTA 6 de GTABase que apunten a un punto o lugar (llevan `#`). Sirve también el mapa en español (`/es/gta-6/mapa/`) y en otros idiomas; el enlace se guarda tal como se pegó. Uno de categoría o del mapa entero se rechaza, con un aviso que dice que falta el punto.
+- Mientras el formulario está abierto, lo pegado no se pierde aunque la pantalla se actualice, y el botón de la etapa del clip se esconde para no tocarlo por error.
 - Se quitó el botón "Ver el mapa interactivo", que mandaba siempre al mapa general.
 - Claude ve los enlaces en `/api/estado` (`mapas`, y en el texto, "Ubicación exacta en GTABase"). No los puede escribir.
 
