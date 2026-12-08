@@ -9,10 +9,20 @@ import { put, list } from '@vercel/blob';
 import { NOMBRES, canal as elegir } from './_canales.js';
 
 // Cada canal guarda sus registros en su propio prefijo (ver _canales.js). GTA 6 usa 'registro/'.
-const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
+// Privado salvo que BLOB_ACCESS diga "public": un error en la variable nunca deja los datos abiertos.
+export const ACCESO = process.env.BLOB_ACCESS === 'public' ? 'public' : 'private';
 const ZONA = 'America/Mexico_City';
 export const ESTADOS = ['pendiente', 'en_proceso', 'terminada', 'no_aplica'];
-const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear', 'clip', 'mapa'];
+const TIPOS = ['ptomar', 'psoltar', 'tomar', 'soltar', 'estado', 'crear', 'clip', 'mapa', 'foto', 'llegar'];
+// Desde el 8 de diciembre de 2026, cada clip también puede llevar (obj = id del clip; la última marca manda; 0 la quita):
+// foto: la foto del punto de salida, tomada en el juego por el equipo (valor = el archivo en fotos/<canal>/<clip>/, ver api/foto.js).
+// llegar: "Cómo llegar", una nota corta del equipo (valor = el texto en base64url; ver notaLlegar).
+export const LLEGAR_MAX = 160;
+export function notaLlegar(texto) {
+  const t = String(texto || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+  // También por bytes: va dentro del nombre del archivo del registro, que tiene un límite de largo.
+  return t.length >= 3 && t.length <= LLEGAR_MAX && Buffer.byteLength(t, 'utf8') <= 400 ? t : null;
+}
 // Ubicación exacta de cada clip en el mapa de GTABase (desde el 7 de diciembre de 2026). obj = id del clip;
 // valor = el enlace en base64url, o 0 para quitarlo. La última marca manda y nada se borra.
 // Solo se aceptan enlaces del mapa de GTA 6 de GTABase: el de un punto ("Copy link": …/map/#<punto>)
@@ -44,6 +54,9 @@ export function marcaClip(valor) {
   const m = /^([a-z]+)-(si|no)$/.exec(valor || '');
   return m && ETAPAS_CLIP.includes(m[1]) ? { etapa: m[1], hecho: m[2] === 'si' } : null;
 }
+// Id de un clip: minúsculas, números y guiones. Nunca un nombre que ya tienen todos los objetos de JavaScript
+// ("constructor", "toString"…): con uno así el cálculo fallaba y, como nada se borra, el tablero quedaba roto para siempre.
+export const idClipValido = (x) => /^[a-z0-9][a-z0-9-]{1,40}$/.test(String(x || '')) && !(String(x) in Object.prototype);
 const DIA_MS = 86400000;
 // Claude (con su propia clave, en /api/estado) solo puede marcar etapas de clips; al hacerlo también cierra tareas del día.
 const DE_CLAUDE = ['clip', 'estado'];
@@ -58,7 +71,7 @@ export const esPasoClip = (t) => !!t.plantilla && PASOS[t.plantilla] === t.papel
 // grabado → tomas; drive → tomas y edición; una red → voz, tomas y edición; con completo (todas sus redes) → también publicar.
 export async function marcarClip(k, c, cid, valor, quien, completo) {
   const m = marcaClip(valor);
-  if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(String(cid || '')) || !m) return false;
+  if (!idClipValido(cid) || !m) return false;
   const antes = c.clips[cid] && m.etapa ? c.clips[cid].etapas[m.etapa] : null;
   if (!m.etapa || !antes || antes.hecho !== m.hecho) await escribirRegistro(k, 'clip', cid, quien, valor);
   const dia = cid.match(/^d-(\d{4}-\d{2}-\d{2})$/);
@@ -94,7 +107,8 @@ export async function leerRegistros(c = elegir()) {
       const nombre = b.pathname.slice(PREFIJO.length).replace(/\.txt$/, '');
       const [marca, tipo, obj, quien, valor] = nombre.split('~');
       const ts = Number((marca || '').split('-')[0]);
-      if (!ts || !TIPOS.includes(tipo) || !(NOMBRES.includes(quien) || (quien === 'Claude' && DE_CLAUDE.includes(tipo)))) continue;
+      // Un registro con un obj como "constructor" se ignora (ver idClipValido).
+      if (!ts || !TIPOS.includes(tipo) || !obj || obj in Object.prototype || !(NOMBRES.includes(quien) || (quien === 'Claude' && DE_CLAUDE.includes(tipo)))) continue;
       out.push({ marca, ts, tipo, obj, quien, valor: valor || '' });
     }
     cursor = r.hasMore ? r.cursor : undefined;
@@ -206,7 +220,7 @@ export function calcular(c, registros, ahora = Date.now()) {
     dias: diasDe(p),
     extras: extrasDe(p),
   }));
-  const clips = {};
+  const clips = Object.create(null);
   for (const r of registros) {
     if (r.tipo !== 'clip') continue;
     const m = marcaClip(r.valor);
@@ -217,7 +231,7 @@ export function calcular(c, registros, ahora = Date.now()) {
     else if (m.vieja === 'pendiente') for (const e of Object.keys(c.etapas)) pon(e, false);
     else for (const e of VIEJAS[m.vieja]) pon(e, true);
   }
-  const mapas = {};
+  const mapas = Object.create(null);
   for (const r of registros) {
     if (r.tipo !== 'mapa') continue;
     if (r.valor === '0') { delete mapas[r.obj]; continue; }
@@ -225,7 +239,19 @@ export function calcular(c, registros, ahora = Date.now()) {
     try { url = enlaceMapa(Buffer.from(r.valor, 'base64url').toString('utf8')); } catch { url = null; }
     if (url) mapas[r.obj] = { url, quien: r.quien, ts: r.ts };
   }
-  return { hoy, tareas, papeles, clips, mapas };
+  const fotos = Object.create(null), llegar = Object.create(null);
+  for (const r of registros) {
+    if (r.tipo === 'foto') {
+      if (r.valor === '0') delete fotos[r.obj];
+      else if (/^\d{13}-[a-z0-9]{6}$/.test(r.valor)) fotos[r.obj] = { f: r.valor, quien: r.quien, ts: r.ts };
+    } else if (r.tipo === 'llegar') {
+      if (r.valor === '0') { delete llegar[r.obj]; continue; }
+      let t = null;
+      try { t = notaLlegar(Buffer.from(r.valor, 'base64url').toString('utf8')); } catch { t = null; }
+      if (t) llegar[r.obj] = { texto: t, quien: r.quien, ts: r.ts };
+    }
+  }
+  return { hoy, tareas, papeles, clips, mapas, fotos, llegar };
 }
 
 export { NOMBRES };

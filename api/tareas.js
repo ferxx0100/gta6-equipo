@@ -11,9 +11,11 @@
 //   grabado → tomas; drive → tomas y edición; una plataforma → voz, tomas y edición; con completo (todas sus redes) → también publicar.
 //   Se siguen aceptando las marcas viejas: pendiente | grabado | subido.
 //   accion "mapa" { id, valor: enlace del mapa de GTABase o vacío }: guarda la ubicación exacta de un clip (ver enlaceMapa en _motor.js).
+//   accion "llegar" { id, valor: texto o vacío }: "Cómo llegar" al punto de salida del clip (ver notaLlegar en _motor.js).
+//   La foto del punto de salida va aparte, en /api/foto.
 
-import { sesionValida } from './_auth.js';
-import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcarClip, esPasoClip, enlaceMapa, NOMBRES } from './_motor.js';
+import { sesionValida, mismoSitio } from './_auth.js';
+import { leerRegistros, escribirRegistro, calcular, ESTADOS, marcarClip, esPasoClip, enlaceMapa, notaLlegar, idClipValido, NOMBRES } from './_motor.js';
 import { canal, CANALES } from './_canales.js';
 
 const CERRADAS = ['terminada', 'no_aplica'];
@@ -27,7 +29,7 @@ function respuesta(c, conHistorial) {
   const cerradas = c.tareas.filter((t) => CERRADAS.includes(t.estado));
   const hechas = {};
   for (const n of NOMBRES) hechas[n] = cerradas.filter((t) => t.estado === 'terminada' && (t.marco === n || t.dueno === n)).length;
-  const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length, clips: c.clips, mapas: c.mapas };
+  const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length, clips: c.clips, mapas: c.mapas, fotos: c.fotos, llegar: c.llegar };
   // Pasos de cada clip (voz, tomas, edición y publicación), abiertos y cerrados: con ellos la página calcula el estado del clip.
   out.pasos = c.tareas.filter(esPasoClip).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada }));
   if (conHistorial) out.historial = cerradas.sort((a, b) => (b.cuando || 0) - (a.cuando || 0)).map(campos);
@@ -55,6 +57,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ canal: c.id, canales: Object.values(CANALES).map((x) => ({ id: x.id, nombre: x.nombre })), ...respuesta(calcular(c, await leerRegistros(c)), historial) });
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'metodo' }); }
+    if (!mismoSitio(req)) return res.status(403).json({ error: 'origen' });
 
     const b = cuerpo(req);
     const { accion, id, quien, valor } = b;
@@ -73,12 +76,20 @@ export default async function handler(req, res) {
     } else if (accion === 'mapa') {
       // Ubicación exacta de un clip en GTABase. valor vacío la quita (se guarda como otra marca; nada se borra).
       const cid = String(id || '');
-      if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(cid)) return res.status(400).json({ error: 'datos' });
+      if (!idClipValido(cid)) return res.status(400).json({ error: 'datos' });
       const vacio = !String(valor || '').trim();
       const url = vacio ? null : enlaceMapa(valor);
       if (!vacio && !url) return res.status(400).json({ error: 'mapa' });
       const antes = c.mapas[cid] ? c.mapas[cid].url : null;
       if ((url || null) !== antes) await escribirRegistro(k, 'mapa', cid, quien, url ? Buffer.from(url, 'utf8').toString('base64url') : '0');
+    } else if (accion === 'llegar') {
+      const cid = String(id || '');
+      if (!idClipValido(cid)) return res.status(400).json({ error: 'datos' });
+      const vacio = !String(valor || '').trim();
+      const t = vacio ? null : notaLlegar(valor);
+      if (!vacio && !t) return res.status(400).json({ error: 'llegar' });
+      const antes = c.llegar[cid] ? c.llegar[cid].texto : null;
+      if ((t || null) !== antes) await escribirRegistro(k, 'llegar', cid, quien, t ? Buffer.from(t, 'utf8').toString('base64url') : '0');
     } else if (accion === 'ptomar' || accion === 'psoltar') {
       const p = c.papeles.find((x) => x.id === id);
       if (!p) return res.status(400).json({ error: 'datos' });

@@ -221,6 +221,15 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .clip{--sc:var(--s-pend);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sc);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
 .clip h3{margin:0;font:600 17.5px/1.3 var(--f)}
 .loc{margin:0;font-size:15px;color:var(--muted)}.loc b{color:var(--ink);font-weight:600}
+.ubi{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;display:grid;gap:7px;background:var(--screen)}
+.ubi-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11.5px var(--f);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.ubi-n{color:var(--soft)}.ubi-n.ok{color:var(--aqua)}
+.ubi-l{margin:0;font-size:15px;color:var(--ink);line-height:1.45}.ubi-l b{font-weight:600}.ubi-l small{color:var(--muted);font-size:13px}
+.ubi-l.falta{color:var(--muted)}
+.ubi-foto{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
+.ubi-foto img{display:block;width:100%;max-height:260px;object-fit:cover}
+.fotob{position:relative;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.fotob input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 .clip details summary{list-style:none;cursor:pointer;padding:6px 0 2px;font:600 12px var(--f);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .clip details summary::-webkit-details-marker{display:none}
 .clip details summary .b,.clip details[open] summary .a{display:none}.clip details[open] summary .b{display:inline}
@@ -813,13 +822,49 @@ function mapaError(t){let u;try{u=new URL(t)}catch(e){return'Pega el enlace comp
  if(!/^https?:$/.test(u.protocol)||!/^(www\.)?gtabase\.com$/.test(u.hostname)||!MAPA_RUTAS.test(u.pathname)||u.port||u.username||u.password)return'Ese enlace no es del mapa de GTA 6 de GTABase.';
  if(!/^#[A-Za-z0-9=,._-]{1,200}$/.test(u.hash))return'Ese enlace es del mapa entero. Toca el punto del lugar y copia su enlace ("Copy link").';
  return t.length>300?'Ese enlace es demasiado largo.':''}
-function mapaLinea(c){const id=idClip(c);const m=ready&&D.mapas?D.mapas[id]:null;
+/* Punto de salida de cada clip (desde el 8 de diciembre de 2026): tres cosas que pone cualquiera del equipo y quedan para todos.
+   1. La foto del lugar, una captura del propio juego (api/foto.js). La página la achica antes de subirla.
+   2. "Cómo llegar", una nota corta (acción llegar).
+   3. El enlace exacto de GTABase (acción mapa). GTABase no deja mostrar su mapa dentro de otra página, por eso es un enlace.
+   Nada se borra: cambiar o quitar agrega otra marca. */
+let llegarEdit=null;const llegarTxt={};const busyFoto=new Set();
+const fotoUrl=(id,f)=>`/api/foto?canal=${encodeURIComponent(CH)}&id=${encodeURIComponent(id)}&f=${encodeURIComponent(f)}`;
+const quienS=q=>q?` <small>· <span class="p-${esc(q)}">${esc(q)}</span></small>`:'';
+function editando(id){return mapaEdit===id||llegarEdit===id}
+function mapaLinea(c){const id=idClip(c);
  if(!ready)return`<p class="loc"><b>Mapa:</b> <a href="${MAPA}" target="_blank" rel="noopener">Mapa de GTABase</a></p>`;
+ const m=D.mapas?D.mapas[id]:null,fo=D.fotos?D.fotos[id]:null,ll=D.llegar?D.llegar[id]:null;
  if(mapaEdit===id)return`<form class="form mapf" data-mapaf="${esc(id)}" autocomplete="off"><label class="full">Enlace exacto de GTABase<input name="url" type="url" inputmode="url" value="${esc(mapaTxt[id]??(m?m.url:''))}" placeholder="https://www.gtabase.com/gta-6/map/#…" required></label>
   <p class="note full">En GTABase, toca el punto del lugar y luego el ícono de copiar ("Copy link"). Si no hay punto, en la computadora da clic derecho en el lugar exacto y escoge "Copy link to this spot".</p>
   <div class="full mapb"><button class="btn" type="submit">Guardar</button><a href="#" data-mapax>Cancelar</a>${m?`<a href="#" data-mapaq="${esc(id)}">Quitar el enlace</a>`:''}</div></form>`;
- return m?`<p class="loc"><b>Mapa:</b> <a href="${esc(m.url)}" target="_blank" rel="noopener">Ver la ubicación exacta</a> · la puso <span class="p-${esc(m.quien)}">${esc(m.quien)}</span> · <a href="#" data-mapae="${esc(id)}">Cambiar</a></p>`
- :`<p class="loc"><b>Mapa:</b> falta la ubicación exacta. <a href="${MAPA}" target="_blank" rel="noopener">Buscarla en GTABase</a> · <a href="#" data-mapae="${esc(id)}">Pegar el enlace</a></p>`}
+ if(llegarEdit===id)return`<form class="form mapf" data-llegarf="${esc(id)}" autocomplete="off"><label class="full">Cómo llegar al punto de salida<textarea name="t" maxlength="160" required placeholder="Ejemplo: desde la casa de Vice Beach, ve al norte por la costa; es la torre roja detrás del faro.">${esc(llegarTxt[id]??(ll?ll.texto:''))}</textarea></label>
+  <p class="note full">Corto y claro: de dónde sales, por dónde vas y qué ves al llegar. Máximo 160 letras.</p>
+  <div class="full mapb"><button class="btn" type="submit">Guardar</button><a href="#" data-llegarx>Cancelar</a>${ll?`<a href="#" data-llegarq="${esc(id)}">Quitar la nota</a>`:''}</div></form>`;
+ const n=[fo,ll,m].filter(Boolean).length;const sub=busyFoto.has(id);
+ const subir=t=>`<label class="fotob" data-fotob>${sub?'Subiendo…':t}<input type="file" accept="image/*" data-fotoup="${esc(id)}"${sub?' disabled':''}></label>`;
+ return`<div class="ubi"><div class="ubi-h"><span>Punto de salida</span><span class="ubi-n${n===3?' ok':''}">${n===3?'Completo':n+' de 3 listos'}</span></div>
+ ${fo?`<a class="ubi-foto" href="${fotoUrl(id,fo.f)}" target="_blank" rel="noopener" aria-label="Ver la foto completa"><img src="${fotoUrl(id,fo.f)}" alt="Foto del punto de salida: ${esc(c.titulo)}" loading="lazy" decoding="async"></a>
+  <p class="ubi-l"><b>Foto</b>${quienS(fo.quien)} · ${subir('Cambiar')} · <a href="#" data-fotoq="${esc(id)}">Quitar</a></p>`
+  :`<p class="ubi-l falta"><b>Foto:</b> falta. Toma una captura en el juego, parado en el lugar. ${subir('Subir foto')}</p>`}
+ ${ll?`<p class="ubi-l"><b>Cómo llegar:</b> ${esc(ll.texto)}${quienS(ll.quien)} · <a href="#" data-llegare="${esc(id)}">Cambiar</a></p>`
+  :`<p class="ubi-l falta"><b>Cómo llegar:</b> falta. <a href="#" data-llegare="${esc(id)}">Escribirlo</a></p>`}
+ ${m?`<p class="ubi-l"><b>Mapa:</b> <a href="${esc(m.url)}" target="_blank" rel="noopener">Abrir el punto exacto en GTABase</a>${quienS(m.quien)} · <a href="#" data-mapae="${esc(id)}">Cambiar</a></p>`
+  :`<p class="ubi-l falta"><b>Mapa:</b> falta el punto exacto. <a href="${MAPA}" target="_blank" rel="noopener">Buscarlo en GTABase</a> · <a href="#" data-mapae="${esc(id)}">Pegar el enlace</a></p>`}</div>`}
+/* La foto: se achica en el teléfono (máximo 1600 px, JPEG) para que suba rápido. */
+async function achicar(file){const u=URL.createObjectURL(file);
+ try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+  for(const[lado,q]of[[1600,.82],[1280,.75],[1024,.7]]){const k=Math.min(1,lado/Math.max(img.naturalWidth,img.naturalHeight));
+   const cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);
+   cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);const d=cv.toDataURL('image/jpeg',q);if(d.length<1.9e6)return d}
+  return null}catch(e){return null}finally{URL.revokeObjectURL(u)}}
+async function fotoPost(id,foto){const c=CH;const{r,j}=await api('/api/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({canal:c,id,quien:me,foto})});
+ if(r.ok&&c===CH&&D){D.fotos=D.fotos||{};if(j&&j.foto)D.fotos[id]={f:j.foto.f,quien:me,ts:Date.now()};else delete D.fotos[id]}return r}
+async function subirFoto(id,file){if(!me){flash('Primero toca tu nombre.');picking=true;render();return}
+ if(!file||!/^image\//.test(file.type)){flash('Escoge una imagen.');return}
+ busyFoto.add(id);reMain();
+ try{const d=await achicar(file);if(!d){flash('No se pudo leer esa imagen. Prueba con otra captura.');return}
+  const r=await fotoPost(id,d);flash(r.ok?'Foto guardada.':r.status===413?'La foto es demasiado grande.':'No se guardó la foto. Inténtalo otra vez.')}
+ catch(e){flash('No se guardó la foto. Revisa tu conexión.')}finally{busyFoto.delete(id);reMain()}}
 function reMain(){if(current()!=='clips')return;const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}
 /* Estado de cada clip: Por grabar, En proceso, Grabado o Subido. Nada se borra: cada marca es un registro nuevo.
    Clips de la semana: manda lo que vaya más adelante entre sus tareas del día (voz, 2 tomas, edición, publicar) y la marca de la tarjeta.
@@ -861,7 +906,7 @@ function abre(id,def){return abiertos.has(id)?abiertos.get(id):def}
 function clipCard(c,abierto){const hoy=hoyMX();const id=idClip(c);const e=edoClip(c);
  const cuando=c.fecha?`<span class="when">${c.fecha===hoy?'Hoy':esc(diaLargo(c.fecha))}</span>`:'<span class="when">Reserva</span>';
  return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta">${cuando}${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p>${mapaLinea(c)}
- ${c.fecha?quienLinea(c.fecha):''}${mapaEdit===id?'':accionesClip(c,e)}
+ ${c.fecha?quienLinea(c.fecha):''}${editando(id)?'':accionesClip(c,e)}
  <details data-k="${esc(id)}"${abre(id,abierto)?' open':''}><summary><span class="a">Ver qué grabar, paso a paso</span><span class="b">Cerrar</span></summary>
  <div class="cb"><div class="lbl">Gancho, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
  <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
@@ -919,12 +964,16 @@ function seguimiento(){const hoy=hoyMX();const marc=x=>D&&D.clips&&D.clips[idCli
  const tr=filas.map(c=>{const e=edoClip(c);const by=Object.fromEntries(e.et.map(x=>[x.e,x]));
   return`<tr><th scope="row"><b>${esc(c.titulo)}</b><small>${c.fecha?esc(c.fecha===hoy?'Hoy':['dom','lun','mar','mié','jue','vie','sáb'][new Date(c.fecha+'T12:00:00').getDay()]+' '+new Date(c.fecha+'T12:00:00').getDate()+(rutaDe(c)==='guia'?' · guía':rutaDe(c)==='largo'?' · video largo':'')):esc(c.tipo||'Reserva')}</small></th>${cols.map(k=>{const x=by[k];
    if(!x)return'<td class="na" title="No va aquí">–</td>';const cl=x.ok?(x.red?'terminada':'en_proceso'):(e.late&&x.red?'late':'pendiente');
-   return`<td class="s-${cl}" title="${esc(x.n)}: ${x.ok?'listo':'falta'}"><i></i></td>`}).join('')}</tr>`}).join('');
- return`<div class="seguir"><table><thead><tr><th scope="col">Clip</th>${cols.map(k=>`<th scope="col">${esc(ABREV[k]||k)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div>
- <p class="note" style="margin-top:6px">Gris: falta. Ámbar: grabado o en Drive. Aqua: ya está en esa red. Rojo: ya pasó su día y falta subirlo. Una raya: ese clip no va en esa red. YT es el video largo; Shorts, los clips.</p>`}
+   return`<td class="s-${cl}" title="${esc(x.n)}: ${x.ok?'listo':'falta'}"><i></i></td>`}).join('')}${lugarTd(c)}</tr>`}).join('');
+ return`<div class="seguir"><table><thead><tr><th scope="col">Clip</th>${cols.map(k=>`<th scope="col">${esc(ABREV[k]||k)}</th>`).join('')}<th scope="col">Lugar</th></tr></thead><tbody>${tr}</tbody></table></div>
+ <p class="note" style="margin-top:6px">Gris: falta. Ámbar: grabado o en Drive. Aqua: ya está en esa red. Rojo: ya pasó su día y falta subirlo. Una raya: ese clip no va en esa red. YT es el video largo; Shorts, los clips. Lugar: el punto de salida (foto, cómo llegar y mapa); aqua si tiene los tres, ámbar si tiene alguno.</p>`}
+/* Punto de salida en la tabla: el video largo y las guías no llevan, porque juntan varios lugares. */
+function lugarTd(c){if(esLargo(c))return'<td class="na" title="No lleva punto de salida">–</td>';const id=idClip(c);
+ const n=D?[D.fotos&&D.fotos[id],D.llegar&&D.llegar[id],D.mapas&&D.mapas[id]].filter(Boolean).length:0;
+ return`<td class="s-${n===3?'terminada':n?'en_proceso':'pendiente'}" title="Punto de salida: ${n} de 3"><i></i></td>`}
 function cortoCard(c){const e=edoClip(c);
  return`<article class="clip corto s-${EC[e.st][0]}"><div class="meta"><span class="when">${esc(c.tipo)}</span>${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>${mapaLinea(c)}
- ${mapaEdit===c.id?'':accionesClip(c,e)}
+ ${editando(c.id)?'':accionesClip(c,e)}
  <details data-k="${esc(c.id)}"${abre(c.id,false)?' open':''}><summary><span class="a">Ver cómo grabarlo</span><span class="b">Cerrar</span></summary>
  <div class="cb"><div class="lbl">Texto en pantalla</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué grabar (10 a 30 segundos)</div>${lista(c.que)}<div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details></article>`}
 const abiertos=new Map();
@@ -1158,8 +1207,8 @@ async function act(accion,id,valor,extra){if(!me){flash('Primero toca tu nombre.
  busy.add(id);renderBoard();renderHist();let ok=false;
  try{const{r,j}=await api('/api/tareas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion,id,quien:me,valor,canal:CH,...extra})});
   if(j&&Array.isArray(j.tareas)&&j.canal===CH)D=j;
-  if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash(j&&j.error==='mapa'?'Ese enlace no es del mapa de GTA 6 de GTABase.':'No se guardó. Inténtalo otra vez.');
-  else{ok=true;flash((accion==='clip'?MSGC(valor):accion==='mapa'?(valor?'Ubicación guardada.':'Se quitó el enlace.'):MSG[accion==='estado'?valor:accion])||'Listo.')}
+  if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash(j&&j.error==='mapa'?'Ese enlace no es del mapa de GTA 6 de GTABase.':j&&j.error==='llegar'?'Escribe de 3 a 160 letras.':'No se guardó. Inténtalo otra vez.');
+  else{ok=true;flash((accion==='clip'?MSGC(valor):accion==='mapa'?(valor?'Ubicación guardada.':'Se quitó el enlace.'):accion==='llegar'?(valor?'Nota guardada.':'Se quitó la nota.'):MSG[accion==='estado'?valor:accion])||'Listo.')}
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
  finally{busy.delete(id);if(current()==='historial')await loadHist();chrome();renderBoard();renderHist();if(['clips','inicio'].includes(current())){const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}}
  return ok}
@@ -1169,9 +1218,15 @@ document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  if(e.target.closest('[data-recargar]')){location.reload();return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
- const me1=e.target.closest('[data-mapae]');if(me1){e.preventDefault();if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(mapaEdit!==me1.dataset.mapae)for(const k in mapaTxt)delete mapaTxt[k];mapaEdit=me1.dataset.mapae;reMain();const i=document.querySelector('[data-mapaf] input');if(i)i.focus();return}
+ const me1=e.target.closest('[data-mapae]');if(me1){e.preventDefault();if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(mapaEdit!==me1.dataset.mapae)for(const k in mapaTxt)delete mapaTxt[k];mapaEdit=me1.dataset.mapae;llegarEdit=null;reMain();const i=document.querySelector('[data-mapaf] input');if(i)i.focus();return}
  if(e.target.closest('[data-mapax]')){e.preventDefault();delete mapaTxt[mapaEdit];mapaEdit=null;reMain();return}
  const mq=e.target.closest('[data-mapaq]');if(mq){e.preventDefault();if(!confirm('¿Quitar el enlace del mapa de este clip?'))return;const qid=mq.dataset.mapaq;act('mapa',qid,'').then(ok=>{if(ok){delete mapaTxt[qid];if(mapaEdit===qid){mapaEdit=null;reMain()}}});return}
+ const le=e.target.closest('[data-llegare]');if(le){e.preventDefault();if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(llegarEdit!==le.dataset.llegare)for(const k in llegarTxt)delete llegarTxt[k];llegarEdit=le.dataset.llegare;mapaEdit=null;reMain();const i=document.querySelector('[data-llegarf] textarea');if(i)i.focus();return}
+ if(e.target.closest('[data-llegarx]')){e.preventDefault();delete llegarTxt[llegarEdit];llegarEdit=null;reMain();return}
+ const lq=e.target.closest('[data-llegarq]');if(lq){e.preventDefault();if(!confirm('¿Quitar la nota de cómo llegar?'))return;const qid=lq.dataset.llegarq;act('llegar',qid,'').then(ok=>{if(ok){delete llegarTxt[qid];if(llegarEdit===qid){llegarEdit=null;reMain()}}});return}
+ if(e.target.closest('[data-fotob]')&&!me){e.preventDefault();flash('Primero toca tu nombre.');picking=true;render();return}
+ const fq=e.target.closest('[data-fotoq]');if(fq){e.preventDefault();if(!me){flash('Primero toca tu nombre.');picking=true;render();return}if(!confirm('¿Quitar la foto de este clip?'))return;const qid=fq.dataset.fotoq;
+  fotoPost(qid,'').then(r=>{flash(r.ok?'Se quitó la foto.':'No se guardó. Inténtalo otra vez.');reMain()}).catch(()=>flash('No se guardó. Revisa tu conexión.'));return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
  const cl=e.target.closest('[data-clip]');if(cl&&!cl.disabled){const v=cl.dataset.val,id=cl.dataset.clip;let extra;
   if(/-si$/.test(v)){const c=[...CLIPS,...CORTOS,...RESERVA,VIDEO_LARGO,...GUIAS].find(x=>idClip(x)===id);
@@ -1196,11 +1251,15 @@ async function regMarca(accion,ref){if(!me){flash('Primero toca tu nombre.');pic
   if(r.ok&&j&&Array.isArray(j.entradas)){if(c===CH)REG=j.entradas;flash(accion==='anular'?'Eliminada. Ya no cuenta en los totales.':'Recuperada.')}else flash('No se guardó. Inténtalo otra vez.')}
  catch(err){flash('No se guardó. Revisa tu conexión.')}
  finally{regBusy=false;renderReg()}}
-document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('[data-mapaf]');if(f&&e.target.name==='url')mapaTxt[f.dataset.mapaf]=e.target.value});
+document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('[data-mapaf]');if(f&&e.target.name==='url')mapaTxt[f.dataset.mapaf]=e.target.value;
+ const g=e.target.closest&&e.target.closest('[data-llegarf]');if(g&&e.target.name==='t')llegarTxt[g.dataset.llegarf]=e.target.value});
 document.addEventListener('submit',async e=>{
  const mf=e.target.closest('[data-mapaf]');
  if(mf){e.preventDefault();const fid=mf.dataset.mapaf;const url=mf.url.value.trim();mapaTxt[fid]=url;const err=mapaError(url);if(err){flash(err);return}
   const b=mf.querySelector('button');if(b)b.disabled=true;const ok=await act('mapa',fid,url);if(ok){delete mapaTxt[fid];if(mapaEdit===fid){mapaEdit=null;reMain()}}else if(b)b.disabled=false;return}
+ const lf=e.target.closest('[data-llegarf]');
+ if(lf){e.preventDefault();const fid=lf.dataset.llegarf;const t=lf.t.value.replace(/\s+/g,' ').trim();llegarTxt[fid]=lf.t.value;if(t.length<3||t.length>160){flash('Escribe de 3 a 160 letras.');return}
+  const b=lf.querySelector('button');if(b)b.disabled=true;const ok=await act('llegar',fid,t);if(ok){delete llegarTxt[fid];if(llegarEdit===fid){llegarEdit=null;reMain()}}else if(b)b.disabled=false;return}
  const nf=e.target.closest('#newform');
  if(nf){e.preventDefault();const titulo=nf.titulo.value.trim();if(titulo.length<3){flash('Escribe qué hay que hacer.');return}
   const libre=nf.para.value==='libre';const btn=$('newbtn');if(btn)btn.disabled=true;
@@ -1214,7 +1273,7 @@ document.addEventListener('submit',async e=>{
   if(r.ok&&j&&Array.isArray(j.entradas)){if(c===CH)REG=j.entradas;f.texto.value='';f.cantidad.value='';flash('Anotado en el registro.')}else flash(r.status===503?'Falta conectar el almacén en Vercel.':'No se guardó. Inténtalo otra vez.')}
  catch(err){flash('No se guardó. Revisa tu conexión.')}
  finally{regBusy=false;const b=$('regbtn');if(b)b.disabled=false;renderReg()}});
-document.addEventListener('change',e=>{const ts=e.target.closest('#regform select[name=tipo]');if(ts){$('rhint').textContent=RHINT[ts.value]||'';return}
+document.addEventListener('change',e=>{const fu=e.target.closest&&e.target.closest('[data-fotoup]');if(fu){const f=fu.files&&fu.files[0];fu.value='';if(f)subirFoto(fu.dataset.fotoup,f);return}const ts=e.target.closest('#regform select[name=tipo]');if(ts){$('rhint').textContent=RHINT[ts.value]||'';return}
  const c=e.target.closest('[data-done]');if(!c)return;
  done[c.dataset.done]=c.checked;if(!c.checked)delete done[c.dataset.done];store.set('gta6-hecho-'+PLAN.semana,JSON.stringify(done));c.closest('.step').classList.toggle('done',c.checked)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>30000)load()});

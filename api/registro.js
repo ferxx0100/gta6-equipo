@@ -7,10 +7,11 @@
 // POST /api/registro { canal, quien, accion: 'anular' | 'restaurar', ref }  (eliminar o recuperar una entrada)
 
 import { put, list } from '@vercel/blob';
-import { sesionValida } from './_auth.js';
+import { sesionValida, mismoSitio } from './_auth.js';
 import { canal, NOMBRES } from './_canales.js';
 
-const ACCESO = process.env.BLOB_ACCESS === 'private' ? 'private' : 'public';
+// Privado salvo que BLOB_ACCESS diga "public": un error en la variable nunca deja los datos abiertos.
+const ACCESO = process.env.BLOB_ACCESS === 'public' ? 'public' : 'private';
 export const TIPOS = {
   publicacion: 'Publicación',
   numeros: 'Números',
@@ -69,6 +70,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ canal: c.id, tipos: TIPOS, entradas: await leer(c) });
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'metodo' }); }
+    if (!mismoSitio(req)) return res.status(403).json({ error: 'origen' });
     const b = cuerpo(req);
     const c = canal(String(b.canal || q.get('canal') || ''));
     const quien = String(b.quien || '');

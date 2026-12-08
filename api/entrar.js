@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import { COOKIE, huella } from './_auth.js';
+import { COOKIE, huella, cookieNueva, SESION_DIAS } from './_auth.js';
 
 function leerClave(req) {
   let b = req.body;
@@ -22,6 +22,8 @@ export default async function handler(req, res) {
     await new Promise((r) => setTimeout(r, 700));
     res.statusCode = 303; res.setHeader('Location', '/?error=1'); return res.end();
   }
-  res.setHeader('Set-Cookie', `${COOKIE}=${huella(clave)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`);
+  const valor = cookieNueva(clave);
+  if (!valor) { res.statusCode = 303; res.setHeader('Location', '/?error=1'); return res.end(); }
+  res.setHeader('Set-Cookie', `${COOKIE}=${valor}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESION_DIAS * 86400}`);
   res.statusCode = 303; res.setHeader('Location', '/'); return res.end();
 }

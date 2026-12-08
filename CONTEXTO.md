@@ -358,3 +358,30 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Claude ve los enlaces en `/api/estado` (`mapas`, y en el texto, "Ubicación exacta en GTABase"). No los puede escribir.
 
 **Por qué no vienen puestos:** GTABase protege los datos de sus puntos. No se copian ni se descifran; el equipo pega el enlace desde los botones de la misma página. Toma un minuto por clip y queda para siempre.
+
+## Punto de salida de cada clip y repaso de seguridad (8 de diciembre de 2026)
+
+**Datos nuevos en Vercel.** La clave del equipo cambió (`EQUIPO_CLAVE`; el valor solo está en Vercel). El sitio publicado es `gta6-equipo-phi.vercel.app`. Se conectó un almacén Blob privado (`gta6-equipo-blob`) y se puso `BLOB_ACCESS=private`. El almacén empezó vacío: el tablero arrancó de cero ese día.
+
+**Mapa: qué pidió el equipo.** El enlace de GTABase no bastaba para saber dónde empezar cada clip. Se pidió ver la ubicación exacta de buena manera, sin dejar GTABase.
+
+**Qué se hizo:**
+- Cada tarjeta (clips de la semana, de reserva y cortos) tiene el bloque "Punto de salida" con tres cosas, y arriba dice cuántas tiene ("2 de 3 listos" o "Completo"):
+  1. **Foto**: una captura del propio juego, parado en el lugar. Se sube desde la tarjeta; el teléfono la achica (1600 px, JPEG) y se guarda en `fotos/<canal>/<clip>/` (`api/foto.js`). Al tocarla se ve completa.
+  2. **Cómo llegar**: una nota de hasta 160 letras (de dónde sales, por dónde vas, qué ves al llegar). Acción `llegar`.
+  3. **Mapa**: el enlace exacto de GTABase, igual que antes (acción `mapa`).
+- Cualquiera del equipo las pone o las cambia (decisión del 8 de diciembre). Nada se borra: cambiar o quitar agrega otra marca, y la última manda.
+- En "Dónde está cada clip" hay una columna "Lugar": aqua con las tres, ámbar con alguna, gris sin ninguna.
+- Claude ve las notas y qué clips tienen foto en `/api/estado` (`llegar` y `fotos`). No las puede escribir.
+
+**Por qué no un mapa propio.** GTABase no deja mostrar su mapa dentro de otra página, y sus mapas y puntos son suyos: no se copian. La foto del juego del propio equipo es lo que mejor dice "aquí empiezas".
+
+**Seguridad (repaso del 8 de diciembre):**
+- La sesión ya no es la huella fija de la clave. Es una cookie firmada con un secreto del servidor y con la fecha de entrada. Vence a los 60 días. Si alguien la copia, no sirve para adivinar la clave. Cambiar `EQUIPO_CLAVE` saca a todos. Con este cambio, todos tuvieron que volver a escribir la clave una vez.
+- El secreto es `SESION_SECRETO` (variable de Vercel, opcional, 32 caracteres o más). Si no está, se usa uno derivado del token de Blob. Cambiar cualquiera de los dos saca a todos.
+- Se arregló un error grave: un clip con id `constructor` (o parecido) rompía el tablero para siempre. Ahora esos ids se rechazan y, si ya hay un registro así, se ignora.
+- Todo POST con la sesión tiene que ser JSON y venir del mismo sitio (contra formularios de otras páginas).
+- Blob es privado aunque falte la variable `BLOB_ACCESS`; solo es público si dice exactamente `public`.
+- `vercel.json` pone encabezados de seguridad: no se puede meter el sitio en otra página, no hay recursos de fuera salvo las letras de Google y no se manda la dirección a otros sitios.
+- Las rutas libres de `middleware.js` (`/api/entrar`, `/api/estado` y `/api/version`) ahora van exactas.
+- Pendiente: límite de intentos en `/api/entrar` desde el firewall de Vercel.
