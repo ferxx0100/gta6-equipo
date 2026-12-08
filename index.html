@@ -951,7 +951,7 @@ function plazo(t){if(!D||!t.vence||t.vence<=t.fecha)return dia(t.fecha);const v=
 function cuando(ms){if(!ms)return'';return new Date(ms).toLocaleString('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
 const byOrder=(a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.orden-b.orden;
 const urgent=(a,b)=>(b.atrasada-a.atrasada)||((b.estado==='en_proceso')-(a.estado==='en_proceso'))||byOrder(a,b);
-function mineOf(n){return D?D.tareas.filter(t=>t.dueno===n).sort(urgent):[]}
+function mineOf(n){return D?D.tareas.filter(t=>t.dueno===n).sort((a,b)=>(!!yaNoHace(a)-!!yaNoHace(b))||urgent(a,b)):[]}
 function stats(n){const l=mineOf(n);return{at:l.filter(t=>t.atrasada).length,proc:l.filter(t=>t.estado==='en_proceso').length,pend:l.filter(t=>t.estado==='pendiente'&&!t.atrasada).length,total:l.length,hechas:(D.hechas||{})[n]||0}}
 function pill(cls,txt){return`<span class="pill s-${cls}">${esc(txt)}</span>`}
 function countPills(s){return[s.at?pill('late',s.at+(s.at===1?' atrasada':' atrasadas')):'',s.proc?pill('en_proceso',s.proc+' en proceso'):'',s.pend?pill('pendiente',s.pend+(s.pend===1?' pendiente':' pendientes')):'',pill(s.hechas?'terminada':'pendiente',s.hechas+(s.hechas===1?' terminada':' terminadas'))].join('')}
@@ -1074,6 +1074,20 @@ function textosPaso(t){const pl=CH==='gta6'?plantillaDe(t):'';
 /* El botón del siguiente paso: Empezar (ámbar) y luego Terminé (aqua). Es el mismo en la misión, en la tarjeta del clip y en Tareas. */
 function botonPaso(t,top){const tx=textosPaso(t);const proc=t.estado==='en_proceso';const v=proc?'terminada':'en_proceso';
  return`<button class="btn primary wide go-${v}" type="button" data-act="estado" data-id="${esc(t.id)}" data-val="${v}"${top&&proc?' data-top="1"':''}${dis(t.id)}>${esc(proc?tx[1]:tx[0])}</button>`}
+/* Un paso del clip que ya no hace falta: su día pasó y el clip ya no está en la página (o ese día no hubo clip),
+   o el clip ya pasó esa etapa (por ejemplo, "Publicar" se cerró con "Ya está hecha" y una toma quedó abierta).
+   Devuelve por qué, o ''. Esos pasos van al final y su botón es "No aplica". */
+function yaNoHace(t){if(CH!=='gta6'||!D)return'';const pl=plantillaDe(t);if(![...PASOS_PL,'tiktok75'].includes(pl))return'';
+ const c=clipDeTarea(t);
+ if(!c){if(t.fecha>=hoyMX())return'';const s=SEMANA.find(x=>x.fecha===t.fecha&&x.clip==null);
+  return s?`Ese día no hubo clip (${s.que.toLowerCase()}).`:'Ese día no tiene clip en la página.'}
+ const et=etapasClip(c);const ok=e=>{const x=et.find(y=>y.e===e);return!!(x&&x.ok)};
+ if(pl==='toma'&&ok('grabado'))return'Este clip ya está grabado.';
+ if((pl==='voz'||pl==='clip')&&ok('drive'))return'Este clip ya está editado y en Drive.';
+ if(pl==='tiktok75'&&ok('tiktok'))return'Este clip ya está en TikTok.';
+ if(pl==='publica'&&et.filter(x=>x.red).every(x=>x.ok))return'Este clip ya está en todas sus redes.';
+ return''}
+const naBtn=(t,top)=>`<button class="btn primary wide" type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${top?' data-top="1"':''}${dis(t.id)}>No aplica</button>`;
 const terminarBtn=(t,top)=>`<button class="btn primary wide go-terminada" type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}"${top?' data-top="1"':''}${dis(t.id)}>Terminar</button>`;
 const pasoDe=(f,pl,n)=>D&&D.pasos?D.pasos.find(x=>x.id===`${f}.${pl}.${n}`)||null:null;
 const estPaso=x=>x.atrasada?'late':x.estado;
@@ -1258,7 +1272,7 @@ ${seg}
 /* ---------- Hoy ---------- */
 /* Cuál tarea es la misión: lo que está en proceso, luego un paso de clip atrasado, luego lo que produce algo hoy y al final lo demás.
    Así una junta vieja nunca tapa la toma de hoy. */
-function rangoMision(t,hoy){return t.estado==='en_proceso'?0:t.atrasada&&esPaso(t)?1:t.fecha===hoy&&PRODUCE.includes(plantillaDe(t))?2:3}
+function rangoMision(t,hoy){return yaNoHace(t)?4:t.estado==='en_proceso'?0:t.atrasada&&esPaso(t)?1:t.fecha===hoy&&PRODUCE.includes(plantillaDe(t))?2:3}
 function misTareas(){if(!ready||!me)return[];const hoy=hoyMX();return D.tareas.filter(t=>t.dueno===me).sort((a,b)=>rangoMision(a,hoy)-rangoMision(b,hoy)||byOrder(a,b))}
 function misionCard(t){const hoy=hoyMX();const pl=CH==='gta6'?plantillaDe(t):'';const c=clipDeTarea(t);
  const st=t.atrasada?'late':t.estado==='en_proceso'?'en_proceso':'pendiente';
@@ -1271,11 +1285,11 @@ function misionCard(t){const hoy=hoyMX();const pl=CH==='gta6'?plantillaDe(t):'';
  const fin=x=>`<div class="lbl">Al terminar</div><p>${x}${driveLk()}</p>`;
  const n=nombreArchivo(t);
  /* Paso de un clip que todavía no está en la página (el plan de la semana no se cargó). */
- /* Paso de un día que en SEMANA no lleva clip (como el arranque del 2 de diciembre): no hay nada que grabar ni subir. */
- const sinClip=SEMANA.find(x=>x.fecha===t.fecha&&x.clip==null);
- if([...PASOS_PL,'tiktok75'].includes(pl)&&!c&&sinClip){
-  return art('',`${meta(pl==='toma'?'Grabar · Toma '+numDe(t):pl==='publica'?'Subir':pl==='clip'?'Editar':NPASO[pl])}<h3>${esc(tituloCorto(t))}</h3><p class="d">Ese día no hubo clip (${esc(sinClip.que.toLowerCase())}). Márcala como "No aplica" y sale de tu lista.</p>
-  <button class="btn primary wide" type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}" data-top="1"${dis(t.id)}>No aplica</button>${links(true)}`)}
+ /* Paso que ya no hace falta (ver yaNoHace): solo sale de misión si no hay nada más, y su botón es "No aplica". */
+ const yn=yaNoHace(t);
+ if(yn){const hecha=!c?`<button type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}" data-top="1"${dis(t.id)}>Grabé uno de reserva</button>`:'';
+  return art('',`${meta(pl==='toma'?'Grabar · Toma '+numDe(t):pl==='publica'?'Subir':pl==='clip'?'Editar':NPASO[pl])}<h3>${esc(tituloCorto(t))}</h3><p class="d">${esc(yn)} Ya no hace falta: márcala como "No aplica" y sale de tu lista.</p>
+  ${naBtn(t,true)}${links(true,(c?ver:'')+(pl==='toma'?hecha:''))}`)}
  if([...PASOS_PL,'tiktok75'].includes(pl)&&!c){const r=RESERVA[0];
   return art('',`${meta(pl==='toma'?'Grabar · Toma '+numDe(t):pl==='publica'?'Subir':pl==='clip'?'Editar':NPASO[pl])}<h3>${esc(tituloCorto(t))}</h3><p class="d">El clip de este día todavía no está en la página. Pídele a Claude el plan en el grupo o graba uno de reserva.</p>
   ${pl==='publica'?terminarBtn(t,true):botonPaso(t,true)}${links(false,r?`<a href="#clips/${esc(idClip(r))}">Ver los clips de reserva</a>`:'')}`)}
@@ -1346,7 +1360,7 @@ function clipEquipo(c){const e=edoClip(c);
  return`<article class="mision s-${e.late?'late':EC[e.st][0]}"><div class="meta"><span class="kind">El clip de hoy</span>${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><div class="donde">${lugarCorto(c)}</div>${quienHace(c)}<div class="links"><a href="#clips/${esc(idClip(c))}">Ver el clip completo</a></div></article>`}
 /* Después, hoy: tus otras tareas (cada una se abre como misión) y lo que ya terminaste hoy. */
 function despues(m,mias){const hoy=hoyMX();
- const filas=[...mias.filter(t=>t!==m).map(t=>`<li class="s-${t.atrasada?'late':t.estado}"><a href="#inicio/${esc(t.id)}"><i></i><span><b>${esc(tituloCorto(t))}</b><small>${t.atrasada?'Atrasada · '+esc(dia(t.fecha).toLowerCase())+(t.hora?' · ':''):''}${esc(t.hora||'')}</small></span></a></li>`),
+ const filas=[...mias.filter(t=>t!==m).map(t=>`<li class="s-${t.atrasada?'late':t.estado}"><a href="#inicio/${esc(t.id)}"><i></i><span><b>${esc(tituloCorto(t))}</b><small>${yaNoHace(t)?'Ya no hace falta · '+esc(dia(t.fecha).toLowerCase()):(t.atrasada?'Atrasada · '+esc(dia(t.fecha).toLowerCase())+(t.hora?' · ':''):'')+esc(t.hora||'')}</small></span></a></li>`),
   ...(D.pasos||[]).filter(x=>x.fecha===hoy&&x.estado==='terminada'&&x.dueno===me).map(x=>`<li class="s-terminada"><div class="f"><i></i><span><b>Hecha · ${esc(tituloCorto(x))}</b>${x.cuando?`<small>${esc(horaDe(x.cuando))}</small>`:''}</span></div></li>`)];
  if(!filas.length)return'';const all=more.despues;
  return`<h2>Después, hoy</h2><ul class="filas">${(all?filas:filas.slice(0,6)).join('')}</ul>${filas.length>6?`<button class="more" type="button" data-more="despues">${all?'Ver menos':'Ver '+(filas.length-6)+' más'}</button>`:''}`}
@@ -1518,11 +1532,12 @@ function taskCard(t,modo){
   <h3>${esc(tituloCorto(t))}</h3>`;
  if(modo==='mia'){const pl=CH==='gta6'?plantillaDe(t):'';const c=clipDeTarea(t);
   /* Un solo botón: en Subir, la siguiente red (o Terminar); en lo demás, el siguiente paso. */
-  const btn=(pl==='publica'||pl==='youtube')&&c?botonSubir(c,edoClip(c),t):pl==='publica'?terminarBtn(t):botonPaso(t);
+  const yn=CH==='gta6'?yaNoHace(t):'';
+  const btn=yn?`<p class="d" style="margin:0">${esc(yn)} Ya no hace falta.</p>${naBtn(t)}`:(pl==='publica'||pl==='youtube')&&c?botonSubir(c,edoClip(c),t):pl==='publica'?terminarBtn(t):botonPaso(t);
   const abrir=CH==='gta6'&&(esPaso(t)||['tiktok75','narracion','youtube'].includes(pl))?`<a href="#inicio/${esc(t.id)}">Abrir la misión</a>`:'';
   const kd=t.id+':tdet';
   return`<article class="task s-${st} compact">${top}${btn}
-  <div class="links">${abrir}${t.estado==='en_proceso'?`<button type="button" data-act="estado" data-val="pendiente" data-id="${esc(t.id)}"${dis(t.id)}>Regresar a pendiente</button>`:`<button type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}"${pl==='publica'?` data-conf="Cuenta como Shorts, Instagram y Facebook, no como TikTok. ¿Ya están arriba?"`:''}${dis(t.id)}>Ya está hecha</button>`}<button type="button" data-act="soltar" data-id="${esc(t.id)}"${dis(t.id)}>Soltar</button><button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button></div>
+  <div class="links">${abrir}${t.estado==='en_proceso'?`<button type="button" data-act="estado" data-val="pendiente" data-id="${esc(t.id)}"${dis(t.id)}>Regresar a pendiente</button>`:`<button type="button" data-act="estado" data-val="terminada" data-id="${esc(t.id)}"${pl==='publica'?` data-conf="Cuenta como Shorts, Instagram y Facebook, no como TikTok. ¿Ya están arriba?"`:''}${dis(t.id)}>Ya está hecha</button>`}<button type="button" data-act="soltar" data-id="${esc(t.id)}"${dis(t.id)}>Soltar</button>${yn?'':`<button type="button" data-act="estado" data-val="no_aplica" data-id="${esc(t.id)}"${dis(t.id)}>No aplica</button>`}</div>
   ${t.desc||howLink(t)?`<details data-k="${esc(kd)}"${abre(kd,false)?' open':''}><summary>Detalles</summary><p class="d">${esc(t.desc||'')}${howLink(t)}</p></details>`:''}</article>`}
  if(modo==='equipo')return`<article class="task s-${st} compact">${top}<div class="slots"><span class="slot p-${esc(t.dueno)}">${esc(t.dueno)}</span></div></article>`;
  return`<article class="task s-${st} compact">${top}
@@ -1539,7 +1554,7 @@ function roleCard(p){const mine=me&&p.duenos.includes(me);const lleno=p.duenos.l
    En medio queda "Escribir una tarea nueva", que no se redibuja: así la recarga de cada minuto no borra lo que se escribe. */
 function renderBoard(){const b=$('board');if(!b)return;const b2=$('board2');
  if(!ready){b.innerHTML='';if(b2)b2.innerHTML='';return}
- const rk=t=>t.fecha===D.hoy&&esPaso(t)?0:t.atrasada?1:2;
+ const rk=t=>yaNoHace(t)?3:t.fecha===D.hoy&&esPaso(t)?0:t.atrasada?1:2;
  const mias=me?mineOf(me):[],libres=D.tareas.filter(t=>!t.dueno).sort((a,b)=>rk(a)-rk(b)||byOrder(a,b));
  const otras=D.tareas.filter(t=>t.dueno&&t.dueno!==me).sort(urgent);
  const misPapeles=me?D.papeles.filter(p=>p.duenos.includes(me)):[];

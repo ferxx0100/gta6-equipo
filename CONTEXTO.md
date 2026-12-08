@@ -406,7 +406,7 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Foto, nota y enlace exacto ya no se piden: son mejoras opcionales en "Mejorar este punto". Se quitó la columna "Lugar" de la tabla de control.
 - Clips: cada tarjeta tiene el mismo botón que Hoy. La tabla de control quedó al final, plegada. `#clips/<id>` abre una tarjeta directo.
 - Tareas: sin botón blanco arriba; "Escribir una tarea nueva" va abajo de "Sin dueño" y no se borra con la recarga de cada minuto. Hoy también se recarga solo cada minuto.
-- Los pasos de un día sin clip (como el 2 de diciembre, el arranque) salen con "No aplica" como botón.
+- Un paso que ya no hace falta va al final y su botón es "No aplica": cuando su clip ya pasó esa etapa (por ejemplo, se cerró "Publicar" con "Ya está hecha" y una toma quedó abierta) o cuando su día pasó sin clip en la página (como el 2 de diciembre, el arranque, o la semana anterior después de cambiar el plan). Lo encontró la revisión independiente antes de publicar.
 - Textos de `api/_plan.js`: quien reparte las tomas solo revisa en Hoy que tengan dueño; la toma y la subida dicen que todo está en Hoy.
 - Más: las guías van en el orden de trabajo (grabar, editar, voz, video largo…) y la estrategia al final.
 
