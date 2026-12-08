@@ -264,7 +264,7 @@ h2 .n{color:var(--ink);letter-spacing:0}
 .rutad summary::-webkit-details-marker{display:none}.rutad summary .b,.rutad[open] summary .a{display:none}.rutad[open] summary .b{display:inline}
 .pasos li.s-en_proceso{--sc:var(--s-proc)}.pasos li.s-terminada{--sc:var(--s-done)}.pasos li.s-late{--sc:var(--s-late)}.pasos li.s-no_aplica{--sc:var(--line2)}
 .cb{padding:4px 0 0;display:grid;gap:6px}
-.loc .lk,.mapb .lk{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.loc .lk{padding:0;font:inherit;color:var(--ink);vertical-align:baseline}.mapb .lk{padding:6px 0;font:600 15px var(--f);color:var(--muted)}.mapf .who{grid-column:1/-1;margin:0 0 4px;padding:0;border:0;background:none}.mapf{margin:4px 0 0}.mapf .note{margin:0}.mapb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.loc .lk,.mapb .lk{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.loc .lk{padding:0;font:inherit;color:var(--ink);vertical-align:baseline}.mapb .lk{padding:6px 0;font:600 15px var(--f);color:var(--muted)}.mapinfo{margin:0 0 16px}.mapinfo .loc{margin:0 0 8px}.mapinfo .loc:last-child{margin:0}.mapf{margin:4px 0 0}.mapf .note{margin:0}.mapb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .cb .lbl{margin-top:10px}.cb .lbl.red{color:var(--s-late)}
 .cb p{margin:0;font-size:15.5px}
 .cb .voz{background:var(--screen);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;line-height:1.6}
@@ -813,14 +813,25 @@ const LEYENDA=`<div class="legend" aria-label="Colores">${[['pendiente','Pendien
 const hoyMX=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());
 function diaLargo(f){const d=new Date(f+'T12:00:00');return DIASL[d.getDay()]+' '+d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}
 function lista(l){return`<ul class="tl">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
-const MAPA='https://www.gtabase.com/gta-6/map/?feature=easter-eggs';
+const MAPA_BASE='https://www.gtabase.com/gta-6/map/';
 /* Ubicación exacta de cada clip. Sale de dos lados:
-   - El equipo la pega desde la tarjeta (D.mapas, por id de clip): el enlace de GTABase de un punto ("Copy link") o de un
-     lugar sin punto ("Copy link to this spot"). Se guarda como marca nueva; cambiarla o quitarla agrega otra. Esta manda.
+   - El equipo la pega en la pantalla del clip (#clip/<id>/mapa; D.mapas, por id de clip): el enlace de GTABase de un punto
+     ("Copy link") o de un lugar sin punto ("Copy link to this spot"). Se guarda como marca nueva; cambiarla o quitarla agrega otra. Esta manda.
    - Los datos del clip (CLIPS, RESERVA, CORTOS): mapa (enlace al punto, tomado de la lista pública de GTABase), punto
-     (sus coordenadas en el mapa de GTABase), zona (coordenadas aproximadas para buscarlo) o cualquiera (sirve cualquier lugar).
-   GTABase abre un enlace …/map/#<punto> en ese punto con su ficha, y …/map/#spot=x,y en esas coordenadas con un pin. */
-let mapaEdit=null;const mapaTxt={};/* mapaTxt: lo que se pegó en el formulario abierto, para no perderlo si la pantalla se redibuja. Se descarta al abrir otro. */
+     (sus coordenadas en el mapa de GTABase), categoria (la lista de GTABase donde está o donde buscarlo) o cualquiera (sirve cualquier lugar).
+   GTABase abre un enlace …/map/#<punto> en ese punto con su ficha, …/map/#spot=x,y en esas coordenadas con un pin,
+   y …/map/?feature=<categoria> el mapa con solo esa categoría. Sin enlace exacto no se ponen coordenadas: el clip queda pendiente. */
+/* Nombre de cada categoría de GTABase que usan los clips, como sale en su filtro. */
+const MAPA_CAT={'easter-eggs':'Easter Eggs','random-event':'Random Events','side-mission':'Side Missions','landmark':'Landmarks','hidden-packages':'Hidden Packages','waink-landmark':'Waink: Landmarks','waink-curiosity':'Waink: Curiosities','vehicle-spawn':'Vehicle Spawns','unique-weapon':'Unique Weapons','marinas':'Marinas','safe':'Safes','gang-operation':'Illegal Operations'};
+const catURL=c=>c.categoria?MAPA_BASE+'?feature='+encodeURIComponent(c.categoria):MAPA_BASE;
+const catNom=c=>c.categoria?MAPA_CAT[c.categoria]||c.categoria:'';
+/* Pantalla propia del enlace de cada clip: #clip/<id>/mapa. */
+const RUTA_MAPA=/^clip\/([A-Za-z0-9-]{1,40})\/mapa$/;
+const rutaMapaDe=id=>'#clip/'+id+'/mapa';
+function rutaMapa(){const m=RUTA_MAPA.exec(location.hash.slice(1));return m?m[1]:null}
+const clipsConMapa=()=>[...CLIPS,...RESERVA,...CORTOS];
+const grupoDe=c=>CORTOS.includes(c)?'cortos':RESERVA.includes(c)?'reserva':'semana';
+const mapaTxt={};/* mapaTxt: lo que se pegó en el formulario, para no perderlo si la pantalla se redibuja. */
 /* Lo mismo que revisa enlaceMapa (api/_motor.js): mapa de GTA 6 de GTABase, en cualquier idioma, con un punto o lugar exacto (#). */
 const MAPA_RUTAS=/^\/((?:(?:es|pt|de|fr|it)\/)?gta-6\/map|(?:es|pt)\/gta-6\/mapa|de\/gta-6\/karte|fr\/gta-6\/carte|it\/gta-6\/mappa)\/?$/;
 function mapaError(t){let u;try{u=new URL(t)}catch(e){return'Pega el enlace completo: empieza con https://'}
@@ -833,17 +844,28 @@ function mapaDe(c){const id=idClip(c);const m=ready&&D.mapas?D.mapas[id]:null;
  if(m)return{url:m.url,quien:m.quien,equipo:true,punto:coordsDe(m.url)||(c.mapa&&m.url.split('#')[1]===c.mapa.split('#')[1]?c.punto:null)||null};
  if(c.mapa)return{url:c.mapa,equipo:false,punto:c.punto||coordsDe(c.mapa)};
  return null}
-const zonaURL=c=>c.zona?MAPA+'#spot='+c.zona[0]+','+c.zona[1]:MAPA;
-function mapaLinea(c){const id=idClip(c);
- if(c.cualquiera&&!mapaDe(c))return`<p class="loc"><b>Mapa:</b> no hace falta; sirve cualquier lugar así.</p>`;
- const m=mapaDe(c);const coords=m&&m.punto?` · coordenadas en GTABase: ${m.punto[0]}, ${m.punto[1]}`:'';
- if(ready&&mapaEdit===id)return`<form class="form mapf" data-mapaf="${esc(id)}" autocomplete="off">${me?'':whoBox()}<label class="full">Enlace exacto de GTABase<input name="url" type="url" inputmode="url" value="${esc(mapaTxt[id]??(m?m.url:''))}" placeholder="https://www.gtabase.com/gta-6/map/#…" required></label>
-  <p class="note full">En GTABase, toca el punto del lugar y luego el ícono de copiar ("Copy link"). Si no hay punto, en la computadora da clic derecho en el lugar exacto y escoge "Copy link to this spot".</p>
-  <div class="full mapb"><button class="btn" type="submit">Guardar</button><button type="button" class="lk" data-mapax>Cancelar</button>${m&&m.equipo?`<button type="button" class="lk" data-mapaq="${esc(id)}">Quitar el enlace</button>`:''}</div></form>`;
- const pegar=t=>ready?` · <button type="button" class="lk" data-mapae="${esc(id)}">${t}</button>`:'';
- if(m)return`<p class="loc"><b>Mapa:</b> <a href="${esc(m.url)}" target="_blank" rel="noopener">Abrir ubicación exacta</a>${coords}${m.equipo?` · la puso <span class="p-${esc(m.quien)}">${esc(m.quien)}</span>`:' · de la lista de GTABase'}${pegar('Cambiar')}</p>`;
- return`<p class="loc"><b>Mapa:</b> falta la ubicación exacta. <a href="${esc(zonaURL(c))}" target="_blank" rel="noopener">Buscarla en GTABase${c.zona?' (abre en la zona)':''}</a>${pegar('Pegar el enlace')}</p>`}
-function reMain(){if(current()!=='clips')return;const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}
+const coordsTxt=m=>m&&m.punto?` · coordenadas en GTABase: ${m.punto[0]}, ${m.punto[1]}`:'';
+const deQuien=m=>m.equipo?` · la puso <span class="p-${esc(m.quien)}">${esc(m.quien)}</span>`:' · de la lista de GTABase';
+const abrirMapa=m=>`<a href="${esc(m.url)}" target="_blank" rel="noopener">Abrir ubicación exacta</a>`;
+const buscarMapa=c=>`<a href="${esc(catURL(c))}" target="_blank" rel="noopener">Buscarla en GTABase${c.categoria?' ('+esc(catNom(c))+')':''}</a>`;
+/* La línea "Mapa:" de cada tarjeta (clips de la semana, reserva y cortos). */
+function mapaLinea(c){const id=idClip(c);const m=mapaDe(c);
+ if(c.cualquiera&&!m)return`<p class="loc"><b>Mapa:</b> no hace falta; sirve cualquier lugar así.</p>`;
+ const pegar=t=>` · <a class="lk" href="${rutaMapaDe(esc(id))}">${t}</a>`;
+ if(m)return`<p class="loc"><b>Mapa:</b> ${abrirMapa(m)}${coordsTxt(m)}${deQuien(m)}${pegar('Cambiar')}</p>`;
+ return`<p class="loc"><b>Mapa:</b> falta la ubicación exacta. ${buscarMapa(c)}${pegar('Pegar el enlace')}</p>`}
+/* Pantalla #clip/<id>/mapa: el formulario de ese clip para pegar y guardar su enlace exacto. */
+function vistaMapa(){const id=rutaMapa();const c=clipsConMapa().find(x=>idClip(x)===id);
+ if(!c)return`${head('GTA 6 · Clips','Ubicación exacta','Ese clip ya no está en el plan.')}<a class="btn wide" href="#clips">Volver a Clips</a>`;
+ const m=mapaDe(c);const de=c.fecha?diaLargo(c.fecha):c.tipo||'Reserva';
+ return`${head('GTA 6 · Ubicación exacta · '+de,c.titulo,'')}${whoBox()}
+ <div class="box2 mapinfo"><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>
+ <p class="loc"><b>Mapa:</b> ${m?abrirMapa(m)+coordsTxt(m)+deQuien(m):c.cualquiera?'no hace falta; sirve cualquier lugar así.':'falta la ubicación exacta.'}</p>
+ ${m||c.cualquiera?'':`<p class="loc">${buscarMapa(c)}</p>`}</div>
+ <form class="form mapf" data-mapaf="${esc(id)}" autocomplete="off"><p class="ttl">${m?'Cambiar el enlace':'Pegar el enlace'}</p>
+  <label class="full">Enlace exacto de GTABase<input name="url" type="url" inputmode="url" value="${esc(mapaTxt[id]??(m?m.url:''))}" placeholder="https://www.gtabase.com/gta-6/map/#…" required></label>
+  <p class="note full">En GTABase, toca el punto del lugar y luego el ícono de copiar ("Copy link"). Si no hay punto, en la computadora da clic derecho en el lugar exacto y escoge "Copy link to this spot". Se guarda para todo el equipo.</p>
+  <div class="full mapb"><button class="btn primary" type="submit">Guardar</button><a class="lk" href="#clips" data-volver>Cancelar</a>${m&&m.equipo?`<button type="button" class="lk" data-mapaq="${esc(id)}">Quitar el enlace</button>`:''}</div></form>`}
 /* Estado de cada clip: Por grabar, En proceso, Grabado o Subido. Nada se borra: cada marca es un registro nuevo.
    Clips de la semana: manda lo que vaya más adelante entre sus tareas del día (voz, 2 tomas, edición, publicar) y la marca de la tarjeta.
    Cortos y reserva: solo la marca de la tarjeta. Atrasado: un clip con fecha que pasó sin subirse. */
@@ -883,8 +905,8 @@ function quienLinea(f){const ps=pasosDe(f).filter(x=>!['terminada','no_aplica'].
 function abre(id,def){return abiertos.has(id)?abiertos.get(id):def}
 function clipCard(c,abierto){const hoy=hoyMX();const id=idClip(c);const e=edoClip(c);
  const cuando=c.fecha?`<span class="when">${c.fecha===hoy?'Hoy':esc(diaLargo(c.fecha))}</span>`:'<span class="when">Reserva</span>';
- return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta">${cuando}${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p>${mapaLinea(c)}
- ${c.fecha?quienLinea(c.fecha):''}${mapaEdit===id?'':accionesClip(c,e)}
+ return`<article class="clip s-${e.late?'late':EC[e.st][0]}" data-card="${esc(id)}"><div class="meta">${cuando}${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p><p class="loc"><b>Cuándo:</b> ${esc(c.cuando)}</p>${mapaLinea(c)}
+ ${c.fecha?quienLinea(c.fecha):''}${accionesClip(c,e)}
  <details data-k="${esc(id)}"${abre(id,abierto)?' open':''}><summary><span class="a">Ver qué grabar, paso a paso</span><span class="b">Cerrar</span></summary>
  <div class="cb"><div class="lbl">Gancho, primeros 2 segundos</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué necesitas</div><p>${esc(c.requisito)}</p>
  <div class="lbl">Toma 1 · lo principal</div>${lista(c.toma1)}<div class="lbl">Toma 2 · contexto</div>${lista(c.toma2)}
@@ -946,8 +968,8 @@ function seguimiento(){const hoy=hoyMX();const marc=x=>D&&D.clips&&D.clips[idCli
  return`<div class="seguir"><table><thead><tr><th scope="col">Clip</th>${cols.map(k=>`<th scope="col">${esc(ABREV[k]||k)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div>
  <p class="note" style="margin-top:6px">Gris: falta. Ámbar: grabado o en Drive. Aqua: ya está en esa red. Rojo: ya pasó su día y falta subirlo. Una raya: ese clip no va en esa red. YT es el video largo; Shorts, los clips.</p>`}
 function cortoCard(c){const e=edoClip(c);
- return`<article class="clip corto s-${EC[e.st][0]}"><div class="meta"><span class="when">${esc(c.tipo)}</span>${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>${mapaLinea(c)}
- ${mapaEdit===c.id?'':accionesClip(c,e)}
+ return`<article class="clip corto s-${EC[e.st][0]}" data-card="${esc(c.id)}"><div class="meta"><span class="when">${esc(c.tipo)}</span>${pillsClip(e)}</div><h3>${esc(c.titulo)}</h3><p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>${mapaLinea(c)}
+ ${accionesClip(c,e)}
  <details data-k="${esc(c.id)}"${abre(c.id,false)?' open':''}><summary><span class="a">Ver cómo grabarlo</span><span class="b">Cerrar</span></summary>
  <div class="cb"><div class="lbl">Texto en pantalla</div><p>"${esc(c.gancho)}"</p><div class="lbl">Qué grabar (10 a 30 segundos)</div>${lista(c.que)}<div class="lbl">Comprobar antes de publicar</div><p>${esc(c.comprobar)}</p></div></details></article>`}
 const abiertos=new Map();
@@ -999,6 +1021,7 @@ const VIEWS={
   <datalist id="runidad">${['minutos de voz','caracteres','mensajes','horas','vistas','seguidores','pesos'].map(x=>`<option value="${x}">`).join('')}</datalist>
   <div id="reg"><p class="status">Cargando el registro…</p></div>`,
  clips:()=>vistaClips(),
+ clipmapa:()=>vistaMapa(),
  mas:()=>`${head(chInfo().n,'Más','Lo terminado y las guías de cómo se hace cada parte del trabajo.')}<div class="glist"><a href="#historial"><div><b>Historial</b><span>Lo que ya se terminó, con quién lo hizo y cuándo.</span></div></a></div><h2>Guías</h2><div class="glist">${guia().map(g=>`<a href="#${g.id}"><div><b>${esc(g.nav)}</b><span>${esc(g.d)}</span></div></a>`).join('')}</div>${verTxt()}`,
  equipo:()=>`${head('El equipo','Quién hace qué','Los archivos van a Drive, a la carpeta "Canal GTA 6". Los avisos van al grupo de WhatsApp "Canal GTA 6". Nada más.')}
   <div class="cards">
@@ -1151,27 +1174,39 @@ function verTxt(){const v=D&&D.version;if(!v||!v.commit)return'';const vieja=ver
  return `<p class="note ver"><span class="lbl">Versión publicada</span> <b>${esc(v.commit)}</b>${v.mensaje?' · '+esc(v.mensaje):''}</p>${vieja?`<p class="note ver">Esta pantalla es de la versión <b>${esc(verPagina)}</b>: recarga la página para ver lo nuevo.</p>`:''}`}
 
 /* ---------- navegación ---------- */
-function valid(id){return tabs().some(t=>t.id===id)||guia().some(g=>g.id===id)||id==='historial'}
-function current(){let h=location.hash.slice(1);if(h==='fernando')h='cuentas';if(h==='guia')h='mas';return valid(h)?h:'inicio'}
-function tabOf(id){return tabs().some(t=>t.id===id)?id:'mas'}
+function valid(id){return tabs().some(t=>t.id===id)||guia().some(g=>g.id===id)||id==='historial'||(CH==='gta6'&&RUTA_MAPA.test(id))}
+function current(){let h=location.hash.slice(1);if(h==='fernando')h='cuentas';if(h==='guia')h='mas';if(CH==='gta6'&&RUTA_MAPA.test(h))return'clipmapa';return valid(h)?h:'inicio'}
+function tabOf(id){return id==='clipmapa'?'clips':tabs().some(t=>t.id===id)?id:'mas'}
 function chrome(){fijarVer();
  $('chans').hidden=VISIBLES.length<2;$('chans').innerHTML=CHS.filter(c=>VISIBLES.includes(c.id)).map(c=>`<button type="button" data-ch="${c.id}" aria-pressed="${c.id===CH}" title="${esc(c.n)}">${esc(c.corto)}</button>`).join('');
  $('me').innerHTML=`${me?`<button type="button" data-cambiar class="p-${me}">Eres <b>${esc(me)}</b></button>`:''}<a href="/api/salir">Salir</a>`;
  const id=tabOf(current());const at=ready&&me?mineOf(me).filter(t=>t.atrasada).length:0;
  $('tabs').innerHTML=tabs().map(t=>`<a href="#${t.id}"${t.id===id?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t.id]}</svg>${esc(t.nav)}${t.id==='tareas'&&at?`<span class="n">${at}</span>`:''}</a>`).join('')}
+/* Vuelve a pintar la vista sin mover la pantalla; si se estaba escribiendo el enlace del mapa, el cursor se queda ahí. */
+function pintar(){const id=current();const a=document.activeElement;const f=a&&a.name==='url'&&a.closest('[data-mapaf]')?[a.selectionStart,a.selectionEnd]:null;
+ const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y);
+ if(f){const i=document.querySelector('[data-mapaf] input[name=url]');if(i){i.focus();try{i.setSelectionRange(f[0],f[1])}catch(e){}}}}
 function render(){const id=current();chrome();
  $('main').innerHTML=VIEWS[id]();renderBoard();renderHist();
  if(id==='historial'||id==='registro')loadHist();if(id==='registro')loadReg();renderReg()}
 function setCh(c){if(c===CH||!VISIBLES.includes(c))return;CH=c;store.set('hex-canal',c);D=null;ready=false;offline=false;hist=null;REG=null;more={};nueva=false;
  if(!valid(location.hash.slice(1)))history.replaceState(null,'','#inicio');render();load();scrollTo(0,0)}
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+/* Al salir de #clip/<id>/mapa a Clips (Guardar, Cancelar o Atrás), Clips se abre en la parte de ese clip y en su tarjeta. */
+let rutaAntes=location.hash,desdeClips=false;
+window.addEventListener('hashchange',()=>{const antes=rutaAntes;rutaAntes=location.hash;const id=current();
+ if(id==='clipmapa')desdeClips=antes==='#clips';
+ const m=id==='clips'?RUTA_MAPA.exec(antes.slice(1)):null;const c=m?clipsConMapa().find(x=>idClip(x)===m[1]):null;
+ if(c){cvista=grupoDe(c);store.set('hex-cvista',cvista)}
+ render();const el=c&&document.querySelector('[data-card="'+idClip(c)+'"]');if(el)el.scrollIntoView({block:'center'});else window.scrollTo(0,0)});
+/* Volver a Clips desde la pantalla del enlace: si se llegó desde Clips, como "Atrás"; si no, se cambia la dirección. */
+function salirMapa(){if(desdeClips)history.back();else location.replace('#clips')}
 
 /* ---------- datos ---------- */
 async function api(url,opt){const r=await fetch(url,{cache:'no-store',...opt});if(r.status===401){location.reload();throw new Error('sesion')}const j=await r.json().catch(()=>null);return{r,j}}
 async function load(){lastLoad=Date.now();
  const c=CH;try{const{r,j}=await api('/api/tareas?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.tareas)){D=j;ready=true}offline=r.status===503}catch(e){if(!ready)offline=true}
  const st=$('status');if(st&&ready&&!offline){st.textContent='';st.className='status'}
- const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||id==='clips'||id==='mas'||['cuentas','grabar','clip','video','junta'].includes(id)){const y=scrollY;$('main').innerHTML=VIEWS[id]();scrollTo(0,y)}}
+ const id=current();chrome();if(id==='tareas')renderBoard();else if(id==='inicio'||id==='clips'||id==='clipmapa'||id==='mas'||['cuentas','grabar','clip','video','junta'].includes(id))pintar()}
 async function loadHist(){const c=CH;try{const{j}=await api('/api/tareas?historial=1&canal='+c);if(c!==CH)return;if(j&&j.historial){hist=j.historial;D=j;ready=true}}catch(e){}renderHist();renderReg()}
 async function loadReg(){const c=CH;try{const{r,j}=await api('/api/registro?canal='+c);if(c!==CH)return;if(j&&Array.isArray(j.entradas))REG=j.entradas;else if(r.status===503)REG=[]}catch(e){}renderReg()}
 const MSGC=v=>/-no$/.test(v)?'Se deshizo la marca.':'Marcado: '+((Object.values(RUTAS).flat().find(r=>r.e+'-si'===v)||{}).n||'listo')+'.';
@@ -1190,7 +1225,7 @@ async function act(accion,id,valor,extra){if(!me){pideNombre();return false}
   if(r.status===409)flash(j&&j.error==='lleno'?'Ese papel ya no tiene lugar.':'Alguien más ya la tomó.');else if(!r.ok)flash(j&&j.error==='mapa'?'Ese enlace no es del mapa de GTA 6 de GTABase.':'No se guardó. Inténtalo otra vez.');
   else{ok=true;flash((accion==='clip'?MSGC(valor):accion==='mapa'?(valor?'Ubicación guardada.':'Se quitó el enlace.'):MSG[accion==='estado'?valor:accion])||'Listo.')}
  }catch(e){flash('No se guardó. Revisa tu conexión.')}
- finally{busy.delete(id);if(current()==='historial')await loadHist();chrome();renderBoard();renderHist();if(['clips','inicio'].includes(current())){const y=scrollY;$('main').innerHTML=VIEWS[current()]();scrollTo(0,y)}}
+ finally{busy.delete(id);if(current()==='historial')await loadHist();chrome();renderBoard();renderHist();if(['clips','inicio','clipmapa'].includes(current()))pintar()}
  return ok}
 
 /* ---------- eventos ---------- */
@@ -1198,9 +1233,8 @@ document.addEventListener('click',e=>{
  const ch=e.target.closest('[data-ch]');if(ch){setCh(ch.dataset.ch);return}
  if(e.target.closest('[data-recargar]')){location.reload();return}
  if(e.target.closest('[data-cambiar]')){picking=!picking;render();scrollTo(0,0);return}
- const me1=e.target.closest('[data-mapae]');if(me1){e.preventDefault();if(mapaEdit!==me1.dataset.mapae)for(const k in mapaTxt)delete mapaTxt[k];mapaEdit=me1.dataset.mapae;reMain();const i=document.querySelector('[data-mapaf] input');if(i)i.focus();return}
- if(e.target.closest('[data-mapax]')){e.preventDefault();delete mapaTxt[mapaEdit];mapaEdit=null;reMain();return}
- const mq=e.target.closest('[data-mapaq]');if(mq){e.preventDefault();if(!confirm('¿Quitar el enlace del mapa de este clip?'))return;const qid=mq.dataset.mapaq;act('mapa',qid,'').then(ok=>{if(ok){delete mapaTxt[qid];if(mapaEdit===qid){mapaEdit=null;reMain()}}});return}
+ if(e.target.closest('[data-volver]')){e.preventDefault();const id=rutaMapa();if(id)delete mapaTxt[id];salirMapa();return}
+ const mq=e.target.closest('[data-mapaq]');if(mq){e.preventDefault();if(!confirm('¿Quitar el enlace del mapa de este clip?'))return;const qid=mq.dataset.mapaq;act('mapa',qid,'').then(ok=>{if(ok){delete mapaTxt[qid];pintar()}});return}
  const nv=e.target.closest('[data-nueva]');if(nv){nueva=!nueva;render();if(nueva){const i=document.querySelector('#newform input[name=titulo]');if(i)i.focus()}return}
  const cl=e.target.closest('[data-clip]');if(cl&&!cl.disabled){const v=cl.dataset.val,id=cl.dataset.clip;let extra;
   if(/-si$/.test(v)){const c=[...CLIPS,...CORTOS,...RESERVA,VIDEO_LARGO,...GUIAS].find(x=>idClip(x)===id);
@@ -1229,8 +1263,7 @@ document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest
 document.addEventListener('submit',async e=>{
  const mf=e.target.closest('[data-mapaf]');
  if(mf){e.preventDefault();const fid=mf.dataset.mapaf;const url=mf.url.value.trim();mapaTxt[fid]=url;const err=mapaError(url);if(err){flash(err);return}
-  const zc=[...CLIPS,...CORTOS,...RESERVA].find(x=>idClip(x)===fid),zp=coordsDe(url);if(zc&&zc.zona&&zp&&zp[0]===zc.zona[0]&&zp[1]===zc.zona[1]){flash('Ese es el enlace de la zona, no del lugar exacto. Toca el punto y copia su enlace.');return}
-  const b=mf.querySelector('button');if(b)b.disabled=true;const ok=await act('mapa',fid,url);if(ok){delete mapaTxt[fid];if(mapaEdit===fid){mapaEdit=null;reMain()}}else if(b)b.disabled=false;return}
+  const b=mf.querySelector('button');if(b)b.disabled=true;const ok=await act('mapa',fid,url);if(ok){delete mapaTxt[fid];if(rutaMapa()===fid)salirMapa()}else{const b2=document.querySelector('[data-mapaf] button[type=submit]');if(b2)b2.disabled=false}return}
  const nf=e.target.closest('#newform');
  if(nf){e.preventDefault();const titulo=nf.titulo.value.trim();if(titulo.length<3){flash('Escribe qué hay que hacer.');return}
   const libre=nf.para.value==='libre';const btn=$('newbtn');if(btn)btn.disabled=true;
