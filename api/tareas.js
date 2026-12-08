@@ -31,7 +31,7 @@ function respuesta(c, conHistorial) {
   for (const n of NOMBRES) hechas[n] = cerradas.filter((t) => t.estado === 'terminada' && (t.marco === n || t.dueno === n)).length;
   const out = { hoy: c.hoy, nombres: NOMBRES, papeles: c.papeles, tareas: abiertas, hechas, totalHechas: cerradas.length, clips: c.clips, mapas: c.mapas, fotos: c.fotos, llegar: c.llegar };
   // Pasos de cada clip (voz, tomas, edición y publicación), abiertos y cerrados: con ellos la página calcula el estado del clip.
-  out.pasos = c.tareas.filter(esPasoClip).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada }));
+  out.pasos = c.tareas.filter(esPasoClip).map((t) => ({ id: t.id, fecha: t.fecha, papel: t.papel, titulo: t.titulo, estado: t.estado, dueno: t.dueno, marco: t.marco, atrasada: t.atrasada, cuando: t.cuando }));
   if (conHistorial) out.historial = cerradas.sort((a, b) => (b.cuando || 0) - (a.cuando || 0)).map(campos);
   // Versión publicada (el commit que sirve Vercel), para verla en Más. Fuera de Vercel no hay commit.
   const sha = String(process.env.VERCEL_GIT_COMMIT_SHA || '');

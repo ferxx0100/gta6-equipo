@@ -2,7 +2,7 @@
 
 Este archivo es la memoria del proyecto. Si alguien (o Claude) retoma el trabajo, empieza aquí. No se publica en la página (está en `.vercelignore`).
 
-Última actualización: 4 de diciembre de 2026.
+Última actualización: 8 de diciembre de 2026.
 
 ## Qué es
 
@@ -385,3 +385,33 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - `vercel.json` pone encabezados de seguridad: no se puede meter el sitio en otra página, no hay recursos de fuera salvo las letras de Google y no se manda la dirección a otros sitios.
 - Las rutas libres de `middleware.js` (`/api/entrar`, `/api/estado` y `/api/version`) ahora van exactas.
 - Pendiente: límite de intentos en `/api/entrar` desde el firewall de Vercel.
+
+## Hoy: tu misión (8 de diciembre de 2026)
+
+**Qué pidió el dueño.** Que nadie tenga que trabajar para encontrar dónde empezar a grabar: ver la ubicación rápido, sin confundirse con tanta cosa, con las instrucciones correctas para no retrasarse. Concentrarse en grabar y subir, y cambiar el diseño si hacía falta.
+
+**Qué se encontró en la página:**
+- La ubicación estaba a 2 o 3 pantallas de distancia, debajo de otras cosas.
+- El mismo paso salía en dos lugares (Plan y la tarjeta del clip), con botones distintos.
+- La toma cambiaba de número según el orden de la lista, no según su tarea.
+- Un error de CSS hacía que el borde de estado saliera gris (el rojo de atrasado no se veía).
+- "Marcar" en "Lo que falta hoy" no hacía nada.
+- Para grabar se pedía pegar el enlace, subir la foto y escribir la nota: trabajo extra para quien graba.
+
+**Qué cambió:**
+- La pestaña Plan ahora es **Hoy** y se titula "Tu misión de hoy". Arriba va una sola tarjeta con lo siguiente que te toca: qué es, a dónde vas (región, lo que dice la pantalla, el punto y el mapa) y un solo botón. En un celular, todo eso cabe en la primera pantalla. Abajo van "Cómo llegar", "Ya llegaste si", "Ojo", qué grabar y con qué nombre subirlo.
+- Cada paso tiene su tarjeta: grabar (toma 1 o 2), voz, editar (con "Lo que bajas": voz y tomas con su estado), subir (una red a la vez, en orden) y el video largo.
+- Debajo: "Después, hoy", "Qué falta y quién lo tiene" (atrasados, el clip de hoy paso por paso, mañana y el video largo) y la semana en una tira.
+- Claude investigó la ubicación de 13 clips (los de la semana 1, la reserva y 8 cortos) en guías publicadas. Está en `LUGARES`, con palabras propias; las dudas y las fuentes, en `docs/lugares.md`. El botón del mapa abre la guía con mapa hasta que alguien pegue el enlace exacto de GTABase.
+- Foto, nota y enlace exacto ya no se piden: son mejoras opcionales en "Mejorar este punto". Se quitó la columna "Lugar" de la tabla de control.
+- Clips: cada tarjeta tiene el mismo botón que Hoy. La tabla de control quedó al final, plegada. `#clips/<id>` abre una tarjeta directo.
+- Tareas: sin botón blanco arriba; "Escribir una tarea nueva" va abajo de "Sin dueño" y no se borra con la recarga de cada minuto. Hoy también se recarga solo cada minuto.
+- Los pasos de un día sin clip (como el 2 de diciembre, el arranque) salen con "No aplica" como botón.
+- Textos de `api/_plan.js`: quien reparte las tomas solo revisa en Hoy que tengan dueño; la toma y la subida dicen que todo está en Hoy.
+- Más: las guías van en el orden de trabajo (grabar, editar, voz, video largo…) y la estrategia al final.
+
+**Pendiente:**
+- `DUENO_TIKTOK` (bloque de contenido): quién sube y marca TikTok. Decidirlo en la junta del jueves 10. Mientras esté vacío, nadie ve TikTok como botón principal.
+- `DRIVE` (opcional): el enlace a la carpeta de Drive, para que salga junto al nombre del archivo. Solo si el equipo quiere: lo vería cualquiera que tenga la clave del sitio.
+- El plan de la semana 2 (clips del 9 al 12, video largo del 13, 3 cortos nuevos y sus `LUGARES`).
+
