@@ -349,3 +349,31 @@ Tres fuentes dicen que la calcomanía está en la puerta del cuarto 10: TotalGTA
 - [VicePulse (resumen de videos de TmarTn2 y SubscribeForTacos)](https://vicepulse.org/t/gta6-port-of-vice-city-cruise-ship-boarding)
 - [YouTube: GTA 6 Parks a Full Cruise Ship at Port Vice City](https://www.youtube.com/watch?v=89uLcZ6ZKEA)
 - [GTABase (Reef Clipper II)](https://www.gtabase.com/vehicles/gta-6/cruise-ship)
+
+## Pin y video de cada lugar (9 de diciembre de 2026)
+
+Cada lugar lleva la página con el pin exacto y un video publicado donde se llega. Los videos se vieron por su título, descripción y capítulos; el minuto es donde empieza lo útil.
+
+- **d-2026-12-03**: pin en [GTA6 Map City](https://gta6map.city/es/secrets/jet-ski-dog/); video [ZoneX](https://www.youtube.com/watch?v=xv9kuTgZrM4).
+- **d-2026-12-04**: pin en [GTA6 Map City](https://gta6map.city/es/secrets/radio-tower-easter-egg/); video [m4shup](https://www.youtube.com/watch?v=BgL_Cv_JqY0&t=27s) (0:27 el mapa · 0:55 la subida · 3:42 el nido).
+- **d-2026-12-05**: pin en [GTA6 Map City](https://gta6map.city/es/secrets/bigfoot-skunk-ape/); video [Postmode](https://www.youtube.com/watch?v=NLPOqz9ve9Q).
+- **r-ovni**: pin en [GTA6 Map City](https://gta6map.city/es/secrets/ufo-abduction/); video [Jackknife Finnegan](https://www.youtube.com/watch?v=ZCBm6r1sNuI) (0:00 a 0:46: dónde está el carro).
+- **r-dexter**: pin en [GTA6 Map City](https://gta6map.city/es/secrets/dexter-apartment/); video [Leonida Daily](https://www.youtube.com/shorts/Jurmq2jI2VA).
+- **k-cangrejo**: pin en [Gfinity Esports](https://www.gfinityesports.com/article/gta-6-how-to-find-the-giant-mutant-crab); video [ZoneX](https://www.youtube.com/watch?v=gcEeJaT-ibU).
+- **k-faro**: pin en [IGN](https://www.ign.com/wikis/gta-6/St._Lucia_Lighthouse); video [dkdynamite](https://www.youtube.com/watch?v=yyeJ5kIUyfM&t=1292s) (21:32 el faro).
+- **k-rodante**: pin en [Dexerto](https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/conspiracist-type-9/); video [IGN](https://www.youtube.com/watch?v=J-0ssekfWuc).
+- **k-bunker**: pin en [VGC](https://www.videogameschronicle.com/guide/gta-6-frampton-islands-bunker-code/); video [Robbin Rams](https://www.youtube.com/watch?v=0yV2R4TJtJA&t=7s) (0:07 la puerta).
+- **k-vercetti**: pin en [GTA BOOM](https://www.gtaboom.com/gta-6-map-9f3a?item=L2731&itemType=landmark&marker=L2731); video [Short](https://www.youtube.com/watch?v=N9xvSECbl44).
+- **k-sombrero**: pin en [Dexerto](https://www.dexerto.com/wikis/gta-6/easter-eggs/arthur-morgans-hat/); video [RDKtutorials](https://www.youtube.com/watch?v=Ljv20-MiIZ4&t=15s) (0:15 el mapa · 0:24 la venta).
+- **k-lovefist**: pin en [GTABase](https://www.gtabase.com/properties/gta-6/starlet-motel-safehouse); video [Nash Plays](https://www.youtube.com/watch?v=fcCijYdrKZo&t=36s) (0:36 la puerta 10 · míralo sin audio: trae diálogo de la historia).
+- **k-crucero**: pin en [GTA Vice Guides](https://gtaviceguides.com/guides/gta-6-cruise-ship-helicopter-port-vice-city); video [Hobby Cantina](https://www.youtube.com/watch?v=ZOriZ5Cn1nk&t=150s) (2:30 el puente de abordaje · 3:00 sube al barco).
+
+**Correcciones y dudas nuevas:**
+- d-2026-12-03: la moto acuática y el perro están en Gambit Bay, al noroeste de Key Lento (antes decía otra dirección).
+- d-2026-12-05: si no aparece, prueba el camino al sur de Hamlet, a unos 300 m del motel Manatee. Duda: unas guías lo ponen en Mariana County y otras en Grassrivers.
+- r-ovni: el carro sale de 2 a 6 a.m.; mejor después de las 4.
+- r-dexter: a unos 80 m del Pay 'N' Spray. Duda: el barco del frente se llama Slice of Life en unas guías y Lure Predator en otras.
+- k-bunker: duda: una guía pone las Frampton Islands dentro de Lummox County; el sitio solo dice "Frampton Islands, noreste del mapa".
+- k-rodante: la puerta es la del lado norte.
+- k-lovefist: el video trae diálogo de la historia; míralo sin audio.
+- k-crucero: despegar en el helicóptero trae estrellas.

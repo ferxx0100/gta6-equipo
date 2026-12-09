@@ -332,6 +332,7 @@ span[class^="p-"],b[class^="p-"]{color:var(--pc)}
 .donde .zona .lbl{display:block;margin-bottom:2px}
 .donde .pto{margin:0;font-size:15px;line-height:1.42}
 .maprow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:7px 14px;border:1px solid var(--line2);border-radius:8px;color:var(--ink);text-decoration:none;font:600 13px var(--f);text-transform:uppercase;letter-spacing:.1em}
+.maprow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.maprow2 .maprow{padding:7px 10px;gap:6px;font-size:12px}
 .maprow small{display:block;font:500 12.5px var(--f);text-transform:none;letter-spacing:0;color:var(--muted)}
 .maprow::after{content:"";flex:none;width:7px;height:7px;border-top:1.8px solid currentColor;border-right:1.8px solid currentColor;transform:rotate(45deg)}
 .ubi-foto.m img{max-height:200px}
@@ -452,7 +453,7 @@ const STEPS={
    requisito, toma1 (lo principal), toma2 (contexto), no mostrar, guion de voz (30 a 40 segundos) y qué comprobar. */
 const CLIPS=[
  {fecha:'2026-12-03',titulo:'El perro que te rescata en el mar',gancho:'Este perro te rescata en GTA 6',
-  donde:'Mar abierto en Gambit Bay, al oeste de Key Lento.',
+  donde:'Mar abierto en Gambit Bay, al noroeste de Key Lento.',
   cuando:'Cualquier hora. Puede tardar unos 5 minutos en aparecer; es al azar.',
   requisito:'Ninguno. Solo necesitas un bote para llegar lejos de la costa.',
   toma1:['Llega en bote lejos de la costa y de cualquier otro barco, y tírate al agua.','Nada alejándote y espera. Primero se oyen ladridos: empieza a grabar desde ahí.','Graba cuando llega el perro en su moto acuática y cuando te subes.','No te bajes: graba el viaje hasta la isla de los perros y cuando desentierra la cartera. Que se vea la cantidad de dinero en pantalla.'],
@@ -514,70 +515,78 @@ const RESERVA=[
    confianza ('alta' o 'media': con media, las guías no coinciden), guia (la guía publicada con mapa que mejor coincide), mas (hasta 3 más)
    y de (opcional: el id viejo de un clip de reserva que pasó a la semana, para seguir usando su foto, nota y enlace). */
 const LUGARES={
- 'd-2026-12-03':{region:'Leonida Keys, al oeste de Key Lento',zona:'',
-  punto:'Mar abierto de Gambit Bay, al oeste de Key Lento: apaga el bote donde ya no veas costa, islas ni otros botes, salta al agua y nada alejándote.',
-  llegar:['Sal de Key Lento en bote. Sirve el del muelle de tu casa o cualquier bote, moto acuática o helicóptero.','Navega al oeste hasta mar abierto, lejos de la costa, de las islas y de otros botes.','Apaga el motor, salta al agua y nada alejándote. Espera hasta oír ladridos: puede tardar unos 5 minutos.','Apunta al perro, mantén L2 (LT en Xbox), escoge "Praise" y súbete a su moto. No te bajes hasta la playa de los perros.'],
+ 'd-2026-12-03':{region:'Gambit Bay, al noroeste de Key Lento',zona:'',
+  punto:'Mar abierto de Gambit Bay, al noroeste de Key Lento, al sureste de dos islas redondas de pantano: apaga el bote lejos de la costa, salta al agua y nada.',
+  llegar:['Sal de Key Lento en bote. Sirve el del muelle de tu casa o cualquier bote, moto acuática o helicóptero.','Navega al noroeste hasta Gambit Bay: mar abierto al sureste de dos islas redondas de pantano, lejos de la costa y de otros botes.','Apaga el motor, salta al agua y nada alejándote. Espera hasta oír ladridos: puede tardar unos 5 minutos.','Apunta al perro, mantén L2 (LT en Xbox), escoge "Praise" y súbete a su moto. No te bajes hasta la playa de los perros.'],
   reconoce:'Puro mar, sin costa ni botes. Primero se oyen ladridos y luego música. Llega un perro con chaleco naranja y lentes verdes en moto acuática; al apuntarle dice "COOL DOG".',
   ojo:'Es un encuentro al azar, no un punto fijo. En la playa, la cartera puede estar junto a un cuerpo entre los arbustos: no lo enfoques.',
   siNo:'Aléjate más del bote y espera otra vez. Otras guías lo sacan en Leonida Bay, entre Mile Zero Air Station y Watson Bay, o en Partridge Bay.',
-  fijo:false,confianza:'media',guia:{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/easter-eggs/jet-ski-dog/'},
-  mas:[{sitio:'GTA6 Map City',url:'https://gta6map.city/secrets/jet-ski-dog'},{sitio:'Dexerto (Cool Dog)',url:'https://www.dexerto.com/wikis/gta-6/npc-encounters/animal-encounters/cool-dog/'}]},
+  fijo:false,confianza:'media',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/jet-ski-dog/',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=xv9kuTgZrM4',canal:'ZoneX',min:''},
+  mas:[{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/easter-eggs/jet-ski-dog/'},{sitio:'Dexerto (Cool Dog)',url:'https://www.dexerto.com/wikis/gta-6/npc-encounters/animal-encounters/cool-dog/'}]},
  'd-2026-12-04':{region:'Vice-Dale County, al norte de Hamlet',zona:'South Vice-Dale County',
   punto:'Al pie de la torre roja y blanca más alta, en la granja al norte de Hamlet, junto a la cerca, las casetas y la antena parabólica, donde empieza la escalera.',
   llegar:['Ubica Hamlet en el mapa, en tierra firme, al norte de los Cayos. Si puedes, lleva paracaídas (se compra en Ammu-Nation).','Sal de Hamlet por la carretera al norte, rumbo a Bluegrass. Entre las granjas se ve la torre roja y blanca: ve a la más alta.','Toma el camino de tierra hasta la cerca. Estaciónate, salta la cerca y ve a la escalera.','Sube de 5 a 8 minutos (corre en la escalera). El nido está cerca de la punta, del lado derecho.'],
   reconoce:'Torre roja y blanca, la más alta, en una granja. Abajo hay cerca, casetas y una antena parabólica. Al subir dice "South Vice-Dale County" y a lo lejos se ve Vice City.',
   ojo:'Hay torres más chicas cerca: sube a la más alta. No te quedes en las primeras plataformas; arriba del nido todavía hay otro nivel.',
   siNo:'Si arriba no hay nido, revisa que sea la torre más alta de la granja, entre Hamlet y Bluegrass. No es la antena de Kelly County.',
-  fijo:true,confianza:'alta',guia:{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-easter-egg-on-the-tv-tower'},
-  mas:[{sitio:'GTA BOOM',url:'https://www.gtaboom.com/gta-6-tower-egg-easter-egg-hamlet-27d4'},{sitio:'Hold To Reset',url:'https://holdtoreset.com/where-to-find-the-easter-egg-in-gta-6/'}]},
+  fijo:true,confianza:'alta',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/radio-tower-easter-egg/',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=BgL_Cv_JqY0&t=27s',canal:'m4shup',min:'0:27 el mapa · 0:55 la subida · 3:42 el nido'},
+  mas:[{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-easter-egg-on-the-tv-tower'},{sitio:'GTA BOOM',url:'https://www.gtaboom.com/gta-6-tower-egg-easter-egg-hamlet-27d4'},{sitio:'Hold To Reset',url:'https://holdtoreset.com/where-to-find-the-easter-egg-in-gta-6/'}]},
  'd-2026-12-05':{region:'Grassrivers, lago Cottonmouth',zona:'',
   punto:'Al final del camino de tierra que cruza el bosque en la orilla sureste del lago Cottonmouth, al sur de Hamlet: ahí se come un venado muerto.',
   llegar:['Desde Hamlet, maneja al sur, rumbo a Key Lento, hasta el lago Cottonmouth.','En la orilla sureste del lago, entra al camino de tierra que cruza el bosque. Sigue aunque las llantas se hundan en el lodo.','Lleva el audio prendido. Si oyes un gruñido grave, usa Focus (L3 + R3) para ver de dónde viene.','Graba antes de acercarte: en cuanto te ve, huye al bosque.'],
   reconoce:'Camino de tierra entre árboles de pantano que se vuelve lodo. Un gruñido grave. Al final, una criatura grande, peluda y verde oscuro comiéndose un venado, con una nube verde de olor.',
   ojo:'Guarda a mano antes de acercarte: no se sabe si sale otra vez en la misma partida. Se llega en carro; no hace falta aerodeslizador.',
-  siNo:'Prueba en la islita al sur de Watson Bay, con un camino de tierra en círculo; se entra por el lado este.',
-  fijo:false,confianza:'alta',guia:{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/articles/gta-6-bigfoot-location-how-to-find-the-skunk-ape'},
-  mas:[{sitio:'Beebom',url:'https://beebom.com/gta-6-bigfoot-location-guide/'},{sitio:'PC Gamer',url:'https://pcgamer.com/games/grand-theft-auto/gta-6-bigfoot-location-skunk-ape'},{sitio:'FPSGen',url:'https://fpsgen.com/guides/gta-6-bigfoot-skunk-ape-location'}]},
+  siNo:'Otras guías lo ponen en el camino al sur de Hamlet que cruza el pantano, a unos 300 m del motel Manatee. También prueba en la islita al sur de Watson Bay, con un camino de tierra en círculo; se entra por el lado este.',
+  fijo:false,confianza:'alta',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/bigfoot-skunk-ape/',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=NLPOqz9ve9Q',canal:'Postmode',min:''},
+  mas:[{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/articles/gta-6-bigfoot-location-how-to-find-the-skunk-ape'},{sitio:'Beebom',url:'https://beebom.com/gta-6-bigfoot-location-guide/'},{sitio:'PC Gamer',url:'https://pcgamer.com/games/grand-theft-auto/gta-6-bigfoot-location-skunk-ape'},{sitio:'FPSGen',url:'https://fpsgen.com/guides/gta-6-bigfoot-skunk-ape-location'}]},
  'r-ovni':{region:'Kelly County, al este de Port Gellhorn',zona:'',
   punto:'En la orilla del camino al noroeste del motel Starlet, junto a un carro parado con las puertas abiertas y los faros parpadeando hacia el bosque.',
   llegar:['Ve al motel Starlet (Port Gellhorn, Kelly County). Ve solo y guarda la partida a mano.','Espera a que pasen las 2 a.m. del juego; puedes dormir en el refugio del motel.','Toma el camino al noroeste del motel, despacio, mirando las orillas: busca el carro con los faros parpadeando.','Bájate y sigue a pie la ropa tirada hacia donde apuntan los faros, con la linterna, hasta la luz entre los árboles.'],
   reconoce:'Un carro parado en la orilla, con las puertas abiertas y los faros parpadeando hacia el bosque. Se oye estática. Hay ropa tirada que entra al bosque y, al fondo, una luz azul muy fuerte.',
   ojo:'Pide tener el capítulo 2. Al regresar al carro te lleva el OVNI y pasan días del juego: guarda antes. Encuadra de lejos a la mujer que flota.',
-  siNo:'El carro no sale todas las noches: vete y regresa más tarde u otra noche. También puede salir en otros caminos de Kelly County, al norte de Capri.',
-  fijo:false,confianza:'alta',guia:{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-ufo-mission-and-location'},
-  mas:[{sitio:'Beebom',url:'https://beebom.com/gta-6-ufo-location-trophy-guide/'},{sitio:'Hold to Reset',url:'https://holdtoreset.com/gta-6-alien-abduction-dream-and-alien-rescue-guide/'}]},
+  siNo:'El carro sale de 2 a 6 a.m., mejor después de las 4. Si no está, vete y regresa una hora después. También puede salir en otros caminos de Kelly County, al norte de Capri.',
+  fijo:false,confianza:'alta',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/ufo-abduction/',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=ZCBm6r1sNuI',canal:'Jackknife Finnegan',min:'0:00 a 0:46: dónde está el carro'},
+  mas:[{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-ufo-mission-and-location'},{sitio:'Beebom',url:'https://beebom.com/gta-6-ufo-location-trophy-guide/'},{sitio:'Hold to Reset',url:'https://holdtoreset.com/gta-6-alien-abduction-dream-and-alien-rescue-guide/'}]},
  'r-dexter':{region:'Vice City, Washington Island',zona:'',
   punto:'Al pie de la escalera de caracol del lado sur de Trinity Apartments, el edificio bajo de dos pisos frente al agua, en el norte de Washington Island.',
-  llegar:['Ve a Vice Beach, en el este de Vice City. Washington Island queda al este-noreste de Penmarch Isle.','Pon la marca en el norte de la isla, entre el ícono del Pay \'N\' Spray y el de Top Fun Drones.','Busca el edificio bajo de dos pisos frente al agua, con escalera de caracol del lado sur: es Trinity Apartments.','Sube al segundo piso y camina al oeste por el pasillo. La última puerta, en la esquina frente al agua, es la de Dexter.'],
+  llegar:['Ve a Vice Beach, en el este de Vice City. Washington Island queda al este-noreste de Penmarch Isle.','Pon la marca en el norte de la isla, entre el ícono del Pay \'N\' Spray y el de Top Fun Drones: el edificio queda a unos 80 m del Pay \'N\' Spray.','Busca el edificio bajo de dos pisos frente al agua, con escalera de caracol del lado sur: es Trinity Apartments.','Sube al segundo piso y camina al oeste por el pasillo. La última puerta, en la esquina frente al agua, es la de Dexter.'],
   reconoce:'Edificio claro de dos pisos frente al agua, con barandales turquesa, escalera de caracol y alberca. Dice "TRINITY APARTMENTS" en la pared y en el toldo de la entrada.',
   ojo:'Se puede ir desde que termina el Prólogo. Lo más grabable está en el techo, junto al domo de la escalera: se sube por una escalera de metal.',
   siNo:'"Bay Harbor" no es una zona del juego: todas las guías lo ponen en Washington Island. Revisa la orilla norte, frente al agua.',
-  fijo:true,confianza:'alta',guia:{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/articles/how-to-find-dexter-morgans-apartment-in-gta-6'},
-  mas:[{sitio:'GameSpot',url:'https://www.gamespot.com/articles/how-to-find-dexter-morgans-apartment-in-gta-6/'},{sitio:'Rock Paper Shotgun',url:'https://www.rockpapershotgun.com/gta-6-dexter-morgan'}]},
+  fijo:true,confianza:'alta',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/dexter-apartment/',pin:1},
+  video:{url:'https://www.youtube.com/shorts/Jurmq2jI2VA',canal:'Leonida Daily',min:''},
+  mas:[{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/articles/how-to-find-dexter-morgans-apartment-in-gta-6'},{sitio:'GameSpot',url:'https://www.gamespot.com/articles/how-to-find-dexter-morgans-apartment-in-gta-6/'},{sitio:'Rock Paper Shotgun',url:'https://www.rockpapershotgun.com/gta-6-dexter-morgan'}]},
  'k-cangrejo':{region:'Grassrivers, pantano de Gullet Marsh',zona:'',
-  punto:'En el muelle de madera de la isla con antenas altas, al oeste de "Pelican Valley", frente a la casa principal de madera.',
+  punto:'En el muelle de madera de la isla con antenas altas, al suroeste de "Pelican Valley", frente a la casa principal de madera.',
   llegar:['En el mapa, ve al sur, justo arriba de los Cayos. Busca los letreros "Pelican Valley" y "Gullet Marsh".','Consigue una lancha en el muelle Stillwater Path, al noreste de esos dos letreros.','Pon la marca justo al oeste de la letra P de "Pelican Valley", en medio del pantano.','Atraca en el muelle de madera y sigue el pasillo a la casa principal. No nades: hay caimanes.'],
   reconoce:'Uno de los pocos islotes con edificios y antenas altas. Casa de madera con una caja de luz gris, un cobertizo cubierto de plantas, una alberca azul y jaulas azules de cangrejo.',
   ojo:'El cangrejo cae una sola vez, al salir de la computadora después de leer el diario: guarda a mano antes de entrar.',
   siNo:'Si ves la torre de fracking, la isla queda al sureste de ella. No es la caza del cangrejo de Wetman Bay: esa es otra.',
-  fijo:true,confianza:'alta',guia:{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/weapons/crabshack-vf5'},
-  mas:[{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-giant-mutant-crab'},{sitio:'GameRant',url:'https://gamerant.com/gta-6-pelican-valley-outpost-safe-code-how-get-crabshack-vf5-smg/'}]},
+  fijo:true,confianza:'alta',guia:{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-giant-mutant-crab',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=gcEeJaT-ibU',canal:'ZoneX',min:''},
+  mas:[{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/weapons/crabshack-vf5'},{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-giant-mutant-crab'},{sitio:'GameRant',url:'https://gamerant.com/gta-6-pelican-valley-outpost-safe-code-how-get-crabshack-vf5-smg/'}]},
  'k-faro':{region:'Leonard County, noreste del mapa',zona:'',
   punto:'Al pie del faro St. Lucia, junto al letrero de abajo y al inicio de la escalera de afuera, en la punta norte de Little Hardin Island.',
   llegar:['Ve a Vinewood Beach, en Leonard County. Little Hardin Island es la isla larga y delgada justo al norte.','Cruza en lancha o en moto acuática: el agua es profunda.','Ve a la punta norte de la isla; el faro se ve desde lejos. Atraca en el muelle y sube por el camino.','Llega de noche, entre las 12 y las 4 a.m. del juego, y mira hacia el balcón de arriba.'],
   reconoce:'Un faro solo en la punta norte de una isla larga y delgada, con escaleras por fuera. De noche llega una niebla espesa y se oyen dos hombres discutiendo.',
   ojo:'Los fantasmas se ven desde abajo con zoom, o subiendo al balcón. Al bajar, cuidado: si te caes, mueres.',
   siNo:'Si no salen, quédate hasta las 4 a.m. del juego o vuelve otra noche. Algunas guías dicen que empieza desde las 10 p.m.',
-  fijo:true,confianza:'alta',guia:{sitio:'GameSpot',url:'https://www.gamespot.com/articles/gta-6-ghost-ship-haunted-lighthouse/'},
-  mas:[{sitio:'VICE',url:'https://www.vice.com/en/article/gta-6-cursed-knife-ghost-ship-easter-egg/'},{sitio:'IGN',url:'https://www.ign.com/wikis/gta-6/St._Lucia_Lighthouse'},{sitio:'EtalonGame (en español)',url:'https://etalongame.com/es/gta-6-ghost-ship-cursed-knife/'}]},
+  fijo:true,confianza:'alta',guia:{sitio:'IGN',url:'https://www.ign.com/wikis/gta-6/St._Lucia_Lighthouse',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=yyeJ5kIUyfM&t=1292s',canal:'dkdynamite',min:'21:32 el faro'},
+  mas:[{sitio:'GameSpot',url:'https://www.gamespot.com/articles/gta-6-ghost-ship-haunted-lighthouse/'},{sitio:'VICE',url:'https://www.vice.com/en/article/gta-6-cursed-knife-ghost-ship-easter-egg/'},{sitio:'IGN',url:'https://www.ign.com/wikis/gta-6/St._Lucia_Lighthouse'},{sitio:'EtalonGame (en español)',url:'https://etalongame.com/es/gta-6-ghost-ship-cursed-knife/'}]},
  'k-rodante':{region:'Balsero, al oeste de Vice City',zona:'',
-  punto:'Frente a la puerta del costado de la casa rodante azul con blanco, con antenas y parabólicas, en el yonke cercado al suroeste del Griffin Shooting Range.',
-  llegar:['En el mapa, busca el Griffin Shooting Range, en Balsero. Junto está una Ammu-Nation.','Cruza la calle al suroeste: ahí está el yonke cercado, con la reja abierta, lleno de carros viejos y casas rodantes.','Adentro, sigue los tubos rojos hasta la casa rodante azul con antenas en el techo.','Entra por la puerta del costado. A la izquierda, junto a la estufa, está la escotilla: ábrela y baja.'],
+  punto:'Frente a la puerta del lado norte de la casa rodante azul con blanco, con antenas y parabólicas, en el yonke cercado al suroeste del Griffin Shooting Range.',
+  llegar:['En el mapa, busca el Griffin Shooting Range, en Balsero. Junto está una Ammu-Nation.','Cruza la calle al suroeste: ahí está el yonke cercado, con la reja abierta, lleno de carros viejos y casas rodantes.','Adentro, sigue los tubos rojos hasta la casa rodante azul con antenas en el techo.','Entra por la puerta del lado norte. A la izquierda, junto a la estufa, está la escotilla: ábrela y baja.'],
   reconoce:'Yonke cercado con carros viejos y casas rodantes. Una es azul con blanco, oxidada, con varias antenas y parabólicas. Abajo de la escotilla hay cajas fuertes abiertas y una mesa de trabajo.',
   ojo:'Una guía dice que abajo está el cuerpo del dueño: no lo enfoques. El yonke no tiene nombre en el juego: no le inventes uno.',
   siNo:'Si la escotilla no abre, avanza un poco más el capítulo 1 y regresa.',
-  fijo:true,confianza:'alta',guia:{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/weapons/conspiracist-type-9'},
-  mas:[{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/conspiracist-type-9/'},{sitio:'GTA Boss',url:'https://www.gtaboss.gg/gta-6/weapons/conspiracist-type-9'}]},
+  fijo:true,confianza:'alta',guia:{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/conspiracist-type-9/',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=J-0ssekfWuc',canal:'IGN',min:''},
+  mas:[{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/weapons/conspiracist-type-9'},{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/conspiracist-type-9/'},{sitio:'GTA Boss',url:'https://www.gtaboss.gg/gta-6/weapons/conspiracist-type-9'}]},
  'k-bunker':{region:'Frampton Islands, noreste del mapa',zona:'',
   punto:'Frente a la puerta verde de acero metida en la loma de pasto, en la punta norte de la isla del norte, con el teclado en la pared junto a la puerta.',
   llegar:['En el mapa, ve al extremo noreste, frente a la costa norte de East Lummox County, cerca de Partridge Bay.','No hay puente: llega en lancha o helicóptero. Las islas quedan al sureste de Hyde Island; no te bajes ahí.','Deja la lancha en una playa de la isla del norte y sube a pie la loma de pasto hasta la puerta verde.'],
@@ -585,6 +594,7 @@ const LUGARES={
   ojo:'Prueba el código 3612 antes de grabar.',
   siNo:'Si no está en la punta norte, busca cerca de la punta de la isla del este. Son siete islas: si ves un bar, estás en otra.',
   fijo:true,confianza:'media',guia:{sitio:'VGC',url:'https://www.videogameschronicle.com/guide/gta-6-frampton-islands-bunker-code/'},
+  video:{url:'https://www.youtube.com/watch?v=0yV2R4TJtJA&t=7s',canal:'Robbin Rams',min:'0:07 la puerta'},
   mas:[{sitio:'GTA6Guides.cc',url:'https://gta6guides.cc/locations/frampton-islands/'},{sitio:'GamesHorizon',url:'https://gameshorizon.com/guides/how-to-find-the-frampton-island-bunker-code-in-gta-6/'}]},
  'k-vercetti':{region:'Vice City, Starfish Island',zona:'',
   punto:'Al pie de la escalinata con columnas blancas de la mansión color crema, junto a la fuente de la entrada, en la glorieta del extremo noreste de Starfish Island.',
@@ -592,16 +602,18 @@ const LUGARES={
   reconoce:'Mansión color crema frente al agua, con columnas blancas y una fuente. Casi siempre hay un deportivo con estampado de leopardo enfrente y un garaje verde con tres carros.',
   ojo:'Ve sin estrellas y no brinques bardas: hay guardias. No es la mansión moderna de vidrio del lado sur.',
   siNo:'Guíate por la escalinata, las columnas y la fuente: el carro de leopardo puede no estar. También se llega en lancha al muelle de la mansión.',
-  fijo:true,confianza:'media',guia:{sitio:'GTA BOOM',url:'https://www.gtaboom.com/how-to-find-the-vercetti-estate-in-gta-6-a2d6'},
-  mas:[{sitio:'RaidDex',url:'https://raiddex.com/en/gta-6/guides/vercetti-estate-location'},{sitio:'GTA Xtreme',url:'https://www.gta-xtreme.com/en/gta-6-starfish-island-location'}]},
+  fijo:true,confianza:'media',guia:{sitio:'GTA BOOM',url:'https://www.gtaboom.com/gta-6-map-9f3a?item=L2731&itemType=landmark&marker=L2731',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=N9xvSECbl44',canal:'Short',min:''},
+  mas:[{sitio:'GTA BOOM',url:'https://www.gtaboom.com/how-to-find-the-vercetti-estate-in-gta-6-a2d6'},{sitio:'RaidDex',url:'https://raiddex.com/en/gta-6/guides/vercetti-estate-location'},{sitio:'GTA Xtreme',url:'https://www.gta-xtreme.com/en/gta-6-starfish-island-location'}]},
  'k-sombrero':{region:'Port Gellhorn, punta sur del pueblo',zona:'',
   punto:'Al fondo de la venta de garaje de la casa azul con bandera de EE. UU., en Orchard Avenue: el sombrero está sobre un estuche de guitarra negro, en el sofá blanco.',
   llegar:['Ve a Port Gellhorn, en la costa oeste (Kelly County), y baja a la punta sur del pueblo.','Usa de referencia el taller Dirt Merchants: la venta está justo al noroeste, en un barrio chico que sale de Orchard Avenue.','Sigue los letreros de "Yard Sale" con globos hasta la casa azul con la bandera grande.'],
   reconoce:'Letreros de "Yard Sale" con globos. Casa azul con una bandera grande de EE. UU. y la entrada llena de muebles y ropa. Al fondo, un sofá blanco con un estuche de guitarra negro.',
   ojo:'Ve de día, de preferencia en la mañana. La venta sale desde el capítulo 2.',
   siNo:'La venta no sale todos los días: si el patio está vacío, regresa otra mañana del juego.',
-  fijo:true,confianza:'alta',guia:{sitio:'Eurogamer',url:'https://www.eurogamer.net/where-find-arthur-morgans-cowboy-hat-gta-6'},
-  mas:[{sitio:'GTA BOOM',url:'https://www.gtaboom.com/gta-6-arthur-morgan-hat-location-2fba'},{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/easter-eggs/arthur-morgans-hat/'}]},
+  fijo:true,confianza:'alta',guia:{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/easter-eggs/arthur-morgans-hat/',pin:1},
+  video:{url:'https://www.youtube.com/watch?v=Ljv20-MiIZ4&t=15s',canal:'RDKtutorials',min:'0:15 el mapa · 0:24 la venta'},
+  mas:[{sitio:'Eurogamer',url:'https://www.eurogamer.net/where-find-arthur-morgans-cowboy-hat-gta-6'},{sitio:'GTA BOOM',url:'https://www.gtaboom.com/gta-6-arthur-morgan-hat-location-2fba'},{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/easter-eggs/arthur-morgans-hat/'}]},
  'k-lovefist':{region:'Kelly County, al este de Port Gellhorn',zona:'',
   punto:'Frente a la puerta azul del cuarto 10 del motel Starlet, la que está tapizada de calcomanías, con la placa del 10 al lado y dibujos de gis en el piso.',
   llegar:['Ve a Port Gellhorn, en Kelly County, y sal hacia el este por la carretera.','El motel está a la orilla del camino: busca el letrero alto de neón rosa y azul del Starlet, frente a la gasolinera Alpha.','Entra al estacionamiento y camina por el pasillo techado de los cuartos hasta la puerta azul con el 10.'],
@@ -609,14 +621,16 @@ const LUGARES={
   ojo:'El motel abre con el capítulo 2 y sus cuartos se cierran al terminarlo. No grabes nada de las misiones del motel.',
   siNo:'Según una guía, al salir del cuarto 08 la puerta del 10 queda a la derecha.',
   fijo:true,confianza:'alta',guia:{sitio:'GTABase',url:'https://www.gtabase.com/properties/gta-6/starlet-motel-safehouse'},
+  video:{url:'https://www.youtube.com/watch?v=fcCijYdrKZo&t=36s',canal:'Nash Plays',min:'0:36 la puerta 10 · míralo sin audio: trae diálogo de la historia'},
   mas:[{sitio:'Tech4Gamers',url:'https://gta.tech4gamers.com/gta-6/properties/starlet-motel/'}]},
  'k-crucero':{region:'Port Vice City, frente a Downtown',zona:'',
   punto:'En el muelle de cruceros de Port Vice City, al pie de la escalera exterior de concreto junto al letrero de la Terminal E, con el crucero blanco detrás.',
   llegar:['Marca Port Vice City en el mapa: la isla del puerto, frente a Downtown. Entra por el puente o por el túnel.','Sigue los letreros de las terminales de cruceros: el barco está en el borde norte del muelle.','Sube la escalera de concreto junto a la Terminal E, trepa la escalera metálica al techo y cruza hasta el puente de abordaje.','Baja a la cubierta junto a los botes salvavidas naranjas y busca la entrada abierta a los elevadores de la cubierta 4.'],
   reconoce:'Crucero blanco enorme con botes salvavidas naranjas. Al pisar la cubierta, abajo a la izquierda dice "Lazaretto Cruise Ship". Arriba hay albercas, una pista roja y un helipuerto verde.',
-  ojo:'Lleva el arma guardada: hay guardias armados. Casi todo el barco está cerrado; solo abren los elevadores de la cubierta 4 y una escalera.',
+  ojo:'Lleva el arma guardada: hay guardias armados, y si despegas en el helicóptero salen estrellas. Casi todo el barco está cerrado; solo abren los elevadores de la cubierta 4 y una escalera.',
   siNo:'Unas guías ponen el barco junto a la Terminal D y la escalera en la E. También se llega en helicóptero a la cubierta de arriba.',
   fijo:true,confianza:'media',guia:{sitio:'GTA Vice Guides',url:'https://gtaviceguides.com/guides/gta-6-cruise-ship-helicopter-port-vice-city'},
+  video:{url:'https://www.youtube.com/watch?v=ZOriZ5Cn1nk&t=150s',canal:'Hobby Cantina',min:'2:30 el puente de abordaje · 3:00 sube al barco'},
   mas:[{sitio:'GTALAB.GG',url:'https://gtalab.gg/en/guides/cruise-ship-deck-port-vice-city'}]}
 };
 /* Quién sube y marca TikTok (solo 'Emiliano', 'Fernando' o 'Hugo'). Lo decide la junta del jueves 10. Mientras esté vacío,
@@ -717,30 +731,30 @@ const REDES={
  ],
  metas:[
   ['Para cobrar en YouTube','1,000 suscriptores y 8,000 horas públicas de video largo en 12 meses (desde el 1 de febrero de 2027), o 20 millones de vistas de Shorts en 90 días. Son unas 154 horas por semana: unas 12,000 vistas de video largo al mes.'],
-  ['La ventana del 31 de enero','Hasta esa fecha bastan 4,000 horas. Con el plan no se llega: solo se persigue si el 7 de enero hay 2,000 horas y 500 suscriptores.'],
-  ['Para cobrar los Shorts','Desde febrero de 2027, 10 millones de vistas en 90 días (por confirmar). Antes de eso, los Shorts no pagan: atraen gente.'],
-  ['Para cobrar en TikTok','Cuenta personal, 18 años, vivir en México, 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto. Probablemente solo pagan las vistas de 8 países, entre ellos México y EE. UU. (por confirmar).'],
-  ['Dinero de fans en YouTube','Membresías y Super Thanks: 500 suscriptores, 3 videos públicos en 90 días y 3,000 horas en 12 meses, o 3 millones de vistas de Shorts en 90 días (por confirmar).'],
+  ['La ventana del 31 de enero','Hasta esa fecha bastan 1,000 suscriptores y 4,000 horas, o 1,000 suscriptores y 10 millones de vistas de Shorts en 90 días. A nuestro ritmo no llegan las horas. El atajo son los Shorts: si el 7 de enero llevan 3.3 millones al mes o más, se empujan los 10 millones antes del 31. Quien entra antes del 1 de febrero se queda (por confirmar si hay que solicitar antes).'],
+  ['Para cobrar los Shorts','Desde febrero de 2027, 10 millones de vistas en 90 días (ayuda oficial de YouTube). Antes de eso, los Shorts no pagan: atraen gente.'],
+  ['Para cobrar en TikTok','Cuenta personal, 18 años, vivir en México, 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto, con 1,000 vistas en "Para ti" y en 1080p. Solo pagan las vistas de 8 países: EE. UU., México, Brasil, Corea del Sur, Japón, Alemania, Reino Unido y Francia. Desde búsqueda, la vista cuenta con 30 segundos o más.'],
+  ['Dinero de fans en YouTube','Membresías y Super Thanks: 500 suscriptores, 3 videos públicos en 90 días y 3,000 horas en 12 meses, o 3 millones de vistas de Shorts en 90 días. México está incluido. Es el primer dinero realista de YouTube.'],
   ['TikTok LIVE','Regalos con unos 1,000 seguidores y 18 años.'],
-  ['Instagram y Facebook','No pagan por vista. Regalos de Instagram desde unos 500 seguidores (por confirmar). Facebook solo paga si Meta invita al canal.'],
+  ['Instagram y Facebook','No pagan por vista. Regalos de Instagram desde 500 seguidores, a 1 centavo de dólar por estrella. Facebook solo paga si Meta invita al canal: el formulario de interés se manda ya.'],
   ['Marcas','Con 5,000 suscriptores, Claude arma un kit de medios, en inglés si EE. UU. pasa de 25% del público. Nada de apuestas, generadores ni monedas.'],
   ['Antes de cobrar','Un solo titular: mayor de 18 años, con RFC, e.firma y banco a su nombre. El W-8BEN con RFC se manda el día que el canal entre; sin él, Google puede retener hasta 24% de todo.']
  ],
  lista:[
   {red:'YouTube (video largo)',corto:'El video del domingo. Es lo que más paga y lo único que suma horas.',que:'Video horizontal de 8 a 10 minutos, armado como guía ("dónde está", "cómo conseguir"), con capítulos. Desde el 13 de enero, además, una guía de búsqueda cada 15 días.',cuando:'Domingo 1 p.m.; la guía, miércoles 1 p.m.',
    paga:'Sí, cuando el canal entre al Programa de Socios: 1,000 suscriptores y 8,000 horas en 12 meses. Paga según el país de quien ve: una vista de EE. UU. vale de 5 a 10 veces una de México (estimado de terceros). Las horas cuentan igual vengan de donde vengan.',
-   idioma:'Español con la voz de Fernando. Doblaje automático al inglés si el canal lo tiene (desde el español, probablemente solo al inglés). Título, descripción y capítulos en inglés; título y descripción en portugués.',
+   idioma:'Español con la voz de Fernando. Doblaje automático si el canal lo tiene: desde el español, YouTube dobla al inglés, al portugués y al árabe. Título, descripción y capítulos en inglés; título y descripción en portugués.',
    como:'Prioridad uno. En "Idiomas", pega los textos en inglés y portugués que vienen con el guion. Revisa qué doblajes salieron. Nada gráfico ni groserías fuertes en los primeros 15 segundos. Ya cobrando, anuncios a mitad del video, en los cortes de capítulo.'},
   {red:'YouTube Shorts',corto:'El clip diario, primero. Trae suscriptores y lleva gente al video largo.',que:'El clip de cada día y hasta 3 cortos de solo texto por semana.',cuando:'Clips, 8 p.m. (miércoles a sábado); cortos, 2 p.m. (domingo, lunes y martes)',
-   paga:'No a un canal nuevo. Sus vistas no cuentan como horas, y desde febrero de 2027 los Shorts solo pagan con 10 millones de vistas en 90 días (por confirmar).',
+   paga:'No a un canal nuevo. Sus vistas no cuentan como horas, y desde febrero de 2027 los Shorts solo pagan con 10 millones de vistas en 90 días.',
    idioma:'Español. Desde la semana 2, en los clips con voz, en pantalla solo "GTA 6", el lugar y números: nada de texto en español quemado.',
    como:'Se sube primero. En "Video relacionado", liga el video largo más reciente. Cada corto lleva su propia toma y su propio texto.'},
   {red:'TikTok',corto:'El clip para crecer y las versiones de más de 1 minuto, que son las que cobran.',que:'El clip diario, la versión de 60 a 90 segundos del video largo y los cortos. Del 12 de diciembre al 2 de enero, el clip del jueves y el del sábado salen en versión de 61 a 75 segundos, para medir.',cuando:'Clips, 8 p.m.; versión del video largo, domingo 8 p.m.; cortos, 2 p.m.',
-   paga:'Sí, en México desde octubre de 2025: 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto. Probablemente solo pagan las vistas de 8 países, entre ellos México y EE. UU. (por confirmar en TikTok Studio). Es el primer dinero probable del año.',
+   paga:'Sí, en México desde octubre de 2025: 10,000 seguidores, 100,000 vistas en 30 días y videos originales de más de 1 minuto. Solo pagan las vistas de 8 países, entre ellos México y EE. UU. Es el primer dinero probable del año.',
    idioma:'Solo español: TikTok no dobla videos normales. Subtítulos automáticos, con "GTA 6" y el nombre del lugar en el texto.',
    como:'Cuenta personal del titular del cobro, abierta en México y sin VPN. Al llegar a 10,000 seguidores y 100,000 vistas, inscríbete ese mismo día. Lo que pasa del minuto es contenido: otro secreto o más explicación, nunca relleno.'},
   {red:'Instagram Reels',corto:'El clip diario. Alcance gratis y vitrina para marcas.',que:'El mismo clip y los cortos.',cuando:'Clips, 8 p.m.; cortos, 2 p.m.',
-   paga:'No paga por vista. Regalos desde unos 500 seguidores (por confirmar), suscripciones con 10,000 y marcas.',
+   paga:'No paga por vista. Regalos desde 500 seguidores (1 centavo de dólar por estrella), suscripciones con 10,000 y marcas.',
    idioma:'Español con "Traducir tu voz con Meta AI". Desde el español solo está documentado el inglés: revisa qué idiomas ofrece la app.',
    como:'Cuenta profesional de creador. Enciende la traducción antes de publicar. Las "vistas por idioma" dicen, gratis, cuánto jala el inglés.'},
   {red:'Facebook',corto:'El clip y el video largo, al final de la lista.',que:'El mismo clip y el video largo.',cuando:'Con el clip y el domingo',
@@ -748,7 +762,7 @@ const REDES={
    idioma:'Español. Meta AI traduce desde 1,000 seguidores.',
    como:'Se sube porque cuesta minutos. Si llega la invitación, se acepta ese día.'},
   {red:'YouTube en vivo (prueba)',corto:'Cuatro directos de prueba para juntar horas.',que:'Directo de 2 horas desde la consola: exploración y caza de secretos, sin misiones de la historia. La repetición queda pública.',cuando:'Domingos 20 y 27 de diciembre, 3 y 10 de enero, de 7 a 9 p.m.',
-   paga:'No directo. Sirve si sus horas cuentan para las 8,000 (por confirmar en Studio).',
+   paga:'No directo. Sus horas sí cuentan para las 8,000 si la repetición queda pública como video.',
    idioma:'Español.',
    como:'Primero hay que activar los directos (tardan 24 horas) y verificar el canal con el teléfono. Radio en cero y sin matar civiles. Quien no sea Fernando entra con su propia cuenta de Google con permiso en el canal, nunca con su contraseña.'},
   {red:'TikTok en inglés (prueba)',corto:'Tres semanas para saber si una cuenta de México llega a EE. UU.',que:'De 12 a 15 cortos del banco, con el texto en inglés.',cuando:'Del 11 al 31 de enero, 8 p.m. (9 p.m. en Nueva York). Se decide el jueves 4 de febrero.',
@@ -763,7 +777,7 @@ const REDES={
  idiomas:[
   ['Español de México','Es la base: la voz de Fernando en todo y nada se graba dos veces. Español claro, sin modismos muy locales, para que sirva en Latinoamérica, EE. UU. y España. Los lugares van con su nombre del juego (Vice City, Leonida), que también se buscan en inglés. En Studio, el idioma del video es español.'],
   ['Inglés','Hoy, solo lo gratis: doblaje automático (si el canal lo tiene), título, descripción y capítulos en inglés, nombre y descripción del canal traducidos, y Meta AI en los Reels. Cuando haya escala, una pista propia con la voz clonada de Fernando en el mismo video, marcada como contenido sintético.'],
-  ['Portugués','Título y descripción del video largo, gratis. Desde un video en español, el doblaje de YouTube probablemente solo va al inglés, y Meta AI al portugués no está confirmado. Pista propia solo si Brasil da 5% o más de las vistas del largo.'],
+  ['Portugués','Título y descripción del video largo, gratis. Desde el español, YouTube dobla al portugués; Meta AI al portugués no está confirmado. Pista propia solo si Brasil da 5% o más de las vistas del largo.'],
   ['Hindi, indonesio, árabe y ruso','No en 2027. Pagan poco o nada, o el dato está en disputa, y piden otra voz. Lo que llegue por el doblaje al inglés, bienvenido.'],
   ['Alemán, francés y japonés','No en 2027. Pagan más, pero GTA pesa poco en esos idiomas. Se revisan si la pista en inglés pasa de 20% de las horas.'],
   ['¿Canal en inglés aparte?','No en 2027 (esta regla reemplaza la del 25% del 4 de diciembre). Primero va la pista propia en el mismo video. Canal aparte solo si la pista da 30% o más de las horas 8 semanas seguidas, el canal en español cobra desde hace 3 meses y el pago por vista medido de EE. UU. es 2 veces o más el de México.'],
@@ -846,7 +860,21 @@ const REDES={
   'Hora: a las 4 semanas, se publica en la hora pico de "Cuándo están tus espectadores". Del 14 de marzo al 7 de noviembre de 2027 se prueba el clip a las 7 p.m. y se queda la hora que gane.',
   'Con 5,000 suscriptores: kit de medios para marcas, en inglés si EE. UU. pasa de 25% del público.'
  ],
- regla:'Sin la música ni el radio del juego, sin cinemáticas completas ni spoilers y siempre con voz o texto propio, para que YouTube no lo tome como contenido reutilizado. La política de Rockstar sobre videos con anuncios está por confirmar: se lee antes de cobrar. Cada jueves, en la junta, se revisan las horas de YouTube, los países y las vistas por idioma.',
+ porRed:[
+  {red:'YouTube · video largo',papel:'Paga',paga:'Anuncios: al canal le toca 55%. En gaming, unos 2 dólares por cada mil vistas (mediana de AIR, terceros); con público de México, menos.',pide:'Hasta el 31 de enero: 1,000 suscriptores y 4,000 horas. Desde el 1 de febrero: 8,000 horas en 365 días. Membresías y Super Thanks antes: 500 suscriptores y 3,000 horas.',formato:'Domingo 1 p.m., de 8 a 10 minutos, con capítulos y anuncios a mitad desde el minuto 8. La serie fija es "Lo comprobamos".',resubir:'Es el original: tomas y voz nuestras. Los Shorts de la semana son su adelanto.',metas:['500 suscriptores y 600 horas','800 suscriptores y 1,300 horas','1,000 suscriptores y 2,000 horas']},
+  {red:'YouTube Shorts',papel:'Atrae',paga:'Solo con 10 millones de vistas en 90 días: 45% del fondo, de 0.07 a 0.20 dólares por cada mil (terceros).',pide:'Nada para subir. Para cobrar, las vistas de arriba; con 3 millones en 90 días se abren las membresías.',formato:'El clip diario a las 8 p.m. Su "Video relacionado" lleva al largo.',resubir:'Se sube primero, del archivo maestro. Si dura más de 1 minuto, va sin la radio del juego.',metas:['1.5 millones de vistas','3 millones de vistas en 90 días','Decidir el 7 de enero si vamos por los 10 millones']},
+  {red:'TikTok',papel:'Paga poco',paga:'Creator Rewards: de 0.40 a 1 dólar por cada mil vistas calificadas (terceros). Solo cuentan 8 países, México incluido.',pide:'10,000 seguidores, 100,000 vistas en 30 días, videos originales de más de 1 minuto, 1,000 vistas en "Para ti" por video y 1080p.',formato:'El clip a las 8 p.m. y la versión de 61 a 75 segundos. Palabras de búsqueda en la voz y en la descripción: desde búsqueda la vista cuenta con 30 segundos.',resubir:'Nunca un archivo bajado de otra red: lo reusado sin nada nuevo no sale en "Para ti" y no cobra. Lo sube y lo marca el dueño de la cuenta.',metas:['3,000 seguidores','7,000 seguidores; todo a más de 1 minuto','10,000 seguidores; solicitar el programa ese día']},
+  {red:'Instagram Reels',papel:'Atrae',paga:'No paga por vista. Regalos en Reels desde 500 seguidores: 1 centavo de dólar por estrella. Sin bonos en México (terceros).',pide:'Cuenta profesional, 18 años y 500 seguidores para los regalos.',formato:'El clip a las 8 p.m. y los cortos a las 2 p.m., con la traducción de Meta AI.',resubir:'Del archivo maestro. Borde, subtítulos o crédito no vuelven original lo ajeno, y las cuentas que reciclan dejan de salir en recomendaciones.',metas:['500 seguidores (se abren regalos)','1,500 seguidores','3,000 seguidores']},
+  {red:'Facebook',papel:'Por invitación',paga:'Monetización de contenido, solo por invitación. Meta no publica tarifa.',pide:'Mandar ya el formulario de interés: panel profesional, Monetización, Monetización de contenido.',formato:'El clip y el video largo, al final de la lista.',resubir:'Igual que Instagram: cambios menores (borde, velocidad) se castigan.',metas:['Formulario mandado y 500 seguidores','1,000 seguidores','2,500 seguidores']}
+ ],
+ metasFechas:['8 de enero','7 de febrero','9 de marzo'],
+ largo:{serie:'Lo comprobamos',promesa:'Probamos 8 secretos de GTA 6 y te decimos cuáles son reales.',titulos:['Probamos 8 secretos de GTA 6: ¿cuáles son reales?','We Tested 8 GTA 6 Secrets: Which Ones Are Real?','Testamos 8 segredos de GTA 6: quais são reais?'],
+  partes:[['0:00','El gancho: la mejor prueba resuelta en 5 segundos.'],['0:30','8 pruebas de 1 minuto: qué se dice, dónde (zona y hora del juego), el intento y el veredicto, con marcador.'],['4:00 y 6:30','Cortes para anuncios entre pruebas. La mejor prueba va en penúltimo lugar.'],['8:45','Marcador final y "dejen su mito": así nace el siguiente episodio.']],
+  portada:'Sin palabras en español: dos escenas, una ✔ y una ✘, un "8" grande y "GTA 6". Para inglés, otra portada con "REAL OR FAKE?".',
+  porQue:'Los videos de mitos de GTA 6 jalan: 1.08 millones (Vista Gamer) y 3.1 millones (Caylus). Es serie, la gente regresa cada domingo, y dura de 9 a 10 minutos para que entren anuncios.',
+  regla:'Si una prueba no se pudo comprobar, se dice "no lo logramos" o se quita. Nunca se inventa un veredicto.',
+  otros:[['Experimento Leonida · una vez al mes','"Seguimos a un NPC un día entero en Vice City". Capítulos por hora del juego; da 3 o 4 Shorts para la semana siguiente. Un video así de Sonny Evans lleva 7.18 millones de vistas.'],['Ruta Leonida · cada 15 días, en lugar de la guía','"Todos los secretos de una zona en una sola ruta". Un capítulo por parada, con cómo llegar y su enlace exacto. Se encuentra por búsqueda y suma horas por meses.']]},
+ regla:'Sin la música ni el radio del juego, sin cinemáticas completas ni spoilers y siempre con voz o texto propio, para que YouTube no lo tome como contenido reutilizado. La política de Rockstar (10 de enero de 2025) solo permite usos "no comerciales": es un riesgo. Lo bajamos con voz y guía propias, sin cinemáticas ni spoilers, y sin depender solo de anuncios. Antes de cobrar, el equipo decide si escribe a Take-Two. Cada jueves, en la junta, se revisan las horas de YouTube, los países y las vistas por idioma.',
  fuente:'Análisis global del 4 de diciembre de 2026: siete investigaciones con verificador, un modelo de ingresos, tres estrategias y tres jueces. Fuentes principales: ayuda de YouTube (ingresos por país, Programa de Socios 2027, doblaje automático, contenido apto para anuncios), Academia de Creadores de TikTok, Meta, estudios de terceros de pago por país (AIR, ITCM, RevenueLab), Pew, Nielsen, DataReportal y Streams Charts. Lo que paga cada país se confirma con nuestros números en YouTube Studio. Informe completo con enlaces: docs/estrategia-redes-paises-idiomas.md, en el repositorio.'
 };
 /* RUTA DE CADA CLIP: por dónde pasa y en qué redes se sube, en orden de prioridad (estrategia del 4 de diciembre de 2026, en REDES).
@@ -1124,10 +1152,12 @@ function espera(f){const fal=[['la voz',pasoDe(f,'voz',1)],['la toma 1',pasoDe(f
 function maprow(u,t,s){return`<a class="maprow" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)} (abre otra pestaña)"><span>${esc(t)}<small>${s}</small></span></a>`}
 /* Parte corta: región, lo que dice la pantalla, el punto y el mapa. Va siempre a la vista. */
 function lugarCorto(c){const{L,mapa}=lugarDe(c);
- const mr=mapa?maprow(mapa.url,'Ver el punto exacto en GTABase','lo puso '+persona(mapa.quien))
-  :L&&L.guia?maprow(L.guia.url,'Ver el lugar en el mapa',esc(/^gtabase$/i.test(L.guia.sitio)?'Guía de GTABase':'Guía de '+L.guia.sitio+' · no es GTABase')):'';
+ const mr=mapa?(L&&L.video?maprow(mapa.url,'Ver el punto','GTABase · '+persona(mapa.quien)):maprow(mapa.url,'Ver el punto exacto en GTABase','lo puso '+persona(mapa.quien)))
+  :L&&L.guia?maprow(L.guia.url,L.guia.pin?(L.video?'Ver el pin':'Ver el pin exacto'):'Ver el lugar en el mapa',esc(L.guia.pin?L.guia.sitio:'Guía de '+L.guia.sitio)):'';
+ /* El video donde se ve llegar al punto, con el minuto: sirve para comprobar el lugar antes de salir. */
+ const vr=L&&L.video?maprow(L.video.url,mr?'Ver el video':'Ver cómo llegar en video',esc(L.video.min?'Desde el '+L.video.min.split(' ')[0]:L.video.canal)):'';
  return`<div class="donde-h"><span class="lbl">A dónde vas</span>${L?`<span class="lbl">${L.fijo?'Punto fijo':'Sale al azar'}</span>`:''}</div>
- ${L?`<p class="reg">${esc(L.region)}</p>${L.zona?`<p class="zona"><span class="lbl">En pantalla dice</span>${esc(L.zona)}</p>`:''}<p class="pto">${esc(L.punto)}</p>`:`<p class="pto">${esc(c.donde||'')}</p>`}${mr}`}
+ ${L?`<p class="reg">${esc(L.region)}</p>${L.zona?`<p class="zona"><span class="lbl">En pantalla dice</span>${esc(L.zona)}</p>`:''}<p class="pto">${esc(L.punto)}</p>`:`<p class="pto">${esc(c.donde||'')}</p>`}${mr&&vr?`<div class="maprow2">${mr}${vr}</div>`:mr||vr}${L&&L.video&&/sin audio/.test(L.video.min)?'<p class="pto" style="font-size:13px;color:var(--muted)">El video trae diálogo de la historia: míralo sin audio.</p>':''}`}
 /* Parte larga: la foto del equipo, cómo llegar (primero la nota de quien ya fue), cómo sabes que llegaste, el ojo y qué hacer si no está. */
 function lugarLargo(c,modo){const{L,id,foto,llegar}=lugarDe(c);let h='';
  if(foto)h+=`<a class="ubi-foto${modo==='mision'?' m':''}" href="${fotoUrl(foto._id,foto.f)}" target="_blank" rel="noopener" aria-label="Ver la foto completa"><img src="${fotoUrl(foto._id,foto.f)}" alt="Foto del punto de salida: ${esc(c.titulo)}" loading="lazy" decoding="async"></a><p class="note" style="margin:0">Foto de ${persona(foto.quien)}</p>`;
@@ -1496,6 +1526,8 @@ const VIEWS={
   const n=(l,a,b)=>(l||[]).length+' '+((l||[]).length===1?a:b);
   return`${head('GTA 6 · Estrategia','Dónde se sube y qué paga',REDES.base)}
   ${REDES.respuesta?`<div class="metab"><div class="lbl">¿Vistas masivas que pagan poco, o el mercado caro?</div><p>${esc(REDES.respuesta)}</p></div>`:''}
+  ${(REDES.porRed||[]).length?`<h2>Cómo cobra cada red</h2><div class="list">${REDES.porRed.map(x=>`<div class="redsoc"><div class="meta"><span class="when">${esc(x.papel)}</span></div><b>${esc(x.red)}</b><p class="loc"><b>¿Paga?</b> ${esc(x.paga)}</p><p class="loc"><b>Qué pide:</b> ${esc(x.pide)}</p><p class="loc"><b>Formato:</b> ${esc(x.formato)}</p><p class="loc"><b>Resubir sin castigo:</b> ${esc(x.resubir)}</p>${(x.metas||[]).length?`<p class="loc"><b>Metas:</b> ${x.metas.map((m,i)=>esc((REDES.metasFechas||[])[i]||'')+': '+esc(m)).join(' · ')}</p>`:''}</div>`).join('')}</div>`:''}
+  ${REDES.largo?`<h2>El video largo: «${esc(REDES.largo.serie)}»</h2><div class="metab"><div class="lbl">La serie del domingo</div><p>${esc(REDES.largo.promesa)}</p></div>${defs(REDES.largo.partes)}<p class="note"><b>Títulos:</b> ${REDES.largo.titulos.map(esc).join(' · ')}</p><p class="note"><b>Portada:</b> ${esc(REDES.largo.portada)}</p><p class="note"><b>Por qué:</b> ${esc(REDES.largo.porQue)} ${esc(REDES.largo.regla)}</p>${(REDES.largo.otros||[]).length?`<h2>Dos formatos más</h2>${defs(REDES.largo.otros)}`:''}`:''}
   ${(REDES.valor||[]).length?`<h2>Lo que vale una vista</h2>${defs(REDES.valor)}${REDES.valorNota?`<p class="note">${esc(REDES.valorNota)}</p>`:''}`:''}
   ${(REDES.etapas||[]).length?`<h2>El plan, por etapas</h2>${defs(REDES.etapas)}`:''}
   ${REDES.vpn?`<h2>¿Y la VPN?</h2><div class="metab"><p style="margin:0">${esc(REDES.vpn)}</p></div>`:''}

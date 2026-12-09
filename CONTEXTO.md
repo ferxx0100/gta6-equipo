@@ -33,7 +33,7 @@ Desde el 4 de diciembre de 2026 la semana suma cortos de solo texto, la versión
 No se usa ElevenLabs por ahora. Todo se graba en español y las plataformas traducen solas:
 
 - **YouTube:** el doblaje automático está disponible para todos los canales, en 27 idiomas. Se deja activado en YouTube Studio, Configuración, Valores predeterminados de subida, Configuración avanzada.
-  - *Corrección del 4 de diciembre de 2026:* desde un video en español, lo documentado es que solo dobla al inglés. Si este canal ya tiene doblaje, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre.
+  - *Corrección del 4 de diciembre de 2026:* desde un video en español, lo documentado es que solo dobla al inglés. Si este canal ya tiene doblaje, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre. *Corrección del 9 de diciembre de 2026:* la tabla oficial de doblaje automático dice que desde el español YouTube dobla al inglés, al portugués y al árabe.
 - **Instagram:** antes de publicar cada Reel se enciende "Traducir tu voz con Meta AI". Traduce con la voz de Fernando a inglés, portugués e hindi, entre otros. En Facebook pide 1,000 seguidores.
   - *Corrección del 4 de diciembre de 2026:* desde el español solo está documentado el inglés. El portugués y el hindi se agregaron, pero no se sabe si desde el español. Se revisa en la app antes del jueves 10.
 - Las dos plataformas marcan el contenido como traducido con IA.
@@ -188,7 +188,7 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - Cada tarjeta de clip tiene un solo botón: "Ya se grabó" (ámbar) y luego "Ya se subió" (aqua). Estados: Por grabar, En proceso, Grabado, Subido y Atrasado. Cada marca es un registro nuevo; "Deshacer" agrega otra.
 - En los clips de la semana, marcar "Ya se grabó" da por terminadas las tomas abiertas de ese día y "Ya se subió" todos sus pasos abiertos, para que Tareas no quede con pendientes viejos. Antes pregunta si se está seguro.
 - En Tareas, abajo, "Lo terminado" lleva al historial: nada se borra.
-- En Plan hay una sección nueva, "Dónde se publica y en qué idioma". Base en español de México; TikTok solo en español (su doblaje es para anuncios); Instagram con "Traducir tu voz con Meta AI"; Facebook igual desde 1,000 seguidores; YouTube Shorts y video largo con doblaje automático (hasta 27 idiomas; corregido el mismo día: desde el español, probablemente solo al inglés). Revisado el 4 de diciembre con las páginas de YouTube, Meta y TikTok.
+- En Plan hay una sección nueva, "Dónde se publica y en qué idioma". Base en español de México; TikTok solo en español (su doblaje es para anuncios); Instagram con "Traducir tu voz con Meta AI"; Facebook igual desde 1,000 seguidores; YouTube Shorts y video largo con doblaje automático (hasta 27 idiomas; corregido el mismo día: desde el español, probablemente solo al inglés). Revisado el 4 de diciembre con las páginas de YouTube, Meta y TikTok. *Corrección del 9 de diciembre de 2026:* la tabla oficial de doblaje automático dice que desde el español YouTube dobla al inglés, al portugués y al árabe.
 - Automatización: las tareas del día se generan solas en el sitio. Las tres tareas programadas de Claude (lista diaria 6:34, plan del martes 6:35 e informe 6:43) mandan documentos, pero todavía no actualizan el sitio. Pendiente: que el plan del martes también actualice `SEMANA`, `CLIPS`, `RESERVA` y `CORTOS`, si Fernando lo aprueba.
 
 ## Guion del video largo de la semana 1 (4 de diciembre de 2026)
@@ -252,7 +252,7 @@ Fernando pidió leer bien la estrategia (a dónde subir qué y en qué idiomas) 
 **Lo que se confirmó:**
 - YouTube cambia su programa de socios el 1 de febrero de 2027: un canal nuevo necesitará 1,000 suscriptores y 8,000 horas de video largo en 12 meses, o 20 millones de vistas de Shorts en 90 días (página de ayuda "Changes to the YouTube Partner Program"). No vamos a llegar antes de febrero: la meta real son 8,000 horas, unas 670 al mes.
 - Las vistas de Shorts no cuentan como horas. Para un canal chico, Shorts casi no paga; sirve para atraer gente.
-- El inglés paga varias veces más por cada mil vistas que el español de Latinoamérica (estudios de terceros, sin dato oficial). El doblaje automático de YouTube está abierto a todos, en 27 idiomas; español, inglés y portugués tienen voz expresiva. *Corrección del 4 de diciembre de 2026:* no está confirmado para este canal. Si lo tiene, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre; desde un video en español, lo documentado es que solo dobla al inglés (ver "Idiomas" y las dudas 1 y 2 de `docs/estrategia-redes-paises-idiomas.md`).
+- El inglés paga varias veces más por cada mil vistas que el español de Latinoamérica (estudios de terceros, sin dato oficial). El doblaje automático de YouTube está abierto a todos, en 27 idiomas; español, inglés y portugués tienen voz expresiva. *Corrección del 4 de diciembre de 2026:* no está confirmado para este canal. Si lo tiene, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre; desde un video en español, lo documentado es que solo dobla al inglés (ver "Idiomas" y las dudas 1 y 2 de `docs/estrategia-redes-paises-idiomas.md`). *Corrección del 9 de diciembre de 2026:* la tabla oficial de doblaje automático dice que desde el español YouTube dobla al inglés, al portugués y al árabe.
 - TikTok México paga desde octubre de 2025, pero solo videos originales de más de 1 minuto, con 10,000 seguidores y 100,000 vistas en 30 días.
 - Facebook: monetización solo por invitación; México parece incluido, sin lista oficial que lo confirme.
 
@@ -415,3 +415,27 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - `DRIVE` (opcional): el enlace a la carpeta de Drive, para que salga junto al nombre del archivo. Solo si el equipo quiere: lo vería cualquiera que tenga la clave del sitio.
 - El plan de la semana 2 (clips del 9 al 12, video largo del 13, 3 cortos nuevos y sus `LUGARES`).
 
+
+## Cada red, el video largo y ubicaciones comprobadas (9 de diciembre de 2026)
+
+**Qué pidió el dueño.** Que las ubicaciones sean exactas o lleven a un lugar donde se compruebe el truco; algo bueno para el video largo de YouTube; una estrategia clara para cobrar en cada red, y presentarla.
+
+**Qué cambió:**
+- Cada lugar de `LUGARES` lleva `guia` con la página del pin exacto (`pin:1`) y `video` (`url`, `canal`, `min`): un video publicado donde se llega al lugar, desde el minuto justo. En la tarjeta salen dos enlaces lado a lado: "Ver el pin" y "Ver el video". Si el equipo pegó su enlace de GTABase, ese gana.
+- Se revisaron los 13 lugares contra esos videos y se corrigieron textos (moto acuática al noroeste de Key Lento, hora del OVNI, puerta de la casa rodante, entre otros). Las dudas, en `docs/lugares.md`.
+- En la guía `estrategia` (Más) hay dos secciones nuevas arriba: "Cómo cobra cada red" (`REDES.porRed`: qué paga, qué pide, formato, cómo resubir sin castigo y metas a 30, 60 y 90 días) y "El video largo" (`REDES.largo`).
+- La serie fija del domingo es **"Lo comprobamos"**: 8 pruebas de 1 minuto con veredicto real o falso, de 9 a 10 minutos. Una vez al mes, "Experimento Leonida"; cada 15 días, "Ruta Leonida" en lugar de la guía.
+- Se corrigió el doblaje: desde el español, YouTube dobla al inglés, al portugués y al árabe. Varios "por confirmar" pasaron a confirmados (ver la revisión del 9 de diciembre en `docs/estrategia-redes-paises-idiomas.md`).
+- Se hizo una presentación con todo esto (artefacto privado de Claude; el dueño la comparte desde su botón de compartir).
+
+**Metas propuestas (8 de enero, 7 de febrero, 9 de marzo):**
+- YouTube: 500 suscriptores y 600 horas; 800 y 1,300 horas (3 millones de vistas de Shorts abren membresías); 1,000 y 2,000 horas.
+- TikTok: 3,000; 7,000; 10,000 seguidores y solicitar.
+- Instagram: 500; 1,500; 3,000. Facebook: formulario y 500; 1,000; 2,500.
+
+**Pendiente:**
+- Jueves 10: aprobar "Lo comprobamos #1" para el domingo 13 (los clips de la semana 2 más direccionales, puerta, voltear y gasolina; de repuesto, el cangrejo y el faro) y decidir `DUENO_TIKTOK`.
+- Mandar el formulario de interés de Facebook.
+- Jueves 7 de enero: revisar las vistas de Shorts y decidir si se van por los 10 millones antes del 31 de enero.
+- Antes de cobrar: decidir en equipo si se escribe a Take-Two por la política "no comercial".
+- El plan de la semana 2 sigue pendiente.
