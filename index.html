@@ -510,12 +510,12 @@ const RESERVA=[
 /* A DÓNDE VAS: el punto de salida de cada clip, por id. Lo escribe Claude cada martes con palabras propias, desde guías publicadas,
    sin spoilers, sin coordenadas y sin datos de los puntos de GTABase. Las dudas completas y todas las fuentes van en docs/lugares.md
    (no se publica). Si un clip tiene entrada aquí, su `donde` en CLIPS es solo una frase corta que dice lo mismo.
-   Campos: region (dónde se busca en el mapa), zona (lo que dice la pantalla al llegar; '' si no se confirmó), punto, llegar (2 a 4 pasos),
+   Campos: gtabase (el id del punto en la lista pública de GTABase, el de "Show on the map"; solo el id, sin coordenadas), region (dónde se busca en el mapa), zona (lo que dice la pantalla al llegar; '' si no se confirmó), punto, llegar (2 a 4 pasos),
    reconoce (cómo sabes que llegaste), ojo (lo que cambia lo que haces ahí), siNo (qué hacer si no está), fijo (false si sale al azar),
    confianza ('alta' o 'media': con media, las guías no coinciden), guia (la guía publicada con mapa que mejor coincide), mas (hasta 3 más)
    y de (opcional: el id viejo de un clip de reserva que pasó a la semana, para seguir usando su foto, nota y enlace). */
 const LUGARES={
- 'd-2026-12-03':{region:'Gambit Bay, al noroeste de Key Lento',zona:'',
+ 'd-2026-12-03':{gtabase:'easter-egg-072',region:'Gambit Bay, al noroeste de Key Lento',zona:'',
   punto:'Mar abierto de Gambit Bay, al noroeste de Key Lento, al sureste de dos islas redondas de pantano: apaga el bote lejos de la costa, salta al agua y nada.',
   llegar:['Sal de Key Lento en bote. Sirve el del muelle de tu casa o cualquier bote, moto acuática o helicóptero.','Navega al noroeste hasta Gambit Bay: mar abierto al sureste de dos islas redondas de pantano, lejos de la costa y de otros botes.','Apaga el motor, salta al agua y nada alejándote. Espera hasta oír ladridos: puede tardar unos 5 minutos.','Apunta al perro, mantén L2 (LT en Xbox), escoge "Praise" y súbete a su moto. No te bajes hasta la playa de los perros.'],
   reconoce:'Puro mar, sin costa ni botes. Primero se oyen ladridos y luego música. Llega un perro con chaleco naranja y lentes verdes en moto acuática; al apuntarle dice "COOL DOG".',
@@ -524,7 +524,7 @@ const LUGARES={
   fijo:false,confianza:'media',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/jet-ski-dog/',pin:1},
   video:{url:'https://www.youtube.com/watch?v=xv9kuTgZrM4',canal:'ZoneX',min:''},
   mas:[{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/easter-eggs/jet-ski-dog/'},{sitio:'Dexerto (Cool Dog)',url:'https://www.dexerto.com/wikis/gta-6/npc-encounters/animal-encounters/cool-dog/'}]},
- 'd-2026-12-04':{region:'Vice-Dale County, al norte de Hamlet',zona:'South Vice-Dale County',
+ 'd-2026-12-04':{gtabase:'hidden-package-076',region:'Vice-Dale County, al norte de Hamlet',zona:'South Vice-Dale County',
   punto:'Al pie de la torre roja y blanca más alta, en la granja al norte de Hamlet, junto a la cerca, las casetas y la antena parabólica, donde empieza la escalera.',
   llegar:['Ubica Hamlet en el mapa, en tierra firme, al norte de los Cayos. Si puedes, lleva paracaídas (se compra en Ammu-Nation).','Sal de Hamlet por la carretera al norte, rumbo a Bluegrass. Entre las granjas se ve la torre roja y blanca: ve a la más alta.','Toma el camino de tierra hasta la cerca. Estaciónate, salta la cerca y ve a la escalera.','Sube de 5 a 8 minutos (corre en la escalera). El nido está cerca de la punta, del lado derecho.'],
   reconoce:'Torre roja y blanca, la más alta, en una granja. Abajo hay cerca, casetas y una antena parabólica. Al subir dice "South Vice-Dale County" y a lo lejos se ve Vice City.',
@@ -533,7 +533,7 @@ const LUGARES={
   fijo:true,confianza:'alta',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/radio-tower-easter-egg/',pin:1},
   video:{url:'https://www.youtube.com/watch?v=BgL_Cv_JqY0&t=27s',canal:'m4shup',min:'0:27 el mapa · 0:55 la subida · 3:42 el nido'},
   mas:[{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-easter-egg-on-the-tv-tower'},{sitio:'GTA BOOM',url:'https://www.gtaboom.com/gta-6-tower-egg-easter-egg-hamlet-27d4'},{sitio:'Hold To Reset',url:'https://holdtoreset.com/where-to-find-the-easter-egg-in-gta-6/'}]},
- 'd-2026-12-05':{region:'Grassrivers, lago Cottonmouth',zona:'',
+ 'd-2026-12-05':{gtabase:'random-event-001',region:'Grassrivers, lago Cottonmouth',zona:'',
   punto:'Al final del camino de tierra que cruza el bosque en la orilla sureste del lago Cottonmouth, al sur de Hamlet: ahí se come un venado muerto.',
   llegar:['Desde Hamlet, maneja al sur, rumbo a Key Lento, hasta el lago Cottonmouth.','En la orilla sureste del lago, entra al camino de tierra que cruza el bosque. Sigue aunque las llantas se hundan en el lodo.','Lleva el audio prendido. Si oyes un gruñido grave, usa Focus (L3 + R3) para ver de dónde viene.','Graba antes de acercarte: en cuanto te ve, huye al bosque.'],
   reconoce:'Camino de tierra entre árboles de pantano que se vuelve lodo. Un gruñido grave. Al final, una criatura grande, peluda y verde oscuro comiéndose un venado, con una nube verde de olor.',
@@ -551,7 +551,7 @@ const LUGARES={
   fijo:false,confianza:'alta',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/ufo-abduction/',pin:1},
   video:{url:'https://www.youtube.com/watch?v=ZCBm6r1sNuI',canal:'Jackknife Finnegan',min:'0:00 a 0:46: dónde está el carro'},
   mas:[{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-ufo-mission-and-location'},{sitio:'Beebom',url:'https://beebom.com/gta-6-ufo-location-trophy-guide/'},{sitio:'Hold to Reset',url:'https://holdtoreset.com/gta-6-alien-abduction-dream-and-alien-rescue-guide/'}]},
- 'r-dexter':{region:'Vice City, Washington Island',zona:'',
+ 'r-dexter':{gtabase:'easter-egg-003',region:'Vice City, Washington Island',zona:'',
   punto:'Al pie de la escalera de caracol del lado sur de Trinity Apartments, el edificio bajo de dos pisos frente al agua, en el norte de Washington Island.',
   llegar:['Ve a Vice Beach, en el este de Vice City. Washington Island queda al este-noreste de Penmarch Isle.','Pon la marca en el norte de la isla, entre el ícono del Pay \'N\' Spray y el de Top Fun Drones: el edificio queda a unos 80 m del Pay \'N\' Spray.','Busca el edificio bajo de dos pisos frente al agua, con escalera de caracol del lado sur: es Trinity Apartments.','Sube al segundo piso y camina al oeste por el pasillo. La última puerta, en la esquina frente al agua, es la de Dexter.'],
   reconoce:'Edificio claro de dos pisos frente al agua, con barandales turquesa, escalera de caracol y alberca. Dice "TRINITY APARTMENTS" en la pared y en el toldo de la entrada.',
@@ -560,7 +560,7 @@ const LUGARES={
   fijo:true,confianza:'alta',guia:{sitio:'GTA6 Map City',url:'https://gta6map.city/es/secrets/dexter-apartment/',pin:1},
   video:{url:'https://www.youtube.com/shorts/Jurmq2jI2VA',canal:'Leonida Daily',min:''},
   mas:[{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/articles/how-to-find-dexter-morgans-apartment-in-gta-6'},{sitio:'GameSpot',url:'https://www.gamespot.com/articles/how-to-find-dexter-morgans-apartment-in-gta-6/'},{sitio:'Rock Paper Shotgun',url:'https://www.rockpapershotgun.com/gta-6-dexter-morgan'}]},
- 'k-cangrejo':{region:'Grassrivers, pantano de Gullet Marsh',zona:'',
+ 'k-cangrejo':{gtabase:'hidden-package-128',region:'Grassrivers, pantano de Gullet Marsh',zona:'',
   punto:'En el muelle de madera de la isla con antenas altas, al suroeste de "Pelican Valley", frente a la casa principal de madera.',
   llegar:['En el mapa, ve al sur, justo arriba de los Cayos. Busca los letreros "Pelican Valley" y "Gullet Marsh".','Consigue una lancha en el muelle Stillwater Path, al noreste de esos dos letreros.','Pon la marca justo al oeste de la letra P de "Pelican Valley", en medio del pantano.','Atraca en el muelle de madera y sigue el pasillo a la casa principal. No nades: hay caimanes.'],
   reconoce:'Uno de los pocos islotes con edificios y antenas altas. Casa de madera con una caja de luz gris, un cobertizo cubierto de plantas, una alberca azul y jaulas azules de cangrejo.',
@@ -569,7 +569,7 @@ const LUGARES={
   fijo:true,confianza:'alta',guia:{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-giant-mutant-crab',pin:1},
   video:{url:'https://www.youtube.com/watch?v=gcEeJaT-ibU',canal:'ZoneX',min:''},
   mas:[{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/weapons/crabshack-vf5'},{sitio:'Gfinity Esports',url:'https://www.gfinityesports.com/article/gta-6-how-to-find-the-giant-mutant-crab'},{sitio:'GameRant',url:'https://gamerant.com/gta-6-pelican-valley-outpost-safe-code-how-get-crabshack-vf5-smg/'}]},
- 'k-faro':{region:'Leonard County, noreste del mapa',zona:'',
+ 'k-faro':{gtabase:'easter-egg-073',region:'Leonard County, noreste del mapa',zona:'',
   punto:'Al pie del faro St. Lucia, junto al letrero de abajo y al inicio de la escalera de afuera, en la punta norte de Little Hardin Island.',
   llegar:['Ve a Vinewood Beach, en Leonard County. Little Hardin Island es la isla larga y delgada justo al norte.','Cruza en lancha o en moto acuática: el agua es profunda.','Ve a la punta norte de la isla; el faro se ve desde lejos. Atraca en el muelle y sube por el camino.','Llega de noche, entre las 12 y las 4 a.m. del juego, y mira hacia el balcón de arriba.'],
   reconoce:'Un faro solo en la punta norte de una isla larga y delgada, con escaleras por fuera. De noche llega una niebla espesa y se oyen dos hombres discutiendo.',
@@ -578,7 +578,7 @@ const LUGARES={
   fijo:true,confianza:'alta',guia:{sitio:'IGN',url:'https://www.ign.com/wikis/gta-6/St._Lucia_Lighthouse',pin:1},
   video:{url:'https://www.youtube.com/watch?v=yyeJ5kIUyfM&t=1292s',canal:'dkdynamite',min:'21:32 el faro'},
   mas:[{sitio:'GameSpot',url:'https://www.gamespot.com/articles/gta-6-ghost-ship-haunted-lighthouse/'},{sitio:'VICE',url:'https://www.vice.com/en/article/gta-6-cursed-knife-ghost-ship-easter-egg/'},{sitio:'IGN',url:'https://www.ign.com/wikis/gta-6/St._Lucia_Lighthouse'},{sitio:'EtalonGame (en español)',url:'https://etalongame.com/es/gta-6-ghost-ship-cursed-knife/'}]},
- 'k-rodante':{region:'Balsero, al oeste de Vice City',zona:'',
+ 'k-rodante':{gtabase:'safe-310',region:'Balsero, al oeste de Vice City',zona:'',
   punto:'Frente a la puerta del lado norte de la casa rodante azul con blanco, con antenas y parabólicas, en el yonke cercado al suroeste del Griffin Shooting Range.',
   llegar:['En el mapa, busca el Griffin Shooting Range, en Balsero. Junto está una Ammu-Nation.','Cruza la calle al suroeste: ahí está el yonke cercado, con la reja abierta, lleno de carros viejos y casas rodantes.','Adentro, sigue los tubos rojos hasta la casa rodante azul con antenas en el techo.','Entra por la puerta del lado norte. A la izquierda, junto a la estufa, está la escotilla: ábrela y baja.'],
   reconoce:'Yonke cercado con carros viejos y casas rodantes. Una es azul con blanco, oxidada, con varias antenas y parabólicas. Abajo de la escotilla hay cajas fuertes abiertas y una mesa de trabajo.',
@@ -587,7 +587,7 @@ const LUGARES={
   fijo:true,confianza:'alta',guia:{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/conspiracist-type-9/',pin:1},
   video:{url:'https://www.youtube.com/watch?v=J-0ssekfWuc',canal:'IGN',min:''},
   mas:[{sitio:'GTABase',url:'https://www.gtabase.com/gta-6/weapons/conspiracist-type-9'},{sitio:'Dexerto',url:'https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/conspiracist-type-9/'},{sitio:'GTA Boss',url:'https://www.gtaboss.gg/gta-6/weapons/conspiracist-type-9'}]},
- 'k-bunker':{region:'Frampton Islands, noreste del mapa',zona:'',
+ 'k-bunker':{gtabase:'easter-egg-064',region:'Frampton Islands, noreste del mapa',zona:'',
   punto:'Frente a la puerta verde de acero metida en la loma de pasto, en la punta norte de la isla del norte, con el teclado en la pared junto a la puerta.',
   llegar:['En el mapa, ve al extremo noreste, frente a la costa norte de East Lummox County, cerca de Partridge Bay.','No hay puente: llega en lancha o helicóptero. Las islas quedan al sureste de Hyde Island; no te bajes ahí.','Deja la lancha en una playa de la isla del norte y sube a pie la loma de pasto hasta la puerta verde.'],
   reconoce:'Una loma de pasto con una puerta verde de acero metida en el cerro, con ventanita y plantas. Junto a la puerta, un teclado en la pared.',
@@ -605,7 +605,7 @@ const LUGARES={
   fijo:true,confianza:'media',guia:{sitio:'GTA BOOM',url:'https://www.gtaboom.com/gta-6-map-9f3a?item=L2731&itemType=landmark&marker=L2731',pin:1},
   video:{url:'https://www.youtube.com/watch?v=N9xvSECbl44',canal:'Short',min:''},
   mas:[{sitio:'GTA BOOM',url:'https://www.gtaboom.com/how-to-find-the-vercetti-estate-in-gta-6-a2d6'},{sitio:'RaidDex',url:'https://raiddex.com/en/gta-6/guides/vercetti-estate-location'},{sitio:'GTA Xtreme',url:'https://www.gta-xtreme.com/en/gta-6-starfish-island-location'}]},
- 'k-sombrero':{region:'Port Gellhorn, punta sur del pueblo',zona:'',
+ 'k-sombrero':{gtabase:'clothing-pickups-033',region:'Port Gellhorn, punta sur del pueblo',zona:'',
   punto:'Al fondo de la venta de garaje de la casa azul con bandera de EE. UU., en Orchard Avenue: el sombrero está sobre un estuche de guitarra negro, en el sofá blanco.',
   llegar:['Ve a Port Gellhorn, en la costa oeste (Kelly County), y baja a la punta sur del pueblo.','Usa de referencia el taller Dirt Merchants: la venta está justo al noroeste, en un barrio chico que sale de Orchard Avenue.','Sigue los letreros de "Yard Sale" con globos hasta la casa azul con la bandera grande.'],
   reconoce:'Letreros de "Yard Sale" con globos. Casa azul con una bandera grande de EE. UU. y la entrada llena de muebles y ropa. Al fondo, un sofá blanco con un estuche de guitarra negro.',
@@ -623,7 +623,7 @@ const LUGARES={
   fijo:true,confianza:'alta',guia:{sitio:'GTABase',url:'https://www.gtabase.com/properties/gta-6/starlet-motel-safehouse'},
   video:{url:'https://www.youtube.com/watch?v=fcCijYdrKZo&t=36s',canal:'Nash Plays',min:'0:36 la puerta 10 · míralo sin audio: trae diálogo de la historia'},
   mas:[{sitio:'Tech4Gamers',url:'https://gta.tech4gamers.com/gta-6/properties/starlet-motel/'}]},
- 'k-crucero':{region:'Port Vice City, frente a Downtown',zona:'',
+ 'k-crucero':{gtabase:'helipad-053',region:'Port Vice City, frente a Downtown',zona:'',
   punto:'En el muelle de cruceros de Port Vice City, al pie de la escalera exterior de concreto junto al letrero de la Terminal E, con el crucero blanco detrás.',
   llegar:['Marca Port Vice City en el mapa: la isla del puerto, frente a Downtown. Entra por el puente o por el túnel.','Sigue los letreros de las terminales de cruceros: el barco está en el borde norte del muelle.','Sube la escalera de concreto junto a la Terminal E, trepa la escalera metálica al techo y cruza hasta el puente de abordaje.','Baja a la cubierta junto a los botes salvavidas naranjas y busca la entrada abierta a los elevadores de la cubierta 4.'],
   reconoce:'Crucero blanco enorme con botes salvavidas naranjas. Al pisar la cubierta, abajo a la izquierda dice "Lazaretto Cruise Ship". Arriba hay albercas, una pista roja y un helipuerto verde.',
@@ -1153,8 +1153,11 @@ function espera(f){const fal=[['la voz',pasoDe(f,'voz',1)],['la toma 1',pasoDe(f
 /* ---------- A dónde vas: el punto de salida (LUGARES y lo que puso el equipo) ---------- */
 function maprow(u,t,s){return`<a class="maprow" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t)} (abre otra pestaña)"><span>${esc(t)}<small>${s}</small></span></a>`}
 /* Parte corta: región, lo que dice la pantalla, el punto y el mapa. Va siempre a la vista. */
-function lugarCorto(c){const{L,mapa}=lugarDe(c);
- const mr=mapa?(L&&L.video?maprow(mapa.url,'Ver el punto','GTABase · '+persona(mapa.quien)):maprow(mapa.url,'Ver el punto exacto en GTABase','lo puso '+persona(mapa.quien)))
+/* El punto exacto de GTABase: el que pegó el equipo o, si no hay, el de la lista pública (LUGARES.gtabase). */
+const GTAB_MAPA='https://www.gtabase.com/gta-6/map/#';
+function puntoGtab(c){const{L,mapa}=lugarDe(c);return mapa?{url:mapa.url,de:'lo puso '+persona(mapa.quien),quien:mapa.quien}:L&&L.gtabase?{url:GTAB_MAPA+L.gtabase,de:'de la lista de GTABase'}:null}
+function lugarCorto(c){const{L}=lugarDe(c);const pg=puntoGtab(c);
+ const mr=pg?(L&&L.video?maprow(pg.url,'Ver el punto',pg.quien?'GTABase · '+persona(pg.quien):'GTABase'):maprow(pg.url,'Ver el punto exacto en GTABase',pg.de))
   :L&&L.guia?maprow(L.guia.url,L.guia.pin?(L.video?'Ver el pin':'Ver el pin exacto'):'Ver el lugar en el mapa',esc(L.guia.pin?L.guia.sitio:'Guía de '+L.guia.sitio)):'';
  /* El video donde se ve llegar al punto, con el minuto: sirve para comprobar el lugar antes de salir. */
  const vr=L&&L.video?maprow(L.video.url,mr?'Ver el video':'Ver cómo llegar en video',esc(L.video.min?'Desde el '+L.video.min.split(' ')[0]:L.video.canal)):'';
@@ -1169,13 +1172,13 @@ function lugarLargo(c,modo){const{L,id,foto,llegar}=lugarDe(c);let h='';
   const k=id+':sino';const res=RESERVA.find(r=>idClip(r)!==id&&edoClip(r).st==='pendiente');
   h+=`<details class="sino" data-k="${esc(k)}"${abre(k,false)?' open':''}><summary>Si no está ahí${L.confianza==='media'?' · las guías no coinciden':''}</summary><div class="cb">
   ${L.siNo?`<p>${esc(L.siNo)}</p>`:''}<p>Si en 15 minutos no lo encuentras, avisa en el grupo y graba el de reserva${res?`: <a href="#clips/${esc(idClip(res))}">${esc(res.titulo)}</a>`:''}.</p>
-  ${(L.mas||[]).length?`<p>Otras guías con mapa: ${L.mas.map(g=>`<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.sitio)}</a>`).join(' · ')}</p>`:''}</div></details>`}
+  ${(()=>{const ms=[...(puntoGtab(c)&&L.guia?[L.guia]:[]),...(L.mas||[])];return ms.length?`<p>Otras guías con mapa: ${ms.map(g=>`<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.sitio)}</a>`).join(' · ')}</p>`:''})()}</div></details>`}
  return h}
 /* Video largo y guías: a dónde vas en cada parte (los clips de "partes"), con el punto exacto o la guía con mapa, y la tarjeta de ese clip. */
 function lugaresPartes(v){const ps=(v.partes||[]).map(id=>[...CLIPS,...RESERVA,...CORTOS].find(c=>idClip(c)===id)).filter(Boolean);
  if(!ps.length)return'';
- return`<div class="donde"><div class="donde-h"><span class="lbl">A dónde vas · parte por parte</span></div>${ps.map((c,i)=>{const{L,mapa}=lugarDe(c);
-  const mr=mapa?maprow(mapa.url,'Ver el punto exacto en GTABase','lo puso '+persona(mapa.quien)):L&&L.guia?maprow(L.guia.url,L.guia.pin?'Ver el pin':'Ver el lugar en el mapa',esc(L.guia.pin?L.guia.sitio:'Guía de '+L.guia.sitio)):'';
+ return`<div class="donde"><div class="donde-h"><span class="lbl">A dónde vas · parte por parte</span></div>${ps.map((c,i)=>{const{L}=lugarDe(c);const pg=puntoGtab(c);
+  const mr=pg?maprow(pg.url,'Ver el punto exacto en GTABase',pg.de):L&&L.guia?maprow(L.guia.url,L.guia.pin?'Ver el pin':'Ver el lugar en el mapa',esc(L.guia.pin?L.guia.sitio:'Guía de '+L.guia.sitio)):'';
   return`<p class="reg">${i+1}. ${esc(c.titulo)}</p><p class="pto">${esc(L?L.region+(L.zona?'. En pantalla dice '+L.zona:''):c.donde||'')}. <a href="#clips/${esc(idClip(c))}">Cómo llegar</a></p>${mr}`}).join('')}</div>`}
 /* En la tarjeta del clip: la parte corta a la vista y "Cómo llegar" plegado (abierto en el clip de hoy y en el del enlace). */
 function lugarTarjeta(c,abierto){const{L}=lugarDe(c);

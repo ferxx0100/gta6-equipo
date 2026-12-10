@@ -6,7 +6,7 @@ Lo que ve el equipo está en `LUGARES` (bloque de contenido de `index.html`), co
 
 Reglas:
 
-- Solo guías publicadas. Sin coordenadas y sin datos de los puntos de GTABase: el enlace exacto lo pega el equipo desde el botón "Copy link" de GTABase.
+- Solo guías publicadas. Sin coordenadas y sin datos de los puntos de GTABase. Excepción (10 de diciembre de 2026): `gtabase` guarda solo el id del punto de la lista pública ("Show on the map"), revisado contra el clip. El equipo puede pegar otro enlace desde "Copy link".
 - Si lo que se ve en el juego no coincide, gana lo que se ve: el equipo lo anota en "Mejorar este punto" (foto, nota y enlace) y Claude corrige `LUGARES` el martes.
 - Confianza **media**: las guías no coinciden en el lugar exacto. La tarjeta lo dice en "Si no está ahí".
 

@@ -445,3 +445,11 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Fernando avisó que la tarjeta de "Secretos de GTA 6 que casi nadie ha visto" no decía a dónde ir ni tenía mapa.
 - `VIDEO_LARGO` lleva ahora `partes`: los clips que junta, en orden (perro, huevo, Skunk Ape y el OVNI de extra). Su tarjeta muestra "A dónde vas · parte por parte": la región de cada clip (de `LUGARES`), el punto exacto si el equipo lo pegó o si no el pin de la guía, y "Cómo llegar", que abre la tarjeta de ese clip. Las guías de búsqueda usan lo mismo.
 - No se agrega un mapa propio del video largo: cada lugar se sigue guardando en su clip.
+
+## Punto exacto de GTABase en 10 lugares (10 de diciembre de 2026)
+
+- Fernando pidió poner los puntos exactos de GTABase que ya se habían encontrado. Cambia la decisión del 8 de diciembre ("los enlaces los pega el equipo"): ahora `LUGARES.gtabase` guarda solo el id del punto que da "Show on the map" en la lista pública de GTABase. No se guardan coordenadas ni nada de `markers.js`.
+- Cada id lo revisaron dos agentes que trataron de desmentirlo, y se abrió en vivo para ver que cae en el mismo lugar.
+- Con punto: perro (`easter-egg-072`; dos revisores dijeron que `random-event-038`, del mismo evento y más al oeste, es igual de bueno), huevo (`hidden-package-076`), Skunk Ape (`random-event-001`), Dexter (`easter-egg-003`), cangrejo (`hidden-package-128`), faro (`easter-egg-073`), casa rodante (`safe-310`), búnker (`easter-egg-064`), sombrero (`clothing-pickups-033`) y crucero (`helipad-053`, el helipuerto del barco).
+- Sin punto: OVNI (GTABase lo pone en Grayson y el clip en Kelly County), mansión Vercetti (sin punto en GTABase) y Love Fist (el punto es el motel, no la calcomanía). Siguen con su guía con pin.
+- La tarjeta abre primero el enlace del equipo, luego el de `gtabase` y luego la guía; cuando manda GTABase, la guía pasa a "Otras guías con mapa".
