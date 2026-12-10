@@ -376,3 +376,13 @@ Fernando reportó que la línea "Mapa" no llevaba al punto exacto: "Buscarla en 
 - Con zona aproximada (sin punto en la lista): Skunk Ape (Grassrivers), OVNI, sombrero y Love Fist (Port Gellhorn), casa rodante (Balsero) y mansión Vercetti (Starfish Island). El crucero no tiene ni punto ni zona.
 
 **De dónde salen los enlaces:** de la lista pública de easter eggs de GTABase (cada punto tiene "Show on the map" con su id). Cada uno se revisó contra la misión. Los datos protegidos de los puntos (`markers.js`) no se descifran ni se copian.
+
+## Ubicación exacta: pantalla propia, categorías y video largo (8 y 10 de diciembre de 2026)
+
+- "Pegar el enlace" ya no apunta a la portada: abre la pantalla de ese clip, `#clip/<id>/mapa`. Al guardar o cancelar, regresa a Clips, a la tarjeta del clip.
+- Ya no hay `zona` (coordenadas aproximadas). Sin enlace exacto, el clip dice "falta la ubicación exacta" y "Buscarla en GTABase" abre solo su categoría (`categoria`, el valor de `?feature=`).
+- Revisamos cada clip contra las listas públicas de GTABase; cada marcador lo revisaron dos agentes que trataron de desmentirlo. Comprobamos en vivo el título y las coordenadas de cada marcador.
+  - Con enlace exacto: perro (`easter-egg-072`; otro punto del mismo evento, `random-event-038`, va en "comprobar"), huevo (`hidden-package-076`), Skunk Ape (`random-event-001`), Dexter (`easter-egg-003`), cangrejo (`hidden-package-128`), faro (`easter-egg-073`), casa rodante (`safe-310`), búnker (`easter-egg-064`), sombrero (`clothing-pickups-033`) y crucero (`helipad-053`, el helipuerto del barco).
+  - Pendientes: OVNI (GTABase lo pone en Grayson y el clip dice Kelly County; candidato `random-event-016` en "comprobar"), mansión Vercetti (sin marcador) y Love Fist (el marcador `safehouse-003` es el motel, no la calcomanía).
+- 10 de diciembre de 2026 (pedido de Fernando): el video largo "Secretos de GTA 6 que casi nadie ha visto" no decía a dónde ir. Ahora `VIDEO_LARGO.partes` lista los clips que junta y su tarjeta muestra el mapa de cada parte, con su enlace exacto o su búsqueda y "Pegar el enlace". Las guías pueden usar lo mismo.
+- El push desde la sesión de Claude falló (GitHub 403: la app de Claude no tiene acceso al repo). Se decidió pasar el repo y Vercel a la cuenta del equipo, no a cuentas personales ni de empresa.

@@ -404,11 +404,12 @@ const STEPS={
    - mapa: enlace directo al punto, https://www.gtabase.com/gta-6/map/#<punto>. El <punto> es el de "Show on the map" en la
      lista pública de GTABase (por ejemplo https://www.gtabase.com/gta-6/map/?feature=easter-eggs), revisado contra la misión.
    - punto: [x, y], las coordenadas de ese punto en el mapa de GTABase (las mismas de "Copy link to this spot").
-   - zona: [x, y], coordenadas aproximadas para buscarlo cuando todavía no hay enlace exacto.
+   - categoria: la lista de GTABase donde está o donde buscarlo (el valor de ?feature=, por ejemplo 'easter-eggs').
+     Sin enlace exacto no se ponen coordenadas: el clip queda "falta la ubicación exacta" y "Buscarla en GTABase" abre solo esa categoría.
    - cualquiera: true, si sirve cualquier lugar (no lleva mapa).
    Lo que pegue el equipo en la tarjeta manda sobre "mapa". */
 const CLIPS=[
- {fecha:'2026-12-03',titulo:'El perro que te rescata en el mar',
+ {fecha:'2026-12-03',titulo:'El perro que te rescata en el mar',categoria:'easter-eggs',
   mapa:'https://www.gtabase.com/gta-6/map/#easter-egg-072',punto:[-3088,-5776],gancho:'Este perro te rescata en GTA 6',
   donde:'Mar abierto en Gambit Bay, al noroeste de Key Lento. Algunas guías dicen que también sale en Partridge Bay.',
   cuando:'Cualquier hora. Puede tardar unos 5 minutos en aparecer; es al azar.',
@@ -417,8 +418,8 @@ const CLIPS=[
   toma2:['Toma de contexto: el mar abierto sin nada alrededor, 10 segundos, con la cámara lenta y baja.','Una vista de la isla de los perros desde lejos, si se alcanza a ver.'],
   nomostrar:'El mapa con misiones marcadas y cualquier escena de la historia.',
   voz:'En GTA 6 hay un perro que te rescata en el mar. Y no, no es broma. Aléjate nadando de la costa, lejos de cualquier barco, y espera. Primero escuchas ladridos; luego llega él, en su propia moto acuática. Si te subes y no te bajas, te lleva a una isla llena de perros y ahí desentierra una cartera con dinero para ti. Sale al azar, así que ten paciencia. Guarda este video para cuando lo busques, y síguenos para más secretos de Leonida.',
-  comprobar:'La cantidad de dinero: unas guías dicen 1,200 y otras 1,218 dólares. En la voz se dice la que salga en la toma.'},
- {fecha:'2026-12-04',titulo:'El huevo de pascua más literal de GTA 6',gancho:'Un huevo de pascua de verdad',
+  comprobar:'La cantidad de dinero: unas guías dicen 1,200 y otras 1,218 dólares. En la voz se dice la que salga en la toma. GTABase tiene otro punto del mismo perro, más al oeste (https://www.gtabase.com/gta-6/map/#random-event-038): si no sale en el del mapa, prueba ahí y pega el enlace del que funcionó.'},
+ {fecha:'2026-12-04',titulo:'El huevo de pascua más literal de GTA 6',categoria:'easter-eggs',gancho:'Un huevo de pascua de verdad',
   mapa:'https://www.gtabase.com/gta-6/map/#hidden-package-076',punto:[-2550,-2338],
   donde:'La torre de radio más alta, en el sur del condado de Vice-Dale, al norte de Hamlet. En pantalla debe decir "South Vice-Dale County".',
   cuando:'De día, para que se vea la altura.',
@@ -429,7 +430,7 @@ const CLIPS=[
   voz:'El huevo de pascua más literal de GTA 6 está hasta arriba de una torre. Ve al sur del condado de Vice-Dale, al norte de Hamlet, y sube la torre de radio más alta. Son varios minutos, y no te confíes con la primera plataforma: todavía falta. Arriba hay un nido con huevos pintados. Toma uno, carga el lanzamiento al máximo y aviéntalo al vacío. Mira lo que pasa. Síguenos para más secretos de Leonida.',
   comprobar:'Que sea la torre correcta: las guías no coinciden en cuál es. GTABase la marca como el mástil de Bluegrass (botón Mapa). Si no hay nido arriba, avisa en el grupo y se graba el clip de reserva.'},
  {fecha:'2026-12-05',titulo:'El Skunk Ape: el pie grande de Leonida',
-  zona:[-3840,-4104],gancho:'Encontré al pie grande de GTA 6',
+  mapa:'https://www.gtabase.com/gta-6/map/#random-event-001',punto:[-2998,-5140],categoria:'random-event',gancho:'Encontré al pie grande de GTA 6',
   donde:'Los pantanos de Grassrivers, al sureste del lago Cottonmouth y al sur de Hamlet. Si no aparece, busca alrededor de Watson Bay.',
   cuando:'Cualquier hora. Con la música del juego en cero se oyen mejor los gruñidos.',
   requisito:'Un aerodeslizador: se consigue en las tiendas Airgator de Grassrivers.',
@@ -451,15 +452,15 @@ const SEMANA=[
 ];
 /* Clips de reserva: se graban si uno de la semana falla, o para la semana 2. */
 const RESERVA=[
- {id:'r-ovni',zona:[-7240,4224],titulo:'Abducción OVNI',gancho:'Me abdujo un OVNI en GTA 6',
+ {id:'r-ovni',categoria:'side-mission',titulo:'Abducción OVNI',gancho:'Me abdujo un OVNI en GTA 6',
   donde:'Caminos de tierra al noroeste del motel Starlet, en el condado de Kelly, al este de Port Gellhorn.',
   cuando:'De noche, después de las 2 a.m. del juego. Ve solo.',
   requisito:'Tener disponible el capítulo 2 en la lista de misiones. Solo lo graba quien ya llegó ahí; no se cuenta nada de la historia.',
   toma1:['Busca un carro parado en la orilla con las luces prendidas y las puertas abiertas.','Detente cerca, prende la linterna y sigue la luz. Graba todo lo que pase.'],
   toma2:['El camino de noche, vacío, 10 segundos.'],
   nomostrar:'Cualquier cosa de la historia o del capítulo.',
-  comprobar:'Sale al azar. Si no aparece, vuelve a cargar una partida guardada antes de la hora y repite.'},
- {id:'r-dexter',mapa:'https://www.gtabase.com/gta-6/map/#easter-egg-003',punto:[1431,2203],titulo:'El departamento de Dexter',gancho:'El departamento de Dexter está en GTA 6',
+  comprobar:'Sale al azar. Si no aparece, vuelve a cargar una partida guardada antes de la hora y repite. En GTABase, el carro abandonado está en Grayson (https://www.gtabase.com/gta-6/map/#random-event-016), no junto al motel: si sale ahí, pega ese enlace.'},
+ {id:'r-dexter',categoria:'easter-eggs',mapa:'https://www.gtabase.com/gta-6/map/#easter-egg-003',punto:[1431,2203],titulo:'El departamento de Dexter',gancho:'El departamento de Dexter está en GTA 6',
   donde:'Washington Island, en Vice City, cerca de la tienda Top Fun Drones de Vice Beach. Otra guía dice Bay Harbor.',
   cuando:'De día.',requisito:'Ninguno.',
   toma1:['La fachada del edificio y la entrada.'],toma2:['La calle y el letrero de la tienda de drones como referencia.'],
@@ -467,6 +468,8 @@ const RESERVA=[
   comprobar:'La ubicación: las guías no coinciden. Si no lo encuentras en 15 minutos, déjalo y avisa.'}
 ];
 const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
+ /* partes: los clips que junta, en orden. Su tarjeta muestra la ubicación de cada uno (el video largo no tiene una sola). */
+ partes:['d-2026-12-03','d-2026-12-04','d-2026-12-05','r-ovni'],
  plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. La narración se graba el sábado antes de mediodía con el guion de abajo.',
  /* Guion de la narración (viernes 4 de diciembre). Unos 4 minutos. Sin spoilers: solo lugares y cómo llegar.
     Cada parte: nombre, tiempo aproximado, qué se ve (tomas) y la voz. La narración se graba el sábado antes de mediodía. */
@@ -497,7 +500,7 @@ const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Sec
  capitulos:['0:00 Entrada','0:20 El perro que te rescata en el mar','1:20 El huevo de pascua de la torre','2:30 El Skunk Ape','4:00 ¿Cuál buscas primero?'],
  comprobar:'Si un clip no se grabó, quita su parte y cambia en la entrada "tres secretos" por los que sí hay. Si no hay OVNI, quita el extra y los capítulos se recorren. Los tiempos se ajustan a las tomas reales antes de pegar los capítulos en la descripción. Si en las tomas cambió algo (otra torre, otra zona del pantano), dilo como salió en el juego.'};
 /* GUÍAS DE BÚSQUEDA: cada 15 días desde el miércoles 13 de enero de 2027, un segundo video largo ("dónde está…", "cómo conseguir…").
-   Mismo formato que VIDEO_LARGO, con id 'v-AAAA-MM-DD' (la fecha del miércoles en que sale) y ruta 'guia' (solo YouTube). Salen en Clips y en "Dónde está cada clip". */
+   Mismo formato que VIDEO_LARGO (con partes, si junta clips del plan), con id 'v-AAAA-MM-DD' (la fecha del miércoles en que sale) y ruta 'guia' (solo YouTube). Salen en Clips y en "Dónde está cada clip". */
 const GUIAS=[];
 /* Clips cortos para subir directo (10 a 30 segundos, sin voz larga). Solo de guías publicadas; lo dudoso va en "comprobar". */
 const CORTOS=[
@@ -515,22 +518,22 @@ const CORTOS=[
   que:['Cámara baja junto al agua.','Pasa en la moto acuática y deja que se vean las ondas y la estela.'],comprobar:'Sin interfaz en pantalla (modo foto o cámara libre si se puede).'},
  {tipo:'Detalle',id:'k-gritar',cualquiera:true,titulo:'Gritarle a la gente',gancho:'En GTA 6 le puedes gritar a la gente',donde:'Una calle con peatones.',
   que:['Acércate a un peatón y presiona R3.','Graba su reacción.'],comprobar:'Que la reacción no tenga groserías fuertes.'},
- {tipo:'Secreto',id:'k-cangrejo',mapa:'https://www.gtabase.com/gta-6/map/#hidden-package-128',punto:[-3967,-4100],titulo:'El cangrejo gigante',gancho:'Un cangrejo gigante me atrapó en GTA 6',donde:'Un puesto de investigación abandonado en el pantano al suroeste de Pelican Valley (algunas guías dicen Gullet Marsh). Se llega en lancha.',
+ {tipo:'Secreto',id:'k-cangrejo',categoria:'easter-eggs',mapa:'https://www.gtabase.com/gta-6/map/#hidden-package-128',punto:[-3967,-4100],titulo:'El cangrejo gigante',gancho:'Un cangrejo gigante me atrapó en GTA 6',donde:'Un puesto de investigación abandonado en el pantano al suroeste de Pelican Valley (algunas guías dicen Gullet Marsh). Se llega en lancha.',
   que:['Llega en lancha al muelle.','Entra a la computadora, escribe CLEAVES y lee el diario.','Al salir, graba al cangrejo que cae del techo.'],comprobar:'La contraseña y los códigos salen de una sola guía. Pruébalo antes de prometerlo en el título.'},
- {tipo:'Secreto',id:'k-faro',mapa:'https://www.gtabase.com/gta-6/map/#easter-egg-073',punto:[654,6329],titulo:'Fantasmas en el faro',gancho:'De noche hay fantasmas en este faro de GTA 6',donde:'Faro St. Lucia, en Little Hardin Island (condado de Leonard). Nada desde Vinewood Beach a la isla de al lado.',
+ {tipo:'Secreto',id:'k-faro',categoria:'easter-eggs',mapa:'https://www.gtabase.com/gta-6/map/#easter-egg-073',punto:[654,6329],titulo:'Fantasmas en el faro',gancho:'De noche hay fantasmas en este faro de GTA 6',donde:'Faro St. Lucia, en Little Hardin Island (condado de Leonard). Nada desde Vinewood Beach a la isla de al lado.',
   que:['Llega de noche y sube el faro.','Graba lo que veas en el balcón de arriba.'],comprobar:'Las guías no coinciden en la hora (de 10 p.m. a 4 a.m.) ni en si hace falta niebla o tormenta. Es una búsqueda larga: aquí solo se graba la primera aparición.'},
- {tipo:'Secreto',id:'k-rodante',zona:[-2190,446],titulo:'La casa rodante del yonke',gancho:'Esta casa rodante de GTA 6 esconde algo',donde:'Yonke Balsero.',
+ {tipo:'Secreto',id:'k-rodante',mapa:'https://www.gtabase.com/gta-6/map/#safe-310',punto:[-2405,1180],categoria:'safe',titulo:'La casa rodante del yonke',gancho:'Esta casa rodante de GTA 6 esconde algo',donde:'Yonke Balsero.',
   que:['Entra a la casa rodante.','Graba la escotilla en el piso y lo que hay abajo.'],comprobar:'El lugar exacto en el mapa; usa el filtro "Enterable only".'},
- {tipo:'Secreto',id:'k-bunker',mapa:'https://www.gtabase.com/gta-6/map/#easter-egg-064',punto:[-1799,8522],titulo:'Búnker en Frampton Islands',gancho:'Encontré un búnker escondido en GTA 6',donde:'Frampton Islands. La puerta tiene teclado.',
+ {tipo:'Secreto',id:'k-bunker',categoria:'easter-eggs',mapa:'https://www.gtabase.com/gta-6/map/#easter-egg-064',punto:[-1799,8522],titulo:'Búnker en Frampton Islands',gancho:'Encontré un búnker escondido en GTA 6',donde:'Frampton Islands. La puerta tiene teclado.',
   que:['La entrada del búnker desde afuera.','Mete el código 3612 y graba cómo abre.'],comprobar:'El código sale de guías de fans: pruébalo primero.'},
- {tipo:'Referencia',id:'k-vercetti',zona:[590,389],titulo:'La mansión estilo Vercetti',gancho:'Esta mansión de GTA 6 te va a recordar a Vice City',donde:'Starfish Island. Solo se pueden recorrer los jardines.',
+ {tipo:'Referencia',id:'k-vercetti',categoria:'landmark',titulo:'La mansión estilo Vercetti',gancho:'Esta mansión de GTA 6 te va a recordar a Vice City',donde:'Starfish Island. Solo se pueden recorrer los jardines.',
   que:['Llega por la reja principal.','Recorre el jardín y la escalinata de frente.'],comprobar:'No decir que es la misma mansión: decir que se parece.'},
- {tipo:'Referencia',id:'k-sombrero',zona:[-7240,4224],titulo:'El sombrero de vaquero',gancho:'¿El sombrero de Arthur Morgan en GTA 6?',donde:'Una venta de garaje en el sur de Port Gellhorn.',
+ {tipo:'Referencia',id:'k-sombrero',mapa:'https://www.gtabase.com/gta-6/map/#clothing-pickups-033',punto:[-6523,2919],categoria:'clothing-pickups',titulo:'El sombrero de vaquero',gancho:'¿El sombrero de Arthur Morgan en GTA 6?',donde:'Una venta de garaje en el sur de Port Gellhorn.',
   que:['La mesa de la venta de garaje.','Acércate al sombrero.'],comprobar:'Que siga ahí: las ventas de garaje pueden cambiar.'},
- {tipo:'Referencia',id:'k-lovefist',zona:[-7240,4224],titulo:'La calcomanía de Love Fist',gancho:'Love Fist sigue en GTA 6',donde:'Motel Starlet, al este de Port Gellhorn.',
-  que:['La fachada del motel.','Acércate a la calcomanía.'],comprobar:'En qué parte del motel está exactamente.'},
- {tipo:'Lugar',id:'k-crucero',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
-  que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado.'}
+ {tipo:'Referencia',id:'k-lovefist',categoria:'safehouses',titulo:'La calcomanía de Love Fist',gancho:'Love Fist sigue en GTA 6',donde:'Motel Starlet, al este de Port Gellhorn.',
+  que:['La fachada del motel.','Acércate a la calcomanía.'],comprobar:'En qué parte del motel está exactamente. El motel está en GTABase (https://www.gtabase.com/gta-6/map/#safehouse-003); la calcomanía no. Al encontrarla, pega el enlace de ese lugar ("Copy link to this spot").'},
+ {tipo:'Lugar',id:'k-crucero',mapa:'https://www.gtabase.com/gta-6/map/#helipad-053',punto:[196,-251],categoria:'helipads',titulo:'El crucero por dentro',gancho:'¿Se puede entrar al crucero de GTA 6?',donde:'El crucero Reef Clipper II, de la línea Lazaretto, en el puerto.',
+  que:['El barco completo desde el muelle.','Lo único que se abre: el elevador del piso 4 y la escalera.'],comprobar:'Ser honestos en el título: casi todo el barco está cerrado. El punto del mapa es el helipuerto del crucero: revisa que sea el Reef Clipper II.'}
 ];
 /* Dónde se publica, en qué idioma, para qué países y qué paga (análisis global del 4 de diciembre de 2026:
    siete investigaciones con verificador, un modelo de ingresos, tres estrategias y tres jueces; informe completo en docs/estrategia-redes-paises-idiomas.md).
@@ -822,7 +825,7 @@ const MAPA_BASE='https://www.gtabase.com/gta-6/map/';
    GTABase abre un enlace …/map/#<punto> en ese punto con su ficha, …/map/#spot=x,y en esas coordenadas con un pin,
    y …/map/?feature=<categoria> el mapa con solo esa categoría. Sin enlace exacto no se ponen coordenadas: el clip queda pendiente. */
 /* Nombre de cada categoría de GTABase que usan los clips, como sale en su filtro. */
-const MAPA_CAT={'easter-eggs':'Easter Eggs','random-event':'Random Events','side-mission':'Side Missions','landmark':'Landmarks','hidden-packages':'Hidden Packages','waink-landmark':'Waink: Landmarks','waink-curiosity':'Waink: Curiosities','vehicle-spawn':'Vehicle Spawns','unique-weapon':'Unique Weapons','marinas':'Marinas','safe':'Safes','gang-operation':'Illegal Operations'};
+const MAPA_CAT={'easter-eggs':'Easter Eggs','random-event':'Random Events','side-mission':'Side Missions','landmark':'Landmarks','safe':'Safes','safehouses':'Safehouses','helipads':'Helipads','clothing-pickups':'Outfit Pickups'};
 const catURL=c=>c.categoria?MAPA_BASE+'?feature='+encodeURIComponent(c.categoria):MAPA_BASE;
 const catNom=c=>c.categoria?MAPA_CAT[c.categoria]||c.categoria:'';
 /* Pantalla propia del enlace de cada clip: #clip/<id>/mapa. */
@@ -854,6 +857,12 @@ function mapaLinea(c){const id=idClip(c);const m=mapaDe(c);
  const pegar=t=>` · <a class="lk" href="${rutaMapaDe(esc(id))}">${t}</a>`;
  if(m)return`<p class="loc"><b>Mapa:</b> ${abrirMapa(m)}${coordsTxt(m)}${deQuien(m)}${pegar('Cambiar')}</p>`;
  return`<p class="loc"><b>Mapa:</b> falta la ubicación exacta. ${buscarMapa(c)}${pegar('Pegar el enlace')}</p>`}
+/* Video largo y guías: no tienen un solo lugar. Su tarjeta muestra el mapa de cada parte (los clips de "partes"). */
+function mapaPartes(v){const ps=(v.partes||[]).map(id=>clipsConMapa().find(c=>idClip(c)===id)).filter(Boolean);
+ if(!ps.length)return'';
+ return`<p class="loc"><b>Mapa:</b> junta varios lugares; cada parte tiene el suyo.</p><ul class="tl">${ps.map(c=>{const m=mapaDe(c);
+  const pegar=t=>` · <a class="lk" href="${rutaMapaDe(esc(idClip(c)))}">${t}</a>`;
+  return`<li><b>${esc(c.titulo)}.</b> ${esc(c.donde||'')} ${m?abrirMapa(m)+pegar('Cambiar'):'Falta la ubicación exacta. '+buscarMapa(c)+pegar('Pegar el enlace')}</li>`}).join('')}</ul>`}
 /* Pantalla #clip/<id>/mapa: el formulario de ese clip para pegar y guardar su enlace exacto. */
 function vistaMapa(){const id=rutaMapa();const c=clipsConMapa().find(x=>idClip(x)===id);
  if(!c)return`${head('GTA 6 · Clips','Ubicación exacta','Ese clip ya no está en el plan.')}<a class="btn wide" href="#clips">Volver a Clips</a>`;
@@ -949,7 +958,7 @@ function vistaPlan(){const hoy=hoyMX();
  ${redesCorto()}`}
 /* Video largo: el plan y, cuando ya está, el guion de la narración por partes. */
 function largoCard(v=VIDEO_LARGO){const g=v.guion||[];const e=edoClip(v);const k=v===VIDEO_LARGO?'largo':'largo-'+v.id;
- return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta"><span class="when">${esc(diaLargo(v.fecha))}</span>${pillsClip(e)}${g.length?'<span class="when">Guion listo</span>':''}</div><h3>${esc(v.titulo)}</h3><p class="loc">${esc(v.plan)}</p>${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}${v.siguiente?`<p class="loc"><b>Desde la semana 2:</b> ${esc(v.siguiente.replace(/^Desde la semana 2, /,''))}</p>`:''}
+ return`<article class="clip s-${e.late?'late':EC[e.st][0]}"><div class="meta"><span class="when">${esc(diaLargo(v.fecha))}</span>${pillsClip(e)}${g.length?'<span class="when">Guion listo</span>':''}</div><h3>${esc(v.titulo)}</h3><p class="loc">${esc(v.plan)}</p>${mapaPartes(v)}${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}${v.siguiente?`<p class="loc"><b>Desde la semana 2:</b> ${esc(v.siguiente.replace(/^Desde la semana 2, /,''))}</p>`:''}
  ${accionesClip(v,e)}
  ${g.length?`<details data-k="${esc(k)}"${abre(k,false)?' open':''}><summary><span class="a">Ver el guion, la portada y las traducciones</span><span class="b">Cerrar</span></summary>
  <div class="cb">${g.map(x=>`<div class="lbl">${esc(x.parte)} · ${esc(x.tiempo)}</div>${lista(x.ve)}<p class="voz">${esc(x.voz)}</p>`).join('')}
