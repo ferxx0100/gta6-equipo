@@ -127,7 +127,7 @@ Se revisó todo el mundo. Cada región va con su decisión.
 |---|---|---|
 | Español de México | La voz de Fernando en todo. Español claro, sin modismos muy locales. Los lugares con su nombre del juego (Vice City, Leonida), que también se buscan en inglés. En Studio, el idioma del video es español. | Siempre. |
 | Inglés | Lo gratis: doblaje automático (si el canal lo tiene), título, descripción, capítulos y subtítulos en inglés, nombre y descripción del canal traducidos, y Meta AI en los Reels. Con escala: pista propia con la voz clonada de Fernando, en el mismo video y declarada como contenido sintético. | Lo gratis, desde ya. La pista, con las reglas de decisión. |
-| Portugués | Título y descripción del largo. Desde un video en español, el doblaje de YouTube probablemente solo va al inglés ([ayuda de YouTube](https://support.google.com/youtube/answer/15569972)), y Meta AI al portugués no está confirmado. | Lo gratis, desde ya. Pista propia solo si Brasil da 5% o más de las vistas. |
+| Portugués | Título y descripción del largo. Desde un video en español, el doblaje de YouTube va al inglés, al portugués y al árabe (corregido el 9 de diciembre de 2026, [ayuda de YouTube](https://support.google.com/youtube/answer/15569972)), y Meta AI al portugués no está confirmado. | Lo gratis, desde ya. Pista propia solo si Brasil da 5% o más de las vistas. |
 | Hindi, indonesio, árabe y ruso | Nada propio. | No en 2027. |
 | Alemán, francés y japonés | Nada propio. | Se revisan si la pista en inglés pasa de 20% de las horas. |
 | ¿Inglés como idioma original? | No por ahora. Daría los demás doblajes, pero suma de 4% a 29% de horas y pierde si la pista en español cae más de 6% a 9%. | Solo con doblaje activo, ElevenLabs ya pagado y pistas que no son español con 15% o más de las horas. |
@@ -263,7 +263,7 @@ Dólares antes de impuestos. Son supuestos, no pronósticos, y ya incluyen un se
 
 Hechas el 4 de diciembre de 2026, con este informe. Lo que dice "se confirma" sigue pendiente.
 
-- `REDES`, YouTube: dice que el doblaje lleva el video al "inglés, portugués y otros". Desde un video en español, probablemente solo va al inglés. Se confirma el 10 de diciembre.
+- `REDES`, YouTube: dice que el doblaje lleva el video al "inglés, portugués y otros". Desde un video en español, probablemente solo va al inglés. Se confirma el 10 de diciembre. *Corrección del 9 de diciembre de 2026:* la tabla oficial dice inglés, portugués y árabe.
 - `REDES.idiomas`, Portugués: dice que lo cubre el doblaje. Se corrige: solo título y descripción.
 - `REDES`, Instagram: desde el español, Meta AI solo está documentado al inglés. Los regalos parecen pedir unos 500 seguidores, no 5,000 (por confirmar).
 - `REDES.metas`: las membresías con 500 suscriptores también piden 3 videos públicos en 90 días y 3,000 horas en 12 meses, o 3 millones de vistas de Shorts en 90 días (de memoria, por confirmar).
@@ -347,3 +347,19 @@ Cada duda, con cómo y cuándo se resuelve si se sabe. Nada de esto se usó como
 **Impuestos y herramientas**
 - [Tratado México–EE. UU.](https://www.irs.gov/pub/irs-trty/mexico.pdf) · [W-8BEN](https://www.irs.gov/forms-pubs/about-form-w-8-ben) · [LISR](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) · [LIVA](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf)
 - [Google Trends](https://trends.google.com/trends/explore) · [Centro Creativo de TikTok](https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en) · [Cambio de horario 2027](https://www.timeanddate.com/time/change/usa/new-york?year=2027) · [Precios de ElevenLabs](https://elevenlabs.io/pricing)
+
+## Revisión del 9 de diciembre de 2026: cada red y cómo cobra
+
+Revisado contra las páginas oficiales el 9 de diciembre. Lo de terceros va marcado.
+
+- **YouTube.** Hasta el 31 de enero de 2027 se entra al Programa de Socios con 1,000 suscriptores y 4,000 horas, o 1,000 suscriptores y 10 millones de vistas de Shorts en 90 días ([ayuda](https://support.google.com/youtube/answer/72851)). Desde el 1 de febrero: 8,000 horas en 365 días o 20 millones de vistas de Shorts ([blog, 10 de agosto de 2026](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/)). Quien ya está adentro se queda. Por confirmar: si basta con cumplir la meta o hay que solicitar antes del 31.
+- **Shorts:** solo pagan con 10 millones de vistas en 90 días ([ayuda](https://support.google.com/youtube/answer/12504220)). Ya no es "por confirmar".
+- **Membresías y Super Thanks:** 500 suscriptores, 3 videos en 90 días y 3,000 horas, o 3 millones de vistas de Shorts. México incluido. Confirmado.
+- **Directos:** las horas cuentan si la repetición queda pública como video. Confirmado.
+- **Violencia de juegos:** desde septiembre de 2026 solo los primeros 7 segundos limitan anuncios ([ayuda](https://support.google.com/youtube/answer/9725604)). Dejamos 15 segundos de margen.
+- **Pago (terceros, AIR):** video largo de gaming, mediana de 2.05 dólares por cada mil; Shorts de gaming, unos 0.17.
+- **TikTok:** 10,000 seguidores, 100,000 vistas en 30 días, videos de más de 1 minuto, 1,000 vistas en "Para ti" y 1080p ([Academia](https://www.tiktok.com/creator-academy/article/creator-rewards-program?lang=es)). Solo cuentan vistas de 8 países, México incluido; desde búsqueda, con 30 segundos o más ([vista calificada](https://www.tiktok.com/creator-academy/en/article/monetization-creativity-program-qualified-view)). Pago de 0.40 a 1 dólar por cada mil (terceros).
+- **Instagram:** regalos desde 500 seguidores, 1 centavo de dólar por estrella; México incluido ([ayuda](https://help.instagram.com/738469380549477)). Sin pago por vista.
+- **Facebook:** solo por invitación. Mandar ya el formulario de interés (panel profesional, Monetización, Monetización de contenido). Fast Track no está en México (terceros).
+- **Rockstar:** su política (10 de enero de 2025) solo permite usos "no comerciales" ([política](https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material)). Es un riesgo. Se baja con voz y guía propias, sin cinemáticas ni spoilers, y sin depender solo de anuncios.
+- **Video largo:** la serie fija del domingo es "Lo comprobamos" (8 pruebas, veredicto real o falso). Una vez al mes, "Experimento Leonida"; cada 15 días, "Ruta Leonida". Está en `REDES.largo`; las metas y lo que pide cada red, en `REDES.porRed`.

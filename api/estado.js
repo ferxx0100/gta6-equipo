@@ -3,8 +3,7 @@
 //
 // Entrar: con la sesión del equipo (cookie) o con la clave de Claude (Authorization: Bearer <CLAUDE_CLAVE>).
 // GET  /api/estado               → JSON: marcas de cada clip (etapa, hecho, quién, cuándo), el enlace exacto de GTABase
-//                                   que pegó el equipo en cada clip (mapas; los que vienen en los datos de index.html,
-//                                   "mapa" en CLIPS, RESERVA o CORTOS, no salen aquí), tareas abiertas y papeles.
+//                                   de cada clip que lo tiene (mapas), "Cómo llegar" (llegar), los clips con foto (fotos), tareas abiertas y papeles.
 // GET  /api/estado?formato=texto → el mismo resumen en texto, en español.
 // POST /api/estado { accion: "clip", id, valor: "<etapa>-si" | "<etapa>-no", completo }  (solo con la clave de Claude)
 //   Marca una etapa de un clip a nombre de "Claude", por ejemplo "drive-si" cuando el archivo ya está en Drive.
@@ -26,7 +25,7 @@ function resumen(c) {
   // Pasos de los clips de la semana (voz, tomas, edición, publicar), abiertos y cerrados.
   const pasos = c.tareas.filter(esPasoClip)
     .map((t) => ({ fecha: t.fecha, papel: t.papel, estado: t.estado, dueno: t.dueno || null, marco: t.marco || null }));
-  return { hoy: c.hoy, etapas: ETAPAS_CLIP, clips, mapas: Object.fromEntries(Object.entries(c.mapas || {}).map(([k, v]) => [k, v.url])), pasos, tareas: abiertas, papeles: c.papeles.map((p) => ({ id: p.id, nombre: p.nombre, duenos: p.duenos })) };
+  return { hoy: c.hoy, etapas: ETAPAS_CLIP, clips, mapas: Object.fromEntries(Object.entries(c.mapas || {}).map(([k, v]) => [k, v.url])), llegar: Object.fromEntries(Object.entries(c.llegar || {}).map(([k, v]) => [k, v.texto])), fotos: Object.keys(c.fotos || {}).sort(), pasos, tareas: abiertas, papeles: c.papeles.map((p) => ({ id: p.id, nombre: p.nombre, duenos: p.duenos })) };
 }
 
 function texto(r) {
@@ -37,10 +36,15 @@ function texto(r) {
     const et = Object.entries(r.clips[id]);
     l.push(`- ${id}: ` + et.map(([e, x]) => `${e} ${x.hecho ? 'sí' : 'no'} (${x.quien}, ${x.cuando.slice(0, 16).replace('T', ' ')} UTC)`).join('; '));
   }
-  l.push('', 'UBICACIÓN EXACTA QUE PEGÓ EL EQUIPO (un clip que no sale aquí puede traerla en sus datos de la página: "mapa" en CLIPS, RESERVA o CORTOS de index.html)');
+  l.push('', 'UBICACIÓN EXACTA EN GTABASE (los clips que no salen aquí todavía no la tienen)');
   const conMapa = Object.keys(r.mapas || {}).sort();
-  if (!conMapa.length) l.push('- El equipo no ha pegado ninguna todavía.');
+  if (!conMapa.length) l.push('- Ningún clip la tiene todavía.');
   for (const id of conMapa) l.push(`- ${id}: ${r.mapas[id]}`);
+  l.push('', 'CÓMO LLEGAR (nota del equipo)');
+  const conNota = Object.keys(r.llegar || {}).sort();
+  if (!conNota.length) l.push('- Ningún clip la tiene todavía.');
+  for (const id of conNota) l.push(`- ${id}: ${r.llegar[id]}`);
+  l.push('', 'CON FOTO DEL PUNTO DE SALIDA: ' + ((r.fotos || []).join(', ') || 'ninguno todavía'));
   l.push('', 'TAREAS ABIERTAS');
   if (!r.tareas.length) l.push('- Ninguna.');
   for (const t of r.tareas.sort((a, b) => (a.fecha < b.fecha ? -1 : 1))) {

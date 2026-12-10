@@ -2,7 +2,7 @@
 
 Este archivo es la memoria del proyecto. Si alguien (o Claude) retoma el trabajo, empieza aquí. No se publica en la página (está en `.vercelignore`).
 
-Última actualización: 4 de diciembre de 2026.
+Última actualización: 8 de diciembre de 2026.
 
 ## Qué es
 
@@ -33,7 +33,7 @@ Desde el 4 de diciembre de 2026 la semana suma cortos de solo texto, la versión
 No se usa ElevenLabs por ahora. Todo se graba en español y las plataformas traducen solas:
 
 - **YouTube:** el doblaje automático está disponible para todos los canales, en 27 idiomas. Se deja activado en YouTube Studio, Configuración, Valores predeterminados de subida, Configuración avanzada.
-  - *Corrección del 4 de diciembre de 2026:* desde un video en español, lo documentado es que solo dobla al inglés. Si este canal ya tiene doblaje, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre.
+  - *Corrección del 4 de diciembre de 2026:* desde un video en español, lo documentado es que solo dobla al inglés. Si este canal ya tiene doblaje, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre. *Corrección del 9 de diciembre de 2026:* la tabla oficial de doblaje automático dice que desde el español YouTube dobla al inglés, al portugués y al árabe.
 - **Instagram:** antes de publicar cada Reel se enciende "Traducir tu voz con Meta AI". Traduce con la voz de Fernando a inglés, portugués e hindi, entre otros. En Facebook pide 1,000 seguidores.
   - *Corrección del 4 de diciembre de 2026:* desde el español solo está documentado el inglés. El portugués y el hindi se agregaron, pero no se sabe si desde el español. Se revisa en la app antes del jueves 10.
 - Las dos plataformas marcan el contenido como traducido con IA.
@@ -188,7 +188,7 @@ Cómo se decide: durante dos semanas, cada quien anota en **Registro** lo que us
 - Cada tarjeta de clip tiene un solo botón: "Ya se grabó" (ámbar) y luego "Ya se subió" (aqua). Estados: Por grabar, En proceso, Grabado, Subido y Atrasado. Cada marca es un registro nuevo; "Deshacer" agrega otra.
 - En los clips de la semana, marcar "Ya se grabó" da por terminadas las tomas abiertas de ese día y "Ya se subió" todos sus pasos abiertos, para que Tareas no quede con pendientes viejos. Antes pregunta si se está seguro.
 - En Tareas, abajo, "Lo terminado" lleva al historial: nada se borra.
-- En Plan hay una sección nueva, "Dónde se publica y en qué idioma". Base en español de México; TikTok solo en español (su doblaje es para anuncios); Instagram con "Traducir tu voz con Meta AI"; Facebook igual desde 1,000 seguidores; YouTube Shorts y video largo con doblaje automático (hasta 27 idiomas; corregido el mismo día: desde el español, probablemente solo al inglés). Revisado el 4 de diciembre con las páginas de YouTube, Meta y TikTok.
+- En Plan hay una sección nueva, "Dónde se publica y en qué idioma". Base en español de México; TikTok solo en español (su doblaje es para anuncios); Instagram con "Traducir tu voz con Meta AI"; Facebook igual desde 1,000 seguidores; YouTube Shorts y video largo con doblaje automático (hasta 27 idiomas; corregido el mismo día: desde el español, probablemente solo al inglés). Revisado el 4 de diciembre con las páginas de YouTube, Meta y TikTok. *Corrección del 9 de diciembre de 2026:* la tabla oficial de doblaje automático dice que desde el español YouTube dobla al inglés, al portugués y al árabe.
 - Automatización: las tareas del día se generan solas en el sitio. Las tres tareas programadas de Claude (lista diaria 6:34, plan del martes 6:35 e informe 6:43) mandan documentos, pero todavía no actualizan el sitio. Pendiente: que el plan del martes también actualice `SEMANA`, `CLIPS`, `RESERVA` y `CORTOS`, si Fernando lo aprueba.
 
 ## Guion del video largo de la semana 1 (4 de diciembre de 2026)
@@ -252,7 +252,7 @@ Fernando pidió leer bien la estrategia (a dónde subir qué y en qué idiomas) 
 **Lo que se confirmó:**
 - YouTube cambia su programa de socios el 1 de febrero de 2027: un canal nuevo necesitará 1,000 suscriptores y 8,000 horas de video largo en 12 meses, o 20 millones de vistas de Shorts en 90 días (página de ayuda "Changes to the YouTube Partner Program"). No vamos a llegar antes de febrero: la meta real son 8,000 horas, unas 670 al mes.
 - Las vistas de Shorts no cuentan como horas. Para un canal chico, Shorts casi no paga; sirve para atraer gente.
-- El inglés paga varias veces más por cada mil vistas que el español de Latinoamérica (estudios de terceros, sin dato oficial). El doblaje automático de YouTube está abierto a todos, en 27 idiomas; español, inglés y portugués tienen voz expresiva. *Corrección del 4 de diciembre de 2026:* no está confirmado para este canal. Si lo tiene, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre; desde un video en español, lo documentado es que solo dobla al inglés (ver "Idiomas" y las dudas 1 y 2 de `docs/estrategia-redes-paises-idiomas.md`).
+- El inglés paga varias veces más por cada mil vistas que el español de Latinoamérica (estudios de terceros, sin dato oficial). El doblaje automático de YouTube está abierto a todos, en 27 idiomas; español, inglés y portugués tienen voz expresiva. *Corrección del 4 de diciembre de 2026:* no está confirmado para este canal. Si lo tiene, y a qué idiomas, se ve en Studio entre el 6 y el 10 de diciembre; desde un video en español, lo documentado es que solo dobla al inglés (ver "Idiomas" y las dudas 1 y 2 de `docs/estrategia-redes-paises-idiomas.md`). *Corrección del 9 de diciembre de 2026:* la tabla oficial de doblaje automático dice que desde el español YouTube dobla al inglés, al portugués y al árabe.
 - TikTok México paga desde octubre de 2025, pero solo videos originales de más de 1 minuto, con 10,000 seguidores y 100,000 vistas en 30 días.
 - Facebook: monetización solo por invitación; México parece incluido, sin lista oficial que lo confirme.
 
@@ -359,30 +359,89 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 
 **Por qué no vienen puestos:** GTABase protege los datos de sus puntos. No se copian ni se descifran; el equipo pega el enlace desde los botones de la misma página. Toma un minuto por clip y queda para siempre.
 
-## Ubicación exacta: enlaces y coordenadas en los datos (7 de diciembre de 2026)
+## Punto de salida de cada clip y repaso de seguridad (8 de diciembre de 2026)
 
-Fernando reportó que la línea "Mapa" no llevaba al punto exacto: "Buscarla en GTABase" abría el mapa general y "Pegar el enlace" no hacía nada.
+**Datos nuevos en Vercel.** La clave del equipo cambió (`EQUIPO_CLAVE`; el valor solo está en Vercel). El sitio publicado es `gta6-equipo-phi.vercel.app`. Se conectó un almacén Blob privado (`gta6-equipo-blob`) y se puso `BLOB_ACCESS=private`. El almacén empezó vacío: el tablero arrancó de cero ese día.
 
-**Por qué "Pegar el enlace" no hacía nada:** en un celular o navegador sin nombre escogido, la pestaña Clips no mostraba "¿Quién eres?". El botón solo sacaba un aviso corto y no abría el formulario. Lo mismo pasaba con los botones de etapa en Clips.
+**Mapa: qué pidió el equipo.** El enlace de GTABase no bastaba para saber dónde empezar cada clip. Se pidió ver la ubicación exacta de buena manera, sin dejar GTABase.
 
 **Qué se hizo:**
-- "Pegar el enlace", "Cambiar", "Cancelar" y "Quitar el enlace" son botones de verdad (ya no apuntan a `#`). El formulario se abre aunque falte el nombre, y lo pide adentro antes de guardar. Clips también muestra "¿Quién eres?" cuando hace falta.
-- GTABase sí tiene enlaces directos: `https://www.gtabase.com/gta-6/map/#<punto>` abre el mapa en ese punto con su ficha, y `#spot=x,y` abre en esas coordenadas con un pin. Se comprobó en el navegador.
-- Cada clip puede traer en sus datos `mapa` (enlace directo), `punto` (coordenadas en el mapa de GTABase), `zona` (coordenadas aproximadas para buscarlo) o `cualquiera` (sirve cualquier lugar). Lo que pegue el equipo manda.
-- Con enlace, la tarjeta dice "Abrir ubicación exacta", las coordenadas si se saben, y de dónde salió (la lista de GTABase o quién lo puso). Sin enlace, "Buscarla en GTABase" abre en la zona si se sabe; si no, en el mapa de easter eggs.
-- "El huevo de pascua más literal" (4 de diciembre) ya tiene su punto: "Easter Egg: Bird Nest on the Mast", en Bluegrass, al norte de Hamlet (`#hidden-package-076`, coordenadas -2550, -2338). Coincide con la misión: se sube el mástil, hay un nido con un huevo y al aventarlo cae sobre un carro. Hay que comprobarlo en el juego.
-- Los cortos que se graban en cualquier lugar dicen "no hace falta" en vez de "falta la ubicación exacta".
-- Otras cinco misiones ya tienen su punto, revisado contra la lista de GTABase: el perro de la moto acuática (`#easter-egg-072`, donde empieza, al noroeste de Key Lento), el departamento de Dexter (`#easter-egg-003`), el cangrejo gigante (`#hidden-package-128`), los fantasmas del faro (`#easter-egg-073`) y el búnker de Frampton Islands (`#easter-egg-064`).
-- Con zona aproximada (sin punto en la lista): Skunk Ape (Grassrivers), OVNI, sombrero y Love Fist (Port Gellhorn), casa rodante (Balsero) y mansión Vercetti (Starfish Island). El crucero no tiene ni punto ni zona.
+- Cada tarjeta (clips de la semana, de reserva y cortos) tiene el bloque "Punto de salida" con tres cosas, y arriba dice cuántas tiene ("2 de 3 listos" o "Completo"):
+  1. **Foto**: una captura del propio juego, parado en el lugar. Se sube desde la tarjeta; el teléfono la achica (1600 px, JPEG) y se guarda en `fotos/<canal>/<clip>/` (`api/foto.js`). Al tocarla se ve completa.
+  2. **Cómo llegar**: una nota de hasta 160 letras (de dónde sales, por dónde vas, qué ves al llegar). Acción `llegar`.
+  3. **Mapa**: el enlace exacto de GTABase, igual que antes (acción `mapa`).
+- Cualquiera del equipo las pone o las cambia (decisión del 8 de diciembre). Nada se borra: cambiar o quitar agrega otra marca, y la última manda.
+- En "Dónde está cada clip" hay una columna "Lugar": aqua con las tres, ámbar con alguna, gris sin ninguna.
+- Claude ve las notas y qué clips tienen foto en `/api/estado` (`llegar` y `fotos`). No las puede escribir.
 
-**De dónde salen los enlaces:** de la lista pública de easter eggs de GTABase (cada punto tiene "Show on the map" con su id). Cada uno se revisó contra la misión. Los datos protegidos de los puntos (`markers.js`) no se descifran ni se copian.
+**Por qué no un mapa propio.** GTABase no deja mostrar su mapa dentro de otra página, y sus mapas y puntos son suyos: no se copian. La foto del juego del propio equipo es lo que mejor dice "aquí empiezas".
 
-## Ubicación exacta: pantalla propia, categorías y video largo (8 y 10 de diciembre de 2026)
+**Seguridad (repaso del 8 de diciembre):**
+- La sesión ya no es la huella fija de la clave. Es una cookie firmada con un secreto del servidor y con la fecha de entrada. Vence a los 60 días. Si alguien la copia, no sirve para adivinar la clave. Cambiar `EQUIPO_CLAVE` saca a todos. Con este cambio, todos tuvieron que volver a escribir la clave una vez.
+- El secreto es `SESION_SECRETO` (variable de Vercel, opcional, 32 caracteres o más). Si no está, se usa uno derivado del token de Blob. Cambiar cualquiera de los dos saca a todos.
+- Se arregló un error grave: un clip con id `constructor` (o parecido) rompía el tablero para siempre. Ahora esos ids se rechazan y, si ya hay un registro así, se ignora.
+- Todo POST con la sesión tiene que ser JSON y venir del mismo sitio (contra formularios de otras páginas).
+- Blob es privado aunque falte la variable `BLOB_ACCESS`; solo es público si dice exactamente `public`.
+- `vercel.json` pone encabezados de seguridad: no se puede meter el sitio en otra página, no hay recursos de fuera salvo las letras de Google y no se manda la dirección a otros sitios.
+- Las rutas libres de `middleware.js` (`/api/entrar`, `/api/estado` y `/api/version`) ahora van exactas.
+- Pendiente: límite de intentos en `/api/entrar` desde el firewall de Vercel.
 
-- "Pegar el enlace" ya no apunta a la portada: abre la pantalla de ese clip, `#clip/<id>/mapa`. Al guardar o cancelar, regresa a Clips, a la tarjeta del clip.
-- Ya no hay `zona` (coordenadas aproximadas). Sin enlace exacto, el clip dice "falta la ubicación exacta" y "Buscarla en GTABase" abre solo su categoría (`categoria`, el valor de `?feature=`).
-- Revisamos cada clip contra las listas públicas de GTABase; cada marcador lo revisaron dos agentes que trataron de desmentirlo. Comprobamos en vivo el título y las coordenadas de cada marcador.
-  - Con enlace exacto: perro (`easter-egg-072`; otro punto del mismo evento, `random-event-038`, va en "comprobar"), huevo (`hidden-package-076`), Skunk Ape (`random-event-001`), Dexter (`easter-egg-003`), cangrejo (`hidden-package-128`), faro (`easter-egg-073`), casa rodante (`safe-310`), búnker (`easter-egg-064`), sombrero (`clothing-pickups-033`) y crucero (`helipad-053`, el helipuerto del barco).
-  - Pendientes: OVNI (GTABase lo pone en Grayson y el clip dice Kelly County; candidato `random-event-016` en "comprobar"), mansión Vercetti (sin marcador) y Love Fist (el marcador `safehouse-003` es el motel, no la calcomanía).
-- 10 de diciembre de 2026 (pedido de Fernando): el video largo "Secretos de GTA 6 que casi nadie ha visto" no decía a dónde ir. Ahora `VIDEO_LARGO.partes` lista los clips que junta y su tarjeta muestra el mapa de cada parte, con su enlace exacto o su búsqueda y "Pegar el enlace". Las guías pueden usar lo mismo.
-- El push desde la sesión de Claude falló (GitHub 403: la app de Claude no tiene acceso al repo). Se decidió pasar el repo y Vercel a la cuenta del equipo, no a cuentas personales ni de empresa.
+## Hoy: tu misión (8 de diciembre de 2026)
+
+**Qué pidió el dueño.** Que nadie tenga que trabajar para encontrar dónde empezar a grabar: ver la ubicación rápido, sin confundirse con tanta cosa, con las instrucciones correctas para no retrasarse. Concentrarse en grabar y subir, y cambiar el diseño si hacía falta.
+
+**Qué se encontró en la página:**
+- La ubicación estaba a 2 o 3 pantallas de distancia, debajo de otras cosas.
+- El mismo paso salía en dos lugares (Plan y la tarjeta del clip), con botones distintos.
+- La toma cambiaba de número según el orden de la lista, no según su tarea.
+- Un error de CSS hacía que el borde de estado saliera gris (el rojo de atrasado no se veía).
+- "Marcar" en "Lo que falta hoy" no hacía nada.
+- Para grabar se pedía pegar el enlace, subir la foto y escribir la nota: trabajo extra para quien graba.
+
+**Qué cambió:**
+- La pestaña Plan ahora es **Hoy** y se titula "Tu misión de hoy". Arriba va una sola tarjeta con lo siguiente que te toca: qué es, a dónde vas (región, lo que dice la pantalla, el punto y el mapa) y un solo botón. En un celular, todo eso cabe en la primera pantalla. Abajo van "Cómo llegar", "Ya llegaste si", "Ojo", qué grabar y con qué nombre subirlo.
+- Cada paso tiene su tarjeta: grabar (toma 1 o 2), voz, editar (con "Lo que bajas": voz y tomas con su estado), subir (una red a la vez, en orden) y el video largo.
+- Debajo: "Después, hoy", "Qué falta y quién lo tiene" (atrasados, el clip de hoy paso por paso, mañana y el video largo) y la semana en una tira.
+- Claude investigó la ubicación de 13 clips (los de la semana 1, la reserva y 8 cortos) en guías publicadas. Está en `LUGARES`, con palabras propias; las dudas y las fuentes, en `docs/lugares.md`. El botón del mapa abre la guía con mapa hasta que alguien pegue el enlace exacto de GTABase.
+- Foto, nota y enlace exacto ya no se piden: son mejoras opcionales en "Mejorar este punto". Se quitó la columna "Lugar" de la tabla de control.
+- Clips: cada tarjeta tiene el mismo botón que Hoy. La tabla de control quedó al final, plegada. `#clips/<id>` abre una tarjeta directo.
+- Tareas: sin botón blanco arriba; "Escribir una tarea nueva" va abajo de "Sin dueño" y no se borra con la recarga de cada minuto. Hoy también se recarga solo cada minuto.
+- Un paso que ya no hace falta va al final y su botón es "No aplica": cuando su clip ya pasó esa etapa (por ejemplo, se cerró "Publicar" con "Ya está hecha" y una toma quedó abierta) o cuando su día pasó sin clip en la página (como el 2 de diciembre, el arranque, o la semana anterior después de cambiar el plan). Lo encontró la revisión independiente antes de publicar.
+- Textos de `api/_plan.js`: quien reparte las tomas solo revisa en Hoy que tengan dueño; la toma y la subida dicen que todo está en Hoy.
+- Más: las guías van en el orden de trabajo (grabar, editar, voz, video largo…) y la estrategia al final.
+
+**Pendiente:**
+- `DUENO_TIKTOK` (bloque de contenido): quién sube y marca TikTok. Decidirlo en la junta del jueves 10. Mientras esté vacío, nadie ve TikTok como botón principal.
+- `DRIVE` (opcional): el enlace a la carpeta de Drive, para que salga junto al nombre del archivo. Solo si el equipo quiere: lo vería cualquiera que tenga la clave del sitio.
+- El plan de la semana 2 (clips del 9 al 12, video largo del 13, 3 cortos nuevos y sus `LUGARES`).
+
+
+## Cada red, el video largo y ubicaciones comprobadas (9 de diciembre de 2026)
+
+**Qué pidió el dueño.** Que las ubicaciones sean exactas o lleven a un lugar donde se compruebe el truco; algo bueno para el video largo de YouTube; una estrategia clara para cobrar en cada red, y presentarla.
+
+**Qué cambió:**
+- Cada lugar de `LUGARES` lleva `guia` con la página del pin exacto (`pin:1`) y `video` (`url`, `canal`, `min`): un video publicado donde se llega al lugar, desde el minuto justo. En la tarjeta salen dos enlaces lado a lado: "Ver el pin" y "Ver el video". Si el equipo pegó su enlace de GTABase, ese gana.
+- Se revisaron los 13 lugares contra esos videos y se corrigieron textos (moto acuática al noroeste de Key Lento, hora del OVNI, puerta de la casa rodante, entre otros). Las dudas, en `docs/lugares.md`.
+- En la guía `estrategia` (Más) hay dos secciones nuevas arriba: "Cómo cobra cada red" (`REDES.porRed`: qué paga, qué pide, formato, cómo resubir sin castigo y metas a 30, 60 y 90 días) y "El video largo" (`REDES.largo`).
+- La serie fija del domingo es **"Lo comprobamos"**: 8 pruebas de 1 minuto con veredicto real o falso, de 9 a 10 minutos. Una vez al mes, "Experimento Leonida"; cada 15 días, "Ruta Leonida" en lugar de la guía.
+- Se corrigió el doblaje: desde el español, YouTube dobla al inglés, al portugués y al árabe. Varios "por confirmar" pasaron a confirmados (ver la revisión del 9 de diciembre en `docs/estrategia-redes-paises-idiomas.md`).
+- Se hizo una presentación con todo esto (artefacto privado de Claude; el dueño la comparte desde su botón de compartir).
+
+**Metas propuestas (8 de enero, 7 de febrero, 9 de marzo):**
+- YouTube: 500 suscriptores y 600 horas; 800 y 1,300 horas (3 millones de vistas de Shorts abren membresías); 1,000 y 2,000 horas.
+- TikTok: 3,000; 7,000; 10,000 seguidores y solicitar.
+- Instagram: 500; 1,500; 3,000. Facebook: formulario y 500; 1,000; 2,500.
+
+**Pendiente:**
+- Jueves 10: aprobar "Lo comprobamos #1" para el domingo 13 (los clips de la semana 2 más direccionales, puerta, voltear y gasolina; de repuesto, el cangrejo y el faro) y decidir `DUENO_TIKTOK`.
+- Mandar el formulario de interés de Facebook.
+- Jueves 7 de enero: revisar las vistas de Shorts y decidir si se van por los 10 millones antes del 31 de enero.
+- Antes de cobrar: decidir en equipo si se escribe a Take-Two por la política "no comercial".
+- El plan de la semana 2 sigue pendiente.
+
+## El video largo dice a dónde ir (10 de diciembre de 2026)
+
+- Fernando avisó que la tarjeta de "Secretos de GTA 6 que casi nadie ha visto" no decía a dónde ir ni tenía mapa.
+- `VIDEO_LARGO` lleva ahora `partes`: los clips que junta, en orden (perro, huevo, Skunk Ape y el OVNI de extra). Su tarjeta muestra "A dónde vas · parte por parte": la región de cada clip (de `LUGARES`), el punto exacto si el equipo lo pegó o si no el pin de la guía, y "Cómo llegar", que abre la tarjeta de ese clip. Las guías de búsqueda usan lo mismo.
+- No se agrega un mapa propio del video largo: cada lugar se sigue guardando en su clip.

@@ -26,10 +26,10 @@ export const NOMBRES = ['Emiliano', 'Fernando', 'Hugo'];
 export const PAPELES = [
   {
     id: 'reparte', nombre: 'Repartir las tomas', tipo: 'cuentas', lugares: 1, seccion: 'cuentas',
-    resumen: 'Cada mañana escoge 2 tomas de la lista de Claude y dice a quién le toca cada una.',
+    resumen: 'Cada mañana revisa en Hoy que las 2 tomas del día tengan dueño y lo confirma en el grupo.',
     tareas: [
       { id: 'reparte', titulo: 'Repartir las tomas del día', hora: 'Antes de las 10 a.m.', orden: 10, dias: [3, 4, 5, 6],
-        desc: 'Escoge 2 tomas de la lista de Claude y manda en el grupo la hoja sin spoilers.' },
+        desc: 'Revisa en Hoy que las 2 tomas tengan dueño: la toma 1 es lo principal y la 2, el contexto. Si falta alguien, avísale o tómala. En el grupo solo se confirma.' },
     ],
   },
   {
@@ -50,7 +50,7 @@ export const PAPELES = [
     resumen: 'Una toma al día con la hoja sin spoilers y, cada 15 días desde enero, las tomas de la guía (los lunes).',
     tareas: [
       { id: 'toma', titulo: 'Grabar tu toma del día', hora: 'Antes de las 4 p.m.', orden: 20, dias: [3, 4, 5, 6],
-        desc: 'Súbela a "1 Clips grabados" con la fecha, la toma y tu nombre.' },
+        desc: 'Hoy te dice tu toma, a dónde ir y con qué nombre subirla a "1 Clips grabados".' },
       { id: 'gtomas', titulo: 'Grabar las tomas de la guía', hora: 'Lunes, antes del armado', orden: 21, dias: [1],
         fechas: ['2027-01-11', '2027-01-25', '2027-02-08', '2027-02-22'],
         desc: 'Las tomas que pide el guion de la guía (está en Clips, en "Guía de búsqueda", desde el martes de la semana anterior). Repártanlas entre los dos. A "1 Clips grabados", con "guía" en el nombre.' },
@@ -61,7 +61,7 @@ export const PAPELES = [
     resumen: 'Con la voz del día, menos de 40 segundos y sin marca de agua. Del 12 de diciembre al 2 de enero, jueves y sábado, también la versión de TikTok de 61 a 75 segundos.',
     tareas: [
       { id: 'clip', titulo: 'Editar el clip vertical', hora: 'Antes de las 7 p.m.', orden: 30, dias: [3, 4, 5, 6],
-        desc: 'Déjalo en "2 Clips verticales listos" con la fecha en el nombre. Desde la semana 2, sin texto en español quemado: en pantalla solo "GTA 6", el lugar y números; los subtítulos son los automáticos de cada red.' },
+        desc: 'Déjalo en "2 Clips verticales listos" con la fecha en el nombre. Sin texto en español quemado: en pantalla solo "GTA 6", el lugar y números; los subtítulos son los automáticos de cada red.' },
       { id: 'tiktok75', titulo: 'Versión de TikTok de 61 a 75 segundos', hora: 'Antes de las 7 p.m.', orden: 31, dias: [4, 6], desde: '2026-12-12', hasta: '2027-01-02',
         desc: 'Prueba de duración. Con la voz larga del día (60 a 70 segundos) saca dos cortes: uno de 35 segundos para Shorts, Instagram y Facebook, y otro de 61 a 75 para TikTok. Lo que pasa del minuto es otro secreto o más explicación, nunca relleno. Los dos van a "2 Clips verticales listos".' },
     ],
@@ -71,7 +71,7 @@ export const PAPELES = [
     resumen: 'Publica el clip diario en las cuatro redes, el video largo en YouTube, los cortos programados y, desde enero, la guía.',
     tareas: [
       { id: 'publica', titulo: 'Publicar el clip en las cuatro redes', hora: '8 p.m.', orden: 40, dias: [3, 4, 5, 6],
-        desc: 'En este orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, enciende la traducción de voz. Del 12 de diciembre al 2 de enero, jueves y sábado, en TikTok va la versión de 61 a 75 segundos. TikTok no tiene permisos: si no eres el dueño de la cuenta, déjale el archivo listo y avísale en el grupo. Marca en la tarjeta del clip cada red que subas; TikTok lo marca quien lo sube. Cuando el clip queda en sus cuatro redes, esta tarea se cierra sola.' },
+        desc: 'En este orden: YouTube Shorts, TikTok, Instagram y Facebook. En Instagram, enciende la traducción de voz. Del 12 de diciembre al 2 de enero, jueves y sábado, en TikTok va la versión de 61 a 75 segundos. TikTok no tiene permisos: si no eres el dueño de la cuenta, déjale el archivo listo y avísale en el grupo. Marca cada red en Hoy al subirla; TikTok lo marca quien lo sube. Cuando ya están tus redes, toca Terminar.' },
       { id: 'youtube', titulo: 'Subir el video largo a YouTube', hora: 'Domingo 1 p.m.', orden: 41, dias: [0],
         desc: 'A la 1 p.m. En YouTube Studio, "Idiomas": pega el título y la descripción en inglés y portugués (vienen en Clips, en el video largo); los capítulos van en la descripción. Si Studio lo ofrece, agrega subtítulos en inglés. Revisa qué doblajes salieron y liga este video en los Shorts de la semana. Después sube el mismo video a Facebook y marca las dos redes en la tarjeta del video largo.' },
       { id: 'pcortos', titulo: 'Programar los 3 cortos', hora: 'Sábado', orden: 42, dias: [6], desde: '2026-12-12',

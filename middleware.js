@@ -3,13 +3,42 @@
 
 // /api/estado se protege solo: acepta la sesión del equipo o la clave de Claude (ver api/estado.js).
 // /api/version es pública: solo dice el commit publicado (ver api/version.js).
-export const config = { matcher: ['/((?!api/entrar|api/estado|api/version).*)'] };
+// Corre en todas las rutas. Las libres se revisan aquí abajo y van exactas (no "todo lo que empiece con api/estado"),
+// para que un archivo nuevo no quede abierto sin querer.
+const LIBRES = /^\/api\/(?:entrar|estado|version)(?:\.js)?\/?$/;
 
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 async function huella(clave) {
   const datos = new TextEncoder().encode('gta6-equipo:' + String(clave).trim());
-  const h = await crypto.subtle.digest('SHA-256', datos);
-  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return hex(await crypto.subtle.digest('SHA-256', datos));
 }
+// Lo mismo que sesionValida en api/_auth.js: cookie v1.<fecha>.<firma HMAC>, que vence a los 60 días.
+function secretoSesion() {
+  const s = String(process.env.SESION_SECRETO || '').trim();
+  if (s.length >= 32) return s;
+  const t = String(process.env.BLOB_READ_WRITE_TOKEN || '').trim();
+  return t ? 'blob:' + t : null;
+}
+async function sesionValida(request, clave) {
+  const sec = secretoSesion();
+  if (!clave || !sec) return false;
+  const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)gta6=v1\.([0-9a-z]{6,12})\.([a-f0-9]{64})(?:;|$)/);
+  if (!m) return false;
+  const edad = Date.now() - parseInt(m[1], 36);
+  if (!(edad > -300000 && edad < 60 * 86400000)) return false;
+  const enc = new TextEncoder();
+  const llave = await crypto.subtle.importKey('raw', enc.encode(sec), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const debe = hex(await crypto.subtle.sign('HMAC', llave, enc.encode(`v1.${m[1]}.${await huella(clave)}`)));
+  // Comparación en tiempo constante.
+  let dif = 0;
+  for (let i = 0; i < 64; i++) dif |= debe.charCodeAt(i) ^ m[2].charCodeAt(i);
+  return dif === 0;
+}
+// Encabezados de seguridad de todo lo que sale de aquí (la pantalla de entrada y los 401).
+const SEGURIDAD = {
+  'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+};
 
 const seguir = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
 
@@ -37,14 +66,11 @@ button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:8px;bac
 export default async function middleware(request) {
   const clave = process.env.EQUIPO_CLAVE;
   const url = new URL(request.url);
-  if (clave) {
-    const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)gta6=([a-f0-9]{64})/);
-    if (m && m[1] === (await huella(clave))) return seguir();
-  }
+  if (LIBRES.test(url.pathname) || (await sesionValida(request, clave))) return seguir();
   if (url.pathname.startsWith('/api/')) {
-    return new Response(JSON.stringify({ error: 'sin_sesion' }), { status: 401, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    return new Response(JSON.stringify({ error: 'sin_sesion' }), { status: 401, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...SEGURIDAD } });
   }
   return new Response(pantalla(url.searchParams.has('error'), !clave), {
-    status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SEGURIDAD },
   });
 }
