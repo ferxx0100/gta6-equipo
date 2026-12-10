@@ -439,3 +439,9 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Jueves 7 de enero: revisar las vistas de Shorts y decidir si se van por los 10 millones antes del 31 de enero.
 - Antes de cobrar: decidir en equipo si se escribe a Take-Two por la política "no comercial".
 - El plan de la semana 2 sigue pendiente.
+
+## El video largo dice a dónde ir (10 de diciembre de 2026)
+
+- Fernando avisó que la tarjeta de "Secretos de GTA 6 que casi nadie ha visto" no decía a dónde ir ni tenía mapa.
+- `VIDEO_LARGO` lleva ahora `partes`: los clips que junta, en orden (perro, huevo, Skunk Ape y el OVNI de extra). Su tarjeta muestra "A dónde vas · parte por parte": la región de cada clip (de `LUGARES`), el punto exacto si el equipo lo pegó o si no el pin de la guía, y "Cómo llegar", que abre la tarjeta de ese clip. Las guías de búsqueda usan lo mismo.
+- No se agrega un mapa propio del video largo: cada lugar se sigue guardando en su clip.

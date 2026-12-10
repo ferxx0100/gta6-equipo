@@ -639,6 +639,8 @@ const DUENO_TIKTOK='';
 /* Opcional: enlace a la carpeta "Canal GTA 6" de Drive. Solo si está compartida con cada persona, nunca "con cualquiera que tenga el enlace". */
 const DRIVE='';
 const VIDEO_LARGO={id:'v-2026-12-06',ruta:'largo',fecha:'2026-12-06',titulo:'Secretos de GTA 6 que casi nadie ha visto',
+ /* partes: los ids de los clips que junta, en orden. El video largo no tiene un solo lugar: su tarjeta muestra a dónde vas en cada parte. */
+ partes:['d-2026-12-03','d-2026-12-04','d-2026-12-05','r-ovni'],
  plan:'Se arma con todo lo grabado de los tres clips, en horizontal y con lo que no cupo en los verticales (la subida completa, el viaje entero a la isla, la búsqueda en el pantano). Si alguien grabó el OVNI, entra al final. La narración se graba el sábado antes de mediodía con el guion de abajo.',
  /* Guion de la narración (viernes 4 de diciembre). Unos 4 minutos. Sin spoilers: solo lugares y cómo llegar.
     Cada parte: nombre, tiempo aproximado, qué se ve (tomas) y la voz. La narración se graba el sábado antes de mediodía. */
@@ -1169,6 +1171,12 @@ function lugarLargo(c,modo){const{L,id,foto,llegar}=lugarDe(c);let h='';
   ${L.siNo?`<p>${esc(L.siNo)}</p>`:''}<p>Si en 15 minutos no lo encuentras, avisa en el grupo y graba el de reserva${res?`: <a href="#clips/${esc(idClip(res))}">${esc(res.titulo)}</a>`:''}.</p>
   ${(L.mas||[]).length?`<p>Otras guías con mapa: ${L.mas.map(g=>`<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.sitio)}</a>`).join(' · ')}</p>`:''}</div></details>`}
  return h}
+/* Video largo y guías: a dónde vas en cada parte (los clips de "partes"), con el punto exacto o la guía con mapa, y la tarjeta de ese clip. */
+function lugaresPartes(v){const ps=(v.partes||[]).map(id=>[...CLIPS,...RESERVA,...CORTOS].find(c=>idClip(c)===id)).filter(Boolean);
+ if(!ps.length)return'';
+ return`<div class="donde"><div class="donde-h"><span class="lbl">A dónde vas · parte por parte</span></div>${ps.map((c,i)=>{const{L,mapa}=lugarDe(c);
+  const mr=mapa?maprow(mapa.url,'Ver el punto exacto en GTABase','lo puso '+persona(mapa.quien)):L&&L.guia?maprow(L.guia.url,L.guia.pin?'Ver el pin':'Ver el lugar en el mapa',esc(L.guia.pin?L.guia.sitio:'Guía de '+L.guia.sitio)):'';
+  return`<p class="reg">${i+1}. ${esc(c.titulo)}</p><p class="pto">${esc(L?L.region+(L.zona?'. En pantalla dice '+L.zona:''):c.donde||'')}. <a href="#clips/${esc(idClip(c))}">Cómo llegar</a></p>${mr}`}).join('')}</div>`}
 /* En la tarjeta del clip: la parte corta a la vista y "Cómo llegar" plegado (abierto en el clip de hoy y en el del enlace). */
 function lugarTarjeta(c,abierto){const{L}=lugarDe(c);
  if(!L&&rutaDe(c)==='corto')return c.donde?`<p class="loc"><b>Dónde:</b> ${esc(c.donde)}</p>`:'';
@@ -1256,7 +1264,7 @@ function largoCard(v=VIDEO_LARGO){const g=v.guion||[];const e=edoClip(v);const i
  const t=ready&&me?D.tareas.find(x=>x.dueno===me&&clipDeTarea(x)===v):null;
  return`<article class="clip s-${e.late?'late':EC[e.st][0]}" id="c-${esc(id)}"><div class="meta"><span class="when">${esc(cap(diaLargo(v.fecha)))}</span>${pillsClip(e)}${g.length?'<span class="when">Guion listo</span>':''}</div><h3>${esc(v.titulo)}</h3>
  ${t?`<p class="note" style="margin:0">Tu parte: ${esc(tituloCorto(t))} · <a href="#inicio/${esc(t.id)}">Abrir mi misión</a></p>`:''}
- <p class="loc">${esc(v.plan)}</p>${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}${v.siguiente?`<p class="loc"><b>Desde la semana 2:</b> ${esc(v.siguiente.replace(/^Desde la semana 2, /,''))}</p>`:''}
+ <p class="loc">${esc(v.plan)}</p>${lugaresPartes(v)}${v.duracion?`<p class="loc"><b>Duración:</b> ${esc(v.duracion)}</p>`:''}${v.siguiente?`<p class="loc"><b>Desde la semana 2:</b> ${esc(v.siguiente.replace(/^Desde la semana 2, /,''))}</p>`:''}
  ${editando(id)?'':botonClip(v,e)}
  <details data-k="${esc(id)}:subir"${abre(id+':subir',false)?' open':''}><summary>${subirN(e)}</summary>${rutaFilas(v,e)}</details>
  ${g.length?`<details data-k="${esc(k)}"${abre(k,false)?' open':''}><summary>Ver el guion, la portada y las traducciones</summary>
