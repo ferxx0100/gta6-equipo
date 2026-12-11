@@ -8,11 +8,16 @@
  * Cómo sabe: cada video que Claude sube a "Editados" lleva en su descripción
  * "crudo:<id del archivo crudo>" (uno por cada crudo que usó).
  *
- * Instalar (una sola vez, con la cuenta dueña de las carpetas):
- *   1. Abre script.google.com y crea un proyecto nuevo ("Limpiar clips crudos").
- *   2. Borra lo que trae y pega todo este archivo. Guarda.
- *   3. Arriba, escoge la función "instalar" y dale Ejecutar. Acepta los permisos de Drive.
- *   Desde ahí revisa cada 15 minutos. Para probar a mano, ejecuta "limpiarCrudos".
+ * Instalar (una sola vez, en una computadora, con la cuenta dueña de las carpetas):
+ *   1. Abre https://script.google.com/home/projects/create (crea un proyecto nuevo).
+ *   2. Borra lo que trae, pega todo este archivo y guarda (Ctrl+S). Nómbralo "Limpiar clips crudos".
+ *   3. Arriba, en la lista de funciones, escoge "instalar" y dale Ejecutar.
+ *   4. Google pide permisos: Revisar permisos, tu cuenta, "Configuración avanzada",
+ *      "Ir a Limpiar clips crudos (no seguro)" y Permitir. Dice "no seguro" solo porque el
+ *      script es tuyo y Google no lo revisó; nadie más lo usa.
+ *   5. Abajo debe salir "Nada que limpiar." (o los crudos que mandó a la papelera).
+ *   Desde ahí revisa cada 15 minutos. Claude no lo puede instalar por ti: el conector de
+ *   Drive no crea proyectos de Apps Script (se probó el 11 de diciembre de 2026).
  *
  * Seguridad: solo toca archivos que están directo en "clips crudos" y cuyo id aparece en
  * un video de "Editados" que pesa más de 500 KB. Los manda a la papelera (30 días para
@@ -61,9 +66,14 @@ function limpiarCrudos() {
   while (crudos.hasNext()) {
     const c = crudos.next();
     if (!c.isTrashed() && ids.has(c.getId())) {
-      c.setTrashed(true);
-      n++;
-      console.log('A la papelera: ' + c.getName() + ' (' + c.getId() + ')');
+      try {
+        c.setTrashed(true);
+        n++;
+        console.log('A la papelera: ' + c.getName() + ' (' + c.getId() + ')');
+      } catch (e) {
+        // Pasa si el archivo es de otra cuenta: solo su dueño lo puede mandar a la papelera.
+        console.log('No se pudo mandar a la papelera ' + c.getName() + ': ' + e.message);
+      }
     }
   }
   console.log(n ? n + ' crudo(s) a la papelera.' : 'Nada que limpiar.');

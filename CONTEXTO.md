@@ -476,5 +476,5 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 
 **Pendiente:**
 - Pasar la skill a `main` y crear la tarea programada (cuatro veces al día, con los conectores de Drive y Metricool) cuando el dueño lo pida.
-- Instalar `limpiar-crudos.gs` en script.google.com con la cuenta dueña de las carpetas.
+- Instalar `limpiar-crudos.gs` en script.google.com con la cuenta dueña de las carpetas (los pasos están arriba del archivo). Claude no lo puede instalar: el conector de Drive no crea proyectos de Apps Script (se probó el 11 de diciembre; salió un documento vacío y se mandó a la papelera).
 - Confirmar en la primera publicación que Metricool toma el video desde Drive y cuántas publicaciones deja el plan.
