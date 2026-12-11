@@ -2,7 +2,7 @@
 
 Página del equipo de Hex Records, con tres canales: GTA 6, Noticias de IA y Finanzas personales. Cada canal tiene su tablero acumulativo de tareas, su historial y su Registro.
 
-- Sitio: https://gta6-equipo-blue.vercel.app
+- Sitio: https://gta6-equipo-phi.vercel.app
 - Contexto completo del proyecto: [CONTEXTO.md](CONTEXTO.md)
 - Documentos (investigación y planes en PDF): [docs/](docs/)
 

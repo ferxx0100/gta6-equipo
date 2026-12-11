@@ -1,6 +1,6 @@
 # Cómo Claude ve y marca los clips de GTA 6
 
-Última actualización: 4 de diciembre de 2026 (estrategia global). Este archivo no se publica (`docs/` está en `.vercelignore`).
+Última actualización: 11 de diciembre de 2026 (dominio nuevo: `gta6-equipo-phi.vercel.app`). Este archivo no se publica (`docs/` está en `.vercelignore`).
 
 ## La idea
 
@@ -16,13 +16,13 @@ No la pegues en el chat, en el código ni en una tarea programada.
 
 ## Paso 2: darle la clave a Claude sin escribirla
 
-En una sesión de Claude Code en la nube, pide: "Guarda la clave de Claude para gta6-equipo-blue.vercel.app". Claude abre un formulario seguro. Ahí se pega la clave, y la red de la sesión la manda sola en cada llamada a la página. Claude nunca la ve.
+En una sesión de Claude Code en la nube, pide: "Guarda la clave de Claude para gta6-equipo-phi.vercel.app". Claude abre un formulario seguro. Ahí se pega la clave, y la red de la sesión la manda sola en cada llamada a la página. Claude nunca la ve.
 
 Si las tareas programadas corren en otro lado (la app de escritorio o claude.ai), no les pongas la clave en el texto. Primero hay que ver si ese lugar tiene una forma segura de guardar claves.
 
 ## Paso 3: qué hace cada tarea programada
 
-- **Lista diaria (7 a.m.):** leer `GET https://gta6-equipo-blue.vercel.app/api/estado?formato=texto`. Decir qué clips van atrasados, qué redes faltan y qué tareas siguen sin dueño. Con eso, armar la lista del día.
+- **Lista diaria (7 a.m.):** leer `GET https://gta6-equipo-phi.vercel.app/api/estado?formato=texto`. Decir qué clips van atrasados, qué redes faltan y qué tareas siguen sin dueño. Con eso, armar la lista del día.
 - **Revisión de Drive (cuando se apruebe):** si el clip vertical del día ya está en "2 Clips verticales listos", marcarlo:
   `POST /api/estado` con `{"accion":"clip","id":"d-AAAA-MM-DD","valor":"drive-si"}`.
 - **Plan del martes:** leer el estado para ver qué clips no se subieron y moverlos a la semana nueva o a reserva.

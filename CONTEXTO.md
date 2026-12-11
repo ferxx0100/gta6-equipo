@@ -64,7 +64,7 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 
 - **Google Drive:** carpeta "Canal GTA 6" (id `1b0vP4vRiE9jQCNFXH4OJDQeh9sZwTE3D`), con una subcarpeta por semana y dentro: "1 Clips grabados", "2 Clips verticales listos", "3 Video largo y portada", "4 Voces e idiomas".
 - **Tareas programadas de Claude:** "Lista de grabación diaria GTA 6" (todos los días, 6:34 a.m. hora de Ciudad de México), "Plan semanal canal GTA 6" (martes, 6:35 a.m.) y "GTA 6 · Informe diario de trucos y secretos" (6:43 a.m., casi duplicado de la lista; pendiente de apagar si Fernando lo confirma).
-- **Esta página:** https://gta6-equipo-blue.vercel.app (los tres canales, con la clave del equipo).
+- **Esta página:** https://gta6-equipo-phi.vercel.app (los tres canales, con la clave del equipo). Desde el 8 de diciembre de 2026; `gta6-equipo-blue.vercel.app` es el proyecto viejo, quedó en el commit del 7 de diciembre y ya no se usa.
 
 ## Cómo funciona esta página
 
