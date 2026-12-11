@@ -25,7 +25,25 @@ Eres mi animador y guionista. Haz un reel vertical 100 % animado por código en 
   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File "<carpeta diorama-animal>\instalar\instalar.ps1"`
 - Si falla o se corta, lee el error, arréglalo tú y vuelve a correrlo (sigue donde se quedó).
 - Después lee completo `~/.claude/skills/diorama-animal/SKILL.md`. Sus reglas son obligatorias y mandan sobre tus gustos por defecto. Donde diga «animal», entiende «personaje de GTA 6» (persona, NPC o animal), como dice esta skill.
-- El kit y Blender viven en la computadora de quien edita, no en este repo. Si esta sesión corre en la nube y no encuentra el kit, dilo en una línea y pide abrir la sesión en esa computadora.
+- El kit no está en este repo: el repo es público y el kit es de quien lo compró. En la computadora de quien edita se instala con su instalador. En una sesión en la nube, sigue «En la nube (Linux)».
+
+### En la nube (Linux), probado el 11 de diciembre de 2026
+El instalador del kit solo sirve en Mac y Windows, y blender.org está bloqueado en la nube. Funciona así:
+1. Pide el zip `kit-diorama-animal.zip` (que lo suba al chat o a su Google Drive) y descomprímelo en una carpeta nueva del scratchpad.
+2. `uv venv -p 3.11 venv311` y, con `VIRTUAL_ENV` apuntando ahí, `uv pip install "bpy>=4.2,<5" skia-python numpy opencv-python-headless scipy soundfile uharfbuzz imageio-ffmpeg` (más `faster-whisper` para la voz). `bpy` es Blender como módulo de Python (4.5 LTS).
+3. `apt-get install -y libegl1 libegl-mesa0` (Eevee dibuja con la CPU por Mesa; los avisos `EGL_BAD_MATCH` no importan).
+4. Crea un `blender` falso que imite `blender -b … -P escena.py -- args`:
+   ```bash
+   #!/usr/bin/env bash
+   args=("$@"); esc=""; rest=()
+   for ((i=0;i<${#args[@]};i++)); do
+     case "${args[i]}" in -P) esc="${args[i+1]}"; i=$((i+1));; --) rest=("${args[@]:i}"); break;; esac
+   done
+   exec <venv311>/bin/python -c 'import sys,runpy,bpy; e=sys.argv[1]; sys.argv=[e]+sys.argv[2:]; runpy.run_path(e, run_name="__main__")' "$esc" "${rest[@]}"
+   ```
+5. Exporta `BLENDER=<ruta del blender falso>` y `KIT_MOTOR=<kit>/diorama-animal/motor`, y usa `PY=<venv311>/bin/python`.
+6. Prueba: copia `ejemplos/burro`, corre `capas --escala .5 --samples 6 --frames 30,600` y `prueba 1 20`. A media resolución tarda unos 4 s por cuadro.
+7. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
 
 ## PASO 2 · La voz (lo único que me preguntas, una sola vez)
 - Mientras se instala, pregúntame: «¿Quieres que tus videos lleven voz con IA (ElevenLabs)?»
