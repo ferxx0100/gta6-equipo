@@ -43,7 +43,9 @@ El instalador del kit solo sirve en Mac y Windows, y blender.org está bloqueado
    ```
 5. Exporta `BLENDER=<ruta del blender falso>` y `KIT_MOTOR=<kit>/diorama-animal/motor`, y usa `PY=<venv311>/bin/python`.
 6. Prueba: copia `ejemplos/burro`, corre `capas --escala .5 --samples 6 --frames 30,600` y `prueba 1 20`. A media resolución tarda unos 4 s por cuadro.
-7. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
+7. **Voz sin ElevenLabs (decisión del 11 de diciembre de 2026):** el equipo no usa ElevenLabs gratis porque no permite monetizar. La voz la genera Claude con Kokoro (licencia Apache 2.0, se puede usar en videos monetizados): `uv pip install kokoro-onnx`, `apt-get install -y espeak-ng` y los archivos `kokoro-v1.0.onnx` y `voices-v1.0.bin` de las releases de `thewh1teagle/kokoro-onnx` en GitHub. Voces en español: `em_alex` (la más clara), `em_santa` y `ef_dora`; `lang="es"`. Todo el guion en una sola toma. El `.wav` resultante entra al kit como voz grabada: `PY <kit>/instalar/voz_propia.py <proyecto> <archivo>`.
+   Whisper (verificador) baja su modelo de Hugging Face: corre con `HF_HUB_DISABLE_XET=1`. El entorno ya permite `huggingface.co` y sus servidores de descarga.
+8. La nube se borra al terminar la sesión: el video final se sube a Google Drive o se manda al chat antes de cerrar.
 
 ## PASO 2 · La voz (lo único que me preguntas, una sola vez)
 - Mientras se instala, pregúntame: «¿Quieres que tus videos lleven voz con IA (ElevenLabs)?»
