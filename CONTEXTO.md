@@ -2,7 +2,7 @@
 
 Este archivo es la memoria del proyecto. Si alguien (o Claude) retoma el trabajo, empieza aquí. No se publica en la página (está en `.vercelignore`).
 
-Última actualización: 8 de diciembre de 2026.
+Última actualización: 11 de diciembre de 2026.
 
 ## Qué es
 
@@ -58,6 +58,7 @@ Antes de esta decisión el plan generaba voces en portugués e inglés con Eleve
 - Nada de videos con la marca de agua de otra app.
 - Nada de material filtrado, generadores de dinero, monedas o APKs (son estafas), spoilers sin aviso ni secretos sin comprobar.
 - Nadie comparte contraseñas: solo las tiene Fernando; el trabajo se pasa por Drive.
+- Desde el 11 de diciembre de 2026: nunca se edita con el estilo del Reel "Misión HULK" (ver la decisión de ese día, al final).
 - Desde el 4 de diciembre de 2026: nada gráfico ni groserías fuertes en los primeros 15 segundos (quita anuncios). Nunca VPN para abrir o manejar las cuentas. Nunca comprar cuentas, vistas o seguidores. Lo que pasa del minuto en TikTok es contenido real, nunca relleno. Emiliano y Hugo suben con permisos en YouTube Studio y Meta Business Suite, sin contraseñas.
 
 ## Herramientas
@@ -454,3 +455,11 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Sin punto: OVNI (GTABase lo pone en Grayson y el clip en Kelly County), mansión Vercetti (sin punto en GTABase) y Love Fist (el punto es el motel, no la calcomanía). Siguen con su guía con pin.
 - La tarjeta abre primero el enlace del equipo, luego el de `gtabase` y luego la guía; cuando manda GTABase, la guía pasa a "Otras guías con mapa".
 - Mismo día, más tarde: el OVNI ya tiene punto. GTABase marca 8 lugares donde puede salir el carro; el 4 de 8 (`random-event-063`) está al noroeste del motel, como dicen las guías, y su texto coincide con el clip. El 7 de 8 va en "Si no está ahí". Love Fist sigue sin punto: GTABase no tiene la calcomanía ni el cuarto 10, solo el motel. Lo pone el equipo con "Copy link to this spot" frente a la puerta 10.
+
+## Estilo de edición prohibido (11 de diciembre de 2026)
+
+- Otra sesión de Claude editó un Reel llamado "Misión HULK" (vertical, 54 segundos). El dueño pidió que ese tipo de edición no se use para absolutamente nada.
+- Queda prohibido: stickers; textos de grito o de cómic encima ("¡SMASH!", "¡MISIÓN CUMPLIDA!"); subtítulos quemados; bip para tapar groserías; música metida en el video; títulos con personajes de otras marcas, y cortes de pausas.
+- Ese Reel no se publica ni se vuelve a exportar, y su proyecto y su storyboard no sirven de base para nada.
+- Ya iba contra dos reglas: nada de música y nada de texto en español quemado.
+- Si algo podría entrar en ese estilo, Claude pregunta antes de editar.
