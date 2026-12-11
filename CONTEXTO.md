@@ -454,3 +454,8 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Sin punto: OVNI (GTABase lo pone en Grayson y el clip en Kelly County), mansión Vercetti (sin punto en GTABase) y Love Fist (el punto es el motel, no la calcomanía). Siguen con su guía con pin.
 - La tarjeta abre primero el enlace del equipo, luego el de `gtabase` y luego la guía; cuando manda GTABase, la guía pasa a "Otras guías con mapa".
 - Mismo día, más tarde: el OVNI ya tiene punto. GTABase marca 8 lugares donde puede salir el carro; el 4 de 8 (`random-event-063`) está al noroeste del motel, como dicen las guías, y su texto coincide con el clip. El 7 de 8 va en "Si no está ahí". Love Fist sigue sin punto: GTABase no tiene la calcomanía ni el cuarto 10, solo el motel. Lo pone el equipo con "Copy link to this spot" frente a la puerta 10.
+
+## Estilo de edición «Clip 3D» (11 de diciembre de 2026)
+- Nuevo estilo, aparte de la edición de los clips grabados: reel vertical animado por código, con un personaje de GTA 6 en 3D low-poly sobre un bloque de terreno flotante.
+- Es el formato «Diorama animal 3D» del kit `diorama-animal`, igual en todo, pero el personaje casi siempre es una persona (NPC, oficio o personaje) y a veces un animal.
+- Está en `.claude/skills/clip-3d/SKILL.md`. Se pide con «hazme un reel de estilo 3d sobre [tema]». El kit y Blender se instalan en la computadora de quien edita.
