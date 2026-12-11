@@ -1,0 +1,38 @@
+{
+  "fuentes": ["crudo-1.mp4", "crudo-2.mp4"],
+  "crudos": [
+    {"id": "ID-DEL-ARCHIVO-EN-DRIVE-1", "nombre": "1"},
+    {"id": "ID-DEL-ARCHIVO-EN-DRIVE-2", "nombre": "2"}
+  ],
+  "titulo_archivo": "2026-12-12 Nombre corto del tema.mp4",
+  "marca": "GTA 6",
+  "etiqueta": "Misión · Nombre de la misión",
+  "spoiler": true,
+  "voz": "em_alex",
+  "velocidad_voz": 1.08,
+  "pausa": 0.22,
+  "pronuncia": {},
+  "frases": [
+    {"texto": "Esta misión casi nadie la pasa a la primera.", "clave": "primera"},
+    {"texto": "Sales del rancho y corres al helicóptero.", "clave": "helicóptero"},
+    {"texto": "Vuela pegado al río para que no te den.", "clave": "río"}
+  ],
+  "tramos": [
+    {"f": 0, "desde": 31.0, "hasta": 34.5, "foco": 0.55},
+    {"f": 0, "desde": 60.0, "hasta": 72.0, "vel": 3, "zoom": [1.0, 1.08]},
+    {"f": 1, "desde": 12.0, "hasta": 15.5, "foco": 0.45},
+    {"f": 1, "desde": 40.0, "hasta": 44.0, "encuadre": "completo", "zoom": [1.0, 1.25], "zoom_x": 0.4, "zoom_y": 0.5}
+  ],
+  "flechas": [
+    {"fuente": {"f": 0, "t": 32.0, "x": 0.58, "y": 0.42}, "dur": 1.6, "angulo": 70}
+  ],
+  "color": {"contraste": 1.08, "saturacion": 1.16, "brillo": 0.012, "gamma": 0.98, "nitidez": 0.45},
+  "color_clave": "amarillo",
+  "audio_juego": 0.12,
+  "recorte_abajo": 0.15,
+  "publicacion": {
+    "texto": "Aviso: spoiler de la misión. Así se pasa sin perder a nadie. ¿Tú cómo la pasaste? #GTA6 #GTAVI #GTA6Mexico",
+    "titulo_youtube": "GTA 6: así se pasa esta misión sin perder a nadie",
+    "etiquetas_youtube": ["GTA 6", "GTA VI", "misión", "guía"]
+  }
+}

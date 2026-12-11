@@ -2,7 +2,7 @@
 
 Este archivo es la memoria del proyecto. Si alguien (o Claude) retoma el trabajo, empieza aquí. No se publica en la página (está en `.vercelignore`).
 
-Última actualización: 8 de diciembre de 2026.
+Última actualización: 11 de diciembre de 2026.
 
 ## Qué es
 
@@ -459,3 +459,22 @@ Fernando pidió que cada clip llevara a su lugar exacto en el mapa de GTABase, n
 - Nuevo estilo, aparte de la edición de los clips grabados: reel vertical animado por código, con un personaje de GTA 6 en 3D low-poly sobre un bloque de terreno flotante.
 - Es el formato «Diorama animal 3D» del kit `diorama-animal`, igual en todo, pero el personaje casi siempre es una persona (NPC, oficio o personaje) y a veces un animal.
 - Está en `.claude/skills/clip-3d/SKILL.md`. Se pide con «hazme un reel de estilo 3d sobre [tema]». El kit y Blender se instalan en la computadora de quien edita.
+
+## Agente de edición de clips crudos (11 de diciembre de 2026)
+
+**Qué pidió el dueño.** Un sistema para que, cuando el equipo suba clips a la carpeta de Drive "clips crudos", Claude los edite, los pase ya editados a "Editados", quite el crudo de "clips crudos" y los publique con Metricool en todas las redes posibles. "Editado" quiere decir: subtitulado, con corrección de color, velocidad, sin pausas ni acciones muy largas y narrado. Para el estilo pidió dos referencias de la carpeta "Referencias": "Texto" para la tipografía de los subtítulos y "Misiones" para las animaciones. Al final pidió no editar todavía: solo dejar guardado el agente.
+
+**Qué se hizo:**
+- La skill `.claude/skills/editar-clips/` (instrucciones y herramientas). `analizar.py` encuentra cortes, pausas y negros y hace hojas de cuadros; `voz.py` narra con Kokoro (voz em_alex, licencia que permite monetizar) y saca el tiempo de cada palabra con faster-whisper; `render.py` arma el vertical de 1080×1920 a 30 cuadros: el juego en una caja grande con el mismo video borroso arriba y abajo, empuje lento de cámara, tramos acelerados con estela, flechas rojas que caen y rebotan, "GTA 6" arriba y la pastilla de spoiler, subtítulos palabra por palabra (la importante grande con degradado amarillo, el resto chico y fino, cada una cae y rebota como pelota) y audio a −14 LUFS. Un video puede juntar varios crudos.
+- `limpiar-crudos.gs`: Apps Script que corre con la cuenta del dueño cada 15 minutos y manda a la papelera los crudos que ya tienen su editado (la señal es `crudo:<id>` en la descripción del editado). Hace falta porque el conector de Drive de Claude solo puede borrar lo que él creó.
+- Metricool: la marca tiene TikTok, Instagram, Facebook y YouTube. Un clip por día a las 8 p. m., en las cuatro redes, declarando la voz de IA.
+- Se probó con unos segundos de un crudo, sin subir ni publicar nada.
+
+**Lo que cambia de las reglas:** estos videos sí llevan subtítulos en español quemados (antes, desde la semana 2, no se quemaba texto en español). Ojo: el doblaje automático de YouTube al inglés, al portugués y al árabe no traduce el texto quemado.
+
+**Lo que se vio en "clips crudos" (11 de diciembre):** seis videos de PS5 (tres de 3 minutos y tres de 15 a 30 segundos). Los tres largos son partes seguidas de una misión de la historia: van con aviso de spoiler, y la primera parte trae una escena muy gráfica que no puede ir en los primeros 15 segundos.
+
+**Pendiente:**
+- Pasar la skill a `main` y crear la tarea programada (cuatro veces al día, con los conectores de Drive y Metricool) cuando el dueño lo pida.
+- Instalar `limpiar-crudos.gs` en script.google.com con la cuenta dueña de las carpetas.
+- Confirmar en la primera publicación que Metricool toma el video desde Drive y cuántas publicaciones deja el plan.
