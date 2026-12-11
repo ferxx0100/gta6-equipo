@@ -1,0 +1,238 @@
+{
+ "titulo": "Jason y Lucia: la pareja más peligrosa de GTA 6",
+ "escena": "pareja",
+ "lineas": [
+  {
+   "texto": "Jason y Lucia no son la típica pareja que sale a cenar los viernes. Parecen tener más problemas con la policía que con su relación.",
+   "tts": "Jason y Lucia no son la típica pareja que sale a cenar los viernes. Parecen tener más problemas con la policía que con su relación."
+  },
+  {
+   "texto": "En GTA 6, Rockstar los presenta juntos, en Leonida, el estado donde está Vice City.",
+   "tts": "En GTA 6, Rockstar los presenta juntos, en Leonida, el estado donde está Vice City."
+  },
+  {
+   "texto": "¿Jason? Creció entre estafadores. Se metió al ejército para dejar atrás una adolescencia difícil, y terminó en los Cayos, trabajando para traficantes.",
+   "tts": "¿Jason? Creció entre estafadores. Se metió al ejército para dejar atrás una adolescencia difícil, y terminó en los Cayos, trabajando para traficantes."
+  },
+  {
+   "texto": "¿Lucia? Su papá le enseñó a pelear desde que aprendió a caminar. Y pelear por su familia la llevó a la cárcel de Leonida.",
+   "tts": "¿Lucia? Su papá le enseñó a pelear desde que aprendió a caminar. Y pelear por su familia la llevó a la cárcel de Leonida."
+  },
+  {
+   "texto": "Según Rockstar, conocer a Lucia podría ser lo mejor o lo peor que le ha pasado a Jason.",
+   "tts": "Según Rockstar, conocer a Lucia podría ser lo mejor o lo peor que le ha pasado a Jason."
+  },
+  {
+   "texto": "Y cuando un golpe fácil les sale mal, van a depender el uno del otro más que nunca para salir vivos.",
+   "tts": "Y cuando un golpe fácil les sale mal, van a depender el uno del otro más que nunca para salir vivos."
+  },
+  {
+   "texto": "O sea, tienen dos opciones: confiar el uno en el otro, o protagonizar el peor problema de pareja de Vice City.",
+   "tts": "O sea, tienen dos opciones: confiar el uno en el otro, o protagonizar el peor problema de pareja de Vice City."
+  },
+  {
+   "texto": "Juntos: confirmado. Dependen el uno del otro: confirmado. Problemas con la policía: muy probable.",
+   "tts": "Juntos: confirmado. Dependen el uno del otro: confirmado. Problemas con la policía: muy probable."
+  },
+  {
+   "texto": "Porque una cosa es tener problemas de pareja, y otra muy distinta es tenerlos en el mundo de Rockstar.",
+   "tts": "Porque una cosa es tener problemas de pareja, y otra muy distinta es tenerlos en el mundo de Rockstar."
+  }
+ ],
+ "eventos": {
+  "cenar": "1:cenar",
+  "policia0": "1:policia",
+  "gta": "2:^",
+  "leonida": "2:leonida",
+  "vice": "2:vice",
+  "jason": "3:^",
+  "estafa": "3:estafadores",
+  "ejercito": "3:ejercito",
+  "cayos": "3:cayos",
+  "lucia": "4:^",
+  "papa": "4:papa",
+  "familia": "4:familia",
+  "carcel": "4:carcel",
+  "segun": "5:^",
+  "mejor": "5:mejor",
+  "peor": "5:peor",
+  "golpe": "6:golpe",
+  "mal": "6:mal",
+  "depender": "6:depender",
+  "osea": "7:^",
+  "confiar": "7:confiar",
+  "protag": "7:protagonizar",
+  "chk": "8:^",
+  "cierre": "9:^"
+ },
+ "textos": [
+  [
+   "1:jason",
+   "JASON + LUCIA"
+  ],
+  [
+   "1:cenar",
+   "¿CITA NORMAL?"
+  ],
+  [
+   "1:policia",
+   "LA POLICÍA"
+  ],
+  [
+   "2:^",
+   "GTA 6"
+  ],
+  [
+   "2:leonida",
+   ""
+  ],
+  [
+   "2:vice",
+   "VICE CITY"
+  ],
+  [
+   "3:^",
+   "¿JASON?"
+  ],
+  [
+   "3:estafadores",
+   "ESTAFADORES"
+  ],
+  [
+   "3:ejercito",
+   "EJÉRCITO"
+  ],
+  [
+   "3:cayos",
+   "LOS CAYOS"
+  ],
+  [
+   "4:^",
+   "¿LUCIA?"
+  ],
+  [
+   "4:pelear",
+   "A PELEAR"
+  ],
+  [
+   "4:familia",
+   "SU FAMILIA"
+  ],
+  [
+   "4:carcel",
+   "CÁRCEL"
+  ],
+  [
+   "5:^",
+   "SEGÚN ROCKSTAR"
+  ],
+  [
+   "5:mejor",
+   "¿LO MEJOR…"
+  ],
+  [
+   "5:peor",
+   "…O LO PEOR?"
+  ],
+  [
+   "6:golpe",
+   "UN GOLPE FÁCIL"
+  ],
+  [
+   "6:mal",
+   "SALE MAL"
+  ],
+  [
+   "6:depender",
+   ""
+  ],
+  [
+   "7:^",
+   "DOS OPCIONES"
+  ],
+  [
+   "7:confiar",
+   "CONFIAR"
+  ],
+  [
+   "7:protagonizar",
+   "EL PEOR PROBLEMA"
+  ],
+  [
+   "8:^",
+   ""
+  ],
+  [
+   "9:^",
+   "¿LA MEJOR PAREJA DE GTA?"
+  ]
+ ],
+ "tarjetas": [
+  {
+   "de": "2:leonida",
+   "a": "2:vice",
+   "titulo": "EL ESTADO",
+   "grande": "LEONIDA",
+   "chico": "donde está Vice City"
+  },
+  {
+   "de": "6:depender",
+   "a": "7:^",
+   "grande": "MÁS QUE NUNCA",
+   "chico": "dependen el uno del otro"
+  }
+ ],
+ "checklist": {
+  "items": [
+   [
+    "8:juntos",
+    "JUNTOS",
+    1
+   ],
+   [
+    "8:dependen",
+    "SE NECESITAN",
+    1
+   ],
+   [
+    "8:problemas",
+    "LÍOS CON LA POLICÍA",
+    1
+   ]
+  ],
+  "fin": "9:^"
+ },
+ "sfx": [
+  [
+   "1:policia-8f",
+   "tic",
+   0.35
+  ],
+  [
+   "3:^-6f",
+   "whoosh",
+   0.45
+  ],
+  [
+   "4:^-6f",
+   "whoosh",
+   0.45
+  ],
+  [
+   "6:mal-6f",
+   "golpe",
+   0.5
+  ],
+  [
+   "7:^-8f",
+   "whoosh",
+   0.55
+  ],
+  [
+   "7:protagonizar-6f",
+   "destello",
+   0.4
+  ]
+ ],
+ "descripcion_fuentes": "ver descripcion.md"
+}

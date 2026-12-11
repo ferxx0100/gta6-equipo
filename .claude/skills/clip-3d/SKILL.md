@@ -75,5 +75,11 @@ El instalador del kit solo sirve en Mac y Windows, y blender.org está bloqueado
 - Abre el video final y dime en pocas líneas qué hiciste, qué debo revisar y la descripción con las fuentes.
 - Si te corrijo algo, aplícalo y agrégalo como regla nueva en la sección 7 del SKILL.md del kit y también abajo, en «Reglas aprendidas» de esta skill (commit y push), para que no se pierda.
 
+## Escenas y herramientas propias (en este repo)
+- `escenas/escena_pareja.py`: escena de personas (Vice City, los Cayos, gimnasio y cárcel) con `persona()`, `vestir()`, `auto()`, `palmera()`, `edificio()`. Cópiala a `<kit>/motor/variantes/burro/` y usa `"escena": "pareja"` en `guion.json`, o cópiala con otro nombre para un tema nuevo.
+- `herramientas/voz_kokoro.py <proyecto> <carpeta de modelos>`: lee `lineas.py` del proyecto (lista de `(voz, texto)`) y deja `voz-kokoro.wav` en una sola toma. Kokoro dice «Hasson»: en el audio, «Jason» se manda como «Yéison».
+- `herramientas/blender-nube.sh`: el `blender` falso de la nube (necesita `PY`).
+- `ejemplos/jason-lucia/`: el primer clip (guion, voces y descripción con fuentes).
+
 ## Reglas aprendidas
 (Vacío por ahora. Cada corrección del equipo se agrega aquí, con fecha.)
